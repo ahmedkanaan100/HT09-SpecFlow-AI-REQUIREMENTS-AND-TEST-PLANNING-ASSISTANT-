@@ -1,0 +1,31 @@
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node and Next.js generated files
+node_modules/
+.next/
+out/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Generated backend data and reports
+detection/output/
+detection/results/*.json
+detection/results/*.csv
+detection/results/*.jsonl
+detection/results/*.md
+!detection/results/README.md
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

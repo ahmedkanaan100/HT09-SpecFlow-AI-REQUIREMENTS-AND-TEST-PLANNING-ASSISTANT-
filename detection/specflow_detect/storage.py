@@ -1,0 +1,415 @@
+"""Where validated findings live so Ahmed Kanaan's UI can read them.
+
+Source of truth: a SQLite file (default output/specflow_findings.db), WAL mode so the UI can read
+while detection writes. A JSON export (output/findings.json) is written for anything that prefers
+a flat file. Both contain exactly the finding shape in schemas/finding.schema.json.
+
+Rules that protect Ahmed Kanaan's reviewer workflow:
+  * Re-running detection never overwrites a reviewer's decision: an existing row keeps its status.
+  * Only findings that are still 'pending' and no longer produced are pruned on re-run.
+  * A `checks` table records requirements/pairs that were checked and had NO findings, so the UI can
+    tell "no issues found" from "not checked yet" (and show skipped / error states).
+  * A reviewer-edited finding (status 'changed') keeps the reviewer's explanation on re-run.
+
+Week 6 additions (same file, same rules):
+  * `test_cases` + `testgen_checks`: generated test cases and per-requirement generation outcome.
+    Reviewed test cases (status != pending) are never overwritten or pruned.
+  * `requirements`: a pass-through snapshot of Ali Aljasim's records used for the last run, so the API can
+    serve requirement text/source next to findings. Ali Aljasim remains the owner of this shape.
+  * `runs`: one row per detection / test-generation run (model, prompt, stats) for the UI header and the MCR.
+"""
+from __future__ import annotations
+
+import json
+import sqlite3
+from pathlib import Path
+
+from . import constants as C
+from .util import utc_now_iso
+from .schemas import errors_for_case
+from .validator import pair_label
+
+_STATUS_LIST = ",".join(f"'{s}'" for s in C.STATUSES)
+_SCHEMA_SQL = f"""
+CREATE TABLE IF NOT EXISTS findings (
+  finding_id TEXT PRIMARY KEY,
+  requirement_id TEXT NOT NULL,
+  issue_type TEXT NOT NULL,
+  evidence_quote TEXT NOT NULL,
+  evidence_char_start INTEGER NOT NULL,
+  evidence_char_end INTEGER NOT NULL,
+  confidence REAL NOT NULL,
+  explanation TEXT NOT NULL,
+  related_requirement_id TEXT,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ({_STATUS_LIST})),
+  prompt_version TEXT,
+  model TEXT,
+  created_at TEXT,
+  updated_at TEXT,
+  last_run_id TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_findings_req ON findings(requirement_id);
+CREATE INDEX IF NOT EXISTS idx_findings_related ON findings(related_requirement_id);
+CREATE TABLE IF NOT EXISTS test_cases (
+  test_case_id TEXT PRIMARY KEY,
+  requirement_id TEXT NOT NULL,
+  finding_id TEXT,
+  title TEXT NOT NULL,
+  preconditions TEXT NOT NULL,
+  steps TEXT NOT NULL,
+  expected_result TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ({_STATUS_LIST})),
+  prompt_version TEXT,
+  model TEXT,
+  created_at TEXT,
+  updated_at TEXT,
+  last_run_id TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_tests_req ON test_cases(requirement_id);
+CREATE INDEX IF NOT EXISTS idx_tests_finding ON test_cases(finding_id);
+CREATE TABLE IF NOT EXISTS testgen_checks (
+  requirement_id TEXT PRIMARY KEY,
+  status TEXT NOT NULL,
+  tests_count INTEGER NOT NULL DEFAULT 0,
+  rejected_count INTEGER NOT NULL DEFAULT 0,
+  detail TEXT,
+  last_run_id TEXT,
+  updated_at TEXT
+);
+CREATE TABLE IF NOT EXISTS requirements (
+  requirement_id TEXT PRIMARY KEY,
+  position INTEGER NOT NULL,
+  record TEXT NOT NULL,
+  updated_at TEXT
+);
+CREATE TABLE IF NOT EXISTS runs (
+  run_id TEXT PRIMARY KEY,
+  kind TEXT NOT NULL,
+  started_at TEXT,
+  finished_at TEXT,
+  model TEXT,
+  is_mock INTEGER NOT NULL DEFAULT 0,
+  prompt_version TEXT,
+  input_label TEXT,
+  stats TEXT
+);
+CREATE TABLE IF NOT EXISTS checks (
+  check_key TEXT PRIMARY KEY,
+  kind TEXT NOT NULL,
+  status TEXT NOT NULL,
+  findings_count INTEGER NOT NULL DEFAULT 0,
+  rejected_count INTEGER NOT NULL DEFAULT 0,
+  detail TEXT,
+  last_run_id TEXT,
+  updated_at TEXT
+);
+"""
+
+_FINDING_COLUMNS = (
+    "finding_id", "requirement_id", "issue_type", "evidence_quote", "evidence_char_start",
+    "evidence_char_end", "confidence", "explanation", "related_requirement_id", "status",
+    "prompt_version", "model", "created_at",
+)
+_UPDATABLE = (
+    "requirement_id", "issue_type", "evidence_quote", "evidence_char_start", "evidence_char_end",
+    "confidence", "explanation", "related_requirement_id", "prompt_version", "model",
+)
+
+
+_TEST_COLUMNS = (
+    "test_case_id", "requirement_id", "finding_id", "title", "preconditions", "steps", "expected_result",
+    "status", "prompt_version", "model", "created_at",
+)
+_TEST_JSON_COLUMNS = ("preconditions", "steps")
+# Fields a reviewer may edit in the UI (Edit -> status 'changed').
+TEST_EDITABLE = ("title", "preconditions", "steps", "expected_result")
+
+
+class FindingStore:
+    def __init__(self, db_path: str | Path = "output/specflow_findings.db", check_same_thread: bool = True) -> None:
+        self.path = Path(db_path)
+        if str(db_path) != ":memory:":
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._conn = sqlite3.connect(str(db_path), check_same_thread=check_same_thread)
+        self._conn.row_factory = sqlite3.Row
+        if str(db_path) != ":memory:":
+            self._conn.execute("PRAGMA journal_mode=WAL")
+        self._conn.executescript(_SCHEMA_SQL)
+        self._conn.commit()
+
+    def close(self) -> None:
+        self._conn.close()
+
+    # ------------------------------------------------------------------ writes
+    def upsert_findings(self, findings: list[dict], run_id: str) -> None:
+        now = utc_now_iso()
+        cur = self._conn.cursor()
+        for f in findings:
+            exists = cur.execute("SELECT status FROM findings WHERE finding_id=?", (f["finding_id"],)).fetchone()
+            if exists:
+                # status deliberately NOT updated; a reviewer-edited explanation ('changed') is kept too
+                cols = [c for c in _UPDATABLE if not (c == "explanation" and exists["status"] == "changed")]
+                sets = ", ".join(f"{c}=?" for c in cols)
+                cur.execute(
+                    f"UPDATE findings SET {sets}, updated_at=?, last_run_id=? WHERE finding_id=?",
+                    [f[c] for c in cols] + [now, run_id, f["finding_id"]],
+                )
+            else:
+                cols = ", ".join(_FINDING_COLUMNS) + ", updated_at, last_run_id"
+                marks = ", ".join("?" for _ in range(len(_FINDING_COLUMNS) + 2))
+                cur.execute(
+                    f"INSERT INTO findings ({cols}) VALUES ({marks})",
+                    [f.get(c) for c in _FINDING_COLUMNS] + [now, run_id],
+                )
+        self._conn.commit()
+
+    def record_check(self, check: dict, run_id: str) -> None:
+        self._conn.execute(
+            "INSERT INTO checks (check_key, kind, status, findings_count, rejected_count, detail, last_run_id, updated_at) "
+            "VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(check_key) DO UPDATE SET "
+            "kind=excluded.kind, status=excluded.status, findings_count=excluded.findings_count, "
+            "rejected_count=excluded.rejected_count, detail=excluded.detail, last_run_id=excluded.last_run_id, "
+            "updated_at=excluded.updated_at",
+            (
+                check["check_key"], check["kind"], check["status"], check.get("findings_count", 0),
+                check.get("rejected_count", 0), check.get("detail", ""), run_id, utc_now_iso(),
+            ),
+        )
+        self._conn.commit()
+
+    def prune_stale(self, run_id: str, requirement_ids: set, pair_labels: set) -> int:
+        """Delete still-pending findings that were NOT re-produced by this run, for the
+        requirements/pairs this run actually checked. Reviewed findings are never deleted."""
+        cur = self._conn.cursor()
+        deleted = 0
+        for rid in requirement_ids:
+            cur.execute(
+                "DELETE FROM findings WHERE requirement_id=? AND related_requirement_id IS NULL "
+                "AND status='pending' AND last_run_id<>?",
+                (rid, run_id),
+            )
+            deleted += cur.rowcount
+        rows = cur.execute(
+            "SELECT finding_id, requirement_id, related_requirement_id FROM findings "
+            "WHERE related_requirement_id IS NOT NULL AND status='pending' AND last_run_id<>?",
+            (run_id,),
+        ).fetchall()
+        for row in rows:
+            if pair_label(row["requirement_id"], row["related_requirement_id"]) in pair_labels:
+                cur.execute("DELETE FROM findings WHERE finding_id=?", (row["finding_id"],))
+                deleted += 1
+        self._conn.commit()
+        return deleted
+
+    def set_status(self, finding_id: str, status: str) -> None:
+        """What Ahmed Kanaan's backend does on Accept/Reject/Edit (provided here for tests and demos)."""
+        if status not in C.STATUSES:
+            raise ValueError(f"status must be one of {C.STATUSES}")
+        self._conn.execute(
+            "UPDATE findings SET status=?, updated_at=? WHERE finding_id=?", (status, utc_now_iso(), finding_id)
+        )
+        self._conn.commit()
+
+    def update_finding(self, finding_id: str, status: str | None = None, explanation: str | None = None) -> dict | None:
+        """Reviewer action from the UI. Editing the explanation without an explicit status marks it 'changed'."""
+        row = self._conn.execute("SELECT 1 FROM findings WHERE finding_id=?", (finding_id,)).fetchone()
+        if row is None:
+            return None
+        if explanation is not None:
+            if not isinstance(explanation, str) or not explanation.strip():
+                raise ValueError("explanation must be a non-empty string")
+            self._conn.execute("UPDATE findings SET explanation=?, updated_at=? WHERE finding_id=?",
+                               (explanation.strip(), utc_now_iso(), finding_id))
+            if status is None:
+                status = "changed"
+        if status is not None:
+            self.set_status(finding_id, status)
+        self._conn.commit()
+        return self.get_finding(finding_id)
+
+    # ------------------------------------------------------------------ test cases (Week 6)
+    def upsert_test_cases(self, tests: list[dict], run_id: str) -> None:
+        now = utc_now_iso()
+        cur = self._conn.cursor()
+        for t in tests:
+            row = cur.execute("SELECT status FROM test_cases WHERE test_case_id=?", (t["test_case_id"],)).fetchone()
+            vals = {c: (json.dumps(t.get(c, []), ensure_ascii=False) if c in _TEST_JSON_COLUMNS else t.get(c)) for c in _TEST_COLUMNS}
+            if row is None:
+                cols = ", ".join(_TEST_COLUMNS) + ", updated_at, last_run_id"
+                marks = ", ".join("?" for _ in range(len(_TEST_COLUMNS) + 2))
+                cur.execute(f"INSERT INTO test_cases ({cols}) VALUES ({marks})", [vals[c] for c in _TEST_COLUMNS] + [now, run_id])
+            elif row["status"] == "pending":
+                upd = [c for c in _TEST_COLUMNS if c not in ("test_case_id", "status", "created_at")]
+                cur.execute(
+                    f"UPDATE test_cases SET {', '.join(f'{c}=?' for c in upd)}, updated_at=?, last_run_id=? WHERE test_case_id=?",
+                    [vals[c] for c in upd] + [now, run_id, t["test_case_id"]],
+                )
+            else:  # reviewed: keep the reviewed content, just mark it as seen by this run
+                cur.execute("UPDATE test_cases SET last_run_id=? WHERE test_case_id=?", (run_id, t["test_case_id"]))
+        self._conn.commit()
+
+    def prune_stale_test_cases(self, run_id: str, requirement_ids: set) -> int:
+        """Delete pending test cases of the given requirements that this run did not re-produce."""
+        cur = self._conn.cursor()
+        deleted = 0
+        for rid in requirement_ids:
+            cur.execute("DELETE FROM test_cases WHERE requirement_id=? AND status='pending' AND last_run_id<>?", (rid, run_id))
+            deleted += cur.rowcount
+        self._conn.commit()
+        return deleted
+
+    def record_testgen_check(self, check: dict, run_id: str) -> None:
+        self._conn.execute(
+            "INSERT INTO testgen_checks (requirement_id, status, tests_count, rejected_count, detail, last_run_id, updated_at) "
+            "VALUES (?,?,?,?,?,?,?) ON CONFLICT(requirement_id) DO UPDATE SET status=excluded.status, "
+            "tests_count=excluded.tests_count, rejected_count=excluded.rejected_count, detail=excluded.detail, "
+            "last_run_id=excluded.last_run_id, updated_at=excluded.updated_at",
+            (check["requirement_id"], check["status"], check.get("tests_count", 0), check.get("rejected_count", 0),
+             check.get("detail", ""), run_id, utc_now_iso()),
+        )
+        self._conn.commit()
+
+    def update_test_case(self, test_case_id: str, status: str | None = None, **edits) -> dict | None:
+        """Reviewer action from the UI. Editing any field without an explicit status marks it 'changed'."""
+        if self._conn.execute("SELECT 1 FROM test_cases WHERE test_case_id=?", (test_case_id,)).fetchone() is None:
+            return None
+        edits = {k: v for k, v in edits.items() if v is not None}
+        unknown = set(edits) - set(TEST_EDITABLE)
+        if unknown:
+            raise ValueError(f"not editable: {sorted(unknown)}")
+        if status is not None and status not in C.STATUSES:
+            raise ValueError(f"status must be one of {C.STATUSES}")
+        if edits:
+            current = self.get_test_case(test_case_id)
+            candidate = {**current, **edits, "status": status or "changed"}
+            errs = errors_for_case(candidate)
+            if errs:
+                raise ValueError("; ".join(errs))
+            sets = ", ".join(f"{k}=?" for k in edits)
+            vals = [json.dumps(v, ensure_ascii=False) if k in _TEST_JSON_COLUMNS else v for k, v in edits.items()]
+            self._conn.execute(f"UPDATE test_cases SET {sets} WHERE test_case_id=?", vals + [test_case_id])
+            status = status or "changed"
+        if status is not None:
+            self._conn.execute("UPDATE test_cases SET status=?, updated_at=? WHERE test_case_id=?",
+                               (status, utc_now_iso(), test_case_id))
+        self._conn.commit()
+        return self.get_test_case(test_case_id)
+
+    @staticmethod
+    def _test_row(r) -> dict:
+        d = dict(r)
+        for c in _TEST_JSON_COLUMNS:
+            d[c] = json.loads(d[c]) if d[c] else []
+        return d
+
+    def get_test_cases(self, requirement_id: str | None = None, finding_id: str | None = None) -> list[dict]:
+        sql = f"SELECT {', '.join(_TEST_COLUMNS)} FROM test_cases"
+        where, args = [], []
+        if requirement_id is not None:
+            where.append("requirement_id=?")
+            args.append(requirement_id)
+        if finding_id is not None:
+            where.append("finding_id=?")
+            args.append(finding_id)
+        if where:
+            sql += " WHERE " + " AND ".join(where)
+        sql += " ORDER BY requirement_id, test_case_id"
+        return [self._test_row(r) for r in self._conn.execute(sql, args).fetchall()]
+
+    def get_test_case(self, test_case_id: str) -> dict | None:
+        r = self._conn.execute(f"SELECT {', '.join(_TEST_COLUMNS)} FROM test_cases WHERE test_case_id=?", (test_case_id,)).fetchone()
+        return self._test_row(r) if r else None
+
+    def get_testgen_checks(self) -> list[dict]:
+        rows = self._conn.execute(
+            "SELECT requirement_id, status, tests_count, rejected_count, detail FROM testgen_checks ORDER BY requirement_id"
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def export_test_cases_json(self, path: str | Path) -> Path:
+        out = Path(path)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        payload = {"schema_version": C.SCHEMA_VERSION, "exported_at": utc_now_iso(),
+                   "test_cases": self.get_test_cases(), "testgen_checks": self.get_testgen_checks()}
+        out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        return out
+
+    # ------------------------------------------------------------------ requirements snapshot + runs
+    def replace_requirements(self, records: list[dict]) -> None:
+        """Snapshot of the requirement records used for the latest run (Ali Aljasim's shape, untouched)."""
+        now = utc_now_iso()
+        self._conn.execute("DELETE FROM requirements")
+        seen = set()
+        for i, rec in enumerate(records):
+            rid = rec.get("requirement_id") if isinstance(rec, dict) else None
+            if not isinstance(rid, str) or not rid or rid in seen:
+                continue
+            seen.add(rid)
+            self._conn.execute("INSERT INTO requirements (requirement_id, position, record, updated_at) VALUES (?,?,?,?)",
+                               (rid, i, json.dumps(rec, ensure_ascii=False), now))
+        self._conn.commit()
+
+    def get_requirements(self) -> list[dict]:
+        rows = self._conn.execute("SELECT record FROM requirements ORDER BY position").fetchall()
+        return [json.loads(r["record"]) for r in rows]
+
+    def record_run(self, kind: str, run: dict) -> None:
+        self._conn.execute(
+            "INSERT OR REPLACE INTO runs (run_id, kind, started_at, finished_at, model, is_mock, prompt_version, input_label, stats) "
+            "VALUES (?,?,?,?,?,?,?,?,?)",
+            (run["run_id"], kind, run.get("started_at"), run.get("finished_at"), run.get("model"), int(bool(run.get("is_mock"))),
+             run.get("prompt_version"), run.get("input", ""), json.dumps(run.get("stats", {}))),
+        )
+        self._conn.commit()
+
+    def latest_run(self, kind: str) -> dict | None:
+        r = self._conn.execute("SELECT * FROM runs WHERE kind=? ORDER BY finished_at DESC, rowid DESC LIMIT 1", (kind,)).fetchone()
+        if r is None:
+            return None
+        d = dict(r)
+        d["is_mock"] = bool(d["is_mock"])
+        d["stats"] = json.loads(d["stats"] or "{}")
+        return d
+
+    def clear(self) -> None:
+        """Wipe everything (used when a NEW document is analysed through the API)."""
+        for t in ("findings", "checks", "test_cases", "testgen_checks", "requirements", "runs"):
+            self._conn.execute(f"DELETE FROM {t}")
+        self._conn.commit()
+
+    # ------------------------------------------------------------------ reads
+    def get_finding(self, finding_id: str) -> dict | None:
+        r = self._conn.execute(f"SELECT {', '.join(_FINDING_COLUMNS)} FROM findings WHERE finding_id=?", (finding_id,)).fetchone()
+        return dict(r) if r else None
+
+    def get_findings(self, requirement_id: str | None = None, status: str | None = None) -> list[dict]:
+        sql = f"SELECT {', '.join(_FINDING_COLUMNS)} FROM findings"
+        where, args = [], []
+        if requirement_id is not None:
+            where.append("(requirement_id=? OR related_requirement_id=?)")
+            args += [requirement_id, requirement_id]
+        if status is not None:
+            where.append("status=?")
+            args.append(status)
+        if where:
+            sql += " WHERE " + " AND ".join(where)
+        sql += " ORDER BY requirement_id, issue_type"
+        return [dict(r) for r in self._conn.execute(sql, args).fetchall()]
+
+    def get_checks(self) -> list[dict]:
+        rows = self._conn.execute(
+            "SELECT check_key, kind, status, findings_count, rejected_count, detail FROM checks ORDER BY check_key"
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def export_json(self, path: str | Path) -> Path:
+        out = Path(path)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "schema_version": C.SCHEMA_VERSION,
+            "exported_at": utc_now_iso(),
+            "findings": self.get_findings(),
+            "checks": self.get_checks(),
+        }
+        out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        return out

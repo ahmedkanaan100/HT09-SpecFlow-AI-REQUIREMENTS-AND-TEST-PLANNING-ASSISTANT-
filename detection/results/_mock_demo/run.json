@@ -1,0 +1,787 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "run-20261006T202908Z",
+  "started_at": "2026-10-06T20:29:08Z",
+  "finished_at": "2026-10-06T20:29:08Z",
+  "model": "mock-heuristic",
+  "is_mock": true,
+  "prompt_version": "detect_v1",
+  "prompt_sha256": "2df2d5c50dd0",
+  "input": "data/week3_hand_tagged_set.json",
+  "config": {
+    "batch_size": 8,
+    "pair_batch_size": 6,
+    "max_batch_chars": 12000,
+    "long_requirement_chars": 4000,
+    "max_attempts": 2,
+    "min_confidence": 0.0,
+    "prompt_file": "detect_v1.md"
+  },
+  "stats": {
+    "requirements_total": 19,
+    "requirements_checked": 19,
+    "requirements_skipped_empty": 0,
+    "requirements_skipped_heading": 0,
+    "requirements_invalid": 0,
+    "requirements_error": 0,
+    "pairs_total": 3,
+    "pairs_checked": 3,
+    "pairs_skipped": 0,
+    "pairs_error": 0,
+    "llm_calls": 4,
+    "retries": 0,
+    "raw_findings": 15,
+    "accepted_findings": 15,
+    "rejected_findings": 0,
+    "ungrounded_rejections": 0,
+    "ungrounded_evidence_rate": 0.0,
+    "low_confidence_dropped": 0,
+    "rejections_by_reason": {},
+    "latency_s_total": 0.001,
+    "latency_s_mean": 0.0,
+    "latency_s_p95": 0.0003,
+    "input_tokens": 1124,
+    "output_tokens": 880
+  },
+  "findings": [
+    {
+      "finding_id": "F-T05-ambiguous",
+      "requirement_id": "T05",
+      "issue_type": "ambiguous",
+      "evidence_quote": "appropriate",
+      "evidence_char_start": 28,
+      "evidence_char_end": 39,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'appropriate' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-06T20:29:08Z"
+    },
+    {
+      "finding_id": "F-T06-ambiguous",
+      "requirement_id": "T06",
+      "issue_type": "ambiguous",
+      "evidence_quote": "and so on",
+      "evidence_char_start": 69,
+      "evidence_char_end": 78,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'and so on' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-06T20:29:08Z"
+    },
+    {
+      "finding_id": "F-T07-ambiguous",
+      "requirement_id": "T07",
+      "issue_type": "ambiguous",
+      "evidence_quote": "and it shall",
+      "evidence_char_start": 48,
+      "evidence_char_end": 60,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'and it shall' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-06T20:29:08Z"
+    },
+    {
+      "finding_id": "F-T08-missing_measure",
+      "requirement_id": "T08",
+      "issue_type": "missing_measure",
+      "evidence_quote": "quickly",
+      "evidence_char_start": 25,
+      "evidence_char_end": 32,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'quickly' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-06T20:29:08Z"
+    },
+    {
+      "finding_id": "F-T09-missing_measure",
+      "requirement_id": "T09",
+      "issue_type": "missing_measure",
+      "evidence_quote": "a large number of",
+      "evidence_char_start": 25,
+      "evidence_char_end": 42,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'a large number of' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-06T20:29:08Z"
+    },
+    {
+      "finding_id": "F-T10-missing_measure",
+      "requirement_id": "T10",
+      "issue_type": "missing_measure",
+      "evidence_quote": "a reasonable amount of time",
+      "evidence_char_start": 76,
+      "evidence_char_end": 103,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'a reasonable amount of time' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-06T20:29:08Z"
+    },
+    {
+      "finding_id": "F-T11-untestable",
+      "requirement_id": "T11",
+      "issue_type": "untestable",
+      "evidence_quote": "user-friendly",
+      "evidence_char_start": 32,
+      "evidence_char_end": 45,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'user-friendly' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-06T20:29:08Z"
+    },
+    {
+      "finding_id": "F-T12-untestable",
+      "requirement_id": "T12",
+      "issue_type": "untestable",
+      "evidence_quote": "robust",
+      "evidence_char_start": 20,
+      "evidence_char_end": 26,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'robust' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-06T20:29:08Z"
+    },
+    {
+      "finding_id": "F-T13-untestable",
+      "requirement_id": "T13",
+      "issue_type": "untestable",
+      "evidence_quote": "the best possible",
+      "evidence_char_start": 25,
+      "evidence_char_end": 42,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'the best possible' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-06T20:29:08Z"
+    },
+    {
+      "finding_id": "F-T14-missing_measure",
+      "requirement_id": "T14",
+      "issue_type": "missing_measure",
+      "evidence_quote": "quickly",
+      "evidence_char_start": 62,
+      "evidence_char_end": 69,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'quickly' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-06T20:29:08Z"
+    },
+    {
+      "finding_id": "F-T14-untestable",
+      "requirement_id": "T14",
+      "issue_type": "untestable",
+      "evidence_quote": "easy-to-use",
+      "evidence_char_start": 28,
+      "evidence_char_end": 39,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'easy-to-use' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-06T20:29:08Z"
+    },
+    {
+      "finding_id": "F-T15-ambiguous",
+      "requirement_id": "T15",
+      "issue_type": "ambiguous",
+      "evidence_quote": "appropriate",
+      "evidence_char_start": 46,
+      "evidence_char_end": 57,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'appropriate' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-06T20:29:08Z"
+    },
+    {
+      "finding_id": "F-T15-missing_measure",
+      "requirement_id": "T15",
+      "issue_type": "missing_measure",
+      "evidence_quote": "timely manner",
+      "evidence_char_start": 70,
+      "evidence_char_end": 83,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'timely manner' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-06T20:29:08Z"
+    },
+    {
+      "finding_id": "F-T16-potential_conflict-T17",
+      "requirement_id": "T16",
+      "issue_type": "potential_conflict",
+      "evidence_quote": "The system shall retain access-event logs for 365",
+      "evidence_char_start": 0,
+      "evidence_char_end": 49,
+      "confidence": 0.6,
+      "explanation": "Mock heuristic trusted the upstream suspected_type=conflict (similarity 0.81); not an LLM judgement.",
+      "related_requirement_id": "T17",
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-06T20:29:08Z"
+    },
+    {
+      "finding_id": "F-T18-duplicate_meaning-T19",
+      "requirement_id": "T18",
+      "issue_type": "duplicate_meaning",
+      "evidence_quote": "The system shall send an email to the",
+      "evidence_char_start": 0,
+      "evidence_char_end": 37,
+      "confidence": 0.6,
+      "explanation": "Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.93); not an LLM judgement.",
+      "related_requirement_id": "T19",
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-06T20:29:08Z"
+    }
+  ],
+  "checks": [
+    {
+      "check_key": "T01",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T02",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T03",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T04",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T05",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T06",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T07",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T08",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T09",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T10",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T11",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T12",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T13",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T14",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T15",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T16",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T17",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T18",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T19",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T16~T17",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T18~T19",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "T08~T11",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ],
+  "rejected": [],
+  "skipped_pairs": [],
+  "rejected_inputs": [],
+  "calls": [
+    {
+      "ts": "2026-10-06T20:29:08Z",
+      "run_id": "run-20261006T202908Z",
+      "batch_id": "run-20261006T202908Z-S001",
+      "attempt": 1,
+      "mode": "single",
+      "model": "mock-heuristic",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"T01\">\nThe access controller shall energize the door-release relay within 500 ms of receiving a valid badge read event.\n</requirement>\n<requirement id=\"T02\">\nThe HVAC controller shall hold each zone's air temperature within ±1.0 °C of the zone setpoint, as measured by the zone sensor.\n</requirement>\n<requirement id=\"T03\">\nThe system shall encrypt all badge data in transit using TLS 1.2 or later.\n</requirement>\n<requirement id=\"T04\">\nThe dashboard shall display the current status of each fire-alarm zone and refresh that status at least once every 5 seconds.\n</requirement>\n<requirement id=\"T05\">\nThe system shall notify the appropriate staff within 30 seconds of an alarm being raised.\n</requirement>\n<requirement id=\"T06\">\nThe access controller shall accept standard card formats, PIN codes, and so on.\n</requirement>\n<requirement id=\"T07\">\nThe gateway shall forward events to the server, and it shall acknowledge them within 2 seconds.\n</requirement>\n<requirement id=\"T08\">\nThe dashboard shall load quickly.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "T01",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "T02",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "T03",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "T04",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "T05",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "appropriate",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'appropriate' (keyword rule, not an LLM judgement)."
+              }
+            ]
+          },
+          {
+            "requirement_id": "T06",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "and so on",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'and so on' (keyword rule, not an LLM judgement)."
+              }
+            ]
+          },
+          {
+            "requirement_id": "T07",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "and it shall",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'and it shall' (keyword rule, not an LLM judgement)."
+              }
+            ]
+          },
+          {
+            "requirement_id": "T08",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "quickly",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'quickly' (keyword rule, not an LLM judgement)."
+              }
+            ]
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 0.0003,
+      "input_tokens": 331,
+      "output_tokens": 320,
+      "accepted": 4,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-06T20:29:08Z",
+      "run_id": "run-20261006T202908Z",
+      "batch_id": "run-20261006T202908Z-S002",
+      "attempt": 1,
+      "mode": "single",
+      "model": "mock-heuristic",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"T09\">\nThe system shall support a large number of concurrent operator sessions.\n</requirement>\n<requirement id=\"T10\">\nThe HVAC controller shall resume normal operation after a power loss within a reasonable amount of time.\n</requirement>\n<requirement id=\"T11\">\nThe operator dashboard shall be user-friendly and intuitive.\n</requirement>\n<requirement id=\"T12\">\nThe system shall be robust against all possible failures.\n</requirement>\n<requirement id=\"T13\">\nThe system shall provide the best possible security for occupant data.\n</requirement>\n<requirement id=\"T14\">\nThe system shall provide an easy-to-use interface and respond quickly to operator commands.\n</requirement>\n<requirement id=\"T15\">\nThe gateway shall forward alarm events to the appropriate server in a timely manner.\n</requirement>\n<requirement id=\"T16\">\nThe system shall retain access-event logs for 365 days.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "T09",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "a large number of",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'a large number of' (keyword rule, not an LLM judgement)."
+              }
+            ]
+          },
+          {
+            "requirement_id": "T10",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "a reasonable amount of time",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'a reasonable amount of time' (keyword rule, not an LLM judgement)."
+              }
+            ]
+          },
+          {
+            "requirement_id": "T11",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "user-friendly",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'user-friendly' (keyword rule, not an LLM judgement)."
+              }
+            ]
+          },
+          {
+            "requirement_id": "T12",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "robust",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'robust' (keyword rule, not an LLM judgement)."
+              }
+            ]
+          },
+          {
+            "requirement_id": "T13",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "the best possible",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'the best possible' (keyword rule, not an LLM judgement)."
+              }
+            ]
+          },
+          {
+            "requirement_id": "T14",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "quickly",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'quickly' (keyword rule, not an LLM judgement)."
+              },
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "easy-to-use",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'easy-to-use' (keyword rule, not an LLM judgement)."
+              }
+            ]
+          },
+          {
+            "requirement_id": "T15",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "appropriate",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'appropriate' (keyword rule, not an LLM judgement)."
+              },
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "timely manner",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'timely manner' (keyword rule, not an LLM judgement)."
+              }
+            ]
+          },
+          {
+            "requirement_id": "T16",
+            "related_requirement_id": null,
+            "findings": []
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 0.0002,
+      "input_tokens": 296,
+      "output_tokens": 320,
+      "accepted": 9,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-06T20:29:08Z",
+      "run_id": "run-20261006T202908Z",
+      "batch_id": "run-20261006T202908Z-S003",
+      "attempt": 1,
+      "mode": "single",
+      "model": "mock-heuristic",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "T17",
+        "T18",
+        "T19"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"T17\">\nThe system shall delete access-event logs 90 days after they are created.\n</requirement>\n<requirement id=\"T18\">\nThe system shall send an email to the facilities manager when a server-room temperature exceeds 30 °C.\n</requirement>\n<requirement id=\"T19\">\nFacilities managers must be notified by email if the temperature in a server room goes above 30 °C.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "T17",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "T18",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "T19",
+            "related_requirement_id": null,
+            "findings": []
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 0.0001,
+      "input_tokens": 167,
+      "output_tokens": 120,
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-06T20:29:08Z",
+      "run_id": "run-20261006T202908Z",
+      "batch_id": "run-20261006T202908Z-P001",
+      "attempt": 1,
+      "mode": "pair",
+      "model": "mock-heuristic",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "T16~T17",
+        "T18~T19",
+        "T08~T11"
+      ],
+      "input": "<task mode=\"pair\">\nFor each candidate pair below decide whether it is a duplicate_meaning or a potential_conflict. Call report_findings once with exactly one entry per pair: requirement_id = id of requirement_a, related_requirement_id = id of requirement_b, evidence_quote copied from requirement_a. Use an empty findings array when the pair is neither.\n</task>\n<pairs>\n<pair>\n<similarity>0.81</similarity>\n<suspected_type>conflict</suspected_type>\n<requirement_a id=\"T16\">\nThe system shall retain access-event logs for 365 days.\n</requirement_a>\n<requirement_b id=\"T17\">\nThe system shall delete access-event logs 90 days after they are created.\n</requirement_b>\n</pair>\n<pair>\n<similarity>0.93</similarity>\n<suspected_type>duplicate</suspected_type>\n<requirement_a id=\"T18\">\nThe system shall send an email to the facilities manager when a server-room temperature exceeds 30 °C.\n</requirement_a>\n<requirement_b id=\"T19\">\nFacilities managers must be notified by email if the temperature in a server room goes above 30 °C.\n</requirement_b>\n</pair>\n<pair>\n<similarity>0.68</similarity>\n<suspected_type>duplicate</suspected_type>\n<requirement_a id=\"T08\">\nThe dashboard shall load quickly.\n</requirement_a>\n<requirement_b id=\"T11\">\nThe operator dashboard shall be user-friendly and intuitive.\n</requirement_b>\n</pair>\n</pairs>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "T16",
+            "related_requirement_id": "T17",
+            "findings": [
+              {
+                "issue_type": "potential_conflict",
+                "evidence_quote": "The system shall retain access-event logs for 365",
+                "confidence": 0.6,
+                "explanation": "Mock heuristic trusted the upstream suspected_type=conflict (similarity 0.81); not an LLM judgement."
+              }
+            ]
+          },
+          {
+            "requirement_id": "T18",
+            "related_requirement_id": "T19",
+            "findings": [
+              {
+                "issue_type": "duplicate_meaning",
+                "evidence_quote": "The system shall send an email to the",
+                "confidence": 0.6,
+                "explanation": "Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.93); not an LLM judgement."
+              }
+            ]
+          },
+          {
+            "requirement_id": "T08",
+            "related_requirement_id": "T11",
+            "findings": []
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 0.0001,
+      "input_tokens": 330,
+      "output_tokens": 120,
+      "accepted": 2,
+      "rejected": 0
+    }
+  ]
+}

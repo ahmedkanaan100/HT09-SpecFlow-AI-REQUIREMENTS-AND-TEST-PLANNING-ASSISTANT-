@@ -1,0 +1,16 @@
+model,prompt_version,requirement_id,related_requirement_id,issue_type,outcome,in_gold,in_pred,confidence,pred_evidence_quote,gold_evidence_quote,note
+mock-heuristic,detect_v1,T16,T17,potential_conflict,TP,1,1,0.6,The system shall retain access-event logs for 365,retain access-event logs for 365 days,
+mock-heuristic,detect_v1,T18,T19,duplicate_meaning,TP,1,1,0.6,The system shall send an email to the,send an email to the facilities manager,
+mock-heuristic,detect_v1,T05,,ambiguous,TP,1,1,0.7,appropriate,the appropriate staff,
+mock-heuristic,detect_v1,T06,,ambiguous,TP,1,1,0.7,and so on,and so on,
+mock-heuristic,detect_v1,T07,,ambiguous,TP,1,1,0.7,and it shall,it shall acknowledge them,
+mock-heuristic,detect_v1,T08,,missing_measure,TP,1,1,0.7,quickly,quickly,
+mock-heuristic,detect_v1,T09,,missing_measure,TP,1,1,0.7,a large number of,a large number of,
+mock-heuristic,detect_v1,T10,,missing_measure,TP,1,1,0.7,a reasonable amount of time,a reasonable amount of time,gold note: borderline call
+mock-heuristic,detect_v1,T11,,untestable,TP,1,1,0.7,user-friendly,user-friendly and intuitive,
+mock-heuristic,detect_v1,T12,,untestable,TP,1,1,0.7,robust,robust against all possible failures,
+mock-heuristic,detect_v1,T13,,untestable,TP,1,1,0.7,the best possible,the best possible security,
+mock-heuristic,detect_v1,T14,,missing_measure,TP,1,1,0.7,quickly,quickly,gold note: borderline call
+mock-heuristic,detect_v1,T14,,untestable,TP,1,1,0.7,easy-to-use,easy-to-use,gold note: borderline call
+mock-heuristic,detect_v1,T15,,ambiguous,TP,1,1,0.7,appropriate,the appropriate server,
+mock-heuristic,detect_v1,T15,,missing_measure,TP,1,1,0.7,timely manner,a timely manner,

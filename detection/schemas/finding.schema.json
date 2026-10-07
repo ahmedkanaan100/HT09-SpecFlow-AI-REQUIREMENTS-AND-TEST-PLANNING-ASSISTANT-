@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specflow.local/schemas/finding.schema.json",
+  "title": "Finding",
+  "description": "One validated quality finding about a requirement (or about a candidate pair). Contract v1.0.0. Produced by Student C's validator; read by Student D's UI. Changes go through a group-repo PR and a schema_version bump.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "finding_id",
+    "requirement_id",
+    "issue_type",
+    "evidence_quote",
+    "evidence_char_start",
+    "evidence_char_end",
+    "confidence",
+    "explanation",
+    "related_requirement_id",
+    "status"
+  ],
+  "properties": {
+    "finding_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Deterministic: F-<requirement_id>-<issue_type> for single findings; F-<lo_id>-<issue_type>-<hi_id> for pair findings (ids sorted). Re-running detection yields the same id."
+    },
+    "requirement_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Requirement the finding is about (for pairs: the requirement the evidence_quote was taken from)."
+    },
+    "issue_type": {
+      "type": "string",
+      "enum": ["ambiguous", "missing_measure", "untestable", "duplicate_meaning", "potential_conflict"]
+    },
+    "evidence_quote": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Verbatim slice of the requirement text (validator-enforced)."
+    },
+    "evidence_char_start": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Start of evidence_quote inside the requirement text. Unicode code points (Python str index), NOT UTF-16 units. Add the requirement's char_start for document-level offsets."
+    },
+    "evidence_char_end": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Exclusive end of evidence_quote inside the requirement text (code points)."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "related_requirement_id": {
+      "type": ["string", "null"],
+      "description": "Other requirement in the pair for duplicate_meaning / potential_conflict; null for every other issue type."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "accepted", "not_accepted", "changed", "approved"],
+      "description": "Reviewer workflow state. Detection always writes 'pending'; only the reviewer UI changes it. Re-running detection never overwrites a non-pending status."
+    },
+    "prompt_version": { "type": "string" },
+    "model": { "type": "string" },
+    "created_at": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "issue_type": { "enum": ["duplicate_meaning", "potential_conflict"] } } },
+      "then": { "properties": { "related_requirement_id": { "type": "string", "minLength": 1 } } },
+      "else": { "properties": { "related_requirement_id": { "type": "null" } } }
+    }
+  ]
+}
