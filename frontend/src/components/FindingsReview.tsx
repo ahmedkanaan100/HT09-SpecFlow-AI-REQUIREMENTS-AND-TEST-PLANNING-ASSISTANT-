@@ -19,6 +19,8 @@ type FindingsReviewProps = {
     explanation: string,
   ) => void;
   onViewTraceability: () => void;
+  onRegenerateTests?: () => void;
+  isBusy?: boolean;
 };
 
 export default function FindingsReview({
@@ -28,6 +30,8 @@ export default function FindingsReview({
   onStatusChange,
   onExplanationChange,
   onViewTraceability,
+  onRegenerateTests,
+  isBusy = false,
 }: FindingsReviewProps) {
   const pendingCount = findings.filter(
     (finding) => finding.review_status === "pending",
@@ -41,9 +45,13 @@ export default function FindingsReview({
     (finding) => finding.review_status === "rejected",
   ).length;
 
+  const changedCount = findings.filter(
+    (finding) => finding.review_status === "changed",
+  ).length;
+
   return (
     <section className="mt-8 space-y-6">
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-xl border bg-white p-5">
           <p className="text-sm text-gray-500">
             Pending
@@ -61,6 +69,16 @@ export default function FindingsReview({
 
           <p className="mt-2 text-3xl font-bold text-green-600">
             {acceptedCount}
+          </p>
+        </div>
+
+        <div className="rounded-xl border bg-white p-5">
+          <p className="text-sm text-gray-500">
+            Changed
+          </p>
+
+          <p className="mt-2 text-3xl font-bold text-blue-600">
+            {changedCount}
           </p>
         </div>
 
@@ -84,6 +102,19 @@ export default function FindingsReview({
           Review detected requirement issues and the generated test cases.
         </p>
 
+        {findings.length === 0 && (
+          <div className="mt-6 rounded-xl border border-dashed bg-gray-50 p-8 text-center">
+            <p className="font-medium text-gray-700">
+              No findings
+            </p>
+
+            <p className="mt-1 text-sm text-gray-500">
+              Every checked requirement passed detection, or no
+              document has been analysed yet.
+            </p>
+          </div>
+        )}
+
         <div className="mt-6 space-y-6">
           {findings.map((finding) => (
             <FindingCard
@@ -97,7 +128,18 @@ export default function FindingsReview({
           ))}
         </div>
 
-        <div className="mt-6 flex justify-end">
+        <div className="mt-6 flex flex-wrap justify-end gap-3">
+          {onRegenerateTests && (
+            <button
+              onClick={onRegenerateTests}
+              disabled={isBusy}
+              title="Re-run test generation from the current findings. Rejected findings lose their tests; reviewed tests are kept."
+              className="rounded-lg border border-blue-300 px-5 py-2.5 text-sm font-medium text-blue-700 transition-all hover:bg-blue-50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {isBusy ? "Regenerating…" : "Regenerate Test Cases"}
+            </button>
+          )}
+
           <button
             onClick={onViewTraceability}
             className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700"

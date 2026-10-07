@@ -1,0 +1,31 @@
+{
+  "name": "propose_test_cases",
+  "description": "Propose verification test cases for the requirement(s) in the user message. Call exactly once. Each test must verify the requirement itself with concrete steps and a measurable expected result.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "test_cases": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "requirement_id": { "type": "string", "description": "Requirement id, copied exactly." },
+            "finding_id": {
+              "type": ["string", "null"],
+              "description": "Id of the finding this test probes, or null."
+            },
+            "title": { "type": "string" },
+            "preconditions": { "type": "array", "items": { "type": "string" } },
+            "steps": { "type": "array", "items": { "type": "string" } },
+            "expected_result": {
+              "type": "string",
+              "description": "Concrete and measurable (value, unit, tolerance or observable state)."
+            }
+          },
+          "required": ["requirement_id", "title", "preconditions", "steps", "expected_result"]
+        }
+      }
+    },
+    "required": ["test_cases"]
+  }
+}

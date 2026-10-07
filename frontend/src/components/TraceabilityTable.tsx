@@ -20,6 +20,14 @@ function getStatusClass(status: ReviewStatus) {
     return "bg-red-100 text-red-700";
   }
 
+  if (status === "changed") {
+    return "bg-blue-100 text-blue-700";
+  }
+
+  if (status === "approved") {
+    return "bg-emerald-100 text-emerald-700";
+  }
+
   return "bg-yellow-100 text-yellow-700";
 }
 
@@ -113,6 +121,12 @@ export default function TraceabilityTable({
                   <p className="mt-1 max-w-xs text-gray-600">
                     {finding.requirement_text}
                   </p>
+
+                  {finding.related_requirement_id && (
+                    <p className="mt-1 text-xs text-gray-500">
+                      Related: {finding.related_requirement_id}
+                    </p>
+                  )}
                 </td>
 
                 <td className="p-4">
@@ -133,17 +147,26 @@ export default function TraceabilityTable({
                 </td>
 
                 <td className="p-4">
-                  <p className="font-semibold text-blue-700">
-                    {finding.test_case.test_id}
-                  </p>
+                  {finding.test_case ? (
+                    <>
+                      <p className="font-semibold text-blue-700">
+                        {finding.test_case.test_id}
+                      </p>
 
-                  <p className="mt-1 text-gray-600">
-                    {finding.test_case.action}
-                  </p>
+                      <p className="mt-1 text-gray-600">
+                        {finding.test_case.title ??
+                          finding.test_case.action}
+                      </p>
+                    </>
+                  ) : (
+                    <p className="text-gray-400">
+                      No test yet
+                    </p>
+                  )}
                 </td>
 
                 <td className="p-4 text-gray-600">
-                  {finding.test_case.expected_result}
+                  {finding.test_case?.expected_result ?? "—"}
                 </td>
 
                 <td className="p-4">

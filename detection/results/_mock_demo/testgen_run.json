@@ -1,0 +1,1028 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "tg-20261007T005116Z-4a5d98",
+  "started_at": "2026-10-07T00:51:16Z",
+  "finished_at": "2026-10-07T00:51:16Z",
+  "model": "mock-heuristic",
+  "is_mock": true,
+  "prompt_version": "testgen_v1",
+  "prompt_sha256": "875108f0c03c",
+  "config": {
+    "batch_size": 5,
+    "max_batch_chars": 12000,
+    "long_requirement_chars": 4000,
+    "max_attempts": 2,
+    "skip_reviewed": true,
+    "prompt_file": "testgen_v1.md"
+  },
+  "stats": {
+    "requirements_total": 19,
+    "requirements_generated": 19,
+    "requirements_partial": 0,
+    "requirements_error": 0,
+    "requirements_skipped_reviewed": 0,
+    "llm_calls": 4,
+    "retries": 0,
+    "raw_tests": 21,
+    "accepted_tests": 21,
+    "rejected_tests": 0,
+    "invalid_test_rate": 0.0,
+    "tests_with_assumed_values": 9,
+    "rejections_by_reason": {},
+    "latency_s_total": 0.0,
+    "latency_s_mean": 0.0,
+    "latency_s_p95": 0.0001,
+    "input_tokens": 1857,
+    "output_tokens": 840
+  },
+  "test_cases": [
+    {
+      "test_case_id": "TC-T01-1",
+      "requirement_id": "T01",
+      "finding_id": null,
+      "title": "Verify T01 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in T01 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in T01 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T02-1",
+      "requirement_id": "T02",
+      "finding_id": null,
+      "title": "Verify T02 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in T02 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in T02 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T03-1",
+      "requirement_id": "T03",
+      "finding_id": null,
+      "title": "Verify T03 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in T03 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in T03 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T04-1",
+      "requirement_id": "T04",
+      "finding_id": null,
+      "title": "Verify T04 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in T04 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in T04 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T05-1",
+      "requirement_id": "T05",
+      "finding_id": "F-T05-ambiguous",
+      "title": "Pin down the reading of 'appropriate' in T05",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Write down the chosen interpretation of 'appropriate' for the test log",
+        "Perform the behaviour stated in T05 under that interpretation",
+        "Record the observed outcome"
+      ],
+      "expected_result": "The outcome matches the stated interpretation in 5 of 5 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T06-1",
+      "requirement_id": "T06",
+      "finding_id": "F-T06-ambiguous",
+      "title": "Pin down the reading of 'and so on' in T06",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Write down the chosen interpretation of 'and so on' for the test log",
+        "Perform the behaviour stated in T06 under that interpretation",
+        "Record the observed outcome"
+      ],
+      "expected_result": "The outcome matches the stated interpretation in 5 of 5 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T07-1",
+      "requirement_id": "T07",
+      "finding_id": "F-T07-ambiguous",
+      "title": "Pin down the reading of 'and it shall' in T07",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Write down the chosen interpretation of 'and it shall' for the test log",
+        "Perform the behaviour stated in T07 under that interpretation",
+        "Record the observed outcome"
+      ],
+      "expected_result": "The outcome matches the stated interpretation in 5 of 5 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T08-1",
+      "requirement_id": "T08",
+      "finding_id": "F-T08-missing_measure",
+      "title": "Measure 'quickly' in T08",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Exercise the behaviour described by 'quickly' 20 times",
+        "Record the measured value for each attempt"
+      ],
+      "expected_result": "At least 19 of 20 measurements are within 2 s (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T09-1",
+      "requirement_id": "T09",
+      "finding_id": "F-T09-missing_measure",
+      "title": "Measure 'a large number of' in T09",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Exercise the behaviour described by 'a large number of' 20 times",
+        "Record the measured value for each attempt"
+      ],
+      "expected_result": "At least 19 of 20 measurements are within 2 s (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T10-1",
+      "requirement_id": "T10",
+      "finding_id": "F-T10-missing_measure",
+      "title": "Measure 'a reasonable amount of time' in T10",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Exercise the behaviour described by 'a reasonable amount of time' 20 times",
+        "Record the measured value for each attempt"
+      ],
+      "expected_result": "At least 19 of 20 measurements are within 2 s (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T11-1",
+      "requirement_id": "T11",
+      "finding_id": "F-T11-untestable",
+      "title": "Measurable proxy for 'user-friendly' in T11",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Recruit 5 representative users for the session",
+        "Ask each user to complete the core task covered by T11",
+        "Record task completion and error counts per user"
+      ],
+      "expected_result": "At least 4 of 5 users complete the task with 0 errors (assumed criterion - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T12-1",
+      "requirement_id": "T12",
+      "finding_id": "F-T12-untestable",
+      "title": "Measurable proxy for 'robust' in T12",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Recruit 5 representative users for the session",
+        "Ask each user to complete the core task covered by T12",
+        "Record task completion and error counts per user"
+      ],
+      "expected_result": "At least 4 of 5 users complete the task with 0 errors (assumed criterion - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T13-1",
+      "requirement_id": "T13",
+      "finding_id": "F-T13-untestable",
+      "title": "Measurable proxy for 'the best possible' in T13",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Recruit 5 representative users for the session",
+        "Ask each user to complete the core task covered by T13",
+        "Record task completion and error counts per user"
+      ],
+      "expected_result": "At least 4 of 5 users complete the task with 0 errors (assumed criterion - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T14-1",
+      "requirement_id": "T14",
+      "finding_id": "F-T14-missing_measure",
+      "title": "Measure 'quickly' in T14",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Exercise the behaviour described by 'quickly' 20 times",
+        "Record the measured value for each attempt"
+      ],
+      "expected_result": "At least 19 of 20 measurements are within 2 s (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T14-2",
+      "requirement_id": "T14",
+      "finding_id": "F-T14-untestable",
+      "title": "Measurable proxy for 'easy-to-use' in T14",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Recruit 5 representative users for the session",
+        "Ask each user to complete the core task covered by T14",
+        "Record task completion and error counts per user"
+      ],
+      "expected_result": "At least 4 of 5 users complete the task with 0 errors (assumed criterion - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T15-1",
+      "requirement_id": "T15",
+      "finding_id": "F-T15-ambiguous",
+      "title": "Pin down the reading of 'appropriate' in T15",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Write down the chosen interpretation of 'appropriate' for the test log",
+        "Perform the behaviour stated in T15 under that interpretation",
+        "Record the observed outcome"
+      ],
+      "expected_result": "The outcome matches the stated interpretation in 5 of 5 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T15-2",
+      "requirement_id": "T15",
+      "finding_id": "F-T15-missing_measure",
+      "title": "Measure 'timely manner' in T15",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Exercise the behaviour described by 'timely manner' 20 times",
+        "Record the measured value for each attempt"
+      ],
+      "expected_result": "At least 19 of 20 measurements are within 2 s (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T16-1",
+      "requirement_id": "T16",
+      "finding_id": "F-T16-potential_conflict-T17",
+      "title": "Boundary test for T16 vs T17",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Prepare data at the boundary where T16 and T17 disagree",
+        "Trigger the behaviour covered by both requirements",
+        "Record which requirement the observed outcome satisfies"
+      ],
+      "expected_result": "Exactly 1 of T16 or T17 is satisfied by the observed outcome, confirming the conflict for the reviewer.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T17-1",
+      "requirement_id": "T17",
+      "finding_id": null,
+      "title": "Verify T17 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in T17 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in T17 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T18-1",
+      "requirement_id": "T18",
+      "finding_id": "F-T18-duplicate_meaning-T19",
+      "title": "Shared behaviour of T18 and T19",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour described in both T18 and T19",
+        "Record the observed outcome"
+      ],
+      "expected_result": "The behaviour is observed in 10 of 10 attempts and is recorded against both T18 and T19.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    },
+    {
+      "test_case_id": "TC-T19-1",
+      "requirement_id": "T19",
+      "finding_id": null,
+      "title": "Verify T19 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in T19 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in T19 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-07T00:51:16Z"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "T01",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T02",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T03",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T04",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T05",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T06",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T07",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T08",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T09",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T10",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T11",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T12",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T13",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T14",
+      "status": "generated",
+      "tests_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T15",
+      "status": "generated",
+      "tests_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T16",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T17",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T18",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T19",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ],
+  "rejected": [],
+  "calls": [
+    {
+      "ts": "2026-10-07T00:51:16Z",
+      "run_id": "tg-20261007T005116Z-4a5d98",
+      "batch_id": "tg-20261007T005116Z-4a5d98-T001",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "mock-heuristic",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"T01\">\n<text>\nThe access controller shall energize the door-release relay within 500 ms of receiving a valid badge read event.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"T02\">\n<text>\nThe HVAC controller shall hold each zone's air temperature within ±1.0 °C of the zone setpoint, as measured by the zone sensor.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"T03\">\n<text>\nThe system shall encrypt all badge data in transit using TLS 1.2 or later.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"T04\">\n<text>\nThe dashboard shall display the current status of each fire-alarm zone and refresh that status at least once every 5 seconds.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"T05\">\n<text>\nThe system shall notify the appropriate staff within 30 seconds of an alarm being raised.\n</text>\n<findings>\n<finding id=\"F-T05-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"appropriate\">Mock heuristic matched the phrase 'appropriate' (keyword rule, not an LLM judgement).</finding>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "T01",
+            "finding_id": null,
+            "title": "Verify T01 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in T01 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in T01 is observed in 10 of 10 attempts."
+          },
+          {
+            "requirement_id": "T02",
+            "finding_id": null,
+            "title": "Verify T02 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in T02 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in T02 is observed in 10 of 10 attempts."
+          },
+          {
+            "requirement_id": "T03",
+            "finding_id": null,
+            "title": "Verify T03 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in T03 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in T03 is observed in 10 of 10 attempts."
+          },
+          {
+            "requirement_id": "T04",
+            "finding_id": null,
+            "title": "Verify T04 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in T04 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in T04 is observed in 10 of 10 attempts."
+          },
+          {
+            "requirement_id": "T05",
+            "finding_id": "F-T05-ambiguous",
+            "title": "Pin down the reading of 'appropriate' in T05",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Write down the chosen interpretation of 'appropriate' for the test log",
+              "Perform the behaviour stated in T05 under that interpretation",
+              "Record the observed outcome"
+            ],
+            "expected_result": "The outcome matches the stated interpretation in 5 of 5 attempts."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 0.0001,
+      "input_tokens": 342,
+      "output_tokens": 200,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-07T00:51:16Z",
+      "run_id": "tg-20261007T005116Z-4a5d98",
+      "batch_id": "tg-20261007T005116Z-4a5d98-T002",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "mock-heuristic",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"T06\">\n<text>\nThe access controller shall accept standard card formats, PIN codes, and so on.\n</text>\n<findings>\n<finding id=\"F-T06-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"and so on\">Mock heuristic matched the phrase 'and so on' (keyword rule, not an LLM judgement).</finding>\n</findings>\n</requirement>\n<requirement id=\"T07\">\n<text>\nThe gateway shall forward events to the server, and it shall acknowledge them within 2 seconds.\n</text>\n<findings>\n<finding id=\"F-T07-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"and it shall\">Mock heuristic matched the phrase 'and it shall' (keyword rule, not an LLM judgement).</finding>\n</findings>\n</requirement>\n<requirement id=\"T08\">\n<text>\nThe dashboard shall load quickly.\n</text>\n<findings>\n<finding id=\"F-T08-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"quickly\">Mock heuristic matched the phrase 'quickly' (keyword rule, not an LLM judgement).</finding>\n</findings>\n</requirement>\n<requirement id=\"T09\">\n<text>\nThe system shall support a large number of concurrent operator sessions.\n</text>\n<findings>\n<finding id=\"F-T09-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"a large number of\">Mock heuristic matched the phrase 'a large number of' (keyword rule, not an LLM judgement).</finding>\n</findings>\n</requirement>\n<requirement id=\"T10\">\n<text>\nThe HVAC controller shall resume normal operation after a power loss within a reasonable amount of time.\n</text>\n<findings>\n<finding id=\"F-T10-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"a reasonable amount of time\">Mock heuristic matched the phrase 'a reasonable amount of time' (keyword rule, not an LLM judgement).</finding>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "T06",
+            "finding_id": "F-T06-ambiguous",
+            "title": "Pin down the reading of 'and so on' in T06",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Write down the chosen interpretation of 'and so on' for the test log",
+              "Perform the behaviour stated in T06 under that interpretation",
+              "Record the observed outcome"
+            ],
+            "expected_result": "The outcome matches the stated interpretation in 5 of 5 attempts."
+          },
+          {
+            "requirement_id": "T07",
+            "finding_id": "F-T07-ambiguous",
+            "title": "Pin down the reading of 'and it shall' in T07",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Write down the chosen interpretation of 'and it shall' for the test log",
+              "Perform the behaviour stated in T07 under that interpretation",
+              "Record the observed outcome"
+            ],
+            "expected_result": "The outcome matches the stated interpretation in 5 of 5 attempts."
+          },
+          {
+            "requirement_id": "T08",
+            "finding_id": "F-T08-missing_measure",
+            "title": "Measure 'quickly' in T08",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Exercise the behaviour described by 'quickly' 20 times",
+              "Record the measured value for each attempt"
+            ],
+            "expected_result": "At least 19 of 20 measurements are within 2 s (assumed threshold - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "T09",
+            "finding_id": "F-T09-missing_measure",
+            "title": "Measure 'a large number of' in T09",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Exercise the behaviour described by 'a large number of' 20 times",
+              "Record the measured value for each attempt"
+            ],
+            "expected_result": "At least 19 of 20 measurements are within 2 s (assumed threshold - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "T10",
+            "finding_id": "F-T10-missing_measure",
+            "title": "Measure 'a reasonable amount of time' in T10",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Exercise the behaviour described by 'a reasonable amount of time' 20 times",
+              "Record the measured value for each attempt"
+            ],
+            "expected_result": "At least 19 of 20 measurements are within 2 s (assumed threshold - confirm with requirement owner)."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 0.0001,
+      "input_tokens": 502,
+      "output_tokens": 200,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-07T00:51:16Z",
+      "run_id": "tg-20261007T005116Z-4a5d98",
+      "batch_id": "tg-20261007T005116Z-4a5d98-T003",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "mock-heuristic",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"T11\">\n<text>\nThe operator dashboard shall be user-friendly and intuitive.\n</text>\n<findings>\n<finding id=\"F-T11-untestable\" issue_type=\"untestable\" evidence_quote=\"user-friendly\">Mock heuristic matched the phrase 'user-friendly' (keyword rule, not an LLM judgement).</finding>\n</findings>\n</requirement>\n<requirement id=\"T12\">\n<text>\nThe system shall be robust against all possible failures.\n</text>\n<findings>\n<finding id=\"F-T12-untestable\" issue_type=\"untestable\" evidence_quote=\"robust\">Mock heuristic matched the phrase 'robust' (keyword rule, not an LLM judgement).</finding>\n</findings>\n</requirement>\n<requirement id=\"T13\">\n<text>\nThe system shall provide the best possible security for occupant data.\n</text>\n<findings>\n<finding id=\"F-T13-untestable\" issue_type=\"untestable\" evidence_quote=\"the best possible\">Mock heuristic matched the phrase 'the best possible' (keyword rule, not an LLM judgement).</finding>\n</findings>\n</requirement>\n<requirement id=\"T14\">\n<text>\nThe system shall provide an easy-to-use interface and respond quickly to operator commands.\n</text>\n<findings>\n<finding id=\"F-T14-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"quickly\">Mock heuristic matched the phrase 'quickly' (keyword rule, not an LLM judgement).</finding>\n<finding id=\"F-T14-untestable\" issue_type=\"untestable\" evidence_quote=\"easy-to-use\">Mock heuristic matched the phrase 'easy-to-use' (keyword rule, not an LLM judgement).</finding>\n</findings>\n</requirement>\n<requirement id=\"T15\">\n<text>\nThe gateway shall forward alarm events to the appropriate server in a timely manner.\n</text>\n<findings>\n<finding id=\"F-T15-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"appropriate\">Mock heuristic matched the phrase 'appropriate' (keyword rule, not an LLM judgement).</finding>\n<finding id=\"F-T15-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"timely manner\">Mock heuristic matched the phrase 'timely manner' (keyword rule, not an LLM judgement).</finding>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "T11",
+            "finding_id": "F-T11-untestable",
+            "title": "Measurable proxy for 'user-friendly' in T11",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Recruit 5 representative users for the session",
+              "Ask each user to complete the core task covered by T11",
+              "Record task completion and error counts per user"
+            ],
+            "expected_result": "At least 4 of 5 users complete the task with 0 errors (assumed criterion - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "T12",
+            "finding_id": "F-T12-untestable",
+            "title": "Measurable proxy for 'robust' in T12",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Recruit 5 representative users for the session",
+              "Ask each user to complete the core task covered by T12",
+              "Record task completion and error counts per user"
+            ],
+            "expected_result": "At least 4 of 5 users complete the task with 0 errors (assumed criterion - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "T13",
+            "finding_id": "F-T13-untestable",
+            "title": "Measurable proxy for 'the best possible' in T13",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Recruit 5 representative users for the session",
+              "Ask each user to complete the core task covered by T13",
+              "Record task completion and error counts per user"
+            ],
+            "expected_result": "At least 4 of 5 users complete the task with 0 errors (assumed criterion - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "T14",
+            "finding_id": "F-T14-missing_measure",
+            "title": "Measure 'quickly' in T14",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Exercise the behaviour described by 'quickly' 20 times",
+              "Record the measured value for each attempt"
+            ],
+            "expected_result": "At least 19 of 20 measurements are within 2 s (assumed threshold - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "T14",
+            "finding_id": "F-T14-untestable",
+            "title": "Measurable proxy for 'easy-to-use' in T14",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Recruit 5 representative users for the session",
+              "Ask each user to complete the core task covered by T14",
+              "Record task completion and error counts per user"
+            ],
+            "expected_result": "At least 4 of 5 users complete the task with 0 errors (assumed criterion - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "T15",
+            "finding_id": "F-T15-ambiguous",
+            "title": "Pin down the reading of 'appropriate' in T15",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Write down the chosen interpretation of 'appropriate' for the test log",
+              "Perform the behaviour stated in T15 under that interpretation",
+              "Record the observed outcome"
+            ],
+            "expected_result": "The outcome matches the stated interpretation in 5 of 5 attempts."
+          },
+          {
+            "requirement_id": "T15",
+            "finding_id": "F-T15-missing_measure",
+            "title": "Measure 'timely manner' in T15",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Exercise the behaviour described by 'timely manner' 20 times",
+              "Record the measured value for each attempt"
+            ],
+            "expected_result": "At least 19 of 20 measurements are within 2 s (assumed threshold - confirm with requirement owner)."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 0.0001,
+      "input_tokens": 576,
+      "output_tokens": 280,
+      "accepted": 7,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-07T00:51:16Z",
+      "run_id": "tg-20261007T005116Z-4a5d98",
+      "batch_id": "tg-20261007T005116Z-4a5d98-T004",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "mock-heuristic",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "T16",
+        "T17",
+        "T18",
+        "T19"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"T16\">\n<text>\nThe system shall retain access-event logs for 365 days.\n</text>\n<findings>\n<finding id=\"F-T16-potential_conflict-T17\" issue_type=\"potential_conflict\" related_requirement_id=\"T17\" evidence_quote=\"The system shall retain access-event logs for 365\">Mock heuristic trusted the upstream suspected_type=conflict (similarity 0.81); not an LLM judgement.</finding>\n</findings>\n<related_requirement id=\"T17\">\nThe system shall delete access-event logs 90 days after they are created.\n</related_requirement>\n</requirement>\n<requirement id=\"T17\">\n<text>\nThe system shall delete access-event logs 90 days after they are created.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"T18\">\n<text>\nThe system shall send an email to the facilities manager when a server-room temperature exceeds 30 °C.\n</text>\n<findings>\n<finding id=\"F-T18-duplicate_meaning-T19\" issue_type=\"duplicate_meaning\" related_requirement_id=\"T19\" evidence_quote=\"The system shall send an email to the\">Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.93); not an LLM judgement.</finding>\n</findings>\n<related_requirement id=\"T19\">\nFacilities managers must be notified by email if the temperature in a server room goes above 30 °C.\n</related_requirement>\n</requirement>\n<requirement id=\"T19\">\n<text>\nFacilities managers must be notified by email if the temperature in a server room goes above 30 °C.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "T16",
+            "finding_id": "F-T16-potential_conflict-T17",
+            "title": "Boundary test for T16 vs T17",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Prepare data at the boundary where T16 and T17 disagree",
+              "Trigger the behaviour covered by both requirements",
+              "Record which requirement the observed outcome satisfies"
+            ],
+            "expected_result": "Exactly 1 of T16 or T17 is satisfied by the observed outcome, confirming the conflict for the reviewer."
+          },
+          {
+            "requirement_id": "T17",
+            "finding_id": null,
+            "title": "Verify T17 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in T17 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in T17 is observed in 10 of 10 attempts."
+          },
+          {
+            "requirement_id": "T18",
+            "finding_id": "F-T18-duplicate_meaning-T19",
+            "title": "Shared behaviour of T18 and T19",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour described in both T18 and T19",
+              "Record the observed outcome"
+            ],
+            "expected_result": "The behaviour is observed in 10 of 10 attempts and is recorded against both T18 and T19."
+          },
+          {
+            "requirement_id": "T19",
+            "finding_id": null,
+            "title": "Verify T19 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in T19 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in T19 is observed in 10 of 10 attempts."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 0.0,
+      "input_tokens": 437,
+      "output_tokens": 160,
+      "accepted": 4,
+      "rejected": 0
+    }
+  ]
+}

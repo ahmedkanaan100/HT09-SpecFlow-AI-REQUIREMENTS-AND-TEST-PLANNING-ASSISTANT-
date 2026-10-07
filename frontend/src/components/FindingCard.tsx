@@ -29,6 +29,14 @@ function getStatusClass(status: ReviewStatus) {
     return "bg-red-100 text-red-700";
   }
 
+  if (status === "changed") {
+    return "bg-blue-100 text-blue-700";
+  }
+
+  if (status === "approved") {
+    return "bg-emerald-100 text-emerald-700";
+  }
+
   return "bg-yellow-100 text-yellow-700";
 }
 
@@ -52,10 +60,48 @@ function getIssueClass(issueType: IssueType) {
   return "bg-gray-200 text-gray-700";
 }
 
+function renderHighlight(
+  before: string,
+  highlighted: string,
+  after: string,
+) {
+  return (
+    <>
+      {before}
+
+      <mark className="rounded bg-yellow-200 px-1">
+        {highlighted}
+      </mark>
+
+      {after}
+    </>
+  );
+}
+
 function highlightEvidence(
   requirementText: string,
   evidence: string,
+  start?: number,
+  end?: number,
 ) {
+  // Detection offsets are Unicode code points (see detection/docs/schema_contract.md),
+  // so slice code points rather than UTF-16 units. Fall back to searching if they disagree.
+  if (
+    typeof start === "number" &&
+    typeof end === "number"
+  ) {
+    const codePoints = Array.from(requirementText);
+    const quote = codePoints.slice(start, end).join("");
+
+    if (quote === evidence) {
+      return renderHighlight(
+        codePoints.slice(0, start).join(""),
+        quote,
+        codePoints.slice(end).join(""),
+      );
+    }
+  }
+
   const lowerText = requirementText.toLowerCase();
   const lowerEvidence = evidence.toLowerCase();
 
@@ -80,17 +126,7 @@ function highlightEvidence(
     evidenceIndex + evidence.length,
   );
 
-  return (
-    <>
-      {before}
-
-      <mark className="rounded bg-yellow-200 px-1">
-        {highlighted}
-      </mark>
-
-      {after}
-    </>
-  );
+  return renderHighlight(before, highlighted, after);
 }
 
 export default function FindingCard({
@@ -142,12 +178,31 @@ export default function FindingCard({
           {highlightEvidence(
             finding.requirement_text,
             finding.evidence,
+            finding.evidence_char_start,
+            finding.evidence_char_end,
           )}
         </p>
 
         <p className="mt-2 text-xs text-gray-500">
           {finding.source}
         </p>
+
+        {finding.related_requirement_id && (
+          <div className="mt-4 border-t pt-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+              Related Requirement ·{" "}
+              <span className="text-blue-700">
+                {finding.related_requirement_id}
+              </span>
+            </p>
+
+            {finding.related_requirement_text && (
+              <p className="mt-2 text-gray-800">
+                {finding.related_requirement_text}
+              </p>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
@@ -177,6 +232,19 @@ export default function FindingCard({
                 %
               </span>
             </div>
+
+            {finding.model && (
+              <div>
+                <span className="font-medium text-gray-700">
+                  Detected by:
+                </span>{" "}
+                <span className="text-gray-600">
+                  {finding.model === "mock-heuristic"
+                    ? "offline mock (not an LLM result)"
+                    : finding.model}
+                </span>
+              </div>
+            )}
           </div>
 
           <div className="mt-4">
@@ -214,62 +282,118 @@ export default function FindingCard({
           </div>
         </div>
 
-        <div className="rounded-lg border bg-blue-50/40 p-4">
-          <div className="flex items-center justify-between">
-            <p className="text-sm font-semibold text-gray-900">
-              Generated Test Case
-            </p>
+        {finding.test_case ? (
+          <div className="rounded-lg border bg-blue-50/40 p-4">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-sm font-semibold text-gray-900">
+                Generated Test Case
+              </p>
 
-            <span className="text-xs font-semibold text-blue-700">
-              {finding.test_case.test_id}
-            </span>
+              <div className="flex items-center gap-2">
+                {finding.test_case.status &&
+                  finding.test_case.status !== "pending" && (
+                    <span
+                      className={`rounded-md px-2 py-0.5 text-xs font-semibold capitalize ${getStatusClass(
+                        finding.test_case.status,
+                      )}`}
+                    >
+                      {finding.test_case.status}
+                    </span>
+                  )}
+
+                <span className="text-xs font-semibold text-blue-700">
+                  {finding.test_case.test_id}
+                </span>
+              </div>
+            </div>
+
+            {finding.test_case.title && (
+              <p className="mt-2 text-sm font-medium text-gray-800">
+                {finding.test_case.title}
+              </p>
+            )}
+
+            <div className="mt-4 space-y-4 text-sm">
+              <div>
+                <p className="font-medium text-gray-700">
+                  Precondition
+                </p>
+
+                {finding.test_case.preconditions &&
+                finding.test_case.preconditions.length > 1 ? (
+                  <ul className="mt-1 list-disc space-y-1 pl-5 text-gray-600">
+                    {finding.test_case.preconditions.map(
+                      (item, index) => (
+                        <li key={index}>{item}</li>
+                      ),
+                    )}
+                  </ul>
+                ) : (
+                  <p className="mt-1 text-gray-600">
+                    {finding.test_case.precondition}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <p className="font-medium text-gray-700">
+                  Action
+                </p>
+
+                {finding.test_case.steps &&
+                finding.test_case.steps.length > 1 ? (
+                  <ol className="mt-1 list-decimal space-y-1 pl-5 text-gray-600">
+                    {finding.test_case.steps.map(
+                      (step, index) => (
+                        <li key={index}>{step}</li>
+                      ),
+                    )}
+                  </ol>
+                ) : (
+                  <p className="mt-1 text-gray-600">
+                    {finding.test_case.action}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <p className="font-medium text-gray-700">
+                  Expected Result
+                </p>
+
+                <p className="mt-1 text-gray-600">
+                  {finding.test_case.expected_result}
+                </p>
+              </div>
+
+              <div>
+                <p className="font-medium text-gray-700">
+                  Linked Requirement
+                </p>
+
+                <p className="mt-1 text-blue-700">
+                  {
+                    finding.test_case
+                      .linked_requirement_id
+                  }
+                </p>
+              </div>
+            </div>
           </div>
-
-          <div className="mt-4 space-y-4 text-sm">
+        ) : (
+          <div className="flex items-center justify-center rounded-lg border border-dashed bg-gray-50 p-4 text-center">
             <div>
-              <p className="font-medium text-gray-700">
-                Precondition
+              <p className="text-sm font-semibold text-gray-700">
+                No test case yet
               </p>
 
-              <p className="mt-1 text-gray-600">
-                {finding.test_case.precondition}
-              </p>
-            </div>
-
-            <div>
-              <p className="font-medium text-gray-700">
-                Action
-              </p>
-
-              <p className="mt-1 text-gray-600">
-                {finding.test_case.action}
-              </p>
-            </div>
-
-            <div>
-              <p className="font-medium text-gray-700">
-                Expected Result
-              </p>
-
-              <p className="mt-1 text-gray-600">
-                {finding.test_case.expected_result}
-              </p>
-            </div>
-
-            <div>
-              <p className="font-medium text-gray-700">
-                Linked Requirement
-              </p>
-
-              <p className="mt-1 text-blue-700">
-                {
-                  finding.test_case
-                    .linked_requirement_id
-                }
+              <p className="mt-1 text-xs text-gray-500">
+                Test generation has not produced a valid test
+                for this finding.
               </p>
             </div>
           </div>
-        </div>
+        )}
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3 border-t pt-5">
@@ -360,6 +484,13 @@ export default function FindingCard({
           "rejected" && (
           <span className="ml-2 text-sm font-medium text-red-700">
             Decision saved: Rejected
+          </span>
+        )}
+
+        {finding.review_status ===
+          "changed" && (
+          <span className="ml-2 text-sm font-medium text-blue-700">
+            Decision saved: Changed
           </span>
         )}
       </div>

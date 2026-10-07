@@ -1,0 +1,8 @@
+anthropic>=0.40
+jsonschema>=4.18
+pytest>=7.0
+# Week 6: REST API for Student D's UI
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+httpx>=0.27            # used by FastAPI's TestClient in tests/test_api.py

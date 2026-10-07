@@ -6,6 +6,14 @@ import {
   type DragEvent,
 } from "react";
 
+import type { DataSource } from "@/types/specflow";
+
+export type AnalysisNotice = {
+  type: "info" | "success" | "error";
+  text: string;
+  detail?: string;
+};
+
 type UploadPanelProps = {
   selectedFile: string | null;
   onFileChange: (
@@ -13,13 +21,33 @@ type UploadPanelProps = {
   ) => void;
   onFileDrop: (file: File) => void;
   onViewRequirements: () => void;
+  onLoadSample?: () => void;
+  isAnalyzing?: boolean;
+  notice?: AnalysisNotice | null;
+  dataSource?: DataSource;
 };
+
+function getNoticeClass(type: AnalysisNotice["type"]) {
+  if (type === "error") {
+    return "bg-red-50 text-red-700";
+  }
+
+  if (type === "success") {
+    return "bg-green-50 text-green-700";
+  }
+
+  return "bg-blue-50 text-blue-700";
+}
 
 export default function UploadPanel({
   selectedFile,
   onFileChange,
   onFileDrop,
   onViewRequirements,
+  onLoadSample,
+  isAnalyzing = false,
+  notice = null,
+  dataSource,
 }: UploadPanelProps) {
   const [isDragging, setIsDragging] =
     useState(false);
@@ -53,7 +81,7 @@ export default function UploadPanel({
     const file =
       event.dataTransfer.files?.[0];
 
-    if (file) {
+    if (file && !isAnalyzing) {
       onFileDrop(file);
     }
   }
@@ -95,22 +123,27 @@ export default function UploadPanel({
             </p>
 
             <p className="mt-1 text-sm text-gray-500">
-              PDF, DOC, DOCX or TXT
+              PDF, DOC, DOCX or TXT · or extraction output (.json)
             </p>
 
             <input
               id="requirements-file"
               type="file"
-              accept=".pdf,.doc,.docx,.txt"
+              accept=".pdf,.doc,.docx,.txt,.json"
               className="hidden"
               onChange={onFileChange}
+              disabled={isAnalyzing}
             />
 
             <label
               htmlFor="requirements-file"
-              className="mt-4 inline-block cursor-pointer rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
+              className={`mt-4 inline-block rounded-lg px-5 py-2.5 text-sm font-medium text-white ${
+                isAnalyzing
+                  ? "cursor-not-allowed bg-blue-300"
+                  : "cursor-pointer bg-blue-600 hover:bg-blue-700"
+              }`}
             >
-              Choose File
+              {isAnalyzing ? "Analysing…" : "Choose File"}
             </label>
 
             {selectedFile && (
@@ -121,18 +154,52 @@ export default function UploadPanel({
           </div>
         </div>
 
-        <div className="mt-6 flex justify-end">
+        {notice && (
+          <div
+            role={notice.type === "error" ? "alert" : "status"}
+            className={`mt-6 rounded-lg px-4 py-3 text-sm ${getNoticeClass(
+              notice.type,
+            )}`}
+          >
+            <p className="font-medium">
+              {isAnalyzing && (
+                <span className="mr-2 inline-block h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent align-middle" />
+              )}
+              {notice.text}
+            </p>
+
+            {notice.detail && (
+              <p className="mt-1 text-xs opacity-80">
+                {notice.detail}
+              </p>
+            )}
+          </div>
+        )}
+
+        <div className="mt-6 flex flex-wrap justify-end gap-3">
+          {onLoadSample && (
+            <button
+              onClick={onLoadSample}
+              disabled={isAnalyzing}
+              className="rounded-lg border border-blue-300 px-5 py-2.5 text-sm font-medium text-blue-700 transition-all hover:bg-blue-50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Load Sample Set
+            </button>
+          )}
+
           <button
             onClick={onViewRequirements}
-            className="rounded-lg bg-gray-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-gray-800"
+            disabled={isAnalyzing}
+            className="rounded-lg bg-gray-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
           >
             View Extracted Requirements
           </button>
         </div>
 
         <p className="mt-4 text-xs text-gray-500">
-          Frontend prototype currently uses shared mock JSON
-          data until the ingestion backend is connected.
+          {dataSource?.mode === "api"
+            ? "Connected to the detection API: uploads run issue detection and test-case generation. PDF/DOCX ingestion arrives with the extraction module; .txt uses a temporary stand-in."
+            : "Detection API offline: showing shared mock JSON data. Start the API in detection/ to analyse documents."}
         </p>
       </div>
 
@@ -144,7 +211,7 @@ export default function UploadPanel({
         <div className="mt-5 grid gap-4 md:grid-cols-2">
           <div className="rounded-lg border p-4">
             <p className="font-semibold text-gray-900">
-              Student A — Ali
+              Ali Aljasim — Ali
             </p>
 
             <p className="mt-1 text-sm text-gray-600">
@@ -155,29 +222,31 @@ export default function UploadPanel({
 
           <div className="rounded-lg border p-4">
             <p className="font-semibold text-gray-900">
-              Student B — Khalid
+              Khalid Kanaan — Khalid
             </p>
 
             <p className="mt-1 text-sm text-gray-600">
-              Issue detection, evidence, confidence,
-              duplicate and conflict analysis.
+              Rule-based quality checks, embedding
+              duplicate/conflict candidates and confidence
+              scoring.
             </p>
           </div>
 
           <div className="rounded-lg border p-4">
             <p className="font-semibold text-gray-900">
-              Student C — Amyn
+              Amyn Jiwani — Amyn
             </p>
 
             <p className="mt-1 text-sm text-gray-600">
-              LLM-generated structured test cases linked
-              to requirement IDs.
+              LLM issue detection with grounded evidence,
+              and structured test cases linked to
+              requirement and finding IDs.
             </p>
           </div>
 
           <div className="rounded-lg border p-4">
             <p className="font-semibold text-gray-900">
-              Student D — Ahmad
+              Ahmed Kanaan — Ahmad
             </p>
 
             <p className="mt-1 text-sm text-gray-600">

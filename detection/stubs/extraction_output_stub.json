@@ -1,0 +1,173 @@
+[
+  {
+    "requirement_id": "T01",
+    "text": "The access controller shall energize the door-release relay within 500 ms of receiving a valid badge read event.",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "page_section": "n/a",
+    "char_start": 0,
+    "char_end": 112
+  },
+  {
+    "requirement_id": "T02",
+    "text": "The HVAC controller shall hold each zone's air temperature within ±1.0 °C of the zone setpoint, as measured by the zone sensor.",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "page_section": "n/a",
+    "char_start": 113,
+    "char_end": 240
+  },
+  {
+    "requirement_id": "T03",
+    "text": "The system shall encrypt all badge data in transit using TLS 1.2 or later.",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "page_section": "n/a",
+    "char_start": 241,
+    "char_end": 315
+  },
+  {
+    "requirement_id": "T04",
+    "text": "The dashboard shall display the current status of each fire-alarm zone and refresh that status at least once every 5 seconds.",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "page_section": "n/a",
+    "char_start": 316,
+    "char_end": 441
+  },
+  {
+    "requirement_id": "T05",
+    "text": "The system shall notify the appropriate staff within 30 seconds of an alarm being raised.",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "page_section": "n/a",
+    "char_start": 442,
+    "char_end": 531
+  },
+  {
+    "requirement_id": "T06",
+    "text": "The access controller shall accept standard card formats, PIN codes, and so on.",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "page_section": "n/a",
+    "char_start": 532,
+    "char_end": 611
+  },
+  {
+    "requirement_id": "T07",
+    "text": "The gateway shall forward events to the server, and it shall acknowledge them within 2 seconds.",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "page_section": "n/a",
+    "char_start": 612,
+    "char_end": 707
+  },
+  {
+    "requirement_id": "T08",
+    "text": "The dashboard shall load quickly.",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "page_section": "n/a",
+    "char_start": 708,
+    "char_end": 741
+  },
+  {
+    "requirement_id": "T09",
+    "text": "The system shall support a large number of concurrent operator sessions.",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "page_section": "n/a",
+    "char_start": 742,
+    "char_end": 814
+  },
+  {
+    "requirement_id": "T10",
+    "text": "The HVAC controller shall resume normal operation after a power loss within a reasonable amount of time.",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "page_section": "n/a",
+    "char_start": 815,
+    "char_end": 919
+  },
+  {
+    "requirement_id": "T11",
+    "text": "The operator dashboard shall be user-friendly and intuitive.",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "page_section": "n/a",
+    "char_start": 920,
+    "char_end": 980
+  },
+  {
+    "requirement_id": "T12",
+    "text": "The system shall be robust against all possible failures.",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "page_section": "n/a",
+    "char_start": 981,
+    "char_end": 1038
+  },
+  {
+    "requirement_id": "T13",
+    "text": "The system shall provide the best possible security for occupant data.",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "page_section": "n/a",
+    "char_start": 1039,
+    "char_end": 1109
+  },
+  {
+    "requirement_id": "T14",
+    "text": "The system shall provide an easy-to-use interface and respond quickly to operator commands.",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "page_section": "n/a",
+    "char_start": 1110,
+    "char_end": 1201
+  },
+  {
+    "requirement_id": "T15",
+    "text": "The gateway shall forward alarm events to the appropriate server in a timely manner.",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "page_section": "n/a",
+    "char_start": 1202,
+    "char_end": 1286
+  },
+  {
+    "requirement_id": "T16",
+    "text": "The system shall retain access-event logs for 365 days.",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "page_section": "n/a",
+    "char_start": 1287,
+    "char_end": 1342
+  },
+  {
+    "requirement_id": "T17",
+    "text": "The system shall delete access-event logs 90 days after they are created.",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "page_section": "n/a",
+    "char_start": 1343,
+    "char_end": 1416
+  },
+  {
+    "requirement_id": "T18",
+    "text": "The system shall send an email to the facilities manager when a server-room temperature exceeds 30 °C.",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "page_section": "n/a",
+    "char_start": 1417,
+    "char_end": 1519
+  },
+  {
+    "requirement_id": "T19",
+    "text": "Facilities managers must be notified by email if the temperature in a server room goes above 30 °C.",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "page_section": "n/a",
+    "char_start": 1520,
+    "char_end": 1619
+  }
+]

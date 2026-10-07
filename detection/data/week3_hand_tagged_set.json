@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "title": "Week 3 personal hand-tagged set (Student C)",
+    "domain": "Campus smart-building management system (access control, HVAC, fire-alarm dashboard, gateway)",
+    "source_doc": "week3_personal_set.txt",
+    "version": "v1",
+    "purpose": "Personal validation set used BEFORE the group's official dataset exists (Weeks 4-5). Not the official evaluation set.",
+    "labelling_rules": [
+      "missing_measure: one number (with unit) would be enough to make it verifiable",
+      "untestable: subjective, absolute or unbounded wording - needs rewriting, not just a number",
+      "ambiguous: more than one reasonable reading, or a referent that cannot be identified",
+      "duplicate_meaning / potential_conflict: pair labels only, judged on candidate pairs",
+      "A requirement may carry several labels, at most one per issue type"
+    ],
+    "label_status": "DRAFT - review every label yourself before relying on it; borderline calls are in 'notes'."
+  },
+  "requirements": [
+    {
+      "requirement_id": "T01",
+      "category": "clean",
+      "text": "The access controller shall energize the door-release relay within 500 ms of receiving a valid badge read event.",
+      "labels": [],
+      "notes": ""
+    },
+    {
+      "requirement_id": "T02",
+      "category": "clean",
+      "text": "The HVAC controller shall hold each zone's air temperature within ±1.0 °C of the zone setpoint, as measured by the zone sensor.",
+      "labels": [],
+      "notes": "Contains non-ASCII characters on purpose (± and °)."
+    },
+    {
+      "requirement_id": "T03",
+      "category": "clean",
+      "text": "The system shall encrypt all badge data in transit using TLS 1.2 or later.",
+      "labels": [],
+      "notes": ""
+    },
+    {
+      "requirement_id": "T04",
+      "category": "clean",
+      "text": "The dashboard shall display the current status of each fire-alarm zone and refresh that status at least once every 5 seconds.",
+      "labels": [],
+      "notes": "Compound (display + refresh) but each part is specific and measurable, so tagged clean."
+    },
+    {
+      "requirement_id": "T05",
+      "category": "ambiguous",
+      "text": "The system shall notify the appropriate staff within 30 seconds of an alarm being raised.",
+      "labels": [
+        { "issue_type": "ambiguous", "evidence_quote": "the appropriate staff", "related_requirement_id": null }
+      ],
+      "notes": "Timing is measured; the problem is that 'appropriate staff' has no identifiable referent."
+    },
+    {
+      "requirement_id": "T06",
+      "category": "ambiguous",
+      "text": "The access controller shall accept standard card formats, PIN codes, and so on.",
+      "labels": [
+        { "issue_type": "ambiguous", "evidence_quote": "and so on", "related_requirement_id": null }
+      ],
+      "notes": "Open-ended list. 'standard card formats' is also vague; one label per issue type, anchored on the open-ended list."
+    },
+    {
+      "requirement_id": "T07",
+      "category": "ambiguous",
+      "text": "The gateway shall forward events to the server, and it shall acknowledge them within 2 seconds.",
+      "labels": [
+        { "issue_type": "ambiguous", "evidence_quote": "it shall acknowledge them", "related_requirement_id": null }
+      ],
+      "notes": "Unresolved pronoun: 'it' could be the gateway or the server."
+    },
+    {
+      "requirement_id": "T08",
+      "category": "missing_measure",
+      "text": "The dashboard shall load quickly.",
+      "labels": [
+        { "issue_type": "missing_measure", "evidence_quote": "quickly", "related_requirement_id": null }
+      ],
+      "notes": "One number (e.g. 'within 3 seconds') fixes it."
+    },
+    {
+      "requirement_id": "T09",
+      "category": "missing_measure",
+      "text": "The system shall support a large number of concurrent operator sessions.",
+      "labels": [
+        { "issue_type": "missing_measure", "evidence_quote": "a large number of", "related_requirement_id": null }
+      ],
+      "notes": "One number (e.g. '200 concurrent sessions') fixes it."
+    },
+    {
+      "requirement_id": "T10",
+      "category": "missing_measure",
+      "text": "The HVAC controller shall resume normal operation after a power loss within a reasonable amount of time.",
+      "labels": [
+        { "issue_type": "missing_measure", "evidence_quote": "a reasonable amount of time", "related_requirement_id": null }
+      ],
+      "notes": "BORDERLINE: could be read as untestable because 'reasonable' is subjective. Tagged missing_measure because replacing the phrase with a single bounded time (e.g. 'within 60 seconds') makes it fully verifiable - the boundary rule is 'would one number fix it?'. Raise at the team sync."
+    },
+    {
+      "requirement_id": "T11",
+      "category": "untestable",
+      "text": "The operator dashboard shall be user-friendly and intuitive.",
+      "labels": [
+        { "issue_type": "untestable", "evidence_quote": "user-friendly and intuitive", "related_requirement_id": null }
+      ],
+      "notes": "Subjective; no single number fixes it."
+    },
+    {
+      "requirement_id": "T12",
+      "category": "untestable",
+      "text": "The system shall be robust against all possible failures.",
+      "labels": [
+        { "issue_type": "untestable", "evidence_quote": "robust against all possible failures", "related_requirement_id": null }
+      ],
+      "notes": "Unbounded ('all possible failures')."
+    },
+    {
+      "requirement_id": "T13",
+      "category": "untestable",
+      "text": "The system shall provide the best possible security for occupant data.",
+      "labels": [
+        { "issue_type": "untestable", "evidence_quote": "the best possible security", "related_requirement_id": null }
+      ],
+      "notes": "Superlative with no acceptance criterion."
+    },
+    {
+      "requirement_id": "T14",
+      "category": "stacked",
+      "text": "The system shall provide an easy-to-use interface and respond quickly to operator commands.",
+      "labels": [
+        { "issue_type": "untestable", "evidence_quote": "easy-to-use", "related_requirement_id": null },
+        { "issue_type": "missing_measure", "evidence_quote": "quickly", "related_requirement_id": null }
+      ],
+      "notes": "BORDERLINE: 'easy-to-use' could be tagged ambiguous (whose ease? which task?) instead of untestable; tagged untestable because no number fixes it. Also two behaviours in one sentence - compound wording is not an issue type by itself, so not labelled."
+    },
+    {
+      "requirement_id": "T15",
+      "category": "stacked",
+      "text": "The gateway shall forward alarm events to the appropriate server in a timely manner.",
+      "labels": [
+        { "issue_type": "ambiguous", "evidence_quote": "the appropriate server", "related_requirement_id": null },
+        { "issue_type": "missing_measure", "evidence_quote": "a timely manner", "related_requirement_id": null }
+      ],
+      "notes": "Clean stacking: two independent issues in one sentence; neither may be merged or dropped."
+    },
+    {
+      "requirement_id": "T16",
+      "category": "conflict_pair",
+      "text": "The system shall retain access-event logs for 365 days.",
+      "labels": [
+        { "issue_type": "potential_conflict", "evidence_quote": "retain access-event logs for 365 days", "related_requirement_id": "T17" }
+      ],
+      "notes": "Clean on its own; conflicts with T17 (365-day retention vs deletion at 90 days). Pair label is stored once, on T16."
+    },
+    {
+      "requirement_id": "T17",
+      "category": "conflict_pair",
+      "text": "The system shall delete access-event logs 90 days after they are created.",
+      "labels": [],
+      "notes": "Clean on its own; other half of the T16/T17 conflict pair."
+    },
+    {
+      "requirement_id": "T18",
+      "category": "duplicate_pair",
+      "text": "The system shall send an email to the facilities manager when a server-room temperature exceeds 30 °C.",
+      "labels": [
+        { "issue_type": "duplicate_meaning", "evidence_quote": "send an email to the facilities manager", "related_requirement_id": "T19" }
+      ],
+      "notes": "Clean on its own; same behaviour, condition and threshold as T19 in different words. Pair label is stored once, on T18."
+    },
+    {
+      "requirement_id": "T19",
+      "category": "duplicate_pair",
+      "text": "Facilities managers must be notified by email if the temperature in a server room goes above 30 °C.",
+      "labels": [],
+      "notes": "Clean on its own; other half of the T18/T19 duplicate pair."
+    }
+  ],
+  "candidate_pairs": [
+    { "id_a": "T16", "id_b": "T17", "similarity": 0.81, "suspected_type": "conflict" },
+    { "id_a": "T18", "id_b": "T19", "similarity": 0.93, "suspected_type": "duplicate" },
+    { "id_a": "T08", "id_b": "T11", "similarity": 0.68, "suspected_type": "duplicate" }
+  ],
+  "candidate_pairs_note": "Stub in Student B's format. T08/T11 is a deliberate DECOY (similar topic, different meaning): a correct run reports no finding for it. Replace with Student B's real output when available."
+}

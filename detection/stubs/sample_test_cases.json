@@ -1,0 +1,54 @@
+{
+  "_note": "SAMPLE DATA for UI development. Findings are from the offline mock client, reviewer statuses were set by hand, T20/T21/T22 exist only to show skipped/error check states. Not real results.",
+  "schema_version": "1.0.0",
+  "test_cases": [
+    {
+      "test_case_id": "TC-T08-1",
+      "requirement_id": "T08",
+      "finding_id": "F-T08-missing_measure",
+      "title": "Dashboard initial load time",
+      "preconditions": [
+        "Dashboard server running with the reference dataset",
+        "Cold browser cache"
+      ],
+      "steps": [
+        "Open the dashboard URL",
+        "Record the time until the alarm-status panel is rendered",
+        "Repeat 100 times"
+      ],
+      "expected_result": "The alarm-status panel renders within 3 s in at least 95 of the 100 loads (value to be confirmed once the requirement states a limit).",
+      "status": "pending"
+    },
+    {
+      "test_case_id": "TC-T01-1",
+      "requirement_id": "T01",
+      "finding_id": null,
+      "title": "Door relay response to a valid badge read",
+      "preconditions": [
+        "Access controller powered",
+        "Test badge enrolled and valid"
+      ],
+      "steps": [
+        "Present the valid badge to the reader",
+        "Measure the time from the read event to relay energisation with a logic analyser"
+      ],
+      "expected_result": "Relay energises within 500 ms of the badge read event in 100 consecutive attempts.",
+      "status": "approved"
+    },
+    {
+      "test_case_id": "TC-T16-1",
+      "requirement_id": "T16",
+      "finding_id": "F-T16-potential_conflict-T17",
+      "title": "Log retention boundary (365 days vs 90 days)",
+      "preconditions": [
+        "Access-event log containing entries aged 89, 91 and 366 days"
+      ],
+      "steps": [
+        "Run the retention job",
+        "Query the log for each aged entry"
+      ],
+      "expected_result": "Outcome is recorded against both T16 and T17; the entry aged 91 days cannot satisfy both requirements, so the conflict is confirmed or resolved by the reviewer.",
+      "status": "changed"
+    }
+  ]
+}

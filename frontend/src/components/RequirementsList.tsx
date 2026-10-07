@@ -1,4 +1,23 @@
-import type { Requirement } from "@/types/specflow";
+import type {
+  DetectionState,
+  Requirement,
+} from "@/types/specflow";
+
+function getDetectionClass(state: DetectionState) {
+  if (state === "no_issues") {
+    return "bg-green-100 text-green-700";
+  }
+
+  if (state === "has_findings") {
+    return "bg-orange-100 text-orange-700";
+  }
+
+  if (state === "error") {
+    return "bg-red-100 text-red-700";
+  }
+
+  return "bg-gray-200 text-gray-700";
+}
 
 type RequirementsListProps = {
   requirements: Requirement[];
@@ -50,8 +69,43 @@ export default function RequirementsList({
             </div>
 
             <p className="mt-4 text-gray-800">
-              {requirement.requirement_text}
+              {requirement.requirement_text || (
+                <span className="italic text-gray-400">
+                  (empty requirement text)
+                </span>
+              )}
             </p>
+
+            {requirement.detection_state && (
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <span
+                  className={`rounded-md px-2.5 py-1 text-xs font-semibold ${getDetectionClass(
+                    requirement.detection_state,
+                  )}`}
+                >
+                  {requirement.detection_label}
+                </span>
+
+                {typeof requirement.test_count === "number" &&
+                  requirement.test_count > 0 && (
+                    <span className="rounded-md bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">
+                      {requirement.test_count} test
+                      {requirement.test_count === 1 ? "" : "s"}
+                    </span>
+                  )}
+
+                {(requirement.rejected_claims ?? 0) > 0 && (
+                  <span
+                    title="The model reported findings for this requirement that the validator rejected (e.g. evidence not found verbatim). They are not shown as findings."
+                    className="text-xs text-gray-500"
+                  >
+                    {requirement.rejected_claims} model claim
+                    {requirement.rejected_claims === 1 ? "" : "s"}{" "}
+                    rejected by validator
+                  </span>
+                )}
+              </div>
+            )}
           </div>
         ))}
       </div>
