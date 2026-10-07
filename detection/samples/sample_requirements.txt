@@ -1,0 +1,14 @@
+SpecFlow Sample Requirements Document
+1. Performance
+The system should respond quickly.
+The search service shall return results within 2 seconds for 95% of queries.
+2. Usability
+The interface should be user-friendly.
+3. Logging
+The system shall keep audit logs for 30 days.
+The system shall delete all logs after 7 days.
+4. Accounts
+Users shall be able to reset their password by email.
+The system shall provide email-based password recovery.
+The system shall lock an account after 5 consecutive failed login attempts.
+The administrator shall review the relevant reports as needed.

@@ -1,0 +1,56 @@
+{
+  "name": "report_findings",
+  "description": "Report the quality findings for every requirement (single mode) or every candidate pair (pair mode) in the user message. Call exactly once. Include an entry for every requirement/pair, using an empty findings array when there is nothing to report.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "results": {
+        "type": "array",
+        "description": "One entry per requirement (single mode) or per pair (pair mode), in the order given.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "requirement_id": {
+              "type": "string",
+              "description": "Single mode: the requirement id, copied exactly. Pair mode: the id of requirement_a."
+            },
+            "related_requirement_id": {
+              "type": ["string", "null"],
+              "description": "Single mode: null. Pair mode: the id of requirement_b."
+            },
+            "findings": {
+              "type": "array",
+              "description": "Empty when the requirement/pair has no clear issue.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "issue_type": {
+                    "type": "string",
+                    "enum": ["ambiguous", "missing_measure", "untestable", "duplicate_meaning", "potential_conflict"]
+                  },
+                  "evidence_quote": {
+                    "type": "string",
+                    "description": "Shortest phrase copied character-for-character from the requirement text (requirement_a in pair mode)."
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "0.5-1.0. Do not report findings below 0.5."
+                  },
+                  "explanation": {
+                    "type": "string",
+                    "description": "One or two sentences: why the quote is a problem."
+                  }
+                },
+                "required": ["issue_type", "evidence_quote", "confidence", "explanation"]
+              }
+            }
+          },
+          "required": ["requirement_id", "findings"]
+        }
+      }
+    },
+    "required": ["results"]
+  }
+}

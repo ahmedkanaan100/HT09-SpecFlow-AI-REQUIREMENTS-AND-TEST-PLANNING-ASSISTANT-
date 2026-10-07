@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specflow.local/schemas/upstream/requirement.schema.json",
+  "title": "Requirement (Student A extraction output) - MIRROR",
+  "description": "Student C's reading of Student A's extraction output format. Student A owns the real schema: replace this file with A's version when it lands in the group repo. Detection only requires requirement_id and text; every other field is passed through untouched.",
+  "type": "object",
+  "required": ["requirement_id", "text"],
+  "properties": {
+    "requirement_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\s<>\"'&]+$",
+      "description": "Opaque stable id. No whitespace, quotes, <, > or & (they are placed in prompt tags)."
+    },
+    "text": { "type": "string" },
+    "source_doc": { "type": "string" },
+    "version": { "type": "string" },
+    "page_section": { "type": ["string", "integer", "null"] },
+    "char_start": { "type": "integer", "minimum": 0 },
+    "char_end": { "type": "integer", "minimum": 0 }
+  }
+}

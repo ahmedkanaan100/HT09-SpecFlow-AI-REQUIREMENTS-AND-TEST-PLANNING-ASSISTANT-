@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specflow.local/schemas/upstream/candidate_pair.schema.json",
+  "title": "CandidatePair (Student B embedding step output) - MIRROR",
+  "description": "Student C's reading of Student B's candidate-pair format. Student B owns the real schema: replace this file with B's version when it lands. Pairs are unordered; detection de-duplicates (a,b)/(b,a).",
+  "type": "object",
+  "required": ["id_a", "id_b"],
+  "properties": {
+    "id_a": { "type": "string", "minLength": 1 },
+    "id_b": { "type": "string", "minLength": 1 },
+    "similarity": { "type": "number", "minimum": 0, "maximum": 1 },
+    "suspected_type": { "type": "string", "enum": ["duplicate", "conflict", "unknown"] }
+  }
+}

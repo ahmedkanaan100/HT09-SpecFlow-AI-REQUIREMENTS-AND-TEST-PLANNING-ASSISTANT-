@@ -1,0 +1,20 @@
+[
+  {
+    "id_a": "T16",
+    "id_b": "T17",
+    "similarity": 0.81,
+    "suspected_type": "conflict"
+  },
+  {
+    "id_a": "T18",
+    "id_b": "T19",
+    "similarity": 0.93,
+    "suspected_type": "duplicate"
+  },
+  {
+    "id_a": "T08",
+    "id_b": "T11",
+    "similarity": 0.68,
+    "suspected_type": "duplicate"
+  }
+]
