@@ -49,8 +49,8 @@ Then, in `frontend/`, run `npm run dev` and open http://localhost:3000. The UI u
 |---|---|
 | `.json` array of requirement records | Ali Aljasim's extraction output, used as is |
 | `.json` object `{requirements, candidate_pairs}` | Ali Aljasim + Khalid Kanaan outputs together |
-| `.txt` / `.md` | **Stand-ins** in `specflow_detect/standins.py`: one requirement per modal-verb sentence, plus lexical-overlap candidate pairs. Replace both with Ali Aljasim's and Khalid Kanaan's modules. |
-| `.pdf`, `.docx`, other | `501` with a message. PDF/DOCX ingestion is Ali Aljasim's module. |
+| `.pdf`, `.docx`, `.txt`, `.md` | Ali Aljasim's extraction module (`extraction/specflow_extract`), plus the lexical-overlap candidate-pair **stand-in** in `specflow_detect/standins.py` (replace with Khalid Kanaan's module). Unreadable files (corrupt, password-protected, scanned PDF without text) return `422`. |
+| `.doc`, other | `415` with a message (save legacy `.doc` as `.docx`). |
 
 Uploading a document with a different `source_doc` starts a fresh workspace. Re-analysing the same document keeps reviewer decisions, because finding and test ids are deterministic. Matching requirements across document versions is Ali Aljasim's Week 7 work.
 
@@ -71,4 +71,4 @@ Uploading a document with a different `source_doc` starts a fresh workspace. Re-
 
 ### Errors the UI should expect
 
-`404` unknown id · `409` an analysis is already running · `422` invalid input (bad status, empty explanation, schema-invalid test edit, no requirements found) · `501` file type needs Ali Aljasim's ingestion · `503` the LLM client is unavailable (for example, no API key). Each error body is `{ "detail": "<human-readable message>" }`.
+`404` unknown id · `409` an analysis is already running · `415` unsupported file type · `422` invalid input (bad status, empty explanation, schema-invalid test edit, no requirements found, unreadable document) · `503` the LLM client is unavailable (for example, no API key). Each error body is `{ "detail": "<human-readable message>" }`.

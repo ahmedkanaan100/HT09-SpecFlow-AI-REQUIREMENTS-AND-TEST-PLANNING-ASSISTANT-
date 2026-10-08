@@ -198,7 +198,7 @@ export default function UploadPanel({
 
         <p className="mt-4 text-xs text-gray-500">
           {dataSource?.mode === "api"
-            ? "Connected to the detection API: uploads run issue detection and test-case generation. PDF/DOCX ingestion arrives with the extraction module; .txt uses a temporary stand-in."
+            ? "Connected to the detection API: PDF, DOCX and TXT uploads go through requirement extraction, then issue detection and test-case generation. Candidate pairs still use a temporary stand-in."
             : "Detection API offline: showing shared mock JSON data. Start the API in detection/ to analyse documents."}
         </p>
       </div>

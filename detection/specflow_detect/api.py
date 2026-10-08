@@ -29,13 +29,14 @@ from typing import Any, Literal, Optional
 from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
+from specflow_extract import SUPPORTED as EXTRACT_SUPPORTED, ExtractionError, extract_bytes
 
 from . import constants as C
 from .evaluation import load_gold, requirement_records
 from .llm_client import LLMClient, make_client
 from .pipeline import load_pairs_file
 from .service import run_full_pipeline
-from .standins import extract_requirements_from_text, lexical_candidate_pairs
+from .standins import lexical_candidate_pairs
 from .storage import FindingStore
 from .testgen import TestCaseGenerator
 
@@ -244,17 +245,16 @@ def _parse_upload(filename: str, raw: bytes) -> tuple[list[dict], list[dict], st
             pairs = data.get("candidate_pairs", data.get("pairs", []))
             return data["requirements"], pairs if isinstance(pairs, list) else [], "Ali Aljasim/B JSON bundle"
         raise HTTPException(422, "JSON must be an array of requirement records or {requirements: [...], candidate_pairs: [...]}")
-    if ext in (".txt", ".md"):
+    if ext in EXTRACT_SUPPORTED:
         try:
-            text = raw.decode("utf-8-sig")
-        except UnicodeDecodeError:
-            text = raw.decode("latin-1")
-        reqs = extract_requirements_from_text(text, source_doc=filename)
+            reqs = extract_bytes(raw, filename).records
+        except ExtractionError as exc:
+            raise HTTPException(422, f"could not extract requirements from {filename}: {exc}") from exc
         return reqs, lexical_candidate_pairs(reqs, min_similarity=0.25), (
-            "plain text via STAND-IN extraction and lexical candidate pairs (replace with Ali Aljasim / Khalid Kanaan modules)")
+            "Ali Aljasim extraction (extract_v1) + STAND-IN lexical candidate pairs (replace with Khalid Kanaan's module)")
     raise HTTPException(
-        501, f"{ext or 'this'} files need Ali Aljasim's ingestion module (PDF/DOCX). "
-             "Upload a .txt file, or Ali Aljasim's extraction output as .json.")
+        415, f"{ext or 'this'} files are not supported. Upload .pdf, .docx, .txt or .md, "
+             "or Ali Aljasim's extraction output as .json (legacy .doc: save as .docx first).")
 
 
 @app.post("/api/analyze")

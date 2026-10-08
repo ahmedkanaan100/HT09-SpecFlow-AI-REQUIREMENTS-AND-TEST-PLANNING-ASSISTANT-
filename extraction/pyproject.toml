@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "specflow-extract"
+version = "1.0.0"
+description = "SpecFlow requirement extraction: PDF/DOCX/TXT -> requirement records"
+requires-python = ">=3.10"
+dependencies = ["pypdf>=4.0", "python-docx>=1.1"]
+
+[project.scripts]
+specflow-extract = "specflow_extract.cli:main"
+
+[tool.setuptools]
+packages = ["specflow_extract"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

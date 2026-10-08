@@ -1,0 +1,32 @@
+SPECFLOW SAMPLE SOFTWARE REQUIREMENTS SPECIFICATION
+Document: SRS-GOLD-01    Version: 1.0
+
+1 Introduction
+1.1 Purpose
+This document describes the requirements for the Campus Parking Permit System (CPPS).
+Note: In this document, "shall" denotes a mandatory requirement and "should" denotes a recommendation.
+
+2 Functional Requirements
+2.1 User Accounts
+The system shall allow students to register using their university email address.
+The system shall log all failed login attempts and shall lock the account after five consecutive failures.
+Users must be able to reset their password from the login page.
+
+2.2 Permits
+The system shall support permit payment by credit card and debit card.
+The system shall generate a digital permit within 10 seconds of a successful payment; the system shall email a copy of the permit to the student.
+The administrator should be able to export the list of active permits
+to a CSV file.
+The system will display a map of campus parking lots.
+
+3 Non-Functional Requirements
+3.1 Performance
+The system shall respond to permit lookup requests within 2 seconds for 95% of requests.
+The SYSTEM SHALL support at least 500 concurrent users.
+
+3.2 Usability
+- The interface should be easy to use.
+- All pages must meet WCAG 2.1 AA accessibility guidelines.
+
+4 Shall Statements Summary
+This section is intentionally left blank.

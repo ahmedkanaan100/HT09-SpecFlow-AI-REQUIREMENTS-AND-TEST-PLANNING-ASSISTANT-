@@ -29,3 +29,7 @@ detection/results/*.md
 .idea/
 .DS_Store
 Thumbs.db
+
+# Python packaging metadata (pip install -e ../extraction)
+*.egg-info/
+extraction/results/

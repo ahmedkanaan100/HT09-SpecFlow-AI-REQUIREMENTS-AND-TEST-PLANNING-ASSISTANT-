@@ -1,0 +1,132 @@
+{
+  "source_document": "sample_srs.txt",
+  "doc_id": "SRS-GOLD-01",
+  "version": "1.0",
+  "matching_rule": "A predicted requirement is correct if its whitespace-normalized text equals a gold text (or its offsets match exactly). Unmatched gold = missed; overlapping but unequal = wrong boundary; matching a non_requirement or nothing = false positive.",
+  "expected_count": 12,
+  "requirements": [
+    {
+      "gold_id": "G01",
+      "section": "2.1 User Accounts",
+      "text": "The system shall allow students to register using their university email address.",
+      "char_start": 352,
+      "char_end": 433,
+      "note": "Simple shall requirement"
+    },
+    {
+      "gold_id": "G02",
+      "section": "2.1 User Accounts",
+      "text": "The system shall log all failed login attempts",
+      "char_start": 434,
+      "char_end": 480,
+      "note": "Compound: first obligation (modal repeats after 'and')",
+      "split_from": "C1"
+    },
+    {
+      "gold_id": "G03",
+      "section": "2.1 User Accounts",
+      "text": "shall lock the account after five consecutive failures.",
+      "char_start": 485,
+      "char_end": 540,
+      "note": "Compound: second obligation",
+      "split_from": "C1"
+    },
+    {
+      "gold_id": "G04",
+      "section": "2.1 User Accounts",
+      "text": "Users must be able to reset their password from the login page.",
+      "char_start": 541,
+      "char_end": 604,
+      "note": "'must' requirement"
+    },
+    {
+      "gold_id": "G05",
+      "section": "2.2 Permits",
+      "text": "The system shall support permit payment by credit card and debit card.",
+      "char_start": 618,
+      "char_end": 688,
+      "note": "Single obligation with 'and': do NOT split"
+    },
+    {
+      "gold_id": "G06",
+      "section": "2.2 Permits",
+      "text": "The system shall generate a digital permit within 10 seconds of a successful payment",
+      "char_start": 689,
+      "char_end": 773,
+      "note": "Semicolon compound: first obligation",
+      "split_from": "C2"
+    },
+    {
+      "gold_id": "G07",
+      "section": "2.2 Permits",
+      "text": "the system shall email a copy of the permit to the student.",
+      "char_start": 775,
+      "char_end": 834,
+      "note": "Semicolon compound: second obligation",
+      "split_from": "C2"
+    },
+    {
+      "gold_id": "G08",
+      "section": "2.2 Permits",
+      "text": "The administrator should be able to export the list of active permits to a CSV file.",
+      "char_start": 835,
+      "char_end": 919,
+      "note": "'should' requirement wrapped across two lines: must stay one requirement"
+    },
+    {
+      "gold_id": "G09",
+      "section": "3.1 Performance",
+      "text": "The system shall respond to permit lookup requests within 2 seconds for 95% of requests.",
+      "char_start": 1021,
+      "char_end": 1109,
+      "note": "Measurable shall requirement"
+    },
+    {
+      "gold_id": "G10",
+      "section": "3.1 Performance",
+      "text": "The SYSTEM SHALL support at least 500 concurrent users.",
+      "char_start": 1110,
+      "char_end": 1165,
+      "note": "Uppercase modal: detection must be case-insensitive"
+    },
+    {
+      "gold_id": "G11",
+      "section": "3.2 Usability",
+      "text": "The interface should be easy to use.",
+      "char_start": 1183,
+      "char_end": 1219,
+      "note": "Bullet item: span excludes '- '. Vague wording, but still a requirement"
+    },
+    {
+      "gold_id": "G12",
+      "section": "3.2 Usability",
+      "text": "All pages must meet WCAG 2.1 AA accessibility guidelines.",
+      "char_start": 1222,
+      "char_end": 1279,
+      "note": "Bullet item; contains '2.1' which must not be read as a section number"
+    }
+  ],
+  "non_requirements": [
+    {
+      "section": "1.1 Purpose",
+      "text": "Note: In this document, \"shall\" denotes a mandatory requirement and \"should\" denotes a recommendation.",
+      "char_start": 204,
+      "char_end": 306,
+      "note": "Contains 'shall'/'should' as quoted words: NOT a requirement"
+    },
+    {
+      "section": "2.2 Permits",
+      "text": "The system will display a map of campus parking lots.",
+      "char_start": 920,
+      "char_end": 973,
+      "note": "'will' is not a requirement keyword per our definitions: NOT a requirement"
+    },
+    {
+      "section": "4 Shall Statements Summary",
+      "text": "4 Shall Statements Summary",
+      "char_start": 1281,
+      "char_end": 1307,
+      "note": "Heading containing 'Shall': NOT a requirement"
+    }
+  ]
+}

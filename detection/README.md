@@ -36,6 +36,9 @@ python scripts/evaluate_run.py  --run results/week4_run1.json --out results/week
 python scripts/run_detection.py --requirements <A_output.json> --pairs <B_pairs.json> --client anthropic \
     --out results/week5_run.json --trace <REQ_ID> --trace-out results/week5_e2e_run.md
 
+# 4a. Whole chain straight from a document (runs Ali Aljasim's extraction first):
+python scripts/run_pipeline.py --document ../extraction/samples/door_controller_spec_v1.pdf --client anthropic
+
 # 4. Week 6: whole chain (detection + test-case generation) on a larger set
 python scripts/run_pipeline.py --requirements <A_output.json> --pairs <B_pairs.json> --client anthropic \
     --out results/week6_run.json --tests-out results/week6_testgen.json
@@ -73,13 +76,13 @@ The API and the UI integration are described in `docs/api.md`. From the repo roo
 
 Other folders: `specflow_detect/` (code), `data/`, `samples/` (a small `.txt` document for UI demos), `results/` (`_mock_demo/` shows file formats only), `output/` (runtime store, git-ignored).
 
-`specflow_detect/standins.py` holds **temporary stand-ins** for Ali Aljasim's text extraction and Khalid Kanaan's candidate pairs. They are used only when a `.txt` file is uploaded through the API, so the UI can be demoed end-to-end. They are not part of this module's results; replace them when the real modules are merged.
+Document uploads (`.pdf`, `.docx`, `.txt`, `.md`) go through Ali Aljasim's real extraction module in `../extraction/` (installed by `requirements.txt` as `-e ../extraction`). `specflow_detect/standins.py` still holds a **temporary stand-in** for Khalid Kanaan's candidate pairs, used only for API uploads so the UI can be demoed end-to-end; it is not part of this module's results.
 
 **Stand-ins so the other modules can build in parallel** (all in `stubs/`, regenerate with `python scripts/prepare_stubs.py` and `python scripts/make_sample_data.py`):
 
 | File | For | Replace with |
 |---|---|---|
-| `extraction_output_stub.json` | Ali Aljasim's format, Week 3 set | A's real extraction output |
+| `extraction_output_stub.json` | Ali Aljasim's format, Week 3 set (ids `T01`... match the gold labels, so evaluation keeps using it) | Real output: `../extraction/samples/door_controller_spec_v1.requirements.json`, or `--document` below |
 | `candidate_pairs_stub.json` | Khalid Kanaan's format (1 conflict, 1 duplicate, 1 decoy) | B's real candidate pairs |
 | `sample_findings.json`, `sample_test_cases.json` | Ahmed Kanaan's UI: every issue type, every status, every check state | real `output/findings.json` |
 
