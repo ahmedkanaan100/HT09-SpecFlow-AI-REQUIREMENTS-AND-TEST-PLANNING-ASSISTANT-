@@ -34,10 +34,10 @@ Khalid Kanaan candidate pairs    ->  [Amyn Jiwani detection]  ->  test cases (We
 }
 ```
 
-Detection **requires only** `requirement_id` and `text`; every other field is passed through untouched. Constraints I rely on:
+Detection **requires only** `requirement_id` and `text`; every other field is passed through untouched. Ali Aljasim's extractor (`extraction/`, schema `schemas/upstream/requirement.schema.json`) also writes `source_text`, `page`, `section`, `section_title`, `modal`, `normalized_text` and `split`. Constraints I rely on:
 
 - `requirement_id` is an opaque, stable string with **no whitespace, quotes, `<`, `>` or `&`** (it is placed inside prompt tags). Records that break this are reported in `rejected_inputs`, not crashed on.
-- `char_start`/`char_end` are offsets of `text` in the source document. They are **not** modified by detection.
+- `char_start`/`char_end` are offsets of `source_text` (the verbatim slice) in the extracted document text. They are **not** modified by detection. `text == source_text` except for a piece of a split compound requirement (`split != null`), whose `text` is the self-contained statement with subject or lead-in restored (a list item such as "door forced open" cannot be checked on its own). So the document-level highlight `char_start + evidence_char_start` is exact only when `split` is null; for split pieces, highlight `source_text` instead.
 - Empty text, heading-only text and non-string text are handled before any LLM call (status `skipped_empty`, `skipped_heading`, `invalid_input`).
 
 ## 3. Input from Khalid Kanaan - candidate pair
@@ -74,7 +74,7 @@ Detection **requires only** `requirement_id` and `text`; every other field is pa
 | `requirement_id` | string | Requirement the finding is about. For pair findings, the requirement the quote was taken from. |
 | `issue_type` | enum | `ambiguous`, `missing_measure`, `untestable`, `duplicate_meaning`, `potential_conflict`. Closed list. |
 | `evidence_quote` | string | **Verbatim** slice of the requirement text. Enforced by the validator. |
-| `evidence_char_start` / `evidence_char_end` | integer | Position of the quote **inside the requirement's `text`**, end exclusive, in **Unicode code points** (Python `str` indices). Computed by the validator, never by the model. Document-level offset = `char_start + evidence_char_start`. |
+| `evidence_char_start` / `evidence_char_end` | integer | Position of the quote **inside the requirement's `text`**, end exclusive, in **Unicode code points** (Python `str` indices). Computed by the validator, never by the model. Document-level offset = `char_start + evidence_char_start` when the requirement's `split` is null (section 2). |
 | `confidence` | number 0-1 | Model-reported; nothing below 0.5 is requested. |
 | `explanation` | string | One or two sentences. |
 | `related_requirement_id` | string or null | The other requirement for `duplicate_meaning` / `potential_conflict`; **null for every other type** (schema-enforced). |

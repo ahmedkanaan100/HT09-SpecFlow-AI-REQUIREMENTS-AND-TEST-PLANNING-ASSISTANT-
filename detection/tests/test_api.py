@@ -69,16 +69,18 @@ def test_regenerate_drops_tests_for_rejected_findings(client):
     assert client.get("/api/test-cases?requirement_id=T16").json()[0]["finding_id"] is None   # now verified directly
 
 
-def test_txt_upload_uses_standins_and_new_document_resets_workspace(client):
+def test_txt_upload_uses_extraction_and_new_document_resets_workspace(client):
     client.post("/api/analyze/sample")
     with open(ROOT / "samples/sample_requirements.txt", "rb") as fh:
         out = client.post("/api/analyze", files={"file": ("sample_requirements.txt", fh, "text/plain")}).json()
     ws = out["workspace"]
-    assert [r["requirement_id"] for r in ws["requirements"]][:3] == ["REQ-001", "REQ-002", "REQ-003"]
+    by_text = {r["text"]: r["requirement_id"] for r in ws["requirements"]}
+    assert len(by_text) == 9 and all(rid.startswith("REQ-") for rid in by_text.values())
     assert all(r["source_doc"] == "sample_requirements.txt" for r in ws["requirements"])   # old T* rows gone
-    assert "STAND-IN" in out["input_note"]
+    assert "Ali Aljasim extraction" in out["input_note"] and "STAND-IN" in out["input_note"]   # pairs still a stand-in
     issue_by_req = {(f["requirement_id"], f["issue_type"]) for f in ws["findings"]}
-    assert ("REQ-001", "missing_measure") in issue_by_req and ("REQ-003", "untestable") in issue_by_req
+    assert (by_text["The system should respond quickly."], "missing_measure") in issue_by_req
+    assert (by_text["The interface should be user-friendly."], "untestable") in issue_by_req
 
 
 def test_json_upload_in_student_a_format(client):
@@ -89,7 +91,8 @@ def test_json_upload_in_student_a_format(client):
 
 
 @pytest.mark.parametrize("name,body,code", [
-    ("spec.pdf", b"%PDF-1.7", 501),
+    ("spec.pdf", b"%PDF-1.7", 422),
+    ("spec.doc", b"\xd0\xcf\x11\xe0", 415),
     ("bad.json", b"{not json", 422),
     ("empty.txt", b"Just a heading\n", 422),
 ])

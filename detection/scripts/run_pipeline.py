@@ -6,6 +6,9 @@ Examples
   python scripts/run_pipeline.py --requirements stubs/extraction_output_stub.json \
       --pairs stubs/candidate_pairs_stub.json --client mock
 
+  # straight from a document (runs Ali Aljasim's extraction first, saves its JSON next to the run):
+  python scripts/run_pipeline.py --document ../extraction/samples/door_controller_spec_v1.pdf --client mock
+
   # real run (Week 6 batch run on a larger set):
   export ANTHROPIC_API_KEY=...
   python scripts/run_pipeline.py --requirements path/to/A_output.json --pairs path/to/B_pairs.json \
@@ -17,6 +20,10 @@ Examples
 import _bootstrap  # noqa: F401  (must come first)
 
 import argparse
+import json
+from pathlib import Path
+
+from specflow_extract import extract_file
 
 from specflow_detect import constants as C
 from specflow_detect.evaluation import load_gold, requirement_records
@@ -32,6 +39,8 @@ def main() -> int:
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--gold", help="hand-tagged set JSON (requirements + stub candidate pairs)")
     src.add_argument("--requirements", help="Ali Aljasim extraction output JSON")
+    src.add_argument("--document", help=".pdf/.docx/.txt/.md: run Ali Aljasim's extraction, then the pipeline")
+    ap.add_argument("--extraction-out", default="results/extraction.json", help="with --document: extraction JSON")
     ap.add_argument("--pairs", help="Khalid Kanaan candidate pairs JSON")
     ap.add_argument("--client", choices=["mock", "anthropic"], default="mock")
     ap.add_argument("--model")
@@ -50,6 +59,12 @@ def main() -> int:
     if args.gold:
         gold = load_gold(args.gold)
         reqs, pairs, label = requirement_records(gold), gold.get("candidate_pairs", []), args.gold
+    elif args.document:
+        ext = extract_file(args.document)
+        Path(args.extraction_out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.extraction_out).write_text(json.dumps(ext.to_dict(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"extraction: {len(ext.records)} requirements from {ext.source_doc} -> {args.extraction_out}")
+        reqs, pairs, label = ext.records, [], args.document
     else:
         reqs, pairs, label = load_requirements_file(args.requirements), [], args.requirements
     if args.pairs:

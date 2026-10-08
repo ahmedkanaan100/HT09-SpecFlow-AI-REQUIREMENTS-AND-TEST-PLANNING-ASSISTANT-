@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specflow.local/schemas/upstream/requirement.schema.json",
+  "title": "Requirement record (Ali Aljasim extraction output) v1.0.0",
+  "description": "One requirement extracted from a source document. Owner: Ali Aljasim (extraction/). Detection requires only requirement_id and text and passes every other field through untouched. Invariant: document_text[char_start:char_end] == source_text, and text == source_text when split is null, where document_text is the extracted text (the file itself for .txt/.md; `--text-out` for .docx/.pdf).",
+  "type": "object",
+  "required": ["requirement_id", "text"],
+  "properties": {
+    "requirement_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\s<>\"'&]+$",
+      "description": "Stable id: REQ-<10 upper-case hex> = sha1(doc_id | section | normalized text), with -2, -3 ... for repeats of the same sentence in one section. No whitespace, quotes, <, > or & (placed in prompt tags by detection)."
+    },
+    "text": { "type": "string", "description": "The requirement statement detection analyses. Verbatim (== source_text) when split is null; for a split piece, the self-contained statement with subject or lead-in restored (== normalized_text)." },
+    "source_text": { "type": "string", "description": "Verbatim slice document_text[char_start:char_end]." },
+    "source_doc": { "type": "string", "description": "File name of the source document." },
+    "version": { "type": "string", "description": "Document version: --version, else from the file name (spec_v2.pdf -> v2), else v1." },
+    "page_section": { "type": ["string", "integer", "null"], "description": "Display label, e.g. 'p. 4, 3.2 Logging'. Null when neither page nor section is known." },
+    "char_start": { "type": "integer", "minimum": 0, "description": "Start offset of source_text in the document text (Unicode code points)." },
+    "char_end": { "type": "integer", "minimum": 0, "description": "End offset, exclusive." },
+    "page": { "type": ["integer", "null"], "minimum": 1, "description": "1-based page (PDF; DOCX only when Word stored page breaks; TXT only with form feeds)." },
+    "section": { "type": ["string", "null"], "description": "Section number, e.g. '3.2'." },
+    "section_title": { "type": ["string", "null"], "description": "Section heading text." },
+    "modal": { "type": ["string", "null"], "enum": ["shall", "must", "should", null] },
+    "normalized_text": { "type": "string", "description": "Text with whitespace collapsed and, for split fragments, the subject or lead-in restored. Hashed into requirement_id." },
+    "split": {
+      "description": "Null unless this record is one part of a compound requirement.",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["group", "index", "count", "reason"],
+          "additionalProperties": false,
+          "properties": {
+            "group": { "type": "string", "description": "Shared by all parts of one compound requirement." },
+            "index": { "type": "integer", "minimum": 1 },
+            "count": { "type": "integer", "minimum": 1 },
+            "reason": { "type": "string", "enum": ["multiple_modals", "enumeration", "list_items"] }
+          }
+        }
+      ]
+    }
+  }
+}

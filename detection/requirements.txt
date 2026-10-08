@@ -6,3 +6,5 @@ fastapi>=0.110
 uvicorn>=0.29
 python-multipart>=0.0.9
 httpx>=0.27            # used by FastAPI's TestClient in tests/test_api.py
+# Ali Aljasim's extraction module (PDF/DOCX/TXT -> requirement records); path is relative to detection/
+-e ../extraction
