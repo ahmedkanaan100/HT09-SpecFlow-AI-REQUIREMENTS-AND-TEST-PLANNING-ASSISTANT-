@@ -9,7 +9,6 @@ Two passes (see docs/batching_note.md):
   2. pair:   duplicate_meaning / potential_conflict, ONLY for Khalid Kanaan's candidate pairs
 """
 from __future__ import annotations
-
 import json
 import math
 import uuid
@@ -20,6 +19,7 @@ from typing import Any
 
 from . import constants as C
 from .batching import chunk_pairs, chunk_requirements
+from .candidate_detection import detect_candidates
 from .llm_client import LLMClient, LLMResponse
 from .preprocess import check_requirement_record
 from .prompt import PromptTemplate, build_pair_message, build_single_message, load_prompt
@@ -179,7 +179,9 @@ class Detector:
         for batch in chunk_requirements(eligible, cfg.batch_size, cfg.max_batch_chars, cfg.long_requirement_chars):
             self._process(batch, C.MODE_SINGLE, attempt=1)
 
-        pairs = self._prepare_pairs(candidate_pairs or [], texts)
+        if candidate_pairs is None: 
+            candidate_pairs = detect_candidates(eligible)
+        pairs = self._prepare_pairs(candidate_pairs, texts)
         for batch in chunk_pairs(pairs, cfg.pair_batch_size, cfg.max_batch_chars, cfg.long_requirement_chars):
             self._process(batch, C.MODE_PAIR, attempt=1)
 
