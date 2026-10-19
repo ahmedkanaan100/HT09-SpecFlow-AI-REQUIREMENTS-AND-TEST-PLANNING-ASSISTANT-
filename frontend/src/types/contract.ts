@@ -21,6 +21,7 @@ export type ContractRequirement = {
   requirement_id: string;
   text: string;
   source_doc?: string;
+  doc_id?: string;
   version?: string;
   page_section?: string | number | null;
   char_start?: number;

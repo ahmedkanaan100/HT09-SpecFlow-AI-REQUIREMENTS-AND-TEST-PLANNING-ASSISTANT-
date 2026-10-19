@@ -103,6 +103,11 @@ def extract_document(doc: Document, source_doc: str, version: str, doc_id: str) 
 
     for blk in doc.blocks:
         if blk.kind == "heading":
+            # Document metadata is not a requirement section. Including a
+            # version heading in the ID hash changes every otherwise stable ID.
+            heading = text[blk.start:blk.end].strip()
+            if _META_VERSION.fullmatch(heading) or _META_DOC.fullmatch(heading):
+                continue
             section, lead = (blk.number, blk.title), None
             continue
         if blk.kind == "item" and lead is not None and not is_requirement(text[blk.start:blk.end]):
@@ -181,6 +186,7 @@ def _record(text, piece: Piece, blk: Block, sec: tuple, source_doc, version, doc
         "text": piece.normalized if piece.split_reason else source_text,
         "source_text": source_text,
         "source_doc": source_doc,
+        "doc_id": doc_id,
         "version": version,
         "page_section": page_section,
         "char_start": piece.start,

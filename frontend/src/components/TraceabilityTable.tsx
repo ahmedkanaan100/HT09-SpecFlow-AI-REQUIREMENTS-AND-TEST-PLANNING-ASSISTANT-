@@ -122,6 +122,8 @@ export default function TraceabilityTable({
                     {finding.requirement_text}
                   </p>
 
+                  <p className="mt-1 text-xs text-gray-500">{finding.source}</p>
+
                   {finding.related_requirement_id && (
                     <p className="mt-1 text-xs text-gray-500">
                       Related: {finding.related_requirement_id}

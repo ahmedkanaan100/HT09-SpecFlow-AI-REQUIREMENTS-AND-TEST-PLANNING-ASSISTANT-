@@ -77,7 +77,7 @@ def test_txt_upload_uses_extraction_and_new_document_resets_workspace(client):
     by_text = {r["text"]: r["requirement_id"] for r in ws["requirements"]}
     assert len(by_text) == 9 and all(rid.startswith("REQ-") for rid in by_text.values())
     assert all(r["source_doc"] == "sample_requirements.txt" for r in ws["requirements"])   # old T* rows gone
-    assert "Ali Aljasim extraction" in out["input_note"] and "STAND-IN" in out["input_note"]   # pairs still a stand-in
+    assert "Ali Aljasim extraction" in out["input_note"] and "automatic candidate detection" in out["input_note"]
     issue_by_req = {(f["requirement_id"], f["issue_type"]) for f in ws["findings"]}
     assert (by_text["The system should respond quickly."], "missing_measure") in issue_by_req
     assert (by_text["The interface should be user-friendly."], "untestable") in issue_by_req
@@ -116,3 +116,75 @@ def test_llm_failure_is_visible_not_silent(client):
     ws = client.post("/api/analyze/json", json={"requirements": reqs}).json()["workspace"]
     assert ws["requirement_status"]["R1"]["detection"]["status"] == "error"
     assert ws["findings"] == [] and ws["test_cases"] == []
+
+
+@pytest.mark.parametrize("same_filename", [False, True])
+def test_revised_documents_preserve_only_unchanged_reviews(client, same_filename):
+    def upload(version):
+        name = f"week7_spec_{version}.txt"
+        response = client.post("/api/analyze", files={"file": (
+            "spec.txt" if same_filename else name, (ROOT / "samples" / name).read_bytes(), "text/plain")})
+        assert response.status_code == 200, response.text
+        return response.json()["workspace"]
+
+    first = upload("v1")
+    by_text = {r["text"]: r["requirement_id"] for r in first["requirements"]}
+    stable = by_text["The system shall respond quickly."]
+    removed = by_text["The display shall be user-friendly."]
+    finding = next(f for f in first["findings"] if f["requirement_id"] == stable)
+    old_finding = next(f for f in first["findings"] if f["requirement_id"] == removed)
+    test = next(t for t in first["test_cases"] if t["requirement_id"] == stable)
+    old_test = next(t for t in first["test_cases"] if t["requirement_id"] == removed)
+    client.patch(f"/api/findings/{finding['finding_id']}", json={"explanation": "Reviewer retained explanation"})
+    client.patch(f"/api/findings/{old_finding['finding_id']}", json={"status": "accepted"})
+    client.patch(f"/api/test-cases/{test['test_case_id']}", json={"status": "approved"})
+    client.patch(f"/api/test-cases/{old_test['test_case_id']}", json={"status": "approved"})
+
+    revised = upload("v2")
+    ids = {r["requirement_id"] for r in revised["requirements"]}
+    assert stable in ids and removed not in ids
+    assert all(r["version"] == "v2" for r in revised["requirements"])
+    current_finding = next(f for f in revised["findings"] if f["finding_id"] == finding["finding_id"])
+    assert current_finding["status"] == "changed"
+    assert current_finding["explanation"] == "Reviewer retained explanation"
+    assert next(t for t in revised["test_cases"] if t["test_case_id"] == test["test_case_id"])["status"] == "approved"
+    assert all(f["requirement_id"] in ids and (not f["related_requirement_id"] or f["related_requirement_id"] in ids)
+               for f in revised["findings"])
+    fids = {f["finding_id"] for f in revised["findings"]}
+    assert all(t["requirement_id"] in ids and (not t["finding_id"] or t["finding_id"] in fids)
+               for t in revised["test_cases"])
+    assert client.get(f"/api/findings?requirement_id={removed}").json() == []
+    assert client.get(f"/api/test-cases?requirement_id={removed}").json() == []
+    history = client.get("/api/versions").json()
+    assert len(history) == 1
+    assert next(t for t in history[0]["test_cases"] if t["test_case_id"] == old_test["test_case_id"])["status"] == "approved"
+    assert client.get("/api/workspace").json() == revised
+    upload("v2")
+    assert len(client.get("/api/versions").json()) == 1
+
+
+def test_changed_json_id_invalidates_pair_and_reviewed_tests(client):
+    reqs = [{"requirement_id": rid, "text": "The system shall respond quickly.",
+             "source_doc": "same.txt", "version": "v1"} for rid in ["R1", "R2"]]
+    first = client.post("/api/analyze/json", json={"requirements": reqs}).json()["workspace"]
+    pair = next(f for f in first["findings"] if f["related_requirement_id"])
+    test = next(t for t in first["test_cases"] if t["finding_id"] == pair["finding_id"])
+    client.patch(f"/api/findings/{pair['finding_id']}", json={"status": "accepted"})
+    client.patch(f"/api/test-cases/{test['test_case_id']}", json={"status": "approved"})
+    reqs[1]["text"] = "The service shall encrypt stored data using AES-256."
+    # No test generation: invalid tests must still be removed immediately.
+    revised = client.post("/api/analyze/json", json={"requirements": reqs, "generate_tests": False}).json()["workspace"]
+    assert pair["finding_id"] not in {f["finding_id"] for f in revised["findings"]}
+    assert test["test_case_id"] not in {t["test_case_id"] for t in revised["test_cases"]}
+    assert not any(t["requirement_id"] == "R2" for t in revised["test_cases"])
+    assert revised["testgen_checks"] == [] and revised["runs"]["testgen"] is None
+    regenerated = client.post("/api/test-cases/regenerate").json()["workspace"]
+    assert any(t["requirement_id"] == "R2" for t in regenerated["test_cases"])
+
+
+def test_automatic_pairs_and_explicit_empty_override(client):
+    reqs = [{"requirement_id": rid, "text": "The system shall respond quickly."} for rid in ["A", "B"]]
+    automatic = client.post("/api/analyze/json", json={"requirements": reqs}).json()
+    assert automatic["summary"]["detection"]["stats"]["pairs_checked"] == 1
+    explicit = client.post("/api/analyze/json", json={"requirements": reqs, "candidate_pairs": []}).json()
+    assert explicit["summary"]["detection"]["stats"]["pairs_checked"] == 0

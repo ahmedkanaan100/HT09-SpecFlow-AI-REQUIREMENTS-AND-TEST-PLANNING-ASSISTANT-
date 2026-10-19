@@ -30,6 +30,7 @@ Then, in `frontend/`, run `npm run dev` and open http://localhost:3000. The UI u
 |---|---|---|---|
 | GET | `/api/health` | | `{status, schema_version, client, is_mock, requirements_loaded}` |
 | GET | `/api/workspace` | | everything the UI needs in one call (below) |
+| GET | `/api/versions` | | archived workspace snapshots, newest first; each includes `version_id`, `archived_at`, requirements, findings, tests and checks |
 | GET | `/api/requirements` | | Ali Aljasim records used for the last run |
 | GET | `/api/findings?requirement_id=&status=` | | findings; `requirement_id` also matches pair findings via `related_requirement_id` |
 | GET | `/api/test-cases?requirement_id=&finding_id=` | | test cases |
@@ -49,10 +50,14 @@ Then, in `frontend/`, run `npm run dev` and open http://localhost:3000. The UI u
 |---|---|
 | `.json` array of requirement records | Ali Aljasim's extraction output, used as is |
 | `.json` object `{requirements, candidate_pairs}` | Ali Aljasim + Khalid Kanaan outputs together |
-| `.pdf`, `.docx`, `.txt`, `.md` | Ali Aljasim's extraction module (`extraction/specflow_extract`), plus the lexical-overlap candidate-pair **stand-in** in `specflow_detect/standins.py` (replace with Khalid Kanaan's module). Unreadable files (corrupt, password-protected, scanned PDF without text) return `422`. |
+| `.pdf`, `.docx`, `.txt`, `.md` | Ali Aljasim's extraction module (`extraction/specflow_extract`), plus Khalid Kanaan's automatic candidate detection. Unreadable files (corrupt, password-protected, scanned PDF without text) return `422`. |
 | `.doc`, other | `415` with a message (save legacy `.doc` as `.docx`). |
 
-Uploading a document with a different `source_doc` starts a fresh workspace. Re-analysing the same document keeps reviewer decisions, because finding and test ids are deterministic. Matching requirements across document versions is Ali Aljasim's Week 7 work.
+Across revisions, reviews are retained only for the same requirement ID, document identity and exact analysed text. The extractor supplies optional `doc_id`; older records fall back to the source filename with its version suffix removed. Changed or removed requirements and pair findings involving them are removed from the current workspace along with dependent tests, even if reviewed. Before replacing a changed requirement snapshot, the previous requirements, findings, tests and checks are archived in SQLite and available through `GET /api/versions`. The archive is separate from current UI results; there is no history browser or restore operation yet. Re-uploading identical records does not create another archive.
+
+Edited extractor text normally receives a new ID. No fuzzy predecessor mapping or automatic approval transfer is attempted. JSON inputs that reuse an ID with different text also require fresh review. Unknown or missing source metadata cannot establish document identity beyond the provided fields.
+
+Omitting `candidate_pairs` (or passing null) uses automatic detection; an explicit empty list disables pair detection. This applies to JSON uploads and the pipeline CLI as well. Existing finding/test contracts remain unchanged.
 
 ### `GET /api/workspace`
 
