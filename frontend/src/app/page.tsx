@@ -400,6 +400,10 @@ export default function Home() {
         requirement_text:
           finding.requirement_text,
 
+        source: finding.source,
+        version: requirements.find((r) => r.requirement_id === finding.requirement_id)?.version ?? null,
+        related_requirement_version: requirements.find((r) => r.requirement_id === finding.related_requirement_id)?.version ?? null,
+
         finding_id:
           finding.finding_id,
 

@@ -275,3 +275,11 @@ def test_gold_set_exact():
         assert r["page_section"] == g["section"]
     assert (res.doc_id, res.version) == ("srs-gold-01", "v1.0")    # from the document header, not the file name
     check_invariants(res)
+
+
+def test_version_metadata_heading_does_not_change_requirement_identity():
+    first = extract_bytes(b"Document: SRS-01\nVersion: 1\n\nThe system shall respond quickly.\n", "srs_v1.txt")
+    second = extract_bytes(b"Document: SRS-01\nVersion: 2\n\nThe system shall respond quickly.\n", "srs_v2.txt")
+    assert first.records[0]["requirement_id"] == second.records[0]["requirement_id"]
+    assert first.records[0]["doc_id"] == second.records[0]["doc_id"] == "srs-01"
+    assert first.records[0]["version"] != second.records[0]["version"]

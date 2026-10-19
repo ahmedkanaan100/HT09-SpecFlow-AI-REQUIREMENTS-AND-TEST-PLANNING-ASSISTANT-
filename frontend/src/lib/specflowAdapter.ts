@@ -58,7 +58,7 @@ export function formatSource(requirement: ContractRequirement | undefined): stri
     return "Source unavailable";
   }
 
-  const doc = requirement.source_doc || "Unknown document";
+  const doc = `${requirement.source_doc || "Unknown document"}${requirement.version ? ` · ${requirement.version}` : ""}`;
   const section = requirement.page_section;
 
   if (section !== undefined && section !== null && section !== "" && section !== "n/a") {

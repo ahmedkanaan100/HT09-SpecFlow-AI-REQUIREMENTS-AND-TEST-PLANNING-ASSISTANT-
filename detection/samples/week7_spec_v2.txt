@@ -1,0 +1,7 @@
+Document: WEEK7-SPEC
+Version: 2
+
+The system shall retain audit logs for 30 days.
+The system shall respond quickly.
+The display shall render within 2 seconds.
+The system shall export audit logs as CSV.

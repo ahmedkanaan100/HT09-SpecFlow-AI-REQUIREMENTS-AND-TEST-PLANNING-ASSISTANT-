@@ -53,7 +53,7 @@ def run_full_pipeline(
     # detection later skips a malformed record.
     store.replace_requirements(requirements)
     det = Detector(client, detect_config, store=store, call_log_path=call_log_path).run(
-        requirements, candidate_pairs or [], input_label=input_label
+        requirements, candidate_pairs, input_label=input_label
     )
     store.record_run("detection", det.to_dict())
 

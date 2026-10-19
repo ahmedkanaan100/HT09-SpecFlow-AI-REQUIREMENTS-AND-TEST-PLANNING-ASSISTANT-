@@ -14,6 +14,7 @@
     },
     "text": { "type": "string", "description": "The requirement statement detection analyses. Verbatim (== source_text) when split is null; for a split piece, the self-contained statement with subject or lead-in restored (== normalized_text)." },
     "source_text": { "type": "string", "description": "Verbatim slice document_text[char_start:char_end]." },
+    "doc_id": { "type": "string", "description": "Document identity shared across revisions and file formats." },
     "source_doc": { "type": "string", "description": "File name of the source document." },
     "version": { "type": "string", "description": "Document version: --version, else from the file name (spec_v2.pdf -> v2), else v1." },
     "page_section": { "type": ["string", "integer", "null"], "description": "Display label, e.g. 'p. 4, 3.2 Logging'. Null when neither page nor section is known." },

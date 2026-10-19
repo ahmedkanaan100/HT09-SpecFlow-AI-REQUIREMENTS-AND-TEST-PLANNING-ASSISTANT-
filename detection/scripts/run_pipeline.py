@@ -64,9 +64,9 @@ def main() -> int:
         Path(args.extraction_out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.extraction_out).write_text(json.dumps(ext.to_dict(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"extraction: {len(ext.records)} requirements from {ext.source_doc} -> {args.extraction_out}")
-        reqs, pairs, label = ext.records, [], args.document
+        reqs, pairs, label = ext.records, None, args.document
     else:
-        reqs, pairs, label = load_requirements_file(args.requirements), [], args.requirements
+        reqs, pairs, label = load_requirements_file(args.requirements), None, args.requirements
     if args.pairs:
         pairs = load_pairs_file(args.pairs)
 

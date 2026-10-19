@@ -36,7 +36,6 @@ from .evaluation import load_gold, requirement_records
 from .llm_client import LLMClient, make_client
 from .pipeline import load_pairs_file
 from .service import run_full_pipeline
-from .standins import lexical_candidate_pairs
 from .storage import FindingStore
 from .testgen import TestCaseGenerator
 
@@ -134,6 +133,12 @@ def workspace() -> dict:
         return _workspace(st)
 
 
+@app.get("/api/versions")
+def versions() -> list[dict]:
+    with _store() as st:
+        return st.get_versions()
+
+
 @app.get("/api/requirements")
 def requirements() -> list[dict]:
     with _store() as st:
@@ -203,7 +208,7 @@ def patch_test_case(test_case_id: str, body: TestCasePatch) -> dict:
 
 
 # --------------------------------------------------------------------------- running the pipeline
-def _run(requirements: list[dict], pairs: list[dict], label: str, generate_tests: bool = True) -> dict:
+def _run(requirements: list[dict], pairs: list[dict] | None, label: str, generate_tests: bool = True) -> dict:
     if not requirements:
         raise HTTPException(422, "no requirements found in the input")
     if not _run_lock.acquire(blocking=False):
@@ -214,12 +219,6 @@ def _run(requirements: list[dict], pairs: list[dict], label: str, generate_tests
         s = _settings()
         client = _client()
         with _store() as st:
-            # A different source document starts a fresh workspace; re-running the same document keeps
-            # reviewer decisions (version matching across documents is Ali Aljasim's Week 7 work).
-            old = {r.get("source_doc") for r in st.get_requirements()}
-            new = {r.get("source_doc") for r in requirements if isinstance(r, dict)}
-            if old and old != new:
-                st.clear()
             out_dir = Path(s["output_dir"])
             res = run_full_pipeline(
                 requirements, pairs, client, st, call_log_path=s["call_log"], input_label=label,
@@ -231,7 +230,7 @@ def _run(requirements: list[dict], pairs: list[dict], label: str, generate_tests
         _run_lock.release()
 
 
-def _parse_upload(filename: str, raw: bytes) -> tuple[list[dict], list[dict], str]:
+def _parse_upload(filename: str, raw: bytes) -> tuple[list[dict], list[dict] | None, str]:
     """Returns (requirements, candidate_pairs, note)."""
     ext = Path(filename).suffix.lower()
     if ext == ".json":
@@ -240,18 +239,18 @@ def _parse_upload(filename: str, raw: bytes) -> tuple[list[dict], list[dict], st
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise HTTPException(422, f"invalid JSON: {exc}") from exc
         if isinstance(data, list):
-            return data, [], "Ali Aljasim extraction output (JSON array)"
+            return data, None, "Ali Aljasim extraction output (JSON array)"
         if isinstance(data, dict) and isinstance(data.get("requirements"), list):
-            pairs = data.get("candidate_pairs", data.get("pairs", []))
-            return data["requirements"], pairs if isinstance(pairs, list) else [], "Ali Aljasim/B JSON bundle"
+            pairs = data.get("candidate_pairs", data.get("pairs"))
+            return data["requirements"], pairs if isinstance(pairs, list) else None, "Ali Aljasim/B JSON bundle"
         raise HTTPException(422, "JSON must be an array of requirement records or {requirements: [...], candidate_pairs: [...]}")
     if ext in EXTRACT_SUPPORTED:
         try:
             reqs = extract_bytes(raw, filename).records
         except ExtractionError as exc:
             raise HTTPException(422, f"could not extract requirements from {filename}: {exc}") from exc
-        return reqs, lexical_candidate_pairs(reqs, min_similarity=0.25), (
-            "Ali Aljasim extraction (extract_v1) + STAND-IN lexical candidate pairs (replace with Khalid Kanaan's module)")
+        return reqs, None, (
+            "Ali Aljasim extraction (extract_v1) + automatic candidate detection (Khalid Kanaan)")
     raise HTTPException(
         415, f"{ext or 'this'} files are not supported. Upload .pdf, .docx, .txt or .md, "
              "or Ali Aljasim's extraction output as .json (legacy .doc: save as .docx first).")
@@ -279,7 +278,7 @@ async def analyze(
 
 class AnalyzeJson(BaseModel):
     requirements: list[dict[str, Any]]
-    candidate_pairs: list[dict[str, Any]] = []
+    candidate_pairs: list[dict[str, Any]] | None = None
     label: str = "api:json"
     generate_tests: bool = True
 

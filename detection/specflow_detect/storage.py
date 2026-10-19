@@ -5,7 +5,8 @@ while detection writes. A JSON export (output/findings.json) is written for anyt
 a flat file. Both contain exactly the finding shape in schemas/finding.schema.json.
 
 Rules that protect Ahmed Kanaan's reviewer workflow:
-  * Re-running detection never overwrites a reviewer's decision: an existing row keeps its status.
+  * Re-running unchanged requirements preserves reviewer decisions. Revision replacement archives
+    old decisions and removes affected rows from the current workspace.
   * Only findings that are still 'pending' and no longer produced are pruned on re-run.
   * A `checks` table records requirements/pairs that were checked and had NO findings, so the UI can
     tell "no issues found" from "not checked yet" (and show skipped / error states).
@@ -13,7 +14,7 @@ Rules that protect Ahmed Kanaan's reviewer workflow:
 
 Week 6 additions (same file, same rules):
   * `test_cases` + `testgen_checks`: generated test cases and per-requirement generation outcome.
-    Reviewed test cases (status != pending) are never overwritten or pruned.
+    Reviewed test cases (status != pending) are preserved while their requirements remain unchanged.
   * `requirements`: a pass-through snapshot of Ali Aljasim's records used for the last run, so the API can
     serve requirement text/source next to findings. Ali Aljasim remains the owner of this shape.
   * `runs`: one row per detection / test-generation run (model, prompt, stats) for the UI header and the MCR.
@@ -31,6 +32,11 @@ from .validator import pair_label
 
 _STATUS_LIST = ",".join(f"'{s}'" for s in C.STATUSES)
 _SCHEMA_SQL = f"""
+CREATE TABLE IF NOT EXISTS versions (
+  version_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  archived_at TEXT NOT NULL,
+  snapshot TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS findings (
   finding_id TEXT PRIMARY KEY,
   requirement_id TEXT NOT NULL,
@@ -335,8 +341,53 @@ class FindingStore:
         return out
 
     # ------------------------------------------------------------------ requirements snapshot + runs
+    def get_versions(self) -> list[dict]:
+        return [{"version_id": r["version_id"], "archived_at": r["archived_at"],
+                 **json.loads(r["snapshot"])} for r in self._conn.execute(
+                     "SELECT * FROM versions ORDER BY version_id DESC")]
+
+    def _reconcile_requirements(self, records: list[dict]) -> None:
+        """Keep reviews only when both identity and exact analysed text still match.
+
+        Edited extractor records get new IDs; do not guess predecessor links.
+        Preserve historical reviews separately from the current workspace.
+        """
+        from specflow_extract.extract import split_version
+
+        old = self.get_requirements()
+        if not old or old == records:
+            return
+        snapshot = {"requirements": old, "findings": self.get_findings(),
+                    "test_cases": self.get_test_cases(), "checks": self.get_checks(),
+                    "testgen_checks": self.get_testgen_checks()}
+        self._conn.execute("INSERT INTO versions (archived_at, snapshot) VALUES (?, ?)",
+                           (utc_now_iso(), json.dumps(snapshot, ensure_ascii=False)))
+
+        def identity(r):
+            return r.get("doc_id") or split_version(r.get("source_doc") or "")[0]
+
+        current = {r["requirement_id"]: r for r in records
+                   if isinstance(r, dict) and isinstance(r.get("requirement_id"), str)}
+        retained = {r["requirement_id"] for r in old
+                    if r["requirement_id"] in current
+                    and identity(r) == identity(current[r["requirement_id"]])
+                    and r.get("text") == current[r["requirement_id"]].get("text")}
+        for f in snapshot["findings"]:
+            if (f["requirement_id"] not in retained or
+                    (f["related_requirement_id"] and f["related_requirement_id"] not in retained)):
+                self._conn.execute("DELETE FROM findings WHERE finding_id=?", (f["finding_id"],))
+        for t in snapshot["test_cases"]:
+            if (t["requirement_id"] not in retained or
+                    (t["finding_id"] and self.get_finding(t["finding_id"]) is None)):
+                self._conn.execute("DELETE FROM test_cases WHERE test_case_id=?", (t["test_case_id"],))
+        # Checks describe a run, not an enduring review decision.
+        self._conn.execute("DELETE FROM checks")
+        self._conn.execute("DELETE FROM testgen_checks")
+        self._conn.execute("DELETE FROM runs")
+
     def replace_requirements(self, records: list[dict]) -> None:
         """Snapshot of the requirement records used for the latest run (Ali Aljasim's shape, untouched)."""
+        self._reconcile_requirements(records)
         now = utc_now_iso()
         self._conn.execute("DELETE FROM requirements")
         seen = set()

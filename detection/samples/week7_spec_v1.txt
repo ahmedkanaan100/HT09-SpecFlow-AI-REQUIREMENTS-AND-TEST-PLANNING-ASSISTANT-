@@ -1,0 +1,6 @@
+Document: WEEK7-SPEC
+Version: 1
+
+The system shall respond quickly.
+The display shall be user-friendly.
+The system shall retain audit logs for 30 days.

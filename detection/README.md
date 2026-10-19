@@ -76,7 +76,7 @@ The API and the UI integration are described in `docs/api.md`. From the repo roo
 
 Other folders: `specflow_detect/` (code), `data/`, `samples/` (a small `.txt` document for UI demos), `results/` (`_mock_demo/` shows file formats only), `output/` (runtime store, git-ignored).
 
-Document uploads (`.pdf`, `.docx`, `.txt`, `.md`) go through Ali Aljasim's real extraction module in `../extraction/` (installed by `requirements.txt` as `-e ../extraction`). `specflow_detect/standins.py` still holds a **temporary stand-in** for Khalid Kanaan's candidate pairs, used only for API uploads so the UI can be demoed end-to-end; it is not part of this module's results.
+Document uploads (`.pdf`, `.docx`, `.txt`, `.md`) go through Ali Aljasim's real extraction module in `../extraction/` (installed by `requirements.txt` as `-e ../extraction`). API uploads and the pipeline CLI use Khalid Kanaan's automatic candidate detection when no explicit pairs are supplied. See `docs/api.md` for revision-safe review retention and archived snapshots.
 
 **Stand-ins so the other modules can build in parallel** (all in `stubs/`, regenerate with `python scripts/prepare_stubs.py` and `python scripts/make_sample_data.py`):
 
