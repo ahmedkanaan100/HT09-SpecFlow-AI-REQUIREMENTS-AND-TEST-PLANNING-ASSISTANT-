@@ -238,6 +238,20 @@ def test_removed_requirement_flags_pair_findings_and_tests_linked_through_them(o
                             "flagged_approved_test_cases": 1}
 
 
+def test_diff_and_handoff_match_their_schemas(old):
+    from jsonschema import Draft202012Validator
+    load = lambda n: Draft202012Validator(json.loads((ROOT / "schemas" / n).read_text(encoding="utf-8")))  # noqa: E731
+    new = ex(V1.replace("30 days", "90 days").replace("The door shall relock within 5 seconds.\n", "")
+               .replace("1 Logging\n", "1 Logging\nThe system shall sign logs.\n"))
+    d = diff_versions(old, new)
+    assert d.summary == {"unchanged": 3, "modified": 1, "added": 1, "removed": 1, "moved": 0, "low_confidence": 0}
+    assert list(load("version_diff.schema.json").iter_errors(json.loads(json.dumps(d.to_dict())))) == []
+    rid, gone = old[0]["requirement_id"], old[4]["requirement_id"]
+    h = flag_affected(d, [{"finding_id": "F1", "requirement_id": rid, "related_requirement_id": None, "status": "pending"}],
+                      [{"test_case_id": "T1", "requirement_id": gone, "finding_id": None, "status": "approved"}])
+    assert list(load("version_handoff.schema.json").iter_errors(json.loads(json.dumps(h)))) == []
+
+
 def test_reviews_load_read_only_from_sqlite(tmp_path):
     db = tmp_path / "f.db"
     con = sqlite3.connect(db)

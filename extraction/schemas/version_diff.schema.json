@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specflow.local/schemas/version_diff.schema.json",
+  "title": "Version diff (Ali Aljasim extraction) v1.0.0",
+  "description": "Output of `python -m specflow_extract.version_diff --json`. A new shape owned by extraction; it does not change the requirement, finding or test-case schemas. See docs/version_handling_design.md.",
+  "type": "object",
+  "required": ["diff_format_version", "doc_id", "old_version", "new_version", "thresholds", "summary", "changes", "id_map", "retired_ids"],
+  "properties": {
+    "diff_format_version": { "const": "1.0.0" },
+    "doc_id": { "type": ["string", "null"] },
+    "old_version": { "type": ["string", "null"] },
+    "new_version": { "type": ["string", "null"] },
+    "old_source_doc": { "type": ["string", "null"] },
+    "new_source_doc": { "type": ["string", "null"] },
+    "thresholds": {
+      "type": "object",
+      "required": ["match_threshold", "low_threshold", "anchor_threshold"],
+      "properties": {
+        "match_threshold": { "type": "number" }, "low_threshold": { "type": "number" },
+        "anchor_threshold": { "type": "number" }, "similarity": { "type": ["string", "null"] }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["unchanged", "modified", "added", "removed", "moved", "low_confidence"],
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "changes": { "type": "array", "items": { "$ref": "#/$defs/change" } },
+    "id_map": { "type": "object", "additionalProperties": { "type": "string" }, "description": "extractor id in the new version -> id kept from the old version" },
+    "retired_ids": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "location": {
+      "type": ["object", "null"],
+      "required": ["page", "section", "char_start", "char_end", "position"],
+      "properties": {
+        "page": { "type": ["integer", "null"] }, "page_end": { "type": ["integer", "null"] },
+        "section": { "type": ["string", "null"] }, "section_title": { "type": ["string", "null"] },
+        "label": { "type": ["string", "null"] },
+        "char_start": { "type": ["integer", "null"] }, "char_end": { "type": ["integer", "null"] },
+        "position": { "type": "integer", "minimum": 0, "description": "index among the version's requirements" }
+      }
+    },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirement_id", "change_type", "match_method", "old_version", "new_version", "old_text", "new_text",
+                   "similarity", "low_confidence", "moved", "extracted_id", "old_location", "new_location"],
+      "properties": {
+        "requirement_id": { "type": ["string", "null"], "description": "Kept id (unchanged/modified), new id (added) or retired id (removed)." },
+        "change_type": { "enum": ["unchanged", "modified", "added", "removed"] },
+        "match_method": { "enum": ["exact", "anchored", "similarity", null] },
+        "old_version": { "type": ["string", "null"] }, "new_version": { "type": ["string", "null"] },
+        "old_text": { "type": ["string", "null"] }, "new_text": { "type": ["string", "null"] },
+        "similarity": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "low_confidence": { "type": "boolean" },
+        "moved": { "type": "boolean" },
+        "extracted_id": { "type": ["string", "null"], "description": "The id the extractor alone gave the new record (content hash)." },
+        "old_location": { "$ref": "#/$defs/location" },
+        "new_location": { "$ref": "#/$defs/location" }
+      }
+    }
+  }
+}
