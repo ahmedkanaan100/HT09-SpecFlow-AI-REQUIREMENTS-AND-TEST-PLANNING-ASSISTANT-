@@ -1,0 +1,36 @@
+{
+  "note": "Requirements table with an ID column. Edits: IF-04 row moved to the top; IF-02 reworded; IF-03 deleted; IF-05 added.",
+  "rows": [
+    {
+      "old": "The controller shall support OSDP v2 readers.",
+      "new": "The controller shall support OSDP v2 readers.",
+      "change": "unchanged"
+    },
+    {
+      "old": "The controller shall obtain its address by DHCP.",
+      "new": "The controller shall obtain its IPv4 address via DHCP and fall back to a static address.",
+      "change": "modified"
+    },
+    {
+      "old": "Reader cables must not exceed 100 m.",
+      "new": null,
+      "change": "removed"
+    },
+    {
+      "old": "The controller shall expose a REST status endpoint.",
+      "new": "The controller shall expose a REST status endpoint.",
+      "change": "unchanged",
+      "moved": true
+    },
+    {
+      "old": null,
+      "new": "The controller shall support Power over Ethernet.",
+      "change": "added"
+    },
+    {
+      "old": "The controller shall report interface faults to the server.",
+      "new": "The controller shall report interface faults to the server.",
+      "change": "unchanged"
+    }
+  ]
+}

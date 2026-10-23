@@ -1,0 +1,17 @@
+file,format,status,pages,requirements,time_s,size_bytes,doc_id,version,warnings,error_type,error_message
+extraction/tests/fixtures/messy/figures.docx,docx,ok,,2,0.0347,38319,figures,v1,skipped 1 image(s) | 2 caption(s) with a modal verb skipped,,
+extraction/tests/fixtures/messy/figures.pdf,pdf,ok,3,2,0.0545,1680,figures,v1,no text on page(s) 2 (image-only?) | 1 caption(s) with a modal verb skipped,,
+extraction/tests/fixtures/messy/hyphenation.txt,txt,ok,,2,0.0002,140,hyphenation,v1,,,
+extraction/tests/fixtures/messy/nested_clauses.txt,txt,ok,,9,0.0004,501,nested_clauses,v1,,,
+extraction/tests/fixtures/messy/pagebreaks.pdf,pdf,ok,3,6,0.0025,2252,pagebreaks,v1,removed 6 running header/footer/page-number lines,,
+extraction/tests/fixtures/messy/pagebreaks.txt,txt,ok,3,6,0.0005,751,pagebreaks,v1,removed 6 running header/footer lines,,
+extraction/tests/fixtures/messy/tables.docx,docx,ok,,5,0.0079,36955,tables,v1,,,
+extraction/tests/fixtures/messy/tables.md,md,ok,,4,0.0003,639,tables,v1,,,
+extraction/tests/fixtures/messy/tables.pdf,pdf,ok,1,3,0.0011,1264,tables,v1,,,
+extraction/tests/fixtures/batch_bad/corrupt.pdf,pdf,failed,,0,0.0001,58,,,pypdf._reader: EOF marker not found,ExtractionError,not a readable PDF: Stream has ended unexpectedly
+extraction/tests/fixtures/batch_bad/empty.txt,txt,ok,,0,0.0,0,empty,v1,no requirements found,,
+extraction/tests/fixtures/batch_bad/legacy.doc,doc,skipped,,0,0.0,72,,,unsupported extension .doc; save legacy .doc as .docx,,
+extraction/tests/fixtures/batch_bad/notes.rtf,rtf,skipped,,0,0.0,29,,,unsupported extension .rtf,,
+extraction/tests/fixtures/batch_bad/ok_spec.txt,txt,ok,,1,0.0001,56,ok_spec,v1,,,
+extraction/tests/fixtures/batch_bad/scanned_image_only.pdf,pdf,failed,,0,0.0006,890,,,,ExtractionError,the PDF has no extractable text (scanned image?); run OCR first
+extraction/tests/fixtures/batch_bad/truncated.docx,docx,failed,,0,0.0,900,,,,ExtractionError,not a readable .docx file: File is not a zip file

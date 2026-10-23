@@ -1,0 +1,73 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 1380 >>
+stream
+BT /F1 8 Tf 72 790 Td (ACME Corp - Door Controller SRS) Tj ET
+BT /F1 14 Tf 72 760 Td (Door Controller Software Requirements Specification) Tj ET
+BT /F1 12 Tf 72 702 Td (1 Introduction) Tj ET
+BT /F1 10 Tf 72 682 Td (This document specifies the door controller used in the building access system.) Tj ET
+BT /F1 10 Tf 72 664 Td (Requirements use shall for mandatory behaviour and should for recommended) Tj ET
+BT /F1 10 Tf 72 646 Td (behaviour.) Tj ET
+BT /F1 12 Tf 72 610 Td (2 Functional Requirements) Tj ET
+BT /F1 12 Tf 72 572 Td (2.1 Access Control) Tj ET
+BT /F1 10 Tf 72 552 Td (The access controller shall energize the door-release relay within 300 ms of) Tj ET
+BT /F1 10 Tf 72 534 Td (receiving a valid badge read event.) Tj ET
+BT /F1 10 Tf 72 516 Td (The access controller shall log every badge read and shall reject badges that) Tj ET
+BT /F1 10 Tf 72 498 Td (are not in the allow-list.) Tj ET
+BT /F1 10 Tf 72 480 Td (The gateway shall forward events to the server, and the server must acknowledge) Tj ET
+BT /F1 10 Tf 72 462 Td (them within 2 seconds.) Tj ET
+BT /F1 10 Tf 72 444 Td (Note: the controller should be tested with the reference badge set.) Tj ET
+BT /F1 12 Tf 72 408 Td (2.2 Alarms) Tj ET
+BT /F1 10 Tf 72 388 Td (The system shall support the following alarm sources:) Tj ET
+BT /F1 10 Tf 72 370 Td (- door forced open) Tj ET
+BT /F1 8 Tf 280 40 Td (Page 1 of 2) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 4 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 1078 >>
+stream
+BT /F1 8 Tf 72 790 Td (ACME Corp - Door Controller SRS) Tj ET
+BT /F1 10 Tf 72 760 Td (- door held open longer than 30 seconds) Tj ET
+BT /F1 10 Tf 72 742 Td (- door left unlocked outside business hours) Tj ET
+BT /F1 10 Tf 72 724 Td (On an alarm the system shall: \(a\) sound the local buzzer; \(b\) notify the) Tj ET
+BT /F1 10 Tf 72 706 Td (security desk and the building manager; and \(c\) record the event with a) Tj ET
+BT /F1 10 Tf 72 688 Td (timestamp.) Tj ET
+BT /F1 12 Tf 72 652 Td (3 Non-Functional Requirements) Tj ET
+BT /F1 10 Tf 72 632 Td (The system shall encrypt all badge data in transit using TLS 1.2 or later.) Tj ET
+BT /F1 10 Tf 72 614 Td (The dashboard shall load within 3 seconds of operator login.) Tj ET
+BT /F1 10 Tf 72 596 Td (The controller must resume normal operation within 60 s after a power loss.) Tj ET
+BT /F1 10 Tf 72 578 Td (The dashboard should display active alarms, e.g. door forced open, in red.) Tj ET
+BT /F1 10 Tf 72 560 Td (The controller shall support signed firmware updates over the network.) Tj ET
+BT /F1 8 Tf 280 40 Td (Page 2 of 2) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000001650 00000 n 
+0000001776 00000 n 
+0000002906 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3032
+%%EOF
