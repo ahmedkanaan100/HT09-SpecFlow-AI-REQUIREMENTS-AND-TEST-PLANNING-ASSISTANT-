@@ -102,7 +102,7 @@ Because ids are deterministic, detection's finding ids (`F-<requirement_id>-<typ
 python -m specflow_extract.ingest_batch data/samples/ [more folders or files] [--recursive] [--out-dir out/]
 ```
 
-Every supported file is extracted. A failure (corrupt, encrypted, scanned, truncated) is logged with its exception type and message, and the batch continues. Other extensions are logged as `skipped`. The output goes to `logs/ingestion/<run>.jsonl` and `.csv` (per file: format, pages, requirements, time, warnings, error) and `<run>_summary.json` (successes, failures, average time per page, total requirements). See `reports/week6_batch_ingestion.md`.
+Every supported file is extracted. A failure (corrupt, encrypted, scanned, truncated) is logged with its exception type and message, and the batch continues. Other extensions are logged as `skipped`. The output goes to `logs/ingestion/<run>.jsonl` and `.csv` (per file: format, pages, requirements, time, warnings, error) and `<run>_summary.json` (successes, failures, average time per page, total requirements). See `reports/ali_week6_7_report.md`.
 
 ## Version handling (Week 7)
 
@@ -116,7 +116,7 @@ python -m specflow_extract.version_diff v1.requirements.json spec_v2.pdf \
 - Every requirement is classified `unchanged` / `modified` / `added` / `removed`, plus `moved`. Matching is layered: exact, then anchored (same label, or same section and ordinal), then similarity. The thresholds `--match-threshold 0.85`, `--low-threshold 0.60` and `--anchor-threshold 0.70` are configurable.
 - Unchanged and modified requirements keep the old id; added ones get an id that was never issued before; removed ids are retired. `--records-out` writes the new version's records with those ids. Use them as OLD next time.
 - `--handoff-out` lists the findings and test cases linked to modified or removed requirements, with `needs_review` and `stale_reason`. Approved tests are flagged, never unapproved. The detection DB is opened read-only.
-- Design: `docs/version_handling_design.md`. Shapes: `schemas/version_diff.schema.json`, `schemas/version_handoff.schema.json`. Proposed contract additions: `docs/schema_change_proposal_versioning.md`. Spot check: `reports/week7_version_spotcheck.md`.
+- Design: `docs/version_handling_design.md`. Shapes: `schemas/version_diff.schema.json`, `schemas/version_handoff.schema.json`. Proposed contract additions: `docs/schema_change_proposal_versioning.md`. Spot check: `reports/ali_week6_7_report.md`.
 
 From Python: `from specflow_extract.versioning import diff_versions, flag_affected, MatchConfig, IdLedger`.
 

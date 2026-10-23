@@ -35,7 +35,7 @@ Requirements are compared on `normalized_text`. For two pieces of split compound
 | `low_threshold` | 0.60 | Below it, lexical similarity no longer tells a reword from a replacement. On the spot-check pairs, real replacements score 0.17–0.35. |
 | `anchor_threshold` | 0.70 | A position anchor is weaker evidence than a shared label. Two unrelated requirements in the same slot can still score about 0.74 (`log all events` vs `lock all doors`), so anchored matches below 0.85 are flagged `low_confidence`. |
 
-The Week 7 spot check (`reports/week7_version_spotcheck.md`) includes a threshold sweep. The defaults are kept until revisions of real group documents are available.
+The Week 7 spot check (`reports/ali_week6_7_report.md`) includes a threshold sweep. The defaults are kept until revisions of real group documents are available.
 
 **Moved:** a matched requirement is `moved` when its section changed, or when it falls outside the longest run of matches that kept their relative order. Moved requirements stay `unchanged` (or `modified`), and both positions are recorded. Inserting or deleting a requirement shifts positions but does not mark its neighbours as moved.
 
