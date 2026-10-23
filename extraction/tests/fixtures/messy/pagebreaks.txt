@@ -1,0 +1,27 @@
+ACME Corp - Door Controller SRS - CONFIDENTIAL
+
+Door Controller Requirements
+
+1 Power
+The controller must resume normal operation within 60 s after a
+power loss.
+The controller shall keep the last 1000 events in non-volatile
+
+                              Page 1 of 3
+ACME Corp - Door Controller SRS - CONFIDENTIAL
+
+memory and shall timestamp each event.
+The controller should report the battery level every 10 min-
+utes to the server.
+
+2 Alarms
+On a tamper alarm the controller shall notify the
+
+                              Page 2 of 3
+ACME Corp - Door Controller SRS - CONFIDENTIAL
+
+Security desk within 2 seconds.
+The controller shall verify every require-
+ment of the door-release relay at start-up.
+
+                              Page 3 of 3
