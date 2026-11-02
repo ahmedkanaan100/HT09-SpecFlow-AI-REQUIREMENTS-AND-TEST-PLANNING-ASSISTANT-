@@ -1,0 +1,10 @@
+file,format,status,pages,requirements,time_s,size_bytes,doc_id,version,warnings,error_type,error_message
+extraction/samples/door_controller_spec_v1.docx,docx,ok,,18,0.039,37502,door_controller_spec,v1,,,
+extraction/samples/door_controller_spec_v1.pdf,pdf,ok,2,16,0.0621,3155,door_controller_spec,v1,removed 4 running header/footer/page-number lines,,
+extraction/samples/door_controller_spec_v1.requirements.json,json,skipped,,0,0.0,12876,,,unsupported extension .json,,
+extraction/samples/door_controller_spec_v1.txt,txt,ok,,16,0.0006,1315,door_controller_spec,v1,,,
+docs/gold_set.json,json,skipped,,0,0.0,4474,,,unsupported extension .json,,
+docs/sample_srs.txt,txt,ok,,12,0.0005,1350,srs-gold-01,v1.0,,,
+detection/samples/sample_requirements.txt,txt,ok,,9,0.0003,582,sample_requirements,v1,,,
+detection/samples/week7_spec_v1.txt,txt,ok,,3,0.0001,151,week7-spec,v1,,,
+detection/samples/week7_spec_v2.txt,txt,ok,,4,0.0002,201,week7-spec,v2,,,

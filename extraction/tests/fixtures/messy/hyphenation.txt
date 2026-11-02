@@ -1,0 +1,5 @@
+1 General
+The controller shall verify every require-
+ment before start-up.
+The door-release relay shall be tested week-
+ly by the operator.

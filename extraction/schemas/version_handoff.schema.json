@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specflow.local/schemas/version_handoff.schema.json",
+  "title": "Version handoff: findings/tests needing review (Ali Aljasim -> Ahmed Kanaan) v1.0.0",
+  "description": "Output of `version_diff --handoff-out` / versioning.flag_affected(). Lists findings and test cases linked to modified or removed requirements. Nothing is deleted and no status is changed: approved tests stay approved and are flagged for the reviewer.",
+  "type": "object",
+  "required": ["handoff_format_version", "generated_at", "doc_id", "old_version", "new_version", "summary", "id_map", "retired_ids", "requirements", "findings", "test_cases"],
+  "properties": {
+    "handoff_format_version": { "const": "1.0.0" },
+    "generated_at": { "type": "string" },
+    "doc_id": { "type": ["string", "null"] },
+    "old_version": { "type": ["string", "null"] },
+    "new_version": { "type": ["string", "null"] },
+    "summary": {
+      "type": "object",
+      "required": ["changed_requirements", "flagged_findings", "flagged_test_cases", "flagged_approved_test_cases"],
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "id_map": { "type": "object", "additionalProperties": { "type": "string" } },
+    "retired_ids": { "type": "array", "items": { "type": "string" } },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["requirement_id", "change_type", "low_confidence", "old_text", "new_text", "finding_ids", "test_case_ids", "approved_test_case_ids"],
+        "properties": {
+          "requirement_id": { "type": "string" },
+          "change_type": { "enum": ["modified", "removed"] },
+          "low_confidence": { "type": "boolean" },
+          "old_text": { "type": ["string", "null"] }, "new_text": { "type": ["string", "null"] },
+          "finding_ids": { "type": "array", "items": { "type": "string" } },
+          "test_case_ids": { "type": "array", "items": { "type": "string" } },
+          "approved_test_case_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "findings": { "type": "array", "items": { "$ref": "#/$defs/flag", "required": ["finding_id"] } },
+    "test_cases": { "type": "array", "items": { "$ref": "#/$defs/flag", "required": ["test_case_id", "approved"] } }
+  },
+  "$defs": {
+    "flag": {
+      "type": "object",
+      "required": ["requirement_id", "linked_via", "needs_review", "stale_reason", "triggered_by_version", "low_confidence_match", "status"],
+      "properties": {
+        "finding_id": { "type": ["string", "null"] },
+        "test_case_id": { "type": ["string", "null"] },
+        "requirement_id": { "type": "string", "description": "The changed requirement that triggered the flag." },
+        "linked_via": { "enum": ["requirement_id", "related_requirement_id", "finding_id"] },
+        "needs_review": { "const": true },
+        "stale_reason": { "enum": ["requirement_modified", "requirement_removed"] },
+        "triggered_by_version": { "type": ["string", "null"] },
+        "low_confidence_match": { "type": "boolean" },
+        "status": { "type": ["string", "null"], "description": "Current reviewer status, unchanged." },
+        "approved": { "type": "boolean" }
+      }
+    }
+  }
+}

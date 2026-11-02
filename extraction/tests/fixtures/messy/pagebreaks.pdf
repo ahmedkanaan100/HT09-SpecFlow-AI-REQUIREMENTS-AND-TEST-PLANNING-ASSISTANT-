@@ -1,0 +1,70 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 449 >>
+stream
+BT /F1 8 Tf 72 800 Td (ACME Corp - Door Controller SRS - CONFIDENTIAL) Tj ET
+BT /F1 10 Tf 72 760 Td (Door Controller Requirements) Tj ET
+BT /F1 10 Tf 72 728 Td (1 Power) Tj ET
+BT /F1 10 Tf 72 712 Td (The controller must resume normal operation within 60 s after a) Tj ET
+BT /F1 10 Tf 72 696 Td (power loss.) Tj ET
+BT /F1 10 Tf 72 680 Td (The controller shall keep the last 1000 events in non-volatile) Tj ET
+BT /F1 8 Tf 280 40 Td (Page 1 of 3) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 4 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 452 >>
+stream
+BT /F1 8 Tf 72 800 Td (ACME Corp - Door Controller SRS - CONFIDENTIAL) Tj ET
+BT /F1 10 Tf 72 760 Td (memory and shall timestamp each event.) Tj ET
+BT /F1 10 Tf 72 744 Td (The controller should report the battery level every 10 min-) Tj ET
+BT /F1 10 Tf 72 728 Td (utes to the server.) Tj ET
+BT /F1 10 Tf 72 696 Td (2 Alarms) Tj ET
+BT /F1 10 Tf 72 680 Td (On a tamper alarm the controller shall notify the) Tj ET
+BT /F1 8 Tf 280 40 Td (Page 2 of 3) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 330 >>
+stream
+BT /F1 8 Tf 72 800 Td (ACME Corp - Door Controller SRS - CONFIDENTIAL) Tj ET
+BT /F1 10 Tf 72 760 Td (Security desk within 2 seconds.) Tj ET
+BT /F1 10 Tf 72 744 Td (The controller shall verify every require-) Tj ET
+BT /F1 10 Tf 72 728 Td (ment of the door-release relay at start-up.) Tj ET
+BT /F1 8 Tf 280 40 Td (Page 3 of 3) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 8 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000724 00000 n 
+0000000850 00000 n 
+0000001353 00000 n 
+0000001479 00000 n 
+0000001860 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+1986
+%%EOF

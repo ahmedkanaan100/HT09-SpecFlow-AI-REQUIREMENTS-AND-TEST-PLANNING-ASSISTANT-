@@ -20,6 +20,8 @@ _CLAUSE_SEP = re.compile(r"\s*;\s*(?:and\s+|but\s+)?|,\s*(?:and|but|while|wherea
 _ENUM_MARK = re.compile(r"(?:(?<=\s)|^)\(?([a-z]|[ivx]{1,4}|\d{1,2})\)\s+")
 _ITEM_TAIL = re.compile(r"(?:\s*[;,]\s*(?:and|or)?|\s+(?:and|or))\s*$")
 _MAX_SUBJECT_WORDS = 8
+# A word broken across a line (or page) end: "require-\nment". Not applied before a capital ("ISO-\n9001").
+_LINE_HYPHEN = re.compile(r"(?<=[A-Za-z])-[ \t]*(?:\r\n|\r|\n|\f)[\s]*(?=[a-z])")
 
 
 @dataclass
@@ -35,8 +37,10 @@ def sentence_spans(text: str, start: int, end: int) -> list[tuple[int, int]]:
     spans, pos = [], start
     for m in _BOUNDARY.finditer(text, start, end):
         before = text[pos:m.start()]
-        token = before.rsplit(None, 1)[-1].lower().lstrip("(\"'[") if before.split() else ""
-        if token in _ABBREV or (len(token) == 1 and token.isalpha()):
+        raw_token = before.rsplit(None, 1)[-1].lstrip("(\"'[") if before.split() else ""
+        token = raw_token.lower()
+        # A single capital is an initial ("J. Smith"); a lower-case unit ends the sentence ("100 m. Low").
+        if token in _ABBREV or (len(raw_token) == 1 and raw_token.isupper()):
             continue
         spans.append(trim(text, pos, m.start() + len(m.group(0).rstrip())))
         pos = m.end()
@@ -54,8 +58,10 @@ def first_modal(sentence: str) -> str | None:
 
 
 def normalize(sentence: str) -> str:
-    """Whitespace collapsed, first letter capitalised, ends with a period."""
-    s = re.sub(r"\s+", " ", sentence).strip().rstrip(",;:")
+    """Line-break hyphenation undone ('require-\\nment' -> 'requirement'), whitespace collapsed, first letter
+    capitalised, ends with a period."""
+    s = _LINE_HYPHEN.sub("", sentence.replace("­", ""))
+    s = re.sub(r"\s+", " ", s).strip().rstrip(",;:")
     if not s:
         return s
     s = s[0].upper() + s[1:]

@@ -1,0 +1,51 @@
+{
+  "run_id": "week6_messy_and_bad",
+  "started_at": "2026-10-23T00:52:53+00:00",
+  "extractor_version": "extract_v1",
+  "total_files": 16,
+  "attempted": 14,
+  "successes": 11,
+  "failures": 3,
+  "skipped": 2,
+  "success_rate": 0.786,
+  "total_requirements": 40,
+  "total_time_s": 0.1029,
+  "avg_time_per_file_s": 0.0074,
+  "paged_files": 4,
+  "total_pages": 10,
+  "avg_time_per_page_s": 0.0059,
+  "by_format": {
+    "docx": 3,
+    "md": 1,
+    "pdf": 5,
+    "txt": 5
+  },
+  "files_with_warnings": 5,
+  "failed_files": [
+    {
+      "file": "extraction/tests/fixtures/batch_bad/corrupt.pdf",
+      "error_type": "ExtractionError",
+      "message": "not a readable PDF: Stream has ended unexpectedly"
+    },
+    {
+      "file": "extraction/tests/fixtures/batch_bad/scanned_image_only.pdf",
+      "error_type": "ExtractionError",
+      "message": "the PDF has no extractable text (scanned image?); run OCR first"
+    },
+    {
+      "file": "extraction/tests/fixtures/batch_bad/truncated.docx",
+      "error_type": "ExtractionError",
+      "message": "not a readable .docx file: File is not a zip file"
+    }
+  ],
+  "skipped_files": [
+    {
+      "file": "extraction/tests/fixtures/batch_bad/legacy.doc",
+      "reason": "unsupported extension .doc; save legacy .doc as .docx"
+    },
+    {
+      "file": "extraction/tests/fixtures/batch_bad/notes.rtf",
+      "reason": "unsupported extension .rtf"
+    }
+  ]
+}
