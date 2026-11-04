@@ -1,0 +1,2 @@
+1 Logging
+The system shall keep audit logs for 30 days.

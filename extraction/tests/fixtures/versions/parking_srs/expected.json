@@ -1,0 +1,76 @@
+{
+  "note": "v1 = docs/sample_srs.txt. Edits: password reset moved to the top of 2.1; lockout five->three failures; card payment deleted; export reworded; renewal reminder added; 500->1000 users; new 3.3 Security with a salted-hash requirement.",
+  "rows": [
+    {
+      "old": "The system shall allow students to register using their university email address.",
+      "new": "The system shall allow students to register using their university email address.",
+      "change": "unchanged"
+    },
+    {
+      "old": "The system shall log all failed login attempts.",
+      "new": "The system shall log all failed login attempts.",
+      "change": "unchanged"
+    },
+    {
+      "old": "The system shall lock the account after five consecutive failures.",
+      "new": "The system shall lock the account after three consecutive failures.",
+      "change": "modified"
+    },
+    {
+      "old": "Users must be able to reset their password from the login page.",
+      "new": "Users must be able to reset their password from the login page.",
+      "change": "unchanged",
+      "moved": true
+    },
+    {
+      "old": "The system shall support permit payment by credit card and debit card.",
+      "new": null,
+      "change": "removed"
+    },
+    {
+      "old": "The system shall generate a digital permit within 10 seconds of a successful payment.",
+      "new": "The system shall generate a digital permit within 10 seconds of a successful payment.",
+      "change": "unchanged"
+    },
+    {
+      "old": "The system shall email a copy of the permit to the student.",
+      "new": "The system shall email a copy of the permit to the student.",
+      "change": "unchanged"
+    },
+    {
+      "old": "The administrator should be able to export the list of active permits to a CSV file.",
+      "new": "The administrator should be able to export the list of active and expired permits to a CSV or Excel file.",
+      "change": "modified"
+    },
+    {
+      "old": null,
+      "new": "The system shall send a renewal reminder to the student 14 days before a permit expires.",
+      "change": "added"
+    },
+    {
+      "old": "The system shall respond to permit lookup requests within 2 seconds for 95% of requests.",
+      "new": "The system shall respond to permit lookup requests within 2 seconds for 95% of requests.",
+      "change": "unchanged"
+    },
+    {
+      "old": "The SYSTEM SHALL support at least 500 concurrent users.",
+      "new": "The SYSTEM SHALL support at least 1000 concurrent users.",
+      "change": "modified"
+    },
+    {
+      "old": "The interface should be easy to use.",
+      "new": "The interface should be easy to use.",
+      "change": "unchanged"
+    },
+    {
+      "old": "All pages must meet WCAG 2.1 AA accessibility guidelines.",
+      "new": "All pages must meet WCAG 2.1 AA accessibility guidelines.",
+      "change": "unchanged"
+    },
+    {
+      "old": null,
+      "new": "All passwords shall be stored using a salted hash.",
+      "change": "added"
+    }
+  ]
+}

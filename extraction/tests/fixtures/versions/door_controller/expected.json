@@ -1,0 +1,96 @@
+{
+  "note": "v1 = samples/door_controller_spec_v1.pdf. Edits: relay 500->300 ms; alarm source 'tamper switch' replaced by 'door left unlocked'; (b) notify also the building manager; dashboard display requirement moved from 2.2 to 3; 'load quickly' reworded; 'keep the last 1000 events' deleted; firmware-update requirement added.",
+  "rows": [
+    {
+      "old": "The access controller shall energize the door-release relay within 500 ms of receiving a valid badge read event.",
+      "new": "The access controller shall energize the door-release relay within 300 ms of receiving a valid badge read event.",
+      "change": "modified"
+    },
+    {
+      "old": "The access controller shall log every badge read.",
+      "new": "The access controller shall log every badge read.",
+      "change": "unchanged"
+    },
+    {
+      "old": "The access controller shall reject badges that are not in the allow-list.",
+      "new": "The access controller shall reject badges that are not in the allow-list.",
+      "change": "unchanged"
+    },
+    {
+      "old": "The gateway shall forward events to the server.",
+      "new": "The gateway shall forward events to the server.",
+      "change": "unchanged"
+    },
+    {
+      "old": "The server must acknowledge them within 2 seconds.",
+      "new": "The server must acknowledge them within 2 seconds.",
+      "change": "unchanged"
+    },
+    {
+      "old": "The system shall support the following alarm sources: door forced open.",
+      "new": "The system shall support the following alarm sources: door forced open.",
+      "change": "unchanged"
+    },
+    {
+      "old": "The system shall support the following alarm sources: door held open longer than 30 seconds.",
+      "new": "The system shall support the following alarm sources: door held open longer than 30 seconds.",
+      "change": "unchanged"
+    },
+    {
+      "old": "The system shall support the following alarm sources: tamper switch on the reader housing.",
+      "new": null,
+      "change": "removed"
+    },
+    {
+      "old": null,
+      "new": "The system shall support the following alarm sources: door left unlocked outside business hours.",
+      "change": "added"
+    },
+    {
+      "old": "On an alarm the system shall sound the local buzzer.",
+      "new": "On an alarm the system shall sound the local buzzer.",
+      "change": "unchanged"
+    },
+    {
+      "old": "On an alarm the system shall notify the security desk.",
+      "new": "On an alarm the system shall notify the security desk and the building manager.",
+      "change": "modified"
+    },
+    {
+      "old": "On an alarm the system shall record the event with a timestamp.",
+      "new": "On an alarm the system shall record the event with a timestamp.",
+      "change": "unchanged"
+    },
+    {
+      "old": "The dashboard should display active alarms, e.g. door forced open, in red.",
+      "new": "The dashboard should display active alarms, e.g. door forced open, in red.",
+      "change": "unchanged",
+      "moved": true
+    },
+    {
+      "old": "The system shall encrypt all badge data in transit using TLS 1.2 or later.",
+      "new": "The system shall encrypt all badge data in transit using TLS 1.2 or later.",
+      "change": "unchanged"
+    },
+    {
+      "old": "The dashboard shall load quickly.",
+      "new": "The dashboard shall load within 3 seconds of operator login.",
+      "change": "modified"
+    },
+    {
+      "old": "The controller must resume normal operation within 60 s after a power loss.",
+      "new": "The controller must resume normal operation within 60 s after a power loss.",
+      "change": "unchanged"
+    },
+    {
+      "old": "It should keep the last 1000 events in non-volatile memory.",
+      "new": null,
+      "change": "removed"
+    },
+    {
+      "old": null,
+      "new": "The controller shall support signed firmware updates over the network.",
+      "change": "added"
+    }
+  ]
+}
