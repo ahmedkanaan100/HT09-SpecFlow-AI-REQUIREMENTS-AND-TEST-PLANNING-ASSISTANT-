@@ -1,7 +1,5 @@
-import type {
-  DetectionState,
-  Requirement,
-} from "@/types/specflow";
+import SourceExcerpt from "./SourceExcerpt";
+import type { DetectionState, Requirement } from "@/types/specflow";
 
 function getDetectionClass(state: DetectionState) {
   if (state === "no_issues") {
@@ -46,6 +44,11 @@ export default function RequirementsList({
         </div>
       </div>
 
+      {requirements.length === 0 && (
+        <p className="mt-6 rounded border border-dashed p-8 text-center text-gray-500">
+          No requirements analysed yet. Upload a document to begin.
+        </p>
+      )}
       <div className="mt-6 space-y-4">
         {requirements.map((requirement) => (
           <div
@@ -76,6 +79,8 @@ export default function RequirementsList({
               )}
             </p>
 
+            <SourceExcerpt record={requirement.source_record} />
+
             {requirement.detection_state && (
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 <span
@@ -100,8 +105,8 @@ export default function RequirementsList({
                     className="text-xs text-gray-500"
                   >
                     {requirement.rejected_claims} model claim
-                    {requirement.rejected_claims === 1 ? "" : "s"}{" "}
-                    rejected by validator
+                    {requirement.rejected_claims === 1 ? "" : "s"} rejected by
+                    validator
                   </span>
                 )}
               </div>

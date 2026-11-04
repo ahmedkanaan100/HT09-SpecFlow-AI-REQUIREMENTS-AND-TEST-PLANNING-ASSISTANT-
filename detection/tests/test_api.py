@@ -188,3 +188,54 @@ def test_automatic_pairs_and_explicit_empty_override(client):
     assert automatic["summary"]["detection"]["stats"]["pairs_checked"] == 1
     explicit = client.post("/api/analyze/json", json={"requirements": reqs, "candidate_pairs": []}).json()
     assert explicit["summary"]["detection"]["stats"]["pairs_checked"] == 0
+
+
+@pytest.mark.parametrize("status", ["accepted", "not_accepted", "pending"])
+def test_edit_survives_later_decision_and_rerun(client, status):
+    client.post("/api/analyze/sample")
+    fid = "F-T08-missing_measure"
+    client.patch(f"/api/findings/{fid}", json={"explanation": "Reviewer: response must be under 2 seconds."})
+    client.patch(f"/api/findings/{fid}", json={"status": status})
+    client.post("/api/analyze/sample")
+    saved = next(f for f in client.get("/api/workspace").json()["findings"] if f["finding_id"] == fid)
+    assert saved["status"] == status
+    assert saved["explanation"] == "Reviewer: response must be under 2 seconds."
+
+
+def test_test_reviews_and_contracts_survive_reload(client):
+    from specflow_detect.schemas import errors_for_requirement, errors_for_pair
+    from specflow_detect.candidate_detection import detect_candidates
+    raw = (ROOT / "samples/week8_review_v1.txt").read_bytes()
+    result = client.post("/api/analyze", files={"file": ("week8_review_v1.txt", raw, "text/plain")})
+    assert result.status_code == 200
+    ws = result.json()["workspace"]
+    assert ws["runs"]["detection"]["input_label"] == "upload:week8_review_v1.txt"
+    assert all(not errors_for_requirement(r) for r in ws["requirements"])
+    assert all(not errors_for_pair(p) for p in detect_candidates(ws["requirements"]))
+    assert all(not errors_for_finding(f) for f in ws["findings"])
+    assert all(not errors_for_case(t) for t in ws["test_cases"])
+    texts = {r["requirement_id"]: r["text"] for r in ws["requirements"]}
+    document_text = raw.decode()
+    assert all(document_text[r["char_start"]:r["char_end"]] == r["source_text"] for r in ws["requirements"])
+    assert all(texts[f["requirement_id"]][f["evidence_char_start"]:f["evidence_char_end"]] == f["evidence_quote"] for f in ws["findings"])
+    tc = ws["test_cases"][0]
+    path = f"/api/test-cases/{tc['test_case_id']}"
+    assert client.patch(path, json={"title": "Reviewer edited test"}).json()["status"] == "changed"
+    assert client.patch(path, json={"status": "approved"}).status_code == 200
+    client.post("/api/test-cases/regenerate")
+    reloaded = client.get("/api/test-cases").json()
+    saved = next(t for t in reloaded if t["test_case_id"] == tc["test_case_id"])
+    assert saved["status"] == "approved" and saved["title"] == "Reviewer edited test"
+
+
+@pytest.mark.parametrize("payload", [
+    {"requirements": [{"requirement_id": "X", "text": 42}]},
+    {"requirements": [{"requirement_id": "X", "text": "The system shall log."}] * 2},
+    {"requirements": [{"requirement_id": "X", "text": "The system shall log."}], "candidate_pairs": [{"id_a": "X", "id_b": "Y", "similarity": 2}]},
+])
+def test_invalid_upstream_contract_keeps_workspace(client, payload):
+    client.post("/api/analyze/sample")
+    before = client.get("/api/workspace").json()
+    response = client.post("/api/analyze/json", json=payload)
+    assert response.status_code == 422
+    assert client.get("/api/workspace").json() == before

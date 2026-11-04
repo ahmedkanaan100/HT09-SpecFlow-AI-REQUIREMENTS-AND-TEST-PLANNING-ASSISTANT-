@@ -1,26 +1,20 @@
 "use client";
 
+import TestCaseCard, { type TestEdits } from "./TestCaseCard";
 import FindingCard from "@/components/FindingCard";
-import type {
-  Finding,
-  ReviewStatus,
-} from "@/types/specflow";
+import type { Finding, ReviewStatus, TestCase } from "@/types/specflow";
 
 type FindingsReviewProps = {
   findings: Finding[];
   editingFinding: string | null;
   onEditToggle: (findingId: string) => void;
-  onStatusChange: (
-    findingId: string,
-    status: ReviewStatus,
-  ) => void;
-  onExplanationChange: (
-    findingId: string,
-    explanation: string,
-  ) => void;
+  onStatusChange: (findingId: string, status: ReviewStatus) => void;
+  onExplanationChange: (findingId: string, explanation: string) => void;
   onViewTraceability: () => void;
   onRegenerateTests?: () => void;
   isBusy?: boolean;
+  tests?: TestCase[];
+  onTestSave?: (id: string, edits: TestEdits) => Promise<boolean>;
 };
 
 export default function FindingsReview({
@@ -32,6 +26,8 @@ export default function FindingsReview({
   onViewTraceability,
   onRegenerateTests,
   isBusy = false,
+  tests = [],
+  onTestSave,
 }: FindingsReviewProps) {
   const pendingCount = findings.filter(
     (finding) => finding.review_status === "pending",
@@ -53,9 +49,7 @@ export default function FindingsReview({
     <section className="mt-8 space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-xl border bg-white p-5">
-          <p className="text-sm text-gray-500">
-            Pending
-          </p>
+          <p className="text-sm text-gray-500">Pending</p>
 
           <p className="mt-2 text-3xl font-bold text-yellow-600">
             {pendingCount}
@@ -63,9 +57,7 @@ export default function FindingsReview({
         </div>
 
         <div className="rounded-xl border bg-white p-5">
-          <p className="text-sm text-gray-500">
-            Accepted
-          </p>
+          <p className="text-sm text-gray-500">Accepted</p>
 
           <p className="mt-2 text-3xl font-bold text-green-600">
             {acceptedCount}
@@ -73,9 +65,7 @@ export default function FindingsReview({
         </div>
 
         <div className="rounded-xl border bg-white p-5">
-          <p className="text-sm text-gray-500">
-            Changed
-          </p>
+          <p className="text-sm text-gray-500">Changed</p>
 
           <p className="mt-2 text-3xl font-bold text-blue-600">
             {changedCount}
@@ -83,9 +73,7 @@ export default function FindingsReview({
         </div>
 
         <div className="rounded-xl border bg-white p-5">
-          <p className="text-sm text-gray-500">
-            Rejected
-          </p>
+          <p className="text-sm text-gray-500">Rejected</p>
 
           <p className="mt-2 text-3xl font-bold text-red-600">
             {rejectedCount}
@@ -104,13 +92,11 @@ export default function FindingsReview({
 
         {findings.length === 0 && (
           <div className="mt-6 rounded-xl border border-dashed bg-gray-50 p-8 text-center">
-            <p className="font-medium text-gray-700">
-              No findings
-            </p>
+            <p className="font-medium text-gray-700">No findings</p>
 
             <p className="mt-1 text-sm text-gray-500">
-              Every checked requirement passed detection, or no
-              document has been analysed yet.
+              No findings are available. Check the requirements and traceability
+              tabs for detection, skipped or error states.
             </p>
           </div>
         )}
@@ -124,10 +110,27 @@ export default function FindingsReview({
               onEditToggle={onEditToggle}
               onStatusChange={onStatusChange}
               onExplanationChange={onExplanationChange}
+              disabled={isBusy}
+              onTestSave={onTestSave}
             />
           ))}
         </div>
 
+        {tests.some((test) => !test.linked_finding_id) && (
+          <div className="mt-6 space-y-3">
+            <h3 className="font-semibold">Direct requirement tests</h3>
+            {tests
+              .filter((test) => !test.linked_finding_id)
+              .map((test) => (
+                <TestCaseCard
+                  key={test.test_id}
+                  test={test}
+                  disabled={isBusy}
+                  onSave={onTestSave}
+                />
+              ))}
+          </div>
+        )}
         <div className="mt-6 flex flex-wrap justify-end gap-3">
           {onRegenerateTests && (
             <button

@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specflow.local/schemas/traceability_report.schema.json",
+  "title": "Student D traceability report v1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_schema_version",
+    "schema_version",
+    "exported_at",
+    "provenance",
+    "requirements",
+    "findings",
+    "test_cases",
+    "checks",
+    "testgen_checks",
+    "traceability"
+  ],
+  "properties": {
+    "report_schema_version": {
+      "const": "1.0.0"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "exported_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "detection",
+        "testgen",
+        "validation_mode"
+      ],
+      "properties": {
+        "detection": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "testgen": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "validation_mode": {
+          "enum": [
+            "not_run",
+            "offline_mock",
+            "live_model"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "upstream/requirement.schema.json"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "finding.schema.json"
+      }
+    },
+    "test_cases": {
+      "type": "array",
+      "items": {
+        "$ref": "test_case.schema.json"
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "testgen_checks": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "traceability": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requirement_id",
+          "detection",
+          "testgen",
+          "finding_ids",
+          "test_case_ids",
+          "eligible_test_case_ids"
+        ],
+        "properties": {
+          "requirement_id": {
+            "type": "string"
+          },
+          "detection": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "testgen": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "finding_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "test_case_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "eligible_test_case_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

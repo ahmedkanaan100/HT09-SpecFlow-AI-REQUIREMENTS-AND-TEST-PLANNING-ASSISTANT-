@@ -1,0 +1,154 @@
+import { test, expect } from "@playwright/test";
+import {
+  traceabilityRows,
+  buildTraceabilityReport,
+  testExcluded,
+} from "../src/lib/traceability";
+import {
+  toFindings,
+  toRequirements,
+  toTestCase,
+} from "../src/lib/specflowAdapter";
+import { evidenceParts } from "../src/lib/sourceHighlight";
+import type {
+  ContractWorkspace,
+  ContractFinding,
+  ContractTestCase,
+} from "../src/types/contract";
+
+function workspace(): ContractWorkspace {
+  const finding: ContractFinding = {
+    finding_id: "F1",
+    requirement_id: "R1",
+    related_requirement_id: "R2",
+    issue_type: "potential_conflict",
+    evidence_quote: "logs",
+    evidence_char_start: 22,
+    evidence_char_end: 26,
+    confidence: 0.8,
+    explanation: "Conflicting retention policies",
+    status: "accepted",
+  };
+  const base: ContractTestCase = {
+    test_case_id: "T1",
+    requirement_id: "R1",
+    finding_id: "F1",
+    title: "Retention boundary",
+    preconditions: [],
+    steps: ["Create one log entry"],
+    expected_result: "1 log is retained",
+    status: "approved",
+  };
+  return {
+    schema_version: "1.0.0",
+    requirements: [
+      {
+        requirement_id: "R1",
+        text: "The system shall keep logs.",
+        version: "v1",
+      },
+      { requirement_id: "R2", text: "The system shall delete logs." },
+      { requirement_id: "R3", text: "The system shall encrypt data." },
+      { requirement_id: "R4", text: "" },
+    ],
+    findings: [finding],
+    test_cases: [
+      base,
+      { ...base, test_case_id: "T2", status: "pending" },
+      { ...base, test_case_id: "T3", requirement_id: "R3", finding_id: null },
+    ],
+    checks: [],
+    testgen_checks: [],
+    requirement_status: {},
+    runs: { detection: null, testgen: null },
+  };
+}
+
+test("matrix includes clean/unchecked requirements, every test and both pair members", () => {
+  const ws = workspace();
+  const rows = traceabilityRows(
+    toRequirements(ws),
+    toFindings(ws),
+    ws.test_cases.map(toTestCase),
+  );
+  expect(rows).toHaveLength(4);
+  expect(rows[0].tests.map((t) => t.test_id)).toEqual(["T1", "T2"]);
+  expect(rows[1].tests.map((t) => t.test_id)).toEqual(["T1", "T2"]);
+  expect(rows[2].findings).toEqual([]);
+  expect(rows[2].tests[0].test_id).toBe("T3");
+  expect(rows[3].tests).toEqual([]);
+  expect(toFindings(ws)[0].test_cases).toHaveLength(2);
+});
+
+test("report preserves contracts, direct tests, review decisions and source locations", () => {
+  const ws = workspace();
+  ws.requirements[0] = {
+    ...ws.requirements[0],
+    source_text: "The system shall keep logs.",
+    page: 2,
+    char_start: 40,
+    char_end: 66,
+  };
+  const report = buildTraceabilityReport(ws, "2026-11-04T15:00:00Z");
+  expect(report.requirements).toEqual(ws.requirements);
+  expect(report.test_cases).toEqual(ws.test_cases);
+  expect(report.findings).toEqual(ws.findings);
+  expect(report.traceability[2].test_case_ids).toEqual(["T3"]);
+  expect(report.traceability[3].test_case_ids).toEqual([]);
+  expect(report.provenance.validation_mode).toBe("not_run");
+});
+
+test("rejected tests and rejected finding tests remain visible but are excluded from eligible coverage", () => {
+  const ws = workspace();
+  ws.findings[0].status = "not_accepted";
+  ws.test_cases[2].status = "not_accepted";
+  expect(
+    buildTraceabilityReport(ws).traceability.map(
+      (r) => r.eligible_test_case_ids,
+    ),
+  ).toEqual([[], [], [], []]);
+  expect(testExcluded(toTestCase(ws.test_cases[0]), toFindings(ws))).toBe(true);
+  expect(buildTraceabilityReport(ws).test_cases).toHaveLength(3);
+});
+
+test("mock/live provenance follows the recorded run rather than the API connection", () => {
+  const ws = workspace();
+  ws.runs.detection = {
+    run_id: "run-1",
+    kind: "detection",
+    model: "mock-heuristic",
+    is_mock: true,
+    started_at: null,
+    finished_at: null,
+    input_label: "fixture",
+    prompt_version: "detect_v1",
+    stats: {},
+  };
+  expect(buildTraceabilityReport(ws).provenance.validation_mode).toBe(
+    "offline_mock",
+  );
+  ws.runs.detection.is_mock = false;
+  expect(buildTraceabilityReport(ws).provenance.validation_mode).toBe(
+    "live_model",
+  );
+});
+
+test("source evidence handles Unicode code points and selects the supplied occurrence", () => {
+  expect(evidenceParts("🔔 quickly then quickly", "quickly", 15, 22)).toEqual({
+    before: "🔔 quickly then ",
+    quote: "quickly",
+    after: "",
+    matched: true,
+  });
+  expect(evidenceParts("🔔 quickly", "quickly", 2, 9).matched).toBe(true);
+});
+
+test("incorrect offsets use an exact quote fallback and never invent a source match", () => {
+  expect(evidenceParts("The display is fast", "fast", 0, 4).before).toBe(
+    "The display is ",
+  );
+  expect(
+    evidenceParts("source fragment", "restored lead-in", 0, 8).matched,
+  ).toBe(false);
+  expect(evidenceParts("source fragment", "", 0, 0).matched).toBe(false);
+});

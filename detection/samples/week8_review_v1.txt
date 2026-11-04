@@ -1,0 +1,14 @@
+Document: WEEK8-REVIEW
+Version: 1
+
+1. Review workflow
+
+The system shall notify the appropriate staff quickly.
+
+The display shall be user-friendly.
+
+2. Audit and access
+
+The system shall retain audit logs for 30 days.
+
+The access controller shall accept valid badges within 500 ms.
