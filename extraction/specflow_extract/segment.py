@@ -49,7 +49,8 @@ def sentence_spans(text: str, start: int, end: int) -> list[tuple[int, int]]:
 
 
 def is_requirement(sentence: str) -> bool:
-    return bool(modal_matches(sentence)) and not _INFORMATIVE.match(sentence)
+    # A question ("Should the system log events?", an open issue in a review draft) states no obligation.
+    return bool(modal_matches(sentence)) and not _INFORMATIVE.match(sentence) and not sentence.rstrip().endswith("?")
 
 
 def first_modal(sentence: str) -> str | None:
