@@ -1,0 +1,74 @@
+[
+  {
+    "case": "identical",
+    "text_a": "The system shall save files.",
+    "text_b": "The system shall save files.",
+    "duplicate": true
+  },
+  {
+    "case": "normalization",
+    "text_a": "The system shall SAVE files!",
+    "text_b": "the system shall save files",
+    "duplicate": true
+  },
+  {
+    "case": "plural",
+    "text_a": "The user shall reset passwords.",
+    "text_b": "The user shall reset password.",
+    "duplicate": true
+  },
+  {
+    "case": "paraphrase",
+    "text_a": "Users must authenticate before accessing their accounts.",
+    "text_b": "Account access requires signing in.",
+    "duplicate": true
+  },
+  {
+    "case": "synonyms",
+    "text_a": "The application shall retain audit records.",
+    "text_b": "The software must keep activity logs.",
+    "duplicate": true
+  },
+  {
+    "case": "near wording",
+    "text_a": "The system shall allow users to reset their passwords.",
+    "text_b": "The system shall allow users to reset their password.",
+    "duplicate": true
+  },
+  {
+    "case": "unrelated",
+    "text_a": "Encrypt stored passwords.",
+    "text_b": "Display monthly sales charts.",
+    "duplicate": false
+  },
+  {
+    "case": "negation",
+    "text_a": "The system shall allow access.",
+    "text_b": "The system shall not allow access.",
+    "duplicate": false
+  },
+  {
+    "case": "numeric change",
+    "text_a": "The system shall respond within 2 seconds.",
+    "text_b": "The system shall respond within 5 seconds.",
+    "duplicate": false
+  },
+  {
+    "case": "different action",
+    "text_a": "The system shall upload files.",
+    "text_b": "The system shall delete files.",
+    "duplicate": false
+  },
+  {
+    "case": "empty",
+    "text_a": "",
+    "text_b": "",
+    "duplicate": false
+  },
+  {
+    "case": "different object",
+    "text_a": "The system shall encrypt passwords.",
+    "text_b": "The system shall encrypt backups.",
+    "duplicate": false
+  }
+]
