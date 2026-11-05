@@ -17,10 +17,12 @@ from __future__ import annotations
 
 import hashlib
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import EXTRACTOR_VERSION, SCHEMA_VERSION
+from .highlight import highlight_spans, page_map
 from .layout import CAPTION, MODAL_RE, Block
 from .readers import Document, read_document
 from .segment import _ITEM_TAIL, Piece, first_modal, is_requirement, normalize, sentence_spans, split_compound
@@ -37,6 +39,7 @@ class ExtractionResult:
     document_sha256: str
     records: list[dict]
     stats: dict = field(default_factory=dict)
+    pages: list[dict] = field(default_factory=list)   # page slices of document_text + page size (highlighting)
     warnings: list[str] = field(default_factory=list)
     document: Document | None = field(default=None, repr=False)   # blocks, page map, raw-offset map
 
@@ -57,6 +60,8 @@ class ExtractionResult:
             "document_sha256": self.document_sha256,
             "offsets": "char_start/char_end are Unicode code-point offsets into the extracted document text "
                        "(for .txt/.md: the file itself; for .docx/.pdf: see --text-out)",
+            "document_length": len(self.document_text),
+            "pages": self.pages,
             "stats": self.stats,
             "warnings": self.warnings,
             "requirements": self.records,
@@ -157,10 +162,12 @@ def extract_document(doc: Document, source_doc: str, version: str, doc_id: str) 
             lead = None
     _flush_lead(lead, found, stats)
 
+    pages = page_map(doc, len(text))
     records, used = [], {}
     groups: dict[int, list[dict]] = {}
     for piece, blk, sec in found:
         rec = _record(text, piece, blk, sec, source_doc, version, doc_id, doc, used)
+        rec["highlight"] = highlight_spans(doc, pages, piece.start, piece.end)
         records.append(rec)
         if piece.parent is not None:
             groups.setdefault(piece.parent, []).append(rec)
@@ -170,7 +177,7 @@ def extract_document(doc: Document, source_doc: str, version: str, doc_id: str) 
         for n, rec in enumerate(members, start=1):
             rec["split"] = {"group": gid, "index": n, "count": len(members), "reason": rec["split"]}
     stats["requirements"] = len(records)
-    return ExtractionResult(source_doc, doc_id, version, text, "", records, stats, list(doc.warnings), doc)
+    return ExtractionResult(source_doc, doc_id, version, text, "", records, stats, pages, list(doc.warnings), doc)
 
 
 def _lead_text(text: str, piece: Piece) -> str:
@@ -228,6 +235,8 @@ def _record(text, piece: Piece, blk: Block, sec: tuple, source_doc, version, doc
 
 
 def _hash_norm(s: str) -> str:
-    s = s.lower().replace("’", "'").replace("“", '"').replace("”", '"')
+    # NFKC folds compatibility forms a PDF text layer often has ("ﬁ" ligature, full-width digits, no-break space),
+    # so the same requirement gets the same id from PDF, DOCX and TXT.
+    s = unicodedata.normalize("NFKC", s).lower().replace("’", "'").replace("“", '"').replace("”", '"')
     s = re.sub(r"[‐-―]", "-", s)
     return re.sub(r"\s+", " ", s).strip().rstrip(".!?;:, ")

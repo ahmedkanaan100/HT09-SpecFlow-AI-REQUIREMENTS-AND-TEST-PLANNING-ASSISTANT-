@@ -37,6 +37,10 @@ class Document:
     raw_text: str | None = None               # text before cleanup, when `text` is not the raw text
     segments: list[tuple[int, int, int]] = field(default_factory=list)  # (text offset, raw offset, length)
     warnings: list[str] = field(default_factory=list)
+    # PDF only: page sizes in points, and per raw_text character its glyph box on the page
+    # (page, x0, top, x1, bottom; points, origin top-left) or None when the position is unknown.
+    page_sizes: list[tuple[float, float]] = field(default_factory=list)
+    glyphs: list | None = None
 
     def page_at(self, offset: int) -> int | None:
         """1-based page of a character offset in `text` (None when the document has no pages)."""
@@ -337,13 +341,20 @@ def read_pdf(raw: bytes) -> Document:
         reader = PdfReader(io.BytesIO(raw))
         if reader.is_encrypted and not reader.decrypt(""):
             raise ExtractionError("the PDF is password-protected")
-        pages = []
+        pages, page_sizes, page_glyphs = [], [], []
         for n, pg in enumerate(reader.pages, start=1):
             try:
-                pages.append(pg.extract_text() or "")
+                frags: list = []
+                txt = pg.extract_text(visitor_text=lambda t, cm, tm, fd, fs: frags.append((t, cm, tm, fd, fs))) or ""
+                pages.append(txt)
+                page_sizes.append(_page_size(pg))
+                page_glyphs.append(_glyph_boxes(txt, frags, n, pg))
             except Exception as exc:  # one damaged page (bad image, broken font) must not lose the document
                 warnings.append(f"page {n}: text extraction failed ({type(exc).__name__}: {exc})")
                 pages.append("")
+                page_glyphs.append([])
+                if len(page_sizes) < n:
+                    page_sizes.append(_page_size(pg))
     except ExtractionError:
         raise
     except (PdfReadError, ValueError, KeyError, TypeError, AttributeError) as exc:
@@ -355,6 +366,11 @@ def read_pdf(raw: bytes) -> Document:
         warnings.append(f"no text on page(s) {', '.join(map(str, empty))} (image-only?)")
 
     raw_text = "\f".join(pages)
+    glyphs: list = []
+    for k, g in enumerate(page_glyphs):
+        glyphs.extend(g)
+        if k < len(page_glyphs) - 1:
+            glyphs.append(None)                     # the form feed between pages
     # Raw lines with their offset in raw_text: (stripped text, raw offset, page).
     page_lines: list[list[tuple[str, int]]] = []
     base = 0
@@ -419,7 +435,73 @@ def read_pdf(raw: bytes) -> Document:
         lines.append(Line(start, start + len(txt), para[0][2]))
         pos += 1
     text = "\n".join(parts)
-    return Document(text, build_blocks(text, lines), True, len(pages), page_starts, raw_text, segments, warnings)
+    return Document(text, build_blocks(text, lines), True, len(pages), page_starts, raw_text, segments, warnings,
+                    page_sizes, glyphs)
+
+
+def _page_size(pg) -> tuple[float, float]:
+    try:
+        box = pg.mediabox
+        w, h = float(box.width), float(box.height)
+        return (h, w) if int(pg.get("/Rotate", 0) or 0) % 180 else (w, h)
+    except Exception:  # pragma: no cover - malformed box
+        return (0.0, 0.0)
+
+
+_FONT_CACHE: dict[int, object] = {}
+
+
+def _char_widths(fd) -> dict | None:
+    """Glyph widths (1/1000 em) of a font resource, or None (then an average width is assumed)."""
+    if fd is None:
+        return None
+    key = id(fd)
+    if key not in _FONT_CACHE:
+        try:
+            from pypdf._font import Font   # private in pypdf 6; guarded so a pypdf change only loses precision
+            _FONT_CACHE[key] = Font.from_font_resource(fd).character_widths or None
+        except Exception:
+            _FONT_CACHE[key] = None
+    return _FONT_CACHE[key]  # type: ignore[return-value]
+
+
+def _glyph_boxes(page_text: str, frags: list, page_no: int, pg) -> list:
+    """One box per character of `page_text`: (page, x0, top, x1, bottom) in points with the origin at the page's
+    top-left corner, as a PDF viewer draws it. Positions come from pypdf's text-show callbacks: the fragment's
+    origin plus glyph advances. Approximate (no kerning, char/word spacing), which is fine for highlighting.
+    Returns all-None when the fragments do not reproduce the page text or the page is rotated/skewed."""
+    none = [None] * len(page_text)
+    if "".join(f[0] for f in frags) != page_text or int(pg.get("/Rotate", 0) or 0) % 360:
+        return none
+    try:
+        box = pg.mediabox
+        left, bottom, height = float(box.left), float(box.bottom), float(box.height)
+    except Exception:  # pragma: no cover
+        return none
+    out: list = []
+    for t, cm, tm, fd, fs in frags:
+        if not t:
+            continue
+        # Text space -> user space: tm x cm (PDF matrices are row vectors [a b c d e f]).
+        a, b, c, d, e, f = tm
+        A, B, C, D, E, F = cm
+        ma, mb, mc, md = a * A + b * C, a * B + b * D, c * A + d * C, c * B + d * D
+        x, y = e * A + f * C + E, e * B + f * D + F
+        if abs(mb) > 1e-6 or abs(mc) > 1e-6 or ma <= 0:
+            out.extend([None] * len(t))
+            continue
+        size = float(fs or 0) or 10.0
+        widths = _char_widths(fd)
+        top = height - (y - bottom + 0.8 * size * md)
+        bot = height - (y - bottom - 0.2 * size * md)
+        for ch in t:
+            if ch in "\n\r":
+                out.append(None)
+                continue
+            adv = (widths.get(ch, 500) if widths else 500) / 1000 * size * ma
+            out.append((page_no, round(x - left, 2), round(top, 2), round(x - left + adv, 2), round(bot, 2)))
+            x += adv
+    return out if len(out) == len(page_text) else none
 
 
 def _para_text(para: list[list]) -> str:

@@ -33,6 +33,17 @@ def check_invariants(res):
     for r in res.records:
         assert list(SCHEMA.iter_errors(r)) == [], r
         assert res.document_text[r["char_start"]:r["char_end"]] == r["source_text"]
+        # Source highlighting: the per-page spans cover source_text exactly, in order.
+        hl = r["highlight"]
+        assert "".join(res.document_text[h["char_start"]:h["char_end"]] for h in hl) == r["source_text"]
+        assert hl[0]["char_start"] == r["char_start"] and hl[-1]["char_end"] == r["char_end"]
+        assert hl[0]["page"] == r["page"] and hl[-1]["page"] == r["page_end"]
+        pages = {p["page"]: p for p in res.pages}
+        for h in hl:
+            if h["page_char_start"] is not None:
+                p = pages[h["page"]]
+                text = res.document_text[p["char_start"]:p["char_end"]]
+                assert text[h["page_char_start"]:h["page_char_end"]] == res.document_text[h["char_start"]:h["char_end"]]
         assert r["text"] == (r["source_text"] if r["split"] is None else r["normalized_text"])
         # Every record must survive detection's pre-check (it skips text without a modal as a heading).
         assert re.search(r"\b(shall|must|should)\b", r["text"], re.I)
