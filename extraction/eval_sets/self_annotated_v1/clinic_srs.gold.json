@@ -1,0 +1,118 @@
+{
+  "source_document": "clinic_srs.txt",
+  "annotator": "Ali Aljasim (extraction owner), self-annotated before running the extractor",
+  "expected_count": 13,
+  "requirements": [
+    {
+      "gold_id": "CLI01",
+      "text": "The system shall allow patients to book an appointment up to 60 days in advance.",
+      "char_start": 84,
+      "char_end": 164,
+      "note": "Requirement ID prefix 'REQ-001:' excluded from the span"
+    },
+    {
+      "gold_id": "CLI02",
+      "text": "The system shall prevent double booking of a practitioner's time slot.",
+      "char_start": 174,
+      "char_end": 244,
+      "note": "ID prefix excluded"
+    },
+    {
+      "gold_id": "CLI03",
+      "text": "Patients should receive a confirmation SMS within 5 minutes of booking.",
+      "char_start": 254,
+      "char_end": 325,
+      "note": "'should'"
+    },
+    {
+      "gold_id": "CLI04",
+      "text": "The system must allow a patient to cancel an appointment no later than 24 hours before it starts.",
+      "char_start": 335,
+      "char_end": 432,
+      "note": "'must'"
+    },
+    {
+      "gold_id": "CLI05",
+      "text": "Each practitioner shall be able to block time slots for leave, training or administration.",
+      "char_start": 527,
+      "char_end": 617,
+      "note": "Single obligation with a list of nouns: do NOT split"
+    },
+    {
+      "gold_id": "CLI06",
+      "text": "The calendar shall display appointments in the clinic's local time zone",
+      "char_start": 627,
+      "char_end": 698,
+      "note": "Compound ', and it shall': first obligation"
+    },
+    {
+      "gold_id": "CLI07",
+      "text": "it shall show the patient's preferred language next to each booking.",
+      "char_start": 704,
+      "char_end": 772,
+      "note": "Compound: second obligation"
+    },
+    {
+      "gold_id": "CLI08",
+      "text": "The system shall ensure that practitioners who must approve a booking are notified immediately.",
+      "char_start": 782,
+      "char_end": 877,
+      "note": "'must' in a subordinate clause: ONE requirement"
+    },
+    {
+      "gold_id": "CLI09",
+      "text": "Medical notes shall be visible only to the treating practitioner and to clinic administrators.",
+      "char_start": 925,
+      "char_end": 1019,
+      "note": "Single obligation"
+    },
+    {
+      "gold_id": "CLI10",
+      "text": "The system shall keep an audit log of every access to a patient record.",
+      "char_start": 1029,
+      "char_end": 1100,
+      "note": "Two sentences under one ID: first"
+    },
+    {
+      "gold_id": "CLI11",
+      "text": "The audit log must be retained for at least seven years.",
+      "char_start": 1101,
+      "char_end": 1157,
+      "note": "Two sentences under one ID: second"
+    },
+    {
+      "gold_id": "CLI12",
+      "text": "Exported reports must not contain patient names or dates of birth.",
+      "char_start": 1167,
+      "char_end": 1233,
+      "note": "Negative 'must not'"
+    },
+    {
+      "gold_id": "CLI13",
+      "text": "The scheduler shall be available 99.5% of the time, measured monthly, excluding planned maintenance announced at least 48 h in advance.",
+      "char_start": 1260,
+      "char_end": 1395,
+      "note": "Long availability requirement with decimals"
+    }
+  ],
+  "non_requirements": [
+    {
+      "text": "NOTE: Cancellation fees are out of scope for this release.",
+      "char_start": 433,
+      "char_end": 491,
+      "note": "Note, no modal"
+    },
+    {
+      "text": "REQ-013 (deleted)",
+      "char_start": 878,
+      "char_end": 895,
+      "note": "Deleted ID placeholder"
+    },
+    {
+      "text": "The vendor will provide a status page.",
+      "char_start": 1396,
+      "char_end": 1434,
+      "note": "'will': NOT a requirement"
+    }
+  ]
+}

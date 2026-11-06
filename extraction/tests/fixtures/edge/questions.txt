@@ -1,0 +1,7 @@
+1 Open Issues
+Should the controller log failed reads? Must the log be encrypted?
+Shall we support PIN entry in release 2?
+2 Logging
+The controller shall log every badge read.
+The controller shall not store PINs in plain text.
+The system shall ask the operator "Continue?" before a factory reset.

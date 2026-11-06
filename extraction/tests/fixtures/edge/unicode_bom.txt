@@ -1,0 +1,6 @@
+﻿1 Display
+The 𝑥-axis view 🚪 shall refresh every 2 s.
+The display shall ﬁlter repeated alarms.
+The display shall	show the door state.
+THE DISPLAY SHALL SHOW THE BATTERY LEVEL.
+The display must dim after 60 s of inactivity

@@ -1,5 +1,5 @@
 """SpecFlow requirement extraction (Ali Aljasim): PDF / DOCX / TXT -> requirement records for detection."""
-SCHEMA_VERSION = "1.0.0"      # requirement record shape; see schemas/requirement.schema.json
+SCHEMA_VERSION = "1.1.0"      # requirement record shape; see schemas/requirement.schema.json
 EXTRACTOR_VERSION = "extract_v1"
 
 from .extract import ExtractionResult, extract_bytes, extract_document, extract_file, split_version  # noqa: E402

@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://specflow.local/schemas/upstream/requirement.schema.json",
-  "title": "Requirement record (Ali Aljasim extraction output) v1.0.0",
-  "description": "One requirement extracted from a source document. Owner: Ali Aljasim (extraction/). Detection requires only requirement_id and text and passes every other field through untouched. Invariant: document_text[char_start:char_end] == source_text, and text == source_text when split is null, where document_text is the extracted text (the file itself for .txt/.md; `--text-out` for .docx/.pdf).",
+  "title": "Requirement record (Ali Aljasim extraction output) v1.1.0",
+  "description": "One requirement extracted from a source document. Owner: Ali Aljasim (extraction/). Detection requires only requirement_id and text and passes every other field through untouched. Invariant: document_text[char_start:char_end] == source_text, and text == source_text when split is null, where document_text is the extracted text (the file itself for .txt/.md; `--text-out` for .docx/.pdf). v1.1.0 (Week 8) adds highlight (per-page spans, page-relative offsets and PDF line boxes for source highlighting) and declares page_end and label, which v1.0.0 already wrote. All additions are optional.",
   "type": "object",
   "required": ["requirement_id", "text"],
   "properties": {
@@ -21,8 +21,10 @@
     "char_start": { "type": "integer", "minimum": 0, "description": "Start offset of source_text in the document text (Unicode code points)." },
     "char_end": { "type": "integer", "minimum": 0, "description": "End offset, exclusive." },
     "page": { "type": ["integer", "null"], "minimum": 1, "description": "1-based page (PDF; DOCX only when Word stored page breaks; TXT only with form feeds)." },
+    "page_end": { "type": ["integer", "null"], "minimum": 1, "description": "Last page; differs from page when a sentence runs on across a page break." },
     "section": { "type": ["string", "null"], "description": "Section number, e.g. '3.2'." },
     "section_title": { "type": ["string", "null"], "description": "Section heading text." },
+    "label": { "type": ["string", "null"], "description": "The document's own label (table id cell 'IF-02', row prefix, numbered clause '3.1.2 a)'). Kept out of text and the id." },
     "modal": { "type": ["string", "null"], "enum": ["shall", "must", "should", null] },
     "normalized_text": { "type": "string", "description": "Text with whitespace collapsed and, for split fragments, the subject or lead-in restored. Hashed into requirement_id." },
     "split": {
@@ -41,6 +43,30 @@
           }
         }
       ]
+    },
+    "highlight": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Where to highlight the requirement in the original document: one entry per page it touches (one entry with page null when the document has no pages). Concatenating document_text[char_start:char_end] over the entries gives source_text.",
+      "items": {
+        "type": "object",
+        "required": ["page", "char_start", "char_end", "page_char_start", "page_char_end", "boxes"],
+        "additionalProperties": false,
+        "properties": {
+          "page": { "type": ["integer", "null"], "minimum": 1 },
+          "char_start": { "type": "integer", "minimum": 0, "description": "Offset in document_text (code points)." },
+          "char_end": { "type": "integer", "minimum": 0 },
+          "page_char_start": { "type": ["integer", "null"], "minimum": 0, "description": "Offset relative to the page's slice of document_text (envelope pages[].char_start)." },
+          "page_char_end": { "type": ["integer", "null"], "minimum": 0 },
+          "boxes": {
+            "description": "PDF only (else null): one rectangle per printed line, [x0, top, x1, bottom] in PDF points, origin at the page's top-left corner. Scale by rendered width / pages[].width.",
+            "oneOf": [
+              { "type": "null" },
+              { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 } }
+            ]
+          }
+        }
+      }
     }
   }
 }

@@ -1,0 +1,104 @@
+{
+  "source_document": "thermostat.md",
+  "annotator": "Ali Aljasim (extraction owner), self-annotated before running the extractor",
+  "expected_count": 11,
+  "requirements": [
+    {
+      "gold_id": "THE01",
+      "text": "The thermostat shall hold the room temperature within ±0.5 °C of the set point.",
+      "char_start": 261,
+      "char_end": 340,
+      "note": "'*' bullet excluded; non-ASCII symbols"
+    },
+    {
+      "gold_id": "THE02",
+      "text": "The thermostat shall switch the heating off when a window-open event is reported by a paired sensor.",
+      "char_start": 343,
+      "char_end": 443,
+      "note": "'*' bullet excluded"
+    },
+    {
+      "gold_id": "THE03",
+      "text": "The user must be able to set a weekly schedule with at least four periods per day.",
+      "char_start": 446,
+      "char_end": 528,
+      "note": "'*' bullet excluded"
+    },
+    {
+      "gold_id": "THE04",
+      "text": "Schedules should be editable from the mobile app *(stretch)*.",
+      "char_start": 531,
+      "char_end": 592,
+      "note": "Markdown emphasis kept as part of the verbatim span"
+    },
+    {
+      "gold_id": "THE05",
+      "text": "The device shall reconnect to Wi-Fi automatically after a network outage.",
+      "char_start": 615,
+      "char_end": 688,
+      "note": "Numbered item: '1. ' excluded"
+    },
+    {
+      "gold_id": "THE06",
+      "text": "Firmware updates must be signed",
+      "char_start": 692,
+      "char_end": 723,
+      "note": "Compound ', and the device must': first obligation"
+    },
+    {
+      "gold_id": "THE07",
+      "text": "the device must reject an update whose signature is invalid.",
+      "char_start": 729,
+      "char_end": 789,
+      "note": "Compound: second obligation"
+    },
+    {
+      "gold_id": "THE08",
+      "text": "The device shall continue to follow the last schedule while it is offline.",
+      "char_start": 793,
+      "char_end": 867,
+      "note": "Numbered item"
+    },
+    {
+      "gold_id": "THE09",
+      "text": "The thermostat shall enter frost protection mode, keeping the room above 7 °C, if no schedule is set.",
+      "char_start": 881,
+      "char_end": 982,
+      "note": "Single obligation"
+    },
+    {
+      "gold_id": "THE10",
+      "text": "If the internal temperature sensor fails, the thermostat must turn the heating off and display error code E3.",
+      "char_start": 983,
+      "char_end": 1092,
+      "note": "Conditional; modal not repeated after 'and': do NOT split"
+    },
+    {
+      "gold_id": "THE11",
+      "text": "The display should dim after 30 s without user input.",
+      "char_start": 1165,
+      "char_end": 1218,
+      "note": "'should'"
+    }
+  ],
+  "non_requirements": [
+    {
+      "text": "> **Note:** requirements marked *(stretch)* should be treated as nice-to-have.",
+      "char_start": 166,
+      "char_end": 244,
+      "note": "Markdown note using 'should': NOT a requirement"
+    },
+    {
+      "text": "Can the frost threshold be configured by installers?",
+      "char_start": 1093,
+      "char_end": 1145,
+      "note": "Question"
+    },
+    {
+      "text": "Battery level will be shown on the home screen.",
+      "char_start": 1219,
+      "char_end": 1266,
+      "note": "'will'"
+    }
+  ]
+}

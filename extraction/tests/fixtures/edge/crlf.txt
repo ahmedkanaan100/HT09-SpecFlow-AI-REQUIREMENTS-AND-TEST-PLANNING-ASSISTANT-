@@ -1,0 +1,4 @@
+1 Power
+The controller must resume within 60 s
+after a power loss.
+The controller shall keep its clock for 72 h.

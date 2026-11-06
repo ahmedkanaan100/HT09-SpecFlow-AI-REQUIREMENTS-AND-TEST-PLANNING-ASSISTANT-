@@ -1,0 +1,83 @@
+{
+  "source_document": "drone_ops.txt",
+  "annotator": "Ali Aljasim (extraction owner), self-annotated before running the extractor",
+  "expected_count": 8,
+  "requirements": [
+    {
+      "gold_id": "DRO01",
+      "text": "The ground control software shall compute a route that avoids all\nno-fly zones loaded from the national register.",
+      "char_start": 266,
+      "char_end": 379,
+      "note": "Run-in heading 'Flight planning.' excluded; wrapped"
+    },
+    {
+      "gold_id": "DRO02",
+      "text": "Each route must keep a horizontal\ndistance of at least 50 m from schools and hospitals.",
+      "char_start": 380,
+      "char_end": 467,
+      "note": "Mid-paragraph sentence; wrapped"
+    },
+    {
+      "gold_id": "DRO03",
+      "text": "Operators should be able to\nadjust a route by dragging waypoints on the map.",
+      "char_start": 468,
+      "char_end": 544,
+      "note": "'should'; wrapped"
+    },
+    {
+      "gold_id": "DRO04",
+      "text": "During flight the software shall display the drone's position, altitude\nand battery level, updated at least once per second.",
+      "char_start": 608,
+      "char_end": 732,
+      "note": "Run-in heading 'Monitoring.' excluded"
+    },
+    {
+      "gold_id": "DRO05",
+      "text": "If the battery falls below 20%,\nthe software shall order the drone to return to base",
+      "char_start": 733,
+      "char_end": 817,
+      "note": "Semicolon compound: first obligation"
+    },
+    {
+      "gold_id": "DRO06",
+      "text": "operators must confirm any\noverride of this order.",
+      "char_start": 819,
+      "char_end": 869,
+      "note": "Semicolon compound: second obligation"
+    },
+    {
+      "gold_id": "DRO07",
+      "text": "Telemetry shall be recorded for every flight and kept for 90\ndays.",
+      "char_start": 870,
+      "char_end": 936,
+      "note": "Single obligation; wrapped before the last word"
+    },
+    {
+      "gold_id": "DRO08",
+      "text": "Every incident must be reported to the safety officer within one hour.",
+      "char_start": 949,
+      "char_end": 1019,
+      "note": "Run-in heading 'Incidents.' excluded"
+    }
+  ],
+  "non_requirements": [
+    {
+      "text": "Items that are merely planned are written with \"will\".",
+      "char_start": 193,
+      "char_end": 247,
+      "note": "Conventions sentence"
+    },
+    {
+      "text": "The software will later support\nweather overlays.",
+      "char_start": 545,
+      "char_end": 594,
+      "note": "'will'"
+    },
+    {
+      "text": "Should the\nregulator be informed automatically?",
+      "char_start": 1098,
+      "char_end": 1145,
+      "note": "Question starting with 'Should'"
+    }
+  ]
+}

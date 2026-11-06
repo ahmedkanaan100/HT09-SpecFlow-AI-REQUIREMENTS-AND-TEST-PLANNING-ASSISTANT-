@@ -1,0 +1,21 @@
+DRONE DELIVERY PILOT - OPERATIONAL REQUIREMENTS
+Prepared by the operations working group, March draft.
+
+Purpose. This note collects what the ground control software has to do during the
+pilot. Items that are merely planned are written with "will".
+
+Flight planning. The ground control software shall compute a route that avoids all
+no-fly zones loaded from the national register. Each route must keep a horizontal
+distance of at least 50 m from schools and hospitals. Operators should be able to
+adjust a route by dragging waypoints on the map. The software will later support
+weather overlays.
+
+Monitoring. During flight the software shall display the drone's position, altitude
+and battery level, updated at least once per second. If the battery falls below 20%,
+the software shall order the drone to return to base; operators must confirm any
+override of this order. Telemetry shall be recorded for every flight and kept for 90
+days.
+
+Incidents. Every incident must be reported to the safety officer within one hour. The
+safety officer, not the operator, decides whether the pilot is suspended. Should the
+regulator be informed automatically? This is still being discussed with legal.

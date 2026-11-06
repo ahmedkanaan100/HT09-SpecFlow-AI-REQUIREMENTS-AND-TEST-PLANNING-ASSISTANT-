@@ -56,3 +56,41 @@ def evaluate(records: list[dict], gold: dict) -> dict:
         "precision": round(precision, 3), "recall": round(recall, 3), "f1": round(f1, 3),
         "details": rows + missed,
     }
+
+
+# ------------------------------------------------------------------------------------------- dataset (Week 8/9)
+def span_iou(a: dict, b: dict) -> float:
+    inter = max(0, min(a["char_end"], b["char_end"]) - max(a["char_start"], b["char_start"]))
+    union = max(a["char_end"], b["char_end"]) - min(a["char_start"], b["char_start"])
+    return inter / union if union else 0.0
+
+
+def lenient_matches(records: list[dict], gold: dict, threshold: float = 0.5) -> int:
+    """Gold requirements matched by a prediction with span IoU >= threshold (one-to-one, greedy by IoU).
+    Separates "found it, boundary slightly off" from "missed it"."""
+    pairs = sorted(((span_iou(r, g), i, j) for i, r in enumerate(records) for j, g in enumerate(gold["requirements"])),
+                   reverse=True)
+    used_r, used_g = set(), set()
+    for iou, i, j in pairs:
+        if iou < threshold:
+            break
+        if i not in used_r and j not in used_g:
+            used_r.add(i)
+            used_g.add(j)
+    return len(used_g)
+
+
+def _prf(tp: int, n_pred: int, n_gold: int) -> dict:
+    p = tp / n_pred if n_pred else 0.0
+    r = tp / n_gold if n_gold else 0.0
+    return {"precision": round(p, 3), "recall": round(r, 3), "f1": round(2 * p * r / (p + r), 3) if p + r else 0.0}
+
+
+def summarize(per_doc: list[dict]) -> dict:
+    """Micro-averaged totals over documents (each per_doc item is an evaluate() report plus 'lenient')."""
+    tot = {k: sum(d[k] for d in per_doc) for k in ("predicted", "gold", "correct", "wrong_boundary",
+                                                    "false_positive", "missed", "lenient")}
+    strict = _prf(tot["correct"], tot["predicted"], tot["gold"])
+    lenient = _prf(tot["lenient"], tot["predicted"], tot["gold"])
+    macro_f1 = round(sum(d["f1"] for d in per_doc) / len(per_doc), 3) if per_doc else 0.0
+    return {"documents": len(per_doc), **tot, "strict": strict, "lenient_iou_0_5": lenient, "macro_f1": macro_f1}

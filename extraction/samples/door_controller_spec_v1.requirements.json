@@ -1,11 +1,28 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "extractor_version": "extract_v1",
   "source_doc": "door_controller_spec_v1.pdf",
   "doc_id": "door_controller_spec",
   "version": "v1",
   "document_sha256": "c74bcf76455f790021f678189af5f9ccf637572ef7158f3a8cb90179ccf1e8c9",
   "offsets": "char_start/char_end are Unicode code-point offsets into the extracted document text (for .txt/.md: the file itself; for .docx/.pdf: see --text-out)",
+  "document_length": 1308,
+  "pages": [
+    {
+      "page": 1,
+      "char_start": 0,
+      "char_end": 750,
+      "width": 612.0,
+      "height": 842.0
+    },
+    {
+      "page": 2,
+      "char_start": 750,
+      "char_end": 1308,
+      "width": 612.0,
+      "height": 842.0
+    }
+  ],
   "stats": {
     "pages": 2,
     "blocks": 21,
@@ -38,7 +55,30 @@
       "label": null,
       "modal": "shall",
       "normalized_text": "The access controller shall energize the door-release relay within 500 ms of receiving a valid badge read event.",
-      "split": null
+      "split": null,
+      "highlight": [
+        {
+          "page": 1,
+          "char_start": 277,
+          "char_end": 389,
+          "page_char_start": 277,
+          "page_char_end": 389,
+          "boxes": [
+            [
+              72.0,
+              282.0,
+              406.6,
+              292.0
+            ],
+            [
+              72.0,
+              300.0,
+              227.1,
+              310.0
+            ]
+          ]
+        }
+      ]
     },
     {
       "requirement_id": "REQ-03F205B99E",
@@ -62,7 +102,24 @@
         "index": 1,
         "count": 2,
         "reason": "multiple_modals"
-      }
+      },
+      "highlight": [
+        {
+          "page": 1,
+          "char_start": 390,
+          "char_end": 438,
+          "page_char_start": 390,
+          "page_char_end": 438,
+          "boxes": [
+            [
+              72.0,
+              318.0,
+              287.1,
+              328.0
+            ]
+          ]
+        }
+      ]
     },
     {
       "requirement_id": "REQ-8BEBF54678",
@@ -86,7 +143,30 @@
         "index": 2,
         "count": 2,
         "reason": "multiple_modals"
-      }
+      },
+      "highlight": [
+        {
+          "page": 1,
+          "char_start": 443,
+          "char_end": 494,
+          "page_char_start": 443,
+          "page_char_end": 494,
+          "boxes": [
+            [
+              309.3,
+              318.0,
+              412.2,
+              328.0
+            ],
+            [
+              72.0,
+              336.0,
+              174.3,
+              346.0
+            ]
+          ]
+        }
+      ]
     },
     {
       "requirement_id": "REQ-D24B79BF41",
@@ -110,7 +190,24 @@
         "index": 1,
         "count": 2,
         "reason": "multiple_modals"
-      }
+      },
+      "highlight": [
+        {
+          "page": 1,
+          "char_start": 495,
+          "char_end": 541,
+          "page_char_start": 495,
+          "page_char_end": 541,
+          "boxes": [
+            [
+              72.0,
+              354.0,
+              279.3,
+              364.0
+            ]
+          ]
+        }
+      ]
     },
     {
       "requirement_id": "REQ-B2254FBE6E",
@@ -134,7 +231,30 @@
         "index": 2,
         "count": 2,
         "reason": "multiple_modals"
-      }
+      },
+      "highlight": [
+        {
+          "page": 1,
+          "char_start": 547,
+          "char_end": 597,
+          "page_char_start": 547,
+          "page_char_end": 597,
+          "boxes": [
+            [
+              304.3,
+              354.0,
+              434.4,
+              364.0
+            ],
+            [
+              72.0,
+              372.0,
+              173.7,
+              382.0
+            ]
+          ]
+        }
+      ]
     },
     {
       "requirement_id": "REQ-E4E3A8CA6F",
@@ -158,7 +278,24 @@
         "index": 1,
         "count": 3,
         "reason": "list_items"
-      }
+      },
+      "highlight": [
+        {
+          "page": 1,
+          "char_start": 733,
+          "char_end": 749,
+          "page_char_start": 733,
+          "page_char_end": 749,
+          "boxes": [
+            [
+              78.1,
+              464.0,
+              153.7,
+              474.0
+            ]
+          ]
+        }
+      ]
     },
     {
       "requirement_id": "REQ-51B24C195B",
@@ -182,7 +319,24 @@
         "index": 2,
         "count": 3,
         "reason": "list_items"
-      }
+      },
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 752,
+          "char_end": 789,
+          "page_char_start": 2,
+          "page_char_end": 39,
+          "boxes": [
+            [
+              78.1,
+              74.0,
+              251.6,
+              84.0
+            ]
+          ]
+        }
+      ]
     },
     {
       "requirement_id": "REQ-27A1B4278A",
@@ -206,7 +360,24 @@
         "index": 3,
         "count": 3,
         "reason": "list_items"
-      }
+      },
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 792,
+          "char_end": 827,
+          "page_char_start": 42,
+          "page_char_end": 77,
+          "boxes": [
+            [
+              78.1,
+              92.0,
+              239.8,
+              102.0
+            ]
+          ]
+        }
+      ]
     },
     {
       "requirement_id": "REQ-1D568CE899",
@@ -230,7 +401,24 @@
         "index": 1,
         "count": 3,
         "reason": "enumeration"
-      }
+      },
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 862,
+          "char_end": 884,
+          "page_char_start": 112,
+          "page_char_end": 134,
+          "boxes": [
+            [
+              222.1,
+              110.0,
+              322.1,
+              120.0
+            ]
+          ]
+        }
+      ]
     },
     {
       "requirement_id": "REQ-C3B5F222B6",
@@ -254,7 +442,30 @@
         "index": 2,
         "count": 3,
         "reason": "enumeration"
-      }
+      },
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 890,
+          "char_end": 914,
+          "page_char_start": 140,
+          "page_char_end": 164,
+          "boxes": [
+            [
+              342.7,
+              110.0,
+              383.2,
+              120.0
+            ],
+            [
+              72.0,
+              128.0,
+              130.3,
+              138.0
+            ]
+          ]
+        }
+      ]
     },
     {
       "requirement_id": "REQ-6F7C943700",
@@ -278,7 +489,24 @@
         "index": 3,
         "count": 3,
         "reason": "enumeration"
-      }
+      },
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 924,
+          "char_end": 958,
+          "page_char_start": 174,
+          "page_char_end": 208,
+          "boxes": [
+            [
+              169.8,
+              128.0,
+              322.6,
+              138.0
+            ]
+          ]
+        }
+      ]
     },
     {
       "requirement_id": "REQ-DC303471C4",
@@ -297,7 +525,24 @@
       "label": null,
       "modal": "should",
       "normalized_text": "The dashboard should display active alarms, e.g. door forced open, in red.",
-      "split": null
+      "split": null,
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 959,
+          "char_end": 1033,
+          "page_char_start": 209,
+          "page_char_end": 283,
+          "boxes": [
+            [
+              72.0,
+              146.0,
+              401.1,
+              156.0
+            ]
+          ]
+        }
+      ]
     },
     {
       "requirement_id": "REQ-267756399C",
@@ -316,7 +561,24 @@
       "label": null,
       "modal": "shall",
       "normalized_text": "The system shall encrypt all badge data in transit using TLS 1.2 or later.",
-      "split": null
+      "split": null,
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 1064,
+          "char_end": 1138,
+          "page_char_start": 314,
+          "page_char_end": 388,
+          "boxes": [
+            [
+              72.0,
+              202.0,
+              389.9,
+              212.0
+            ]
+          ]
+        }
+      ]
     },
     {
       "requirement_id": "REQ-805ED86514",
@@ -335,7 +597,24 @@
       "label": null,
       "modal": "shall",
       "normalized_text": "The dashboard shall load quickly.",
-      "split": null
+      "split": null,
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 1139,
+          "char_end": 1172,
+          "page_char_start": 389,
+          "page_char_end": 422,
+          "boxes": [
+            [
+              72.0,
+              220.0,
+              220.4,
+              230.0
+            ]
+          ]
+        }
+      ]
     },
     {
       "requirement_id": "REQ-08E7DB5EDF",
@@ -354,7 +633,24 @@
       "label": null,
       "modal": "must",
       "normalized_text": "The controller must resume normal operation within 60 s after a power loss.",
-      "split": null
+      "split": null,
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 1173,
+          "char_end": 1248,
+          "page_char_start": 423,
+          "page_char_end": 498,
+          "boxes": [
+            [
+              72.0,
+              238.0,
+              406.0,
+              248.0
+            ]
+          ]
+        }
+      ]
     },
     {
       "requirement_id": "REQ-E8E4B72630",
@@ -373,7 +669,30 @@
       "label": null,
       "modal": "should",
       "normalized_text": "It should keep the last 1000 events in non-volatile memory.",
-      "split": null
+      "split": null,
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 1249,
+          "char_end": 1308,
+          "page_char_start": 499,
+          "page_char_end": 558,
+          "boxes": [
+            [
+              408.8,
+              238.0,
+              414.4,
+              248.0
+            ],
+            [
+              72.0,
+              256.0,
+              324.3,
+              266.0
+            ]
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Generate the small synthetic fixtures used by the Week 6 hardening tests and the batch-ingestion demo.
 
-    python scripts/make_fixtures.py        # writes tests/fixtures/messy/* and tests/fixtures/batch_bad/*
+    python scripts/make_fixtures.py        # writes tests/fixtures/messy/*, batch_bad/* and edge/*
+    python scripts/make_fixtures.py --edge # only tests/fixtures/edge/* (Week 8)
 
 messy/      one document per messy-layout case (tables, nested clauses, page breaks with running headers and
             footers, figures with captions, hyphenation), in the formats where the case occurs in practice.
+edge/       Week 8 edge cases for segmentation, ids and source highlighting: questions, Unicode (ligatures,
+            non-BMP characters, no-break spaces, BOM), CRLF line endings, and PDF page geometry (offset MediaBox,
+            scaled text matrix, rotated page, a requirement split across pages).
 batch_bad/  files that must fail (or be skipped) without stopping a batch: corrupt PDF, image-only PDF,
             truncated DOCX, legacy .doc, unsupported .rtf, empty .txt.
 The fixtures are committed; tests read them and do not rebuild them.
@@ -23,6 +27,7 @@ from pdfwriter import layout, write_pdf  # noqa: E402
 
 MESSY = ROOT / "tests" / "fixtures" / "messy"
 BAD = ROOT / "tests" / "fixtures" / "batch_bad"
+EDGE = ROOT / "tests" / "fixtures" / "edge"
 
 
 # --------------------------------------------------------------------------- tables
@@ -178,7 +183,54 @@ def bad_files() -> None:
     (BAD / "ok_spec.txt").write_text("1 Logging\nThe system shall keep audit logs for 30 days.\n", encoding="utf-8")
 
 
+# --------------------------------------------------------------------------- Week 8 edge cases
+QUESTIONS_TXT = """\
+1 Open Issues
+Should the controller log failed reads? Must the log be encrypted?
+Shall we support PIN entry in release 2?
+2 Logging
+The controller shall log every badge read.
+The controller shall not store PINs in plain text.
+The system shall ask the operator "Continue?" before a factory reset.
+"""
+
+# Ligature (U+FB01), mathematical italic x and an emoji (outside the BMP: 2 UTF-16 units each), no-break space,
+# tab, all caps, no final punctuation on the last line.
+UNICODE_TXT = """\
+1 Display
+The \U0001d465-axis view \U0001F6AA shall refresh every 2 s.
+The display shall \ufb01lter repeated alarms.
+The display\u00a0shall\tshow the door state.
+THE DISPLAY SHALL SHOW THE BATTERY LEVEL.
+The display must dim after 60 s of inactivity"""
+
+CRLF_TXT = "1 Power\r\nThe controller must resume within 60 s\r\nafter a power loss.\r\nThe controller shall keep its clock for 72 h.\r\n"
+
+GEOMETRY_ROWS = ["1 Scope", "The controller shall log every badge read.",
+                 "The controller shall reject unknown badges and shall alert the guard desk within 2 seconds."]
+
+
+def edge_cases() -> None:
+    EDGE.mkdir(parents=True, exist_ok=True)
+    (EDGE / "questions.txt").write_text(QUESTIONS_TXT, encoding="utf-8", newline="\n")
+    (EDGE / "unicode.txt").write_text(UNICODE_TXT, encoding="utf-8", newline="\n")
+    (EDGE / "unicode_bom.txt").write_bytes(UNICODE_TXT.encode("utf-8-sig"))
+    (EDGE / "crlf.txt").write_bytes(CRLF_TXT.encode("utf-8"))
+    rows = layout(GEOMETRY_ROWS)
+    write_pdf(EDGE / "geometry_plain.pdf", [rows])
+    # Same page drawn three other ways; a correct reader gives identical boxes (rotated: no boxes, text only).
+    write_pdf(EDGE / "geometry_offset_mediabox.pdf", [[(x + 100, y + 100, sz, t) for x, y, sz, t in rows]],
+              mediabox={0: (100, 100, 712, 942)})
+    write_pdf(EDGE / "geometry_scaled.pdf", [[(x / 2, y / 2, sz / 2, t) for x, y, sz, t in rows]],
+              matrix={0: (2, 0, 0, 2, 0, 0)})
+    write_pdf(EDGE / "geometry_rotated.pdf", [rows], rotate={0: 90})
+
+
 def main() -> int:
+    edge_cases()
+    if "--edge" in sys.argv[1:]:
+        print(f"wrote {EDGE}", file=sys.stderr)
+        return 0
     MESSY.mkdir(parents=True, exist_ok=True)
     (MESSY / "tables.md").write_text(TABLES_MD, encoding="utf-8", newline="\n")
     tables_docx(MESSY / "tables.docx")

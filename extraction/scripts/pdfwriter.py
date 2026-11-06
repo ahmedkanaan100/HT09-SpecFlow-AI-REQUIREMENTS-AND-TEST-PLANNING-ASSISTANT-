@@ -15,8 +15,11 @@ def _esc(s: str) -> str:
     return s.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
 
 
-def write_pdf(path: Path, pages: list[list[Run]], images: dict[int, tuple[float, float, float, float]] | None = None) -> None:
-    images = images or {}
+def write_pdf(path: Path, pages: list[list[Run]], images: dict[int, tuple[float, float, float, float]] | None = None,
+              mediabox: dict[int, tuple[float, float, float, float]] | None = None, rotate: dict[int, int] | None = None,
+              matrix: dict[int, tuple[float, ...]] | None = None) -> None:
+    """mediabox / rotate / matrix (a page-wide `cm`) per page index: geometry edge cases for highlight boxes."""
+    images, mediabox, rotate, matrix = images or {}, mediabox or {}, rotate or {}, matrix or {}
     objs: list[bytes] = [b"", b"", b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"]
     img_id = None
     if images:
@@ -27,6 +30,8 @@ def write_pdf(path: Path, pages: list[list[Run]], images: dict[int, tuple[float,
     page_ids = []
     for n, runs in enumerate(pages):
         ops = [f"BT /F1 {size} Tf {x} {y} Td ({_esc(text)}) Tj ET" for x, y, size, text in runs]
+        if n in matrix:
+            ops = [f"q {' '.join(map(str, matrix[n]))} cm"] + ops + ["Q"]
         if n in images:
             x, y, w, h = images[n]
             ops.append(f"q {w} 0 0 {h} {x} {y} cm /Im1 Do Q")
@@ -34,7 +39,9 @@ def write_pdf(path: Path, pages: list[list[Run]], images: dict[int, tuple[float,
         objs.append(b"<< /Length %d >>\nstream\n" % len(stream) + stream + b"\nendstream")
         content_id = len(objs)
         xobj = f" /XObject << /Im1 {img_id} 0 R >>" if n in images else ""
-        objs.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents {content_id} 0 R "
+        box = " ".join(map(str, mediabox.get(n, (0, 0, 612, 842))))
+        rot = f" /Rotate {rotate[n]}" if n in rotate else ""
+        objs.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [{box}]{rot} /Contents {content_id} 0 R "
                     f"/Resources << /Font << /F1 3 0 R >>{xobj} >> >>".encode())
         page_ids.append(len(objs))
     objs[0] = b"<< /Type /Catalog /Pages 2 0 R >>"

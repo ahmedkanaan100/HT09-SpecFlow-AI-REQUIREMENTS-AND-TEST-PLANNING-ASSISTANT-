@@ -1,0 +1,385 @@
+{
+  "summary": {
+    "documents": 4,
+    "predicted": 48,
+    "gold": 47,
+    "correct": 46,
+    "wrong_boundary": 1,
+    "false_positive": 1,
+    "missed": 1,
+    "lenient": 47,
+    "strict": {
+      "precision": 0.958,
+      "recall": 0.979,
+      "f1": 0.968
+    },
+    "lenient_iou_0_5": {
+      "precision": 0.979,
+      "recall": 1.0,
+      "f1": 0.989
+    },
+    "macro_f1": 0.973
+  },
+  "skipped": [],
+  "documents": [
+    {
+      "gold_file_doc": "clinic_srs.txt",
+      "predicted": 13,
+      "gold": 13,
+      "correct": 13,
+      "wrong_boundary": 0,
+      "false_positive": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "details": [
+        {
+          "requirement_id": "REQ-320DCDD50E",
+          "outcome": "correct",
+          "gold_id": "CLI01",
+          "text": "The system shall allow patients to book an appointment up to 60 days in advance."
+        },
+        {
+          "requirement_id": "REQ-C9784B45B4",
+          "outcome": "correct",
+          "gold_id": "CLI02",
+          "text": "The system shall prevent double booking of a practitioner's time slot."
+        },
+        {
+          "requirement_id": "REQ-A9DA6FFD12",
+          "outcome": "correct",
+          "gold_id": "CLI03",
+          "text": "Patients should receive a confirmation SMS within 5 minutes of booking."
+        },
+        {
+          "requirement_id": "REQ-A07FA08766",
+          "outcome": "correct",
+          "gold_id": "CLI04",
+          "text": "The system must allow a patient to cancel an appointment no later than 24 hours before it starts."
+        },
+        {
+          "requirement_id": "REQ-F511FADA28",
+          "outcome": "correct",
+          "gold_id": "CLI05",
+          "text": "Each practitioner shall be able to block time slots for leave, training or administration."
+        },
+        {
+          "requirement_id": "REQ-8EECAAF5CF",
+          "outcome": "correct",
+          "gold_id": "CLI06",
+          "text": "The calendar shall display appointments in the clinic's local time zone"
+        },
+        {
+          "requirement_id": "REQ-A64A49A52A",
+          "outcome": "correct",
+          "gold_id": "CLI07",
+          "text": "it shall show the patient's preferred language next to each booking."
+        },
+        {
+          "requirement_id": "REQ-93A9F42D0E",
+          "outcome": "correct",
+          "gold_id": "CLI08",
+          "text": "The system shall ensure that practitioners who must approve a booking are notified immediately."
+        },
+        {
+          "requirement_id": "REQ-6947672547",
+          "outcome": "correct",
+          "gold_id": "CLI09",
+          "text": "Medical notes shall be visible only to the treating practitioner and to clinic administrators."
+        },
+        {
+          "requirement_id": "REQ-9EBAD2AD0F",
+          "outcome": "correct",
+          "gold_id": "CLI10",
+          "text": "The system shall keep an audit log of every access to a patient record."
+        },
+        {
+          "requirement_id": "REQ-1CB1F8C8DD",
+          "outcome": "correct",
+          "gold_id": "CLI11",
+          "text": "The audit log must be retained for at least seven years."
+        },
+        {
+          "requirement_id": "REQ-0122F2FCA3",
+          "outcome": "correct",
+          "gold_id": "CLI12",
+          "text": "Exported reports must not contain patient names or dates of birth."
+        },
+        {
+          "requirement_id": "REQ-8016C24403",
+          "outcome": "correct",
+          "gold_id": "CLI13",
+          "text": "The scheduler shall be available 99.5% of the time, measured monthly, excluding planned maintenance announced at least 48 h in advance."
+        }
+      ],
+      "lenient": 13,
+      "document": "extraction/eval_sets/self_annotated_v1/clinic_srs.txt"
+    },
+    {
+      "gold_file_doc": "drone_ops.txt",
+      "predicted": 8,
+      "gold": 8,
+      "correct": 8,
+      "wrong_boundary": 0,
+      "false_positive": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "details": [
+        {
+          "requirement_id": "REQ-ADAFA07292",
+          "outcome": "correct",
+          "gold_id": "DRO01",
+          "text": "The ground control software shall compute a route that avoids all\nno-fly zones loaded from the national register."
+        },
+        {
+          "requirement_id": "REQ-B55BCA04E7",
+          "outcome": "correct",
+          "gold_id": "DRO02",
+          "text": "Each route must keep a horizontal\ndistance of at least 50 m from schools and hospitals."
+        },
+        {
+          "requirement_id": "REQ-0E346E80B1",
+          "outcome": "correct",
+          "gold_id": "DRO03",
+          "text": "Operators should be able to\nadjust a route by dragging waypoints on the map."
+        },
+        {
+          "requirement_id": "REQ-B5F677E7D4",
+          "outcome": "correct",
+          "gold_id": "DRO04",
+          "text": "During flight the software shall display the drone's position, altitude\nand battery level, updated at least once per second."
+        },
+        {
+          "requirement_id": "REQ-D60E886122",
+          "outcome": "correct",
+          "gold_id": "DRO05",
+          "text": "If the battery falls below 20%,\nthe software shall order the drone to return to base"
+        },
+        {
+          "requirement_id": "REQ-F80BD60407",
+          "outcome": "correct",
+          "gold_id": "DRO06",
+          "text": "operators must confirm any\noverride of this order."
+        },
+        {
+          "requirement_id": "REQ-2559560609",
+          "outcome": "correct",
+          "gold_id": "DRO07",
+          "text": "Telemetry shall be recorded for every flight and kept for 90\ndays."
+        },
+        {
+          "requirement_id": "REQ-93B305577B",
+          "outcome": "correct",
+          "gold_id": "DRO08",
+          "text": "Every incident must be reported to the safety officer within one hour."
+        }
+      ],
+      "lenient": 8,
+      "document": "extraction/eval_sets/self_annotated_v1/drone_ops.txt"
+    },
+    {
+      "gold_file_doc": "library_srs.txt",
+      "predicted": 15,
+      "gold": 15,
+      "correct": 14,
+      "wrong_boundary": 1,
+      "false_positive": 0,
+      "missed": 1,
+      "precision": 0.933,
+      "recall": 0.933,
+      "f1": 0.933,
+      "details": [
+        {
+          "requirement_id": "REQ-4919B85C67",
+          "outcome": "correct",
+          "gold_id": "LIB01",
+          "text": "A member shall be able to borrow up to eight items at a time."
+        },
+        {
+          "requirement_id": "REQ-C8924CAED3",
+          "outcome": "correct",
+          "gold_id": "LIB02",
+          "text": "The system shall record the due date of every loan, e.g. 21 days for books and 7 days for DVDs."
+        },
+        {
+          "requirement_id": "REQ-51E0DAE1FB",
+          "outcome": "correct",
+          "gold_id": "LIB03",
+          "text": "The system shall send a reminder two days before the due date"
+        },
+        {
+          "requirement_id": "REQ-B80673470C",
+          "outcome": "correct",
+          "gold_id": "LIB04",
+          "text": "shall send an overdue notice on the day after it."
+        },
+        {
+          "requirement_id": "REQ-3370519998",
+          "outcome": "correct",
+          "gold_id": "LIB05",
+          "text": "Members must not be able to borrow items while they owe more than 10.00 EUR in fines."
+        },
+        {
+          "requirement_id": "REQ-C123261D96",
+          "outcome": "correct",
+          "gold_id": "LIB06",
+          "text": "The system shall let a member reserve an item that is currently on loan"
+        },
+        {
+          "requirement_id": "REQ-875FCD12B1",
+          "outcome": "correct",
+          "gold_id": "LIB07",
+          "text": "the system shall notify the member by email when the item is returned."
+        },
+        {
+          "requirement_id": "REQ-31CBE496C1",
+          "outcome": "correct",
+          "gold_id": "LIB08",
+          "text": "The system shall place reservations in a queue ordered by request time."
+        },
+        {
+          "requirement_id": "REQ-CF619594DF",
+          "outcome": "correct",
+          "gold_id": "LIB09",
+          "text": "The catalogue search should return results within 1.5 seconds\nfor a collection of 200,000 titles."
+        },
+        {
+          "requirement_id": "REQ-A863D6CEB1",
+          "outcome": "correct",
+          "gold_id": "LIB10",
+          "text": "author"
+        },
+        {
+          "requirement_id": "REQ-81D2C7F9D0",
+          "outcome": "correct",
+          "gold_id": "LIB11",
+          "text": "publication year"
+        },
+        {
+          "requirement_id": "REQ-2CBC5FBA5F",
+          "outcome": "wrong_boundary",
+          "gold_id": "LIB12",
+          "text": "item type.",
+          "gold_text": "item type"
+        },
+        {
+          "requirement_id": "REQ-5590404EB0",
+          "outcome": "correct",
+          "gold_id": "LIB13",
+          "text": "The system shall store member passwords only as salted hashes."
+        },
+        {
+          "requirement_id": "REQ-B1946D7F2B",
+          "outcome": "correct",
+          "gold_id": "LIB14",
+          "text": "The system shall delete the loan history of a member within 30 days of account closure (i.e. after the closing request is confirmed)."
+        },
+        {
+          "requirement_id": "REQ-2E1A92C50D",
+          "outcome": "correct",
+          "gold_id": "LIB15",
+          "text": "Access to the administration console must require two-factor authentication."
+        },
+        {
+          "gold_id": "LIB12",
+          "outcome": "missed",
+          "text": "item type",
+          "note": "Lead-in + list: item text only"
+        }
+      ],
+      "lenient": 15,
+      "document": "extraction/eval_sets/self_annotated_v1/library_srs.txt"
+    },
+    {
+      "gold_file_doc": "thermostat.md",
+      "predicted": 12,
+      "gold": 11,
+      "correct": 11,
+      "wrong_boundary": 0,
+      "false_positive": 1,
+      "missed": 0,
+      "precision": 0.917,
+      "recall": 1.0,
+      "f1": 0.957,
+      "details": [
+        {
+          "requirement_id": "REQ-8F1677389E",
+          "outcome": "false_positive",
+          "text": "> **Note:** requirements marked *(stretch)* should be treated as nice-to-have.",
+          "non_requirement": "Markdown note using 'should': NOT a requirement"
+        },
+        {
+          "requirement_id": "REQ-B2E83ED700",
+          "outcome": "correct",
+          "gold_id": "THE01",
+          "text": "The thermostat shall hold the room temperature within ±0.5 °C of the set point."
+        },
+        {
+          "requirement_id": "REQ-4DFF735FF2",
+          "outcome": "correct",
+          "gold_id": "THE02",
+          "text": "The thermostat shall switch the heating off when a window-open event is reported by a paired sensor."
+        },
+        {
+          "requirement_id": "REQ-086E7E963D",
+          "outcome": "correct",
+          "gold_id": "THE03",
+          "text": "The user must be able to set a weekly schedule with at least four periods per day."
+        },
+        {
+          "requirement_id": "REQ-11128B6AAF",
+          "outcome": "correct",
+          "gold_id": "THE04",
+          "text": "Schedules should be editable from the mobile app *(stretch)*."
+        },
+        {
+          "requirement_id": "REQ-69518161DA",
+          "outcome": "correct",
+          "gold_id": "THE05",
+          "text": "The device shall reconnect to Wi-Fi automatically after a network outage."
+        },
+        {
+          "requirement_id": "REQ-5BB8BFF065",
+          "outcome": "correct",
+          "gold_id": "THE06",
+          "text": "Firmware updates must be signed"
+        },
+        {
+          "requirement_id": "REQ-7D216E1F90",
+          "outcome": "correct",
+          "gold_id": "THE07",
+          "text": "the device must reject an update whose signature is invalid."
+        },
+        {
+          "requirement_id": "REQ-8686DEEC0F",
+          "outcome": "correct",
+          "gold_id": "THE08",
+          "text": "The device shall continue to follow the last schedule while it is offline."
+        },
+        {
+          "requirement_id": "REQ-07434441FF",
+          "outcome": "correct",
+          "gold_id": "THE09",
+          "text": "The thermostat shall enter frost protection mode, keeping the room above 7 °C, if no schedule is set."
+        },
+        {
+          "requirement_id": "REQ-E62573B95E",
+          "outcome": "correct",
+          "gold_id": "THE10",
+          "text": "If the internal temperature sensor fails, the thermostat must turn the heating off and display error code E3."
+        },
+        {
+          "requirement_id": "REQ-EC2C2C5772",
+          "outcome": "correct",
+          "gold_id": "THE11",
+          "text": "The display should dim after 30 s without user input."
+        }
+      ],
+      "lenient": 11,
+      "document": "extraction/eval_sets/self_annotated_v1/thermostat.md"
+    }
+  ]
+}

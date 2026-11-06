@@ -1,0 +1,24 @@
+Clinic Appointment Scheduler
+Requirements Baseline 2.0
+
+1. Patient booking
+REQ-001: The system shall allow patients to book an appointment up to 60 days in advance.
+REQ-002: The system shall prevent double booking of a practitioner's time slot.
+REQ-003: Patients should receive a confirmation SMS within 5 minutes of booking.
+REQ-004: The system must allow a patient to cancel an appointment no later than 24 hours before it starts.
+NOTE: Cancellation fees are out of scope for this release.
+
+2. Practitioner calendar
+REQ-010: Each practitioner shall be able to block time slots for leave, training or administration.
+REQ-011: The calendar shall display appointments in the clinic's local time zone, and it shall show the patient's preferred language next to each booking.
+REQ-012: The system shall ensure that practitioners who must approve a booking are notified immediately.
+REQ-013 (deleted)
+
+3. Data protection
+REQ-020: Medical notes shall be visible only to the treating practitioner and to clinic administrators.
+REQ-021: The system shall keep an audit log of every access to a patient record. The audit log must be retained for at least seven years.
+REQ-022: Exported reports must not contain patient names or dates of birth.
+
+4. Availability
+REQ-030: The scheduler shall be available 99.5% of the time, measured monthly, excluding planned maintenance announced at least 48 h in advance.
+The vendor will provide a status page.
