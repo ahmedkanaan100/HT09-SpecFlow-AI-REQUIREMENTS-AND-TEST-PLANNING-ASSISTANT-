@@ -1,0 +1,33 @@
+LIBRARY LENDING SYSTEM (LLS) - SOFTWARE REQUIREMENTS SPECIFICATION
+Document: LLS-SRS    Version: 0.9 (draft)
+
+1 Scope
+The LLS replaces the paper-based lending desk at the city library.
+Conventions: the words "shall" and "must" mark mandatory requirements; "should" marks a desirable one.
+
+2 Borrowing
+2.1 Loans
+A member shall be able to borrow up to eight items at a time.
+The system shall record the due date of every loan, e.g. 21 days for books and 7 days for DVDs.
+The system shall send a reminder two days before the due date and shall send an overdue notice on the day after it.
+Members must not be able to borrow items while they owe more than 10.00 EUR in fines.
+Librarians will normally process returns at the front desk.
+
+2.2 Reservations
+The system shall let a member reserve an item that is currently on loan; the system shall notify the member by email when the item is returned.
+The system shall place reservations in a queue ordered by request time.
+Should members be able to reserve items from other branches? (Open question, see issue #42.)
+
+3 Catalogue
+The catalogue search should return results within 1.5 seconds
+for a collection of 200,000 titles.
+The search page shall support filtering by:
+(a) author;
+(b) publication year; and
+(c) item type.
+Rationale: staff should not have to train members on advanced search syntax.
+
+4 Security and Privacy
+The system shall store member passwords only as salted hashes.
+The system shall delete the loan history of a member within 30 days of account closure (i.e. after the closing request is confirmed).
+Access to the administration console must require two-factor authentication.

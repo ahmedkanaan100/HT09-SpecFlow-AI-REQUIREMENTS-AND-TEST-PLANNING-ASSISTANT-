@@ -1,0 +1,138 @@
+{
+  "source_document": "library_srs.txt",
+  "annotator": "Ali Aljasim (extraction owner), self-annotated before running the extractor",
+  "expected_count": 15,
+  "requirements": [
+    {
+      "gold_id": "LIB01",
+      "text": "A member shall be able to borrow up to eight items at a time.",
+      "char_start": 311,
+      "char_end": 372,
+      "note": "Simple shall"
+    },
+    {
+      "gold_id": "LIB02",
+      "text": "The system shall record the due date of every loan, e.g. 21 days for books and 7 days for DVDs.",
+      "char_start": 373,
+      "char_end": 468,
+      "note": "'e.g.' must not end the sentence"
+    },
+    {
+      "gold_id": "LIB03",
+      "text": "The system shall send a reminder two days before the due date",
+      "char_start": 469,
+      "char_end": 530,
+      "note": "Compound (modal repeats after 'and'): first obligation"
+    },
+    {
+      "gold_id": "LIB04",
+      "text": "shall send an overdue notice on the day after it.",
+      "char_start": 535,
+      "char_end": 584,
+      "note": "Compound: second obligation"
+    },
+    {
+      "gold_id": "LIB05",
+      "text": "Members must not be able to borrow items while they owe more than 10.00 EUR in fines.",
+      "char_start": 585,
+      "char_end": 670,
+      "note": "Negative 'must not'; decimal number"
+    },
+    {
+      "gold_id": "LIB06",
+      "text": "The system shall let a member reserve an item that is currently on loan",
+      "char_start": 749,
+      "char_end": 820,
+      "note": "Semicolon compound: first obligation"
+    },
+    {
+      "gold_id": "LIB07",
+      "text": "the system shall notify the member by email when the item is returned.",
+      "char_start": 822,
+      "char_end": 892,
+      "note": "Semicolon compound: second obligation"
+    },
+    {
+      "gold_id": "LIB08",
+      "text": "The system shall place reservations in a queue ordered by request time.",
+      "char_start": 893,
+      "char_end": 964,
+      "note": "Simple shall"
+    },
+    {
+      "gold_id": "LIB09",
+      "text": "The catalogue search should return results within 1.5 seconds\nfor a collection of 200,000 titles.",
+      "char_start": 1071,
+      "char_end": 1168,
+      "note": "'should'; wrapped over two lines; decimal and thousands separator"
+    },
+    {
+      "gold_id": "LIB10",
+      "text": "author",
+      "char_start": 1217,
+      "char_end": 1223,
+      "note": "Lead-in + list: item text only"
+    },
+    {
+      "gold_id": "LIB11",
+      "text": "publication year",
+      "char_start": 1229,
+      "char_end": 1245,
+      "note": "Lead-in + list: item text only"
+    },
+    {
+      "gold_id": "LIB12",
+      "text": "item type",
+      "char_start": 1255,
+      "char_end": 1264,
+      "note": "Lead-in + list: item text only"
+    },
+    {
+      "gold_id": "LIB13",
+      "text": "The system shall store member passwords only as salted hashes.",
+      "char_start": 1367,
+      "char_end": 1429,
+      "note": "Simple shall"
+    },
+    {
+      "gold_id": "LIB14",
+      "text": "The system shall delete the loan history of a member within 30 days of account closure (i.e. after the closing request is confirmed).",
+      "char_start": 1430,
+      "char_end": 1563,
+      "note": "'i.e.' inside parentheses must not end the sentence"
+    },
+    {
+      "gold_id": "LIB15",
+      "text": "Access to the administration console must require two-factor authentication.",
+      "char_start": 1564,
+      "char_end": 1640,
+      "note": "'must' with a non-system subject"
+    }
+  ],
+  "non_requirements": [
+    {
+      "text": "Conventions: the words \"shall\" and \"must\" mark mandatory requirements; \"should\" marks a desirable one.",
+      "char_start": 185,
+      "char_end": 287,
+      "note": "Defines the keywords: NOT a requirement"
+    },
+    {
+      "text": "Librarians will normally process returns at the front desk.",
+      "char_start": 671,
+      "char_end": 730,
+      "note": "'will' is not a requirement keyword"
+    },
+    {
+      "text": "Should members be able to reserve items from other branches?",
+      "char_start": 965,
+      "char_end": 1025,
+      "note": "Question: NOT a requirement"
+    },
+    {
+      "text": "Rationale: staff should not have to train members on advanced search syntax.",
+      "char_start": 1266,
+      "char_end": 1342,
+      "note": "Rationale using 'should': informative, NOT a requirement"
+    }
+  ]
+}

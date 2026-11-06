@@ -51,4 +51,5 @@ This is the same format as `docs/gold_set.json`:
 
 - The tool is ready and tested (`extraction/tests/test_evaluation_dataset.py`).
 - Interim score, `docs/gold_set.json` only (1 document, 12 requirements): strict F1 **1.000**. This set was also used during development, so it is a regression check, not an accuracy claim.
+- Interim held-out score, `extraction/eval_sets/self_annotated_v1/` (4 new documents, 47 requirements, annotated before the extractor was run): strict F1 **0.968** (P 0.958, R 0.979), lenient 0.989. The extraction owner annotated this set, so treat it as an upper bound. See that folder's README for the errors and limits.
 - **The final number will be reported on Khalid's official set once it is committed.**
