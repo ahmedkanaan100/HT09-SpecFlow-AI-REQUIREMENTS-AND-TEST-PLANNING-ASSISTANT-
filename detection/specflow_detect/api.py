@@ -37,6 +37,7 @@ from .llm_client import LLMClient, make_client
 from .pipeline import load_pairs_file
 from .service import run_full_pipeline
 from .storage import FindingStore
+from .schemas import errors_for_requirement, errors_for_pair
 from .testgen import TestCaseGenerator
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -211,6 +212,19 @@ def patch_test_case(test_case_id: str, body: TestCasePatch) -> dict:
 def _run(requirements: list[dict], pairs: list[dict] | None, label: str, generate_tests: bool = True) -> dict:
     if not requirements:
         raise HTTPException(422, "no requirements found in the input")
+    for input_group, records, validate in (("requirements", requirements, errors_for_requirement),
+                                   ("candidate_pairs", pairs, errors_for_pair)):
+        if records is None:
+            continue
+        if not isinstance(records, list):
+            raise HTTPException(422, f"{input_group} must be an array")
+        for index, record in enumerate(records):
+            errors = validate(record)
+            if errors:
+                raise HTTPException(422, f"{input_group}[{index}]: {'; '.join(errors)}")
+    ids = [r["requirement_id"] for r in requirements]
+    if len(ids) != len(set(ids)):
+        raise HTTPException(422, "duplicate requirement_id in requirements")
     if not _run_lock.acquire(blocking=False):
         raise HTTPException(409, "an analysis is already running")
     try:
@@ -242,7 +256,7 @@ def _parse_upload(filename: str, raw: bytes) -> tuple[list[dict], list[dict] | N
             return data, None, "Ali Aljasim extraction output (JSON array)"
         if isinstance(data, dict) and isinstance(data.get("requirements"), list):
             pairs = data.get("candidate_pairs", data.get("pairs"))
-            return data["requirements"], pairs if isinstance(pairs, list) else None, "Ali Aljasim/B JSON bundle"
+            return data["requirements"], pairs, "Ali Aljasim/B JSON bundle"
         raise HTTPException(422, "JSON must be an array of requirement records or {requirements: [...], candidate_pairs: [...]}")
     if ext in EXTRACT_SUPPORTED:
         try:

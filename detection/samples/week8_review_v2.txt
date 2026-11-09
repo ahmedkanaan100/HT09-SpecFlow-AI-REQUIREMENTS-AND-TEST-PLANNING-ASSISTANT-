@@ -1,0 +1,14 @@
+Document: WEEK8-REVIEW
+Version: 2
+
+1. Review workflow
+
+The system shall retain audit logs for 30 days.
+
+The system shall notify the appropriate staff quickly.
+
+2. Audit and access
+
+The display shall render within 2 seconds.
+
+The system shall export audit logs as CSV.

@@ -38,3 +38,11 @@ def errors_for_case(obj: Any) -> list[str]:
 def tool_definition(name: str) -> dict:
     """Tool definition in the exact shape the Anthropic Messages API expects."""
     return load_schema(f"tools/{name}.tool.json")
+
+
+def errors_for_requirement(obj: Any) -> list[str]:
+    return _errors("upstream/requirement.schema.json", obj)
+
+
+def errors_for_pair(obj: Any) -> list[str]:
+    return _errors("upstream/candidate_pair.schema.json", obj)

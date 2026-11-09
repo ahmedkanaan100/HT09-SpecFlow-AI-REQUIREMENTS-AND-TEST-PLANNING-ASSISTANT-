@@ -33,16 +33,14 @@ export function toIssueType(issueType: ContractIssueType): IssueType {
   return ISSUE_LABELS[issueType] ?? "Ambiguity";
 }
 
-export function toReviewStatus(status: ContractStatus | undefined): ReviewStatus {
+export function toReviewStatus(
+  status: ContractStatus | undefined,
+): ReviewStatus {
   if (status === "not_accepted") {
     return "rejected";
   }
 
-  if (
-    status === "accepted" ||
-    status === "changed" ||
-    status === "approved"
-  ) {
+  if (status === "accepted" || status === "changed" || status === "approved") {
     return status;
   }
 
@@ -53,7 +51,9 @@ export function toContractStatus(status: ReviewStatus): ContractStatus {
   return status === "rejected" ? "not_accepted" : status;
 }
 
-export function formatSource(requirement: ContractRequirement | undefined): string {
+export function formatSource(
+  requirement: ContractRequirement | undefined,
+): string {
   if (!requirement) {
     return "Source unavailable";
   }
@@ -61,7 +61,12 @@ export function formatSource(requirement: ContractRequirement | undefined): stri
   const doc = `${requirement.source_doc || "Unknown document"}${requirement.version ? ` · ${requirement.version}` : ""}`;
   const section = requirement.page_section;
 
-  if (section !== undefined && section !== null && section !== "" && section !== "n/a") {
+  if (
+    section !== undefined &&
+    section !== null &&
+    section !== "" &&
+    section !== "n/a"
+  ) {
     return `${doc} · ${typeof section === "number" ? `Page ${section}` : section}`;
   }
 
@@ -95,11 +100,21 @@ export function toTestCase(test: ContractTestCase): TestCase {
 function detectionState(
   workspace: ContractWorkspace,
   requirementId: string,
-): { state: DetectionState; label: string; findings: number; rejected: number } {
+): {
+  state: DetectionState;
+  label: string;
+  findings: number;
+  rejected: number;
+} {
   const check = workspace.requirement_status[requirementId]?.detection;
 
   if (!check) {
-    return { state: "not_checked", label: "Not checked yet", findings: 0, rejected: 0 };
+    return {
+      state: "not_checked",
+      label: "Not checked yet",
+      findings: 0,
+      rejected: 0,
+    };
   }
 
   const rejected = check.rejected_count ?? 0;
@@ -113,7 +128,12 @@ function detectionState(
     ).length;
 
     return findings === 0
-      ? { state: "no_issues", label: "Checked · no issues found", findings, rejected }
+      ? {
+          state: "no_issues",
+          label: "Checked · no issues found",
+          findings,
+          rejected,
+        }
       : {
           state: "has_findings",
           label: `${findings} finding${findings === 1 ? "" : "s"}`,
@@ -123,11 +143,21 @@ function detectionState(
   }
 
   if (check.status === "skipped_heading") {
-    return { state: "skipped", label: "Skipped · heading", findings: 0, rejected };
+    return {
+      state: "skipped",
+      label: "Skipped · heading",
+      findings: 0,
+      rejected,
+    };
   }
 
   if (check.status === "skipped_empty") {
-    return { state: "skipped", label: "Skipped · empty text", findings: 0, rejected };
+    return {
+      state: "skipped",
+      label: "Skipped · empty text",
+      findings: 0,
+      rejected,
+    };
   }
 
   if (check.status === "invalid_input") {
@@ -145,7 +175,11 @@ export function toRequirements(workspace: ContractWorkspace): Requirement[] {
       requirement_id: requirement.requirement_id,
       requirement_text: requirement.text ?? "",
       source: formatSource(requirement),
-      version: requirement.version || "v1",
+      version: requirement.version || "Unspecified",
+      source_record: requirement,
+      testgen_label:
+        workspace.requirement_status[requirement.requirement_id]?.testgen
+          ?.status ?? "Not generated",
       detection_state: status.state,
       detection_label: status.label,
       findings_count: status.findings,
@@ -167,20 +201,14 @@ export function toFindings(workspace: ContractWorkspace): Finding[] {
     ]),
   );
 
-  const testByFinding = new Map<string, ContractTestCase>();
-
-  for (const test of workspace.test_cases) {
-    if (test.finding_id && !testByFinding.has(test.finding_id)) {
-      testByFinding.set(test.finding_id, test);
-    }
-  }
-
   return workspace.findings.map((finding: ContractFinding) => {
     const requirement = requirementsById.get(finding.requirement_id);
     const related = finding.related_requirement_id
       ? requirementsById.get(finding.related_requirement_id)
       : undefined;
-    const test = testByFinding.get(finding.finding_id);
+    const tests = workspace.test_cases.filter(
+      (test) => test.finding_id === finding.finding_id,
+    );
 
     return {
       finding_id: finding.finding_id,
@@ -192,7 +220,9 @@ export function toFindings(workspace: ContractWorkspace): Finding[] {
       confidence: finding.confidence,
       explanation: finding.explanation,
       review_status: toReviewStatus(finding.status),
-      test_case: test ? toTestCase(test) : null,
+      test_case: tests[0] ? toTestCase(tests[0]) : null,
+      test_cases: tests.map(toTestCase),
+      source_record: requirement,
       evidence_char_start: finding.evidence_char_start,
       evidence_char_end: finding.evidence_char_end,
       related_requirement_id: finding.related_requirement_id,
@@ -207,8 +237,12 @@ function describeRun(run: ContractRun | null): string | undefined {
     return undefined;
   }
 
-  const model = run.is_mock ? "offline mock (no LLM)" : run.model ?? "unknown model";
-  const finished = run.finished_at ? ` · ${run.finished_at.replace("T", " ").replace("Z", " UTC")}` : "";
+  const model = run.is_mock
+    ? "offline mock (no LLM)"
+    : (run.model ?? "unknown model");
+  const finished = run.finished_at
+    ? ` · ${run.finished_at.replace("T", " ").replace("Z", " UTC")}`
+    : "";
 
   return `${model} · ${run.prompt_version ?? ""}${finished}`;
 }
@@ -226,7 +260,9 @@ export function toDataSource(workspace: ContractWorkspace): DataSource {
 
   return {
     mode: "api",
-    label: run.is_mock ? "Live API · mock detection" : "Live API · LLM detection",
+    label: run.is_mock
+      ? "Live API · mock detection"
+      : "Live API · LLM detection",
     detail: describeRun(run),
   };
 }

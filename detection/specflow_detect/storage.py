@@ -141,6 +141,11 @@ class FindingStore:
         if str(db_path) != ":memory:":
             self._conn.execute("PRAGMA journal_mode=WAL")
         self._conn.executescript(_SCHEMA_SQL)
+        # Keep edited explanations even when their review status later changes.
+        columns = {r["name"] for r in self._conn.execute("PRAGMA table_info(findings)")}
+        if "explanation_edited" not in columns:
+            self._conn.execute("ALTER TABLE findings ADD COLUMN explanation_edited INTEGER NOT NULL DEFAULT 0")
+            self._conn.execute("UPDATE findings SET explanation_edited=1 WHERE status='changed'")
         self._conn.commit()
 
     def close(self) -> None:
@@ -151,10 +156,10 @@ class FindingStore:
         now = utc_now_iso()
         cur = self._conn.cursor()
         for f in findings:
-            exists = cur.execute("SELECT status FROM findings WHERE finding_id=?", (f["finding_id"],)).fetchone()
+            exists = cur.execute("SELECT status, explanation_edited FROM findings WHERE finding_id=?", (f["finding_id"],)).fetchone()
             if exists:
                 # status deliberately NOT updated; a reviewer-edited explanation ('changed') is kept too
-                cols = [c for c in _UPDATABLE if not (c == "explanation" and exists["status"] == "changed")]
+                cols = [c for c in _UPDATABLE if not (c == "explanation" and exists["explanation_edited"])]
                 sets = ", ".join(f"{c}=?" for c in cols)
                 cur.execute(
                     f"UPDATE findings SET {sets}, updated_at=?, last_run_id=? WHERE finding_id=?",
@@ -224,7 +229,7 @@ class FindingStore:
         if explanation is not None:
             if not isinstance(explanation, str) or not explanation.strip():
                 raise ValueError("explanation must be a non-empty string")
-            self._conn.execute("UPDATE findings SET explanation=?, updated_at=? WHERE finding_id=?",
+            self._conn.execute("UPDATE findings SET explanation=?, updated_at=?, explanation_edited=1 WHERE finding_id=?",
                                (explanation.strip(), utc_now_iso(), finding_id))
             if status is None:
                 status = "changed"

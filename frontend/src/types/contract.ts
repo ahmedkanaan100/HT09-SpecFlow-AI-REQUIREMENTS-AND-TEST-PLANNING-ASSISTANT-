@@ -3,11 +3,7 @@
 // Do not edit these by hand without a contract change; map them to UI types in lib/specflowAdapter.ts.
 
 export type ContractStatus =
-  | "pending"
-  | "accepted"
-  | "not_accepted"
-  | "changed"
-  | "approved";
+  "pending" | "accepted" | "not_accepted" | "changed" | "approved";
 
 export type ContractIssueType =
   | "ambiguous"
@@ -22,6 +18,16 @@ export type ContractRequirement = {
   text: string;
   source_doc?: string;
   doc_id?: string;
+  source_text?: string;
+  page?: number | null;
+  section?: string | null;
+  section_title?: string | null;
+  split?: {
+    group: string;
+    index: number;
+    count: number;
+    reason: string;
+  } | null;
   version?: string;
   page_section?: string | number | null;
   char_start?: number;
@@ -59,11 +65,7 @@ export type ContractTestCase = {
 };
 
 export type DetectionCheckStatus =
-  | "checked"
-  | "skipped_empty"
-  | "skipped_heading"
-  | "invalid_input"
-  | "error";
+  "checked" | "skipped_empty" | "skipped_heading" | "invalid_input" | "error";
 
 export type ContractCheck = {
   check_key: string;
@@ -75,10 +77,7 @@ export type ContractCheck = {
 };
 
 export type TestgenCheckStatus =
-  | "generated"
-  | "partial"
-  | "error"
-  | "skipped_reviewed";
+  "generated" | "partial" | "error" | "skipped_reviewed";
 
 export type ContractTestgenCheck = {
   requirement_id: string;

@@ -1,18 +1,10 @@
-export type Tab =
-  | "upload"
-  | "requirements"
-  | "findings"
-  | "traceability";
+export type Tab = "upload" | "requirements" | "findings" | "traceability";
 
 // UI review states. "rejected" is shown to the reviewer and maps to the
 // contract value "not_accepted" (see lib/specflowAdapter.ts). "changed" is set
 // when the reviewer edits a finding; "approved" is used for approved tests.
 export type ReviewStatus =
-  | "pending"
-  | "accepted"
-  | "rejected"
-  | "changed"
-  | "approved";
+  "pending" | "accepted" | "rejected" | "changed" | "approved";
 
 export type IssueType =
   | "Ambiguity"
@@ -23,11 +15,7 @@ export type IssueType =
 
 // Detection outcome per requirement (from Amyn Jiwani's `checks`).
 export type DetectionState =
-  | "no_issues"
-  | "has_findings"
-  | "skipped"
-  | "error"
-  | "not_checked";
+  "no_issues" | "has_findings" | "skipped" | "error" | "not_checked";
 
 export type Requirement = {
   requirement_id: string;
@@ -40,6 +28,8 @@ export type Requirement = {
   findings_count?: number;
   rejected_claims?: number;
   test_count?: number;
+  source_record?: import("./contract").ContractRequirement;
+  testgen_label?: string;
 };
 
 export type TestCase = {
@@ -67,7 +57,9 @@ export type Finding = {
   explanation: string;
   review_status: ReviewStatus;
   // null until a test case has been generated for this finding.
-  test_case: TestCase | null;
+  test_case: TestCase | null; // legacy demo data compatibility
+  test_cases?: TestCase[];
+  source_record?: import("./contract").ContractRequirement;
   // Optional: from Amyn Jiwani's finding contract.
   evidence_char_start?: number;
   evidence_char_end?: number;

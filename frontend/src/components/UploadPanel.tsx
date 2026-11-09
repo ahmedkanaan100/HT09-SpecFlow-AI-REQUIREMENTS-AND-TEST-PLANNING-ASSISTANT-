@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  useState,
-  type ChangeEvent,
-  type DragEvent,
-} from "react";
+import { useState, type ChangeEvent, type DragEvent } from "react";
 
 import type { DataSource } from "@/types/specflow";
 
@@ -16,9 +12,7 @@ export type AnalysisNotice = {
 
 type UploadPanelProps = {
   selectedFile: string | null;
-  onFileChange: (
-    event: ChangeEvent<HTMLInputElement>,
-  ) => void;
+  onFileChange: (event: ChangeEvent<HTMLInputElement>) => void;
   onFileDrop: (file: File) => void;
   onViewRequirements: () => void;
   onLoadSample?: () => void;
@@ -49,37 +43,29 @@ export default function UploadPanel({
   notice = null,
   dataSource,
 }: UploadPanelProps) {
-  const [isDragging, setIsDragging] =
-    useState(false);
+  const [isDragging, setIsDragging] = useState(false);
 
-  function handleDragOver(
-    event: DragEvent<HTMLDivElement>,
-  ) {
+  function handleDragOver(event: DragEvent<HTMLDivElement>) {
     event.preventDefault();
     event.stopPropagation();
 
     setIsDragging(true);
   }
 
-  function handleDragLeave(
-    event: DragEvent<HTMLDivElement>,
-  ) {
+  function handleDragLeave(event: DragEvent<HTMLDivElement>) {
     event.preventDefault();
     event.stopPropagation();
 
     setIsDragging(false);
   }
 
-  function handleDrop(
-    event: DragEvent<HTMLDivElement>,
-  ) {
+  function handleDrop(event: DragEvent<HTMLDivElement>) {
     event.preventDefault();
     event.stopPropagation();
 
     setIsDragging(false);
 
-    const file =
-      event.dataTransfer.files?.[0];
+    const file = event.dataTransfer.files?.[0];
 
     if (file && !isAnalyzing) {
       onFileDrop(file);
@@ -94,8 +80,8 @@ export default function UploadPanel({
         </h2>
 
         <p className="mt-2 text-gray-500">
-          Upload a requirements document to begin the
-          SpecFlow analysis workflow.
+          Upload a requirements document to begin the SpecFlow analysis
+          workflow.
         </p>
 
         <div
@@ -112,9 +98,7 @@ export default function UploadPanel({
           <div className="text-center">
             <p
               className={`font-medium ${
-                isDragging
-                  ? "text-blue-700"
-                  : "text-gray-700"
+                isDragging ? "text-blue-700" : "text-gray-700"
               }`}
             >
               {isDragging
@@ -123,13 +107,13 @@ export default function UploadPanel({
             </p>
 
             <p className="mt-1 text-sm text-gray-500">
-              PDF, DOC, DOCX or TXT · or extraction output (.json)
+              PDF, DOCX, TXT or Markdown · or extraction output (.json)
             </p>
 
             <input
               id="requirements-file"
               type="file"
-              accept=".pdf,.doc,.docx,.txt,.json"
+              accept=".pdf,.docx,.txt,.md,.json"
               className="hidden"
               onChange={onFileChange}
               disabled={isAnalyzing}
@@ -169,9 +153,7 @@ export default function UploadPanel({
             </p>
 
             {notice.detail && (
-              <p className="mt-1 text-xs opacity-80">
-                {notice.detail}
-              </p>
+              <p className="mt-1 text-xs opacity-80">{notice.detail}</p>
             )}
           </div>
         )}
@@ -198,25 +180,21 @@ export default function UploadPanel({
 
         <p className="mt-4 text-xs text-gray-500">
           {dataSource?.mode === "api"
-            ? "Connected to the detection API: PDF, DOCX and TXT uploads go through requirement extraction, then issue detection and test-case generation. Candidate pairs still use a temporary stand-in."
-            : "Detection API offline: showing shared mock JSON data. Start the API in detection/ to analyse documents."}
+            ? "Connected: documents go through extraction, automatic candidate detection, issue analysis and test generation. Legacy DOC files must be saved as DOCX."
+            : "Offline demo records are illustrative. Connect the analysis service to analyse documents and save reviews."}
         </p>
       </div>
 
       <div className="rounded-xl border bg-white p-6">
-        <h3 className="font-semibold text-gray-900">
-          Team Integration
-        </h3>
+        <h3 className="font-semibold text-gray-900">Team Integration</h3>
 
         <div className="mt-5 grid gap-4 md:grid-cols-2">
           <div className="rounded-lg border p-4">
-            <p className="font-semibold text-gray-900">
-              Ali Aljasim — Ali
-            </p>
+            <p className="font-semibold text-gray-900">Ali Aljasim — Ali</p>
 
             <p className="mt-1 text-sm text-gray-600">
-              Document ingestion, requirement extraction,
-              IDs, versions and source locations.
+              Document ingestion, requirement extraction, IDs, versions and
+              source locations.
             </p>
           </div>
 
@@ -226,32 +204,28 @@ export default function UploadPanel({
             </p>
 
             <p className="mt-1 text-sm text-gray-600">
-              Rule-based quality checks, embedding
-              duplicate/conflict candidates and confidence
-              scoring.
+              Rule-based quality checks, embedding duplicate/conflict candidates
+              and confidence scoring.
+            </p>
+          </div>
+
+          <div className="rounded-lg border p-4">
+            <p className="font-semibold text-gray-900">Amyn Jiwani — Amyn</p>
+
+            <p className="mt-1 text-sm text-gray-600">
+              LLM issue detection with grounded evidence, and structured test
+              cases linked to requirement and finding IDs.
             </p>
           </div>
 
           <div className="rounded-lg border p-4">
             <p className="font-semibold text-gray-900">
-              Amyn Jiwani — Amyn
+              Ahmad Kanaan — Student D
             </p>
 
             <p className="mt-1 text-sm text-gray-600">
-              LLM issue detection with grounded evidence,
-              and structured test cases linked to
-              requirement and finding IDs.
-            </p>
-          </div>
-
-          <div className="rounded-lg border p-4">
-            <p className="font-semibold text-gray-900">
-              Ahmed Kanaan — Ahmad
-            </p>
-
-            <p className="mt-1 text-sm text-gray-600">
-              Reviewer UI, Accept/Edit/Reject workflow,
-              traceability, export and integration.
+              Reviewer UI, Accept/Edit/Reject workflow, traceability, export and
+              integration.
             </p>
           </div>
         </div>
