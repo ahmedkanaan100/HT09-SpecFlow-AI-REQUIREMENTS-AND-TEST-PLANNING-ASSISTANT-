@@ -130,6 +130,15 @@ CREATE TABLE IF NOT EXISTS assistant_guide (
   text TEXT NOT NULL,
   uploaded_at TEXT
 );
+CREATE TABLE IF NOT EXISTS source_document (
+  slot INTEGER PRIMARY KEY CHECK (slot = 1),
+  filename TEXT NOT NULL,
+  media_type TEXT NOT NULL,
+  meta TEXT NOT NULL,
+  document_text TEXT,
+  file BLOB,
+  stored_at TEXT
+);
 CREATE TABLE IF NOT EXISTS run_history (
   history_id INTEGER PRIMARY KEY AUTOINCREMENT,
   started_at TEXT,
@@ -527,9 +536,42 @@ class FindingStore:
         self._conn.execute("DELETE FROM assistant_guide")
         self._conn.commit()
 
+    # ------------------------------------------------------------------ source document (highlighting)
+    def set_document(self, filename: str, media_type: str, meta: dict, document_text: str | None,
+                     file_bytes: bytes | None) -> None:
+        """The document behind the current requirements: extracted text, page sizes and the original upload,
+        so the UI can draw each requirement's `highlight` boxes on the PDF. One slot: the latest document."""
+        self._conn.execute(
+            "INSERT OR REPLACE INTO source_document (slot, filename, media_type, meta, document_text, file, stored_at) "
+            "VALUES (1,?,?,?,?,?,?)",
+            (filename, media_type, json.dumps(meta, ensure_ascii=False), document_text, file_bytes, utc_now_iso()))
+        self._conn.commit()
+
+    def get_document(self, include_text: bool = True) -> dict | None:
+        r = self._conn.execute("SELECT filename, media_type, meta, document_text, file IS NOT NULL AS has_file, "
+                               "length(file) AS file_bytes, stored_at FROM source_document WHERE slot=1").fetchone()
+        if r is None:
+            return None
+        out = {"filename": r["filename"], "media_type": r["media_type"], **json.loads(r["meta"]),
+               "has_text": r["document_text"] is not None, "has_file": bool(r["has_file"]),
+               "file_bytes": r["file_bytes"], "stored_at": r["stored_at"]}
+        if include_text:
+            out["document_text"] = r["document_text"]
+        return out
+
+    def get_document_file(self) -> tuple[str, str, bytes] | None:
+        r = self._conn.execute("SELECT filename, media_type, file FROM source_document WHERE slot=1").fetchone()
+        if r is None or r["file"] is None:
+            return None
+        return r["filename"], r["media_type"], bytes(r["file"])
+
+    def clear_document(self) -> None:
+        self._conn.execute("DELETE FROM source_document")
+        self._conn.commit()
+
     def clear(self) -> None:
         """Wipe everything (used when a NEW document is analysed through the API)."""
-        for t in ("findings", "checks", "test_cases", "testgen_checks", "requirements", "runs", "requirement_changes", "trace_flags", "versions"):
+        for t in ("findings", "checks", "test_cases", "testgen_checks", "requirements", "runs", "requirement_changes", "trace_flags", "versions", "source_document"):
             self._conn.execute(f"DELETE FROM {t}")
         self._conn.commit()
 
