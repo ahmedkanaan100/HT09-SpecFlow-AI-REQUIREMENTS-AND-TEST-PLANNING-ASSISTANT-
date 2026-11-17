@@ -1,3 +1,4 @@
+import { analysisGaps } from "../src/lib/analysisFeedback";
 import { test, expect } from "@playwright/test";
 import {
   traceabilityRows,
@@ -151,4 +152,35 @@ test("incorrect offsets use an exact quote fallback and never invent a source ma
     evidenceParts("source fragment", "restored lead-in", 0, 8).matched,
   ).toBe(false);
   expect(evidenceParts("source fragment", "", 0, 0).matched).toBe(false);
+});
+
+test("partial or failed pipeline outcomes remain distinct from successful completion", () => {
+  const ws = workspace();
+  ws.checks = [
+    {
+      check_key: "R1",
+      kind: "requirement",
+      status: "error",
+      findings_count: 0,
+      rejected_count: 0,
+      detail: "timeout",
+    },
+  ];
+  ws.testgen_checks = [
+    {
+      requirement_id: "R2",
+      status: "partial",
+      tests_count: 1,
+      rejected_count: 1,
+      detail: "missing test",
+    },
+  ];
+  expect(analysisGaps(ws)).toEqual({
+    detection: 1,
+    generation: 1,
+    text: "1 detection check(s) failed; test generation incomplete for 1 requirement(s)",
+  });
+  ws.checks = [];
+  ws.testgen_checks[0].status = "skipped_reviewed";
+  expect(analysisGaps(ws).text).toBe("");
 });

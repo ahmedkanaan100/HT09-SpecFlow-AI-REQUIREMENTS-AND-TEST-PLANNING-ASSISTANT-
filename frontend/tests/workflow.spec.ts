@@ -93,6 +93,9 @@ test("complete upload, multi-finding review, refresh, test review, matrix and do
   await editCard
     .getByRole("textbox", { name: "Finding explanation" })
     .fill("Reviewer: require notification within 2 seconds.");
+  await expect(
+    page.getByRole("button", { name: "Traceability", exact: true }),
+  ).toBeDisabled();
   await editCard.getByRole("button", { name: "Done", exact: true }).click();
   await expect(
     editCard.getByText("Decision saved: Changed", { exact: true }),
@@ -158,10 +161,26 @@ test("complete upload, multi-finding review, refresh, test review, matrix and do
   await expect(
     page.getByText("Excluded from eligible coverage", { exact: true }),
   ).toBeVisible();
+  await page.setViewportSize({ width: 480, height: 900 });
+  const width = await page.evaluate(() => ({
+    page: document.documentElement.scrollWidth,
+    viewport: innerWidth,
+  }));
+  expect(width.page).toBeLessThanOrEqual(width.viewport);
+  await expect(
+    page
+      .getByText("Linked tests & review", { exact: true })
+      .filter({ visible: true })
+      .first(),
+  ).toBeVisible();
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await shot(page, "05-traceability-matrix.png");
   const downloadEvent = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export JSON", exact: true }).click();
   const download = await downloadEvent;
+  expect(download.suggestedFilename()).toBe(
+    "specflow-traceability-week8_review_v1.json",
+  );
   const file = await download.path();
   const report = JSON.parse(await fs.readFile(file!, "utf8"));
   expect(report.provenance.validation_mode).toBe("offline_mock");
@@ -253,13 +272,11 @@ test("revised document preserves unchanged reviews, clears obsolete links and ar
 
 test("upload error retains the last successful workspace", async ({ page }) => {
   await connected(page);
-  await page
-    .locator('input[type="file"]')
-    .setInputFiles({
-      name: "bad.json",
-      mimeType: "application/json",
-      buffer: Buffer.from("{bad json"),
-    });
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "bad.json",
+    mimeType: "application/json",
+    buffer: Buffer.from("{bad json"),
+  });
   await expect(page.getByRole("alert")).toContainText("Analysis failed:");
   await page.getByRole("button", { name: "Traceability", exact: true }).click();
   await expect(page.getByTestId("traceability-row")).toHaveCount(4);
@@ -304,7 +321,7 @@ test("loading state and offline demo are explicit, with export and review disabl
   ).toBeVisible();
   release();
   await expect(page.getByRole("alert")).toContainText(
-    "demo records are read only",
+    "Demo records are read only",
   );
   await page.getByRole("button", { name: "Traceability", exact: true }).click();
   await expect(

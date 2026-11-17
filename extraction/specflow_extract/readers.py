@@ -269,9 +269,9 @@ def _docx_paragraphs(d):
                 for row in Table(child, parent).rows:
                     cells = []
                     for cell in row.cells:
-                        if id(cell._tc) in seen:    # merged cells repeat
+                        if cell._tc in seen:    # merged cells repeat; retain the XML element
                             continue
-                        seen.add(id(cell._tc))
+                        seen.add(cell._tc)
                         cells.append(cell)
                     row_label = next((c.text.strip() for c in cells if ID_CELL.match(c.text.strip())), "")
                     for cell in cells:
@@ -448,21 +448,18 @@ def _page_size(pg) -> tuple[float, float]:
         return (0.0, 0.0)
 
 
-_FONT_CACHE: dict[int, object] = {}
-
-
 def _char_widths(fd) -> dict | None:
-    """Glyph widths (1/1000 em) of a font resource, or None (then an average width is assumed)."""
+    """Read glyph widths where supported, with an average width as a fallback."""
     if fd is None:
         return None
-    key = id(fd)
-    if key not in _FONT_CACHE:
+    try:
         try:
-            from pypdf._font import Font   # private in pypdf 6; guarded so a pypdf change only loses precision
-            _FONT_CACHE[key] = Font.from_font_resource(fd).character_widths or None
-        except Exception:
-            _FONT_CACHE[key] = None
-    return _FONT_CACHE[key]  # type: ignore[return-value]
+            from pypdf.generic._font import Font
+        except ImportError:
+            from pypdf._font import Font
+        return Font.from_font_resource(fd).character_widths or None
+    except Exception:
+        return None
 
 
 def _glyph_boxes(page_text: str, frags: list, page_no: int, pg) -> list:
@@ -479,6 +476,7 @@ def _glyph_boxes(page_text: str, frags: list, page_no: int, pg) -> list:
     except Exception:  # pragma: no cover
         return none
     out: list = []
+    widths_by_font = {}  # font resources stay alive in frags for this page
     for t, cm, tm, fd, fs in frags:
         if not t:
             continue
@@ -491,7 +489,10 @@ def _glyph_boxes(page_text: str, frags: list, page_no: int, pg) -> list:
             out.extend([None] * len(t))
             continue
         size = float(fs or 0) or 10.0
-        widths = _char_widths(fd)
+        key = id(fd)
+        if key not in widths_by_font:
+            widths_by_font[key] = _char_widths(fd)
+        widths = widths_by_font[key]
         top = height - (y - bottom + 0.8 * size * md)
         bot = height - (y - bottom - 0.2 * size * md)
         for ch in t:

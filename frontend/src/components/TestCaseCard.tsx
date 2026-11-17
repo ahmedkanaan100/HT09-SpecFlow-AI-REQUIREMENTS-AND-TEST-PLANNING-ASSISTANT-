@@ -14,10 +14,12 @@ export default function TestCaseCard({
   excluded = false,
   disabled = false,
   onSave,
+  onEditChange,
 }: {
   test: TestCase;
   excluded?: boolean;
   disabled?: boolean;
+  onEditChange?: (open: boolean) => void;
   onSave?: (id: string, edits: TestEdits) => Promise<boolean>;
 }) {
   const [editing, setEditing] = useState(false);
@@ -61,13 +63,16 @@ export default function TestCaseCard({
                 steps: lines(steps),
                 expected_result: expected.trim(),
               })
-            )
+            ) {
               setEditing(false);
+              onEditChange?.(false);
+            }
           }}
         >
           <label className="block text-sm">
             Test title
             <input
+              disabled={disabled}
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -77,6 +82,7 @@ export default function TestCaseCard({
           <label className="block text-sm">
             Preconditions (one per line)
             <textarea
+              disabled={disabled}
               value={preconditions}
               onChange={(e) => setPreconditions(e.target.value)}
               className="mt-1 w-full rounded border bg-white p-2"
@@ -85,6 +91,7 @@ export default function TestCaseCard({
           <label className="block text-sm">
             Steps (one per line)
             <textarea
+              disabled={disabled}
               required
               value={steps}
               onChange={(e) => setSteps(e.target.value)}
@@ -94,6 +101,7 @@ export default function TestCaseCard({
           <label className="block text-sm">
             Expected result
             <textarea
+              disabled={disabled}
               required
               value={expected}
               onChange={(e) => setExpected(e.target.value)}
@@ -114,7 +122,10 @@ export default function TestCaseCard({
           <button
             type="button"
             disabled={disabled}
-            onClick={() => setEditing(false)}
+            onClick={() => {
+              setEditing(false);
+              onEditChange?.(false);
+            }}
             className="ml-3 text-sm"
           >
             Cancel
@@ -157,6 +168,7 @@ export default function TestCaseCard({
               setPreconditions((test.preconditions ?? []).join("\n"));
               setExpected(test.expected_result);
               setEditing(true);
+              onEditChange?.(true);
             }}
             className="rounded border px-3 py-2"
           >

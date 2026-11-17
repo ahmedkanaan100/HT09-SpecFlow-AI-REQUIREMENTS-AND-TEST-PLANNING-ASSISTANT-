@@ -11,6 +11,7 @@ type Props = {
   onExport: () => void;
   exportDisabled?: boolean;
   isBusy?: boolean;
+  onTestEditChange?: (open: boolean) => void;
   onTestSave?: (id: string, edits: TestEdits) => Promise<boolean>;
 };
 export default function TraceabilityTable({
@@ -21,10 +22,14 @@ export default function TraceabilityTable({
   exportDisabled,
   isBusy,
   onTestSave,
+  onTestEditChange,
 }: Props) {
   const rows = traceabilityRows(requirements, findings, tests);
+  const approvedCount = tests.filter(
+    (t) => t.status === "approved" && !testExcluded(t, findings),
+  ).length;
   return (
-    <section className="mt-8 rounded-xl border bg-white p-8">
+    <section className="mt-8 rounded-xl border bg-white p-4 sm:p-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2 className="text-xl font-semibold text-gray-900">
@@ -36,7 +41,10 @@ export default function TraceabilityTable({
           </p>
           <p className="mt-2 text-sm text-gray-600">
             {requirements.length} requirements · {findings.length} findings ·{" "}
-            {tests.length} unique tests
+            {tests.length} unique tests · {approvedCount} approved and eligible
+          </p>
+          <p className="mt-1 text-xs text-gray-500">
+            Approval records a review decision; tests have not been executed.
           </p>
         </div>
         <button
@@ -53,25 +61,50 @@ export default function TraceabilityTable({
           traceability report.
         </p>
       ) : (
-        <div className="mt-6 overflow-x-auto">
-          <table className="w-full min-w-[1000px] border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b bg-gray-50 text-gray-600">
-                <th className="p-4">Requirement & source</th>
-                <th className="p-4">Findings & review</th>
-                <th className="p-4">Linked tests & review</th>
-                <th className="p-4">Coverage</th>
+        <div className="mt-6">
+          <table
+            aria-label="Requirements-to-tests traceability"
+            role="table"
+            className="block w-full table-fixed text-left text-sm lg:table"
+          >
+            <thead
+              role="rowgroup"
+              className="sr-only lg:not-sr-only lg:table-header-group"
+            >
+              <tr role="row" className="border-b bg-gray-50 text-gray-600">
+                <th scope="col" className="p-3">
+                  Requirement & source
+                </th>
+                <th scope="col" className="p-3">
+                  Findings & review
+                </th>
+                <th scope="col" className="p-3">
+                  Linked tests & review
+                </th>
+                <th scope="col" className="p-3 lg:w-1/6">
+                  Coverage
+                </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody
+              role="rowgroup"
+              className="block space-y-4 lg:table-row-group lg:space-y-0"
+            >
               {rows.map(
                 ({ requirement, findings: linked, tests: linkedTests }) => (
                   <tr
                     key={requirement.requirement_id}
                     data-testid="traceability-row"
-                    className="border-b align-top"
+                    role="row"
+                    className="block rounded-lg border border-gray-200 align-top lg:table-row lg:rounded-none lg:border-x-0"
                   >
-                    <td className="max-w-sm p-4">
+                    <td
+                      role="cell"
+                      className="block space-y-2 p-3 break-words lg:table-cell"
+                    >
+                      <p className="font-semibold text-gray-500 lg:hidden">
+                        Requirement & source
+                      </p>
                       <p className="font-semibold text-gray-900">
                         {requirement.requirement_id}
                       </p>
@@ -83,7 +116,13 @@ export default function TraceabilityTable({
                       </p>
                       <SourceExcerpt record={requirement.source_record} />
                     </td>
-                    <td className="max-w-sm space-y-3 p-4">
+                    <td
+                      role="cell"
+                      className="block space-y-2 p-3 break-words lg:table-cell"
+                    >
+                      <p className="font-semibold text-gray-500 lg:hidden">
+                        Findings & review
+                      </p>
                       {linked.length ? (
                         linked.map((f) => (
                           <div
@@ -114,7 +153,13 @@ export default function TraceabilityTable({
                         </p>
                       )}
                     </td>
-                    <td className="max-w-md space-y-3 p-4">
+                    <td
+                      role="cell"
+                      className="block space-y-2 p-3 break-words lg:table-cell"
+                    >
+                      <p className="font-semibold text-gray-500 lg:hidden">
+                        Linked tests & review
+                      </p>
                       {linkedTests.length ? (
                         linkedTests.map((test) => (
                           <details
@@ -140,6 +185,7 @@ export default function TraceabilityTable({
                               excluded={testExcluded(test, findings)}
                               disabled={isBusy}
                               onSave={onTestSave}
+                              onEditChange={onTestEditChange}
                             />
                           </details>
                         ))
@@ -147,7 +193,13 @@ export default function TraceabilityTable({
                         <p className="text-gray-500">No tests generated</p>
                       )}
                     </td>
-                    <td className="p-4">
+                    <td
+                      role="cell"
+                      className="block space-y-2 p-3 break-words lg:table-cell"
+                    >
+                      <p className="font-semibold text-gray-500 lg:hidden">
+                        Coverage
+                      </p>
                       <p>{requirement.detection_label || "Not checked yet"}</p>
                       <p className="mt-2">
                         Generation: {requirement.testgen_label || "Unknown"}
@@ -160,9 +212,8 @@ export default function TraceabilityTable({
                         }{" "}
                         eligible tests
                       </p>
-                      <p className="mt-1 text-xs text-gray-500">
-                        Eligibility reflects review decisions; it does not mean
-                        a test has been executed.
+                      <p className="text-xs text-gray-500">
+                        Eligible tests may still need review.
                       </p>
                     </td>
                   </tr>

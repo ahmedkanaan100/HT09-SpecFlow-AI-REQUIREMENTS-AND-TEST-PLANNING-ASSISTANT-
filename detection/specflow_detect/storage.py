@@ -192,25 +192,24 @@ class FindingStore:
         """Delete still-pending findings that were NOT re-produced by this run, for the
         requirements/pairs this run actually checked. Reviewed findings are never deleted."""
         cur = self._conn.cursor()
-        deleted = 0
-        for rid in requirement_ids:
-            cur.execute(
-                "DELETE FROM findings WHERE requirement_id=? AND related_requirement_id IS NULL "
-                "AND status='pending' AND last_run_id<>?",
-                (rid, run_id),
-            )
-            deleted += cur.rowcount
-        rows = cur.execute(
+        # A reviewed test still needs its finding for traceability, even if the
+        # finding itself was pending and the detector no longer proposes it.
+        protected = {row[0] for row in cur.execute(
+            "SELECT DISTINCT finding_id FROM test_cases WHERE finding_id IS NOT NULL AND status<>'pending'"
+        )}
+        stale = []
+        for row in cur.execute(
             "SELECT finding_id, requirement_id, related_requirement_id FROM findings "
-            "WHERE related_requirement_id IS NOT NULL AND status='pending' AND last_run_id<>?",
-            (run_id,),
-        ).fetchall()
-        for row in rows:
-            if pair_label(row["requirement_id"], row["related_requirement_id"]) in pair_labels:
-                cur.execute("DELETE FROM findings WHERE finding_id=?", (row["finding_id"],))
-                deleted += 1
+            "WHERE status='pending' AND last_run_id<>?", (run_id,)
+        ):
+            fid, rid, related = row
+            checked = pair_label(rid, related) in pair_labels if related is not None else rid in requirement_ids
+            if checked and fid not in protected:
+                stale.append((fid,))
+        cur.executemany("DELETE FROM test_cases WHERE finding_id=? AND status='pending'", stale)
+        cur.executemany("DELETE FROM findings WHERE finding_id=?", stale)
         self._conn.commit()
-        return deleted
+        return len(stale)
 
     def set_status(self, finding_id: str, status: str) -> None:
         """What Ahmed Kanaan's backend does on Accept/Reject/Edit (provided here for tests and demos)."""

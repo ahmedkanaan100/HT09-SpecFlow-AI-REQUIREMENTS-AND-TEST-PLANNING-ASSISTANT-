@@ -5,7 +5,7 @@ import { useState, type ChangeEvent, type DragEvent } from "react";
 import type { DataSource } from "@/types/specflow";
 
 export type AnalysisNotice = {
-  type: "info" | "success" | "error";
+  type: "info" | "success" | "warning" | "error";
   text: string;
   detail?: string;
 };
@@ -25,6 +25,8 @@ function getNoticeClass(type: AnalysisNotice["type"]) {
   if (type === "error") {
     return "bg-red-50 text-red-700";
   }
+
+  if (type === "warning") return "bg-amber-50 text-amber-900";
 
   if (type === "success") {
     return "bg-green-50 text-green-700";

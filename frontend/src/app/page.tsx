@@ -20,6 +20,7 @@ import {
 import {
   analyzeFile,
   analyzeSample,
+  ApiError,
   API_BASE_URL,
   fetchWorkspace,
   patchFinding,
@@ -34,6 +35,7 @@ import {
   toRequirements,
   toTestCase,
 } from "@/lib/specflowAdapter";
+import { analysisGaps } from "@/lib/analysisFeedback";
 import { buildTraceabilityReport } from "@/lib/traceability";
 import type { ContractWorkspace } from "@/types/contract";
 import type { Tab, ReviewStatus } from "@/types/specflow";
@@ -52,9 +54,15 @@ export default function Home() {
   const [workspace, setWorkspace] = useState<ContractWorkspace | null>(null);
   const [offline, setOffline] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [refresh, setRefresh] = useState(0);
+  const [workspaceBusy, setWorkspaceBusy] = useState(false);
   const [isBusy, setIsBusy] = useState(false);
   const actionLock = useRef(false);
   const [editingFinding, setEditingFinding] = useState<string | null>(null);
+  const [openTestEditors, setOpenTestEditors] = useState(0);
+  const editOpen = editingFinding !== null || openTestEditors > 0;
+  const trackTestEdit = (open: boolean) =>
+    setOpenTestEditors((count) => Math.max(0, count + (open ? 1 : -1)));
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState<AnalysisNotice | null>(null);
   const requirements = workspace
@@ -86,9 +94,12 @@ export default function Home() {
           : `Analysis service unavailable (${API_BASE_URL})`,
       };
 
+  const gaps = workspace ? analysisGaps(workspace).text : "";
+
   const applyWorkspace = useCallback((data: ContractWorkspace) => {
     setWorkspace(data);
     setOffline(false);
+    setWorkspaceBusy(false);
   }, []);
   useEffect(() => {
     let cancelled = false;
@@ -96,8 +107,11 @@ export default function Home() {
       .then((data) => {
         if (!cancelled) applyWorkspace(data);
       })
-      .catch(() => {
-        if (!cancelled) setOffline(true);
+      .catch((error) => {
+        if (cancelled) return;
+        const busy = error instanceof ApiError && error.status === 409;
+        setWorkspaceBusy(busy);
+        setOffline(!busy);
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -105,31 +119,43 @@ export default function Home() {
     return () => {
       cancelled = true;
     };
-  }, [applyWorkspace]);
+  }, [applyWorkspace, refresh]);
+
+  useEffect(() => {
+    if (!editOpen) return;
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = true;
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [editOpen]);
 
   async function runAnalysis(
     run: () => Promise<AnalyzeResponse>,
     label: string,
   ) {
-    if (actionLock.current) return;
-    if (editingFinding) {
+    if (actionLock.current || loading) return;
+    if (editOpen) {
       setNotice({
         type: "error",
-        text: "Save the finding edit before analysing another document.",
+        text: "Save or discard open edits before analysing another document.",
       });
       return;
     }
     actionLock.current = true;
     setIsBusy(true);
     setNotice({ type: "info", text: `Analysing ${label}…` });
+    const started = performance.now();
     try {
       const result = await run();
+      const elapsed = Math.round(performance.now() - started);
       applyWorkspace(result.workspace);
       setDrafts({});
       setNotice({
-        type: "success",
+        type: analysisGaps(result.workspace).text ? "warning" : "success",
         text: `Analysed ${result.workspace.requirements.length} requirements: ${result.workspace.findings.length} findings and ${result.workspace.test_cases.length} test cases${result.summary.detection.is_mock ? " (offline mock detection, not LLM results)" : ""}.`,
-        detail: result.input_note,
+        detail: `Response time: ${elapsed.toLocaleString()} ms (request through received results).`,
       });
     } catch (error) {
       setNotice({
@@ -170,7 +196,10 @@ export default function Home() {
       );
       setNotice({
         type: "success",
-        text: `Finding decision saved: ${status}. Rejected findings and their tests are excluded from eligible coverage. Regenerate tests to refresh proposals.`,
+        text:
+          status === "rejected"
+            ? "Finding rejected. Linked tests are excluded from eligible coverage. Regenerate tests to refresh proposals."
+            : `Finding decision saved: ${status}.`,
       });
     } catch (error) {
       setNotice({
@@ -190,7 +219,10 @@ export default function Home() {
       setNotice({ type: "error", text: "An explanation cannot be empty." });
       return false;
     }
-    if (explanation === original?.explanation.trim()) return true;
+    if (explanation === original?.explanation.trim()) {
+      discardFindingDraft(id);
+      return true;
+    }
     if (!workspace || actionLock.current) return false;
     actionLock.current = true;
     setIsBusy(true);
@@ -220,6 +252,18 @@ export default function Home() {
       setIsBusy(false);
     }
   }
+  function discardFindingDraft(id: string) {
+    setDrafts((current) => {
+      const next = { ...current };
+      delete next[id];
+      return next;
+    });
+  }
+  function cancelFindingEdit() {
+    if (editingFinding) discardFindingDraft(editingFinding);
+    setEditingFinding(null);
+  }
+
   async function toggleEditingFinding(id: string) {
     if (editingFinding && !(await saveExplanation(editingFinding))) return;
     setEditingFinding((current) => (current === id ? null : id));
@@ -256,10 +300,10 @@ export default function Home() {
     }
   }
   async function handleRegenerateTests() {
-    if (actionLock.current || editingFinding) {
+    if (actionLock.current || editOpen) {
       setNotice({
         type: "error",
-        text: "Save the finding edit before regenerating tests.",
+        text: "Save or discard open edits before regenerating tests.",
       });
       return;
     }
@@ -270,7 +314,7 @@ export default function Home() {
       const result = await regenerateTests();
       applyWorkspace(result.workspace);
       setNotice({
-        type: "success",
+        type: analysisGaps(result.workspace).generation ? "warning" : "success",
         text: `Test cases regenerated: ${result.workspace.test_cases.length} test cases.`,
       });
     } catch (error) {
@@ -284,14 +328,25 @@ export default function Home() {
     }
   }
   function exportTraceability() {
-    if (!workspace || editingFinding || isBusy) return;
+    if (!workspace || editOpen || isBusy) return;
     const report = buildTraceabilityReport(workspace);
     const url = URL.createObjectURL(
       new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }),
     );
     const link = document.createElement("a");
     link.href = url;
-    link.download = "specflow-traceability.json";
+    const documents = new Set(
+      workspace.requirements.map((r) => r.source_doc).filter(Boolean),
+    );
+    const source =
+      documents.size === 1
+        ? [...documents][0]
+            ?.replace(/\.[^.]+$/, "")
+            .replace(/[^a-zA-Z0-9._-]+/g, "-")
+        : "";
+    link.download = source
+      ? `specflow-traceability-${source}.json`
+      : "specflow-traceability.json";
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -331,7 +386,11 @@ export default function Home() {
         </div>
       </header>
       <div className="mx-auto max-w-7xl px-6 py-8">
-        <NavigationTabs activeTab={activeTab} onTabChange={setActiveTab} />
+        <NavigationTabs
+          activeTab={activeTab}
+          navigationLocked={editOpen}
+          onTabChange={setActiveTab}
+        />
         {loading && (
           <p
             role="status"
@@ -340,19 +399,40 @@ export default function Home() {
             Loading saved workspace…
           </p>
         )}
-        {offline && (
+        {(offline || workspaceBusy) && (
           <p
             role="alert"
             className="mt-6 rounded bg-yellow-50 p-4 text-yellow-800"
           >
-            Analysis service unavailable. These demo records are read only;
-            upload after reconnecting to save reviews and export a report.
+            {workspaceBusy
+              ? "The workspace is busy with another operation."
+              : "Analysis service unavailable. Demo records are read only."}{" "}
+            <button
+              type="button"
+              className="font-semibold underline"
+              disabled={loading || isBusy}
+              onClick={() => {
+                setLoading(true);
+                setRefresh((n) => n + 1);
+              }}
+            >
+              Retry connection
+            </button>
+          </p>
+        )}
+        {gaps && (
+          <p
+            role="alert"
+            className="mt-6 rounded bg-amber-50 p-4 text-amber-900"
+          >
+            Analysis needs attention: {gaps}. Review the check results before
+            relying on this report.
           </p>
         )}
         {notice && activeTab !== "upload" && (
           <div
             role={notice.type === "error" ? "alert" : "status"}
-            className={`mt-6 flex justify-between gap-4 rounded-lg px-4 py-3 text-sm ${notice.type === "error" ? "bg-red-50 text-red-700" : notice.type === "success" ? "bg-green-50 text-green-700" : "bg-blue-50 text-blue-700"}`}
+            className={`mt-6 flex justify-between gap-4 rounded-lg px-4 py-3 text-sm ${notice.type === "error" ? "bg-red-50 text-red-700" : notice.type === "success" ? "bg-green-50 text-green-700" : notice.type === "warning" ? "bg-amber-50 text-amber-900" : "bg-blue-50 text-blue-700"}`}
           >
             <span>{notice.text}</span>
             <button onClick={() => setNotice(null)} className="text-xs">
@@ -360,10 +440,10 @@ export default function Home() {
             </button>
           </div>
         )}
-        {editingFinding && (
+        {editOpen && (
           <p className="mt-4 text-sm text-blue-700">
-            Finding edit open. Choose Done to save before exporting or running
-            analysis.
+            An edit is open. Save or discard it before switching views or
+            exporting.
           </p>
         )}
         {activeTab === "upload" && (
@@ -393,14 +473,19 @@ export default function Home() {
             tests={tests}
             editingFinding={editingFinding}
             onEditToggle={toggleEditingFinding}
+            onCancelEdit={cancelFindingEdit}
             onStatusChange={updateFindingStatus}
             onExplanationChange={(id, explanation) =>
               setDrafts((current) => ({ ...current, [id]: explanation }))
             }
-            onViewTraceability={() => setActiveTab("traceability")}
+            onViewTraceability={() => {
+              if (!editOpen) setActiveTab("traceability");
+            }}
+            navigationLocked={editOpen}
             onRegenerateTests={workspace ? handleRegenerateTests : undefined}
             isBusy={isBusy || !workspace}
             onTestSave={workspace ? saveTest : undefined}
+            onTestEditChange={trackTestEdit}
           />
         )}
         {activeTab === "traceability" && (
@@ -409,11 +494,10 @@ export default function Home() {
             findings={findings}
             tests={tests}
             onExport={exportTraceability}
-            exportDisabled={
-              !workspace || requirements.length === 0 || editingFinding !== null
-            }
+            exportDisabled={!workspace || requirements.length === 0 || editOpen}
             isBusy={isBusy}
             onTestSave={workspace ? saveTest : undefined}
+            onTestEditChange={trackTestEdit}
           />
         )}
       </div>

@@ -28,6 +28,7 @@ from typing import Any, Literal, Optional
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 from specflow_extract import SUPPORTED as EXTRACT_SUPPORTED, ExtractionError, extract_bytes
 
@@ -128,9 +129,21 @@ def health() -> dict:
             "is_mock": client_kind != "anthropic", "requirements_loaded": n}
 
 
+@contextmanager
+def _workspace_access():
+    # Do not read a half-written snapshot or apply reviews while a run replaces it.
+    if not _run_lock.acquire(blocking=False):
+        raise HTTPException(409, "Another workspace operation is in progress. Try again shortly.")
+    try:
+        with _store() as st:
+            yield st
+    finally:
+        _run_lock.release()
+
+
 @app.get("/api/workspace")
 def workspace() -> dict:
-    with _store() as st:
+    with _workspace_access() as st:
         return _workspace(st)
 
 
@@ -173,7 +186,7 @@ class FindingPatch(BaseModel):
 def patch_finding(finding_id: str, body: FindingPatch) -> dict:
     if body.status is None and body.explanation is None:
         raise HTTPException(422, "send status and/or explanation")
-    with _store() as st:
+    with _workspace_access() as st:
         try:
             out = st.update_finding(finding_id, status=body.status, explanation=body.explanation)
         except ValueError as exc:
@@ -197,7 +210,7 @@ def patch_test_case(test_case_id: str, body: TestCasePatch) -> dict:
     edits = body.model_dump(exclude={"status"}, exclude_none=True)
     if body.status is None and not edits:
         raise HTTPException(422, "send status and/or an edited field")
-    with _store() as st:
+    with _workspace_access() as st:
         try:
             out = st.update_test_case(test_case_id, status=body.status, **edits)
         except ValueError as exc:
@@ -277,7 +290,7 @@ async def analyze(
     generate_tests: bool = Form(True),
 ) -> dict:
     raw = await file.read()
-    reqs, pairs, note = _parse_upload(file.filename or "upload.txt", raw)
+    reqs, pairs, note = await run_in_threadpool(_parse_upload, file.filename or "upload.txt", raw)
     if pairs_file is not None:
         try:
             pairs = json.loads((await pairs_file.read()).decode("utf-8-sig"))
@@ -285,7 +298,7 @@ async def analyze(
                 pairs = pairs.get("pairs", pairs.get("candidate_pairs", []))
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise HTTPException(422, f"invalid pairs JSON: {exc}") from exc
-    out = _run(reqs, pairs, f"upload:{file.filename}", generate_tests)
+    out = await run_in_threadpool(_run, reqs, pairs, f"upload:{file.filename}", generate_tests)
     out["input_note"] = note
     return out
 
