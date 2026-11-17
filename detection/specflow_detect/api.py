@@ -19,6 +19,7 @@ Environment
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import threading
@@ -26,12 +27,13 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Literal, Optional
+from urllib.parse import quote
 
-from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Query, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
-from specflow_extract import SUPPORTED as EXTRACT_SUPPORTED, ExtractionError, extract_bytes
+from specflow_extract import EXTRACTOR_VERSION, SUPPORTED as EXTRACT_SUPPORTED, ExtractionError, extract_bytes
 
 from . import constants as C
 from .evaluation import load_gold, requirement_records
@@ -154,6 +156,30 @@ def workspace() -> dict:
         return _workspace(st)
 
 
+@app.get("/api/document")
+def source_document(include_text: bool = True) -> dict:
+    """The document behind the current requirements: document_text, pages (each page's slice of the text and
+    its width/height in PDF points) and where to fetch the original file. Each requirement's `highlight`
+    entries index into document_text (char_start/char_end) and, for PDFs, carry `boxes` on that page."""
+    with _workspace_access() as st:
+        return _document_summary(st, include_text=include_text)
+
+
+@app.get("/api/document/file")
+def source_document_file() -> Response:
+    """The original upload (PDF, DOCX, TXT or MD), byte for byte, for the UI's viewer (e.g. PDF.js)."""
+    with _workspace_access() as st:
+        stored = st.get_document_file()
+    if stored is None:
+        raise HTTPException(404, "no original file for the current requirements: upload a .pdf, .docx, .txt or "
+                                 ".md through /api/analyze (JSON inputs and the sample set have none)")
+    name, media_type, data = stored
+    ascii_name = name.encode("ascii", "replace").decode("ascii").replace('"', "'")
+    return Response(data, media_type=media_type, headers={
+        "Content-Disposition": f"inline; filename=\"{ascii_name}\"; filename*=UTF-8''{quote(name)}",
+        "ETag": f'"{hashlib.sha256(data).hexdigest()}"', "Cache-Control": "no-cache"})
+
+
 @app.get("/api/versions")
 def versions() -> list[dict]:
     with _store() as st:
@@ -231,7 +257,7 @@ def patch_test_case(test_case_id: str, body: TestCasePatch) -> dict:
 # --------------------------------------------------------------------------- running the pipeline
 def _run(requirements: list[dict], pairs: list[dict] | None, label: str, generate_tests: bool = True,
          as_revision: Optional[bool] = None, extract_s: float | None = None,
-         extract_detail: Optional[dict] = None) -> dict:
+         extract_detail: Optional[dict] = None, document: Optional[dict] = None) -> dict:
     if not requirements:
         raise HTTPException(422, "no requirements found in the input")
     for input_group, records, validate in (("requirements", requirements, errors_for_requirement),
@@ -278,12 +304,20 @@ def _run(requirements: list[dict], pairs: list[dict] | None, label: str, generat
                 res = run_full_pipeline(requirements, pairs, client, st, **common)
                 mode = "full"
             summary, timings = res.summary(), res.timings
+            # The document behind these requirements, for highlighting in the UI. Inputs without one (JSON
+            # records, the sample set) clear it, so the UI never draws boxes on a document they did not come from.
+            if document is not None:
+                st.set_document(document["filename"], document["media_type"], document["meta"],
+                                document.get("document_text"), document.get("file"))
+            else:
+                st.clear_document()
             ws = _workspace(st)
             counts = {"requirements": len(ws["requirements"]), "findings": len(ws["findings"]),
                       "test_cases": len(ws["test_cases"])}
             history_id = _save_history(st, label, mode, client_kind, started_at, t0, extract_s, extract_detail,
                                        summary, timings, counts, None)
-            return {"mode": mode, "summary": summary, "workspace": ws, "history_id": history_id}
+            return {"mode": mode, "summary": summary, "workspace": ws, "history_id": history_id,
+                    "document": _document_summary(st, include_text=False)}
     except HTTPException:
         raise
     except Exception as exc:
@@ -311,8 +345,33 @@ def _save_history(st: FindingStore, label: str, mode: str, client: str, started_
         return None
 
 
+_MEDIA_TYPES = {
+    ".pdf": "application/pdf",
+    ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ".txt": "text/plain; charset=utf-8",
+    ".md": "text/markdown; charset=utf-8",
+}
+
+
+def _document_meta(source_doc, doc_id, version, document_text: str | None, pages, sha256, fmt: str,
+                   raw: bytes | None, extractor_version=None, warnings=None) -> dict:
+    return {"source_doc": source_doc, "doc_id": doc_id, "version": version, "format": fmt,
+            "document_sha256": sha256, "file_sha256": hashlib.sha256(raw).hexdigest() if raw is not None else None,
+            "document_length": len(document_text) if document_text is not None else None,
+            "pages": pages or [], "extractor_version": extractor_version, "warnings": warnings or [],
+            "box_units": "PDF points, origin at the page's top-left: [x0, top, x1, bottom]; "
+                         "scale by rendered_width / pages[i].width"}
+
+
 def _parse_upload(filename: str, raw: bytes) -> tuple[list[dict], list[dict] | None, str]:
     """Returns (requirements, candidate_pairs, note)."""
+    reqs, pairs, note, _ = _parse_upload_with_document(filename, raw)
+    return reqs, pairs, note
+
+
+def _parse_upload_with_document(filename: str, raw: bytes) -> tuple[list[dict], list[dict] | None, str, dict | None]:
+    """As _parse_upload, plus the source document for highlighting (None when the input carries none):
+    {filename, media_type, meta, document_text, file}."""
     ext = Path(filename).suffix.lower()
     if ext == ".json":
         try:
@@ -320,21 +379,51 @@ def _parse_upload(filename: str, raw: bytes) -> tuple[list[dict], list[dict] | N
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise HTTPException(422, f"invalid JSON: {exc}") from exc
         if isinstance(data, list):
-            return data, None, "Ali Aljasim extraction output (JSON array)"
+            return data, None, "Ali Aljasim extraction output (JSON array)", None
         if isinstance(data, dict) and isinstance(data.get("requirements"), list):
             pairs = data.get("candidate_pairs", data.get("pairs"))
-            return data["requirements"], pairs, "Ali Aljasim/B JSON bundle"
+            return data["requirements"], pairs, "Ali Aljasim/B JSON bundle", _bundle_document(filename, data)
         raise HTTPException(422, "JSON must be an array of requirement records or {requirements: [...], candidate_pairs: [...]}")
     if ext in EXTRACT_SUPPORTED:
         try:
-            reqs = extract_bytes(raw, filename).records
+            res = extract_bytes(raw, filename)
         except ExtractionError as exc:
             raise HTTPException(422, f"could not extract requirements from {filename}: {exc}") from exc
-        return reqs, None, (
-            "Ali Aljasim extraction (extract_v1) + automatic candidate detection (Khalid Kanaan)")
+        meta = _document_meta(res.source_doc, res.doc_id, res.version, res.document_text, res.pages,
+                              res.document_sha256, ext, raw, EXTRACTOR_VERSION, res.warnings)
+        document = {"filename": Path(filename).name, "media_type": _MEDIA_TYPES.get(ext, "application/octet-stream"),
+                    "meta": meta, "document_text": res.document_text, "file": raw}
+        return res.records, None, (
+            "Ali Aljasim extraction (extract_v1) + automatic candidate detection (Khalid Kanaan)"), document
     raise HTTPException(
         415, f"{ext or 'this'} files are not supported. Upload .pdf, .docx, .txt or .md, "
              "or Ali Aljasim's extraction output as .json (legacy .doc: save as .docx first).")
+
+
+def _bundle_document(filename: str, data: dict) -> dict | None:
+    """A JSON bundle from `specflow_extract --include-text` carries document_text and pages, but not the file."""
+    text = data.get("document_text")
+    if not isinstance(text, str):
+        return None
+    meta = _document_meta(data.get("source_doc"), data.get("doc_id"), data.get("version"), text, data.get("pages"),
+                          data.get("document_sha256"), ".json", None, data.get("extractor_version"),
+                          data.get("warnings"))
+    return {"filename": Path(filename).name, "media_type": "application/json", "meta": meta,
+            "document_text": text, "file": None}
+
+
+def _document_summary(st: FindingStore, include_text: bool = False) -> dict:
+    doc = st.get_document(include_text=include_text)
+    if doc is None:
+        return {"available": False, "has_text": False, "has_file": False, "matches_workspace": False,
+                "text_url": None, "file_url": None}
+    reqs = st.get_requirements()
+    keys = {(r.get("doc_id"), r.get("version")) for r in reqs}
+    doc["matches_workspace"] = bool(reqs) and keys == {(doc.get("doc_id"), doc.get("version"))}
+    doc["available"] = True
+    doc["text_url"] = "/api/document" if doc["has_text"] else None
+    doc["file_url"] = "/api/document/file" if doc["has_file"] else None
+    return doc
 
 
 def _form_bool(value: Optional[str], default: bool) -> bool:
@@ -360,7 +449,8 @@ async def analyze(
     raw = await file.read()
     t_extract = time.perf_counter()
     # main: parse in a worker thread too, so a large PDF does not block the event loop
-    reqs, pairs, note = await run_in_threadpool(_parse_upload, file.filename or "upload.txt", raw)
+    reqs, pairs, note, document = await run_in_threadpool(_parse_upload_with_document,
+                                                          file.filename or "upload.txt", raw)
     extract_s = time.perf_counter() - t_extract
     extract_detail = {"file": file.filename, "bytes": len(raw), "format": Path(file.filename or "").suffix.lower()}
     if pairs_file is not None:
@@ -372,7 +462,7 @@ async def analyze(
             raise HTTPException(422, f"invalid pairs JSON: {exc}") from exc
     # In a worker thread, so the event loop keeps answering GET /api/runs while the run is in progress.
     out = await run_in_threadpool(_run, reqs, pairs, f"upload:{file.filename}", _form_bool(generate_tests, True),
-                                  _form_bool(as_revision, False), extract_s, extract_detail)
+                                  _form_bool(as_revision, False), extract_s, extract_detail, document)
     out["input_note"] = note
     return out
 

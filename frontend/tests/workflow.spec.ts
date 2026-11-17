@@ -348,3 +348,34 @@ test("loading state and offline demo are explicit, with export and review disabl
     page.getByRole("button", { name: "Accept", exact: true }).first(),
   ).toBeDisabled();
 });
+
+// Runs last: it replaces the workspace that the tests above share.
+test("a PDF upload shows each requirement highlighted on the original page", async ({
+  page,
+  request,
+}) => {
+  await connected(page);
+  await page
+    .getByRole("button", { name: "Upload Document", exact: true })
+    .click();
+  await page
+    .locator('input[type="file"]')
+    .setInputFiles(
+      path.resolve("../extraction/samples/door_controller_spec_v1.pdf"),
+    );
+  await expect(page.getByRole("status")).toContainText(
+    /Analysed \d+ requirements/,
+  );
+  const doc = await (await request.get(`${api}/api/document`)).json();
+  expect(doc.matches_workspace).toBe(true);
+  await page.getByRole("button", { name: "Requirements", exact: true }).click();
+  await page.getByText("View on PDF", { exact: true }).nth(2).click();
+  const view = page.getByTestId("pdf-source-view").first();
+  await expect(view.locator("figcaption").first()).toHaveText("Page 1");
+  await expect(view.getByTestId("pdf-highlight-box")).toHaveCount(2);
+  await expect(
+    view.getByRole("img", { name: /Page 1 of door_controller_spec_v1.pdf/ }),
+  ).toBeVisible();
+  await expect(appAlert(page)).toHaveCount(0);
+  await shot(page, "08-view-on-pdf.png");
+});

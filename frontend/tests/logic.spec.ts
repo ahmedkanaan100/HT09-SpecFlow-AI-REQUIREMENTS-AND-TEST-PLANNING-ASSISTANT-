@@ -11,6 +11,9 @@ import {
   toTestCase,
 } from "../src/lib/specflowAdapter";
 import { evidenceParts } from "../src/lib/sourceHighlight";
+import { hasPdfBoxes, pdfViewState, scaleBox } from "../src/lib/pdfHighlight";
+import type { SourceDocument } from "../src/lib/specflowApi";
+import type { ContractRequirement } from "../src/types/contract";
 import type {
   ContractWorkspace,
   ContractFinding,
@@ -226,4 +229,129 @@ test("partial or failed pipeline outcomes remain distinct from successful comple
   ws.checks = [];
   ws.testgen_checks[0].status = "skipped_reviewed";
   expect(analysisGaps(ws).text).toBe("");
+});
+
+// PDF highlighting: only draw on the PDF the requirement came from, at the right scale.
+function pdfRecord(): ContractRequirement {
+  return {
+    requirement_id: "R9",
+    text: "The system shall log events.",
+    source_doc: "spec_v1.pdf",
+    doc_id: "spec",
+    version: "v1",
+    highlight: [
+      {
+        page: 1,
+        char_start: 90,
+        char_end: 100,
+        page_char_start: 90,
+        page_char_end: 100,
+        boxes: [[72, 700, 300, 712]],
+      },
+      {
+        page: 2,
+        char_start: 100,
+        char_end: 120,
+        page_char_start: 0,
+        page_char_end: 20,
+        boxes: [
+          [72, 60, 200, 72],
+          [72, 80, 150, 92],
+        ],
+      },
+    ],
+  };
+}
+function pdfDoc(over: Partial<SourceDocument> = {}): SourceDocument {
+  return {
+    available: true,
+    has_text: true,
+    has_file: true,
+    matches_workspace: true,
+    text_url: "/api/document",
+    file_url: "/api/document/file",
+    filename: "spec_v1.pdf",
+    media_type: "application/pdf",
+    format: ".pdf",
+    source_doc: "spec_v1.pdf",
+    doc_id: "spec",
+    version: "v1",
+    pages: [
+      { page: 1, char_start: 0, char_end: 100, width: 612, height: 792 },
+      { page: 2, char_start: 100, char_end: 200, width: 612, height: 792 },
+    ],
+    ...over,
+  };
+}
+
+test("a requirement spanning two pages is drawn on both, in PDF points", () => {
+  const view = pdfViewState(pdfRecord(), pdfDoc());
+  expect(view.kind).toBe("ready");
+  if (view.kind !== "ready") return;
+  expect(view.pages.map((p) => [p.page, p.boxes.length])).toEqual([
+    [1, 1],
+    [2, 2],
+  ]);
+  expect(view.pages[0].boxes[0]).toEqual({
+    left: 72,
+    top: 700,
+    width: 228,
+    height: 12,
+  });
+  // half-size rendering halves the box; padding is added in pixels
+  expect(scaleBox(view.pages[0].boxes[0], 612, 306, 0)).toEqual({
+    left: 36,
+    top: 350,
+    width: 114,
+    height: 6,
+  });
+  expect(
+    scaleBox({ left: 10, top: 10, width: 10, height: 10 }, 100, 100, 2),
+  ).toEqual({ left: 8, top: 8, width: 14, height: 14 });
+});
+
+test("boxes are never drawn on a document the requirement did not come from", () => {
+  const rec = pdfRecord();
+  expect(pdfViewState(rec, pdfDoc({ version: "v2" })).kind).toBe("unavailable");
+  expect(pdfViewState(rec, pdfDoc({ doc_id: "other" })).kind).toBe(
+    "unavailable",
+  );
+  expect(
+    pdfViewState(rec, pdfDoc({ has_file: false, file_url: null })).kind,
+  ).toBe("unavailable");
+  expect(
+    pdfViewState(
+      rec,
+      pdfDoc({ media_type: "text/plain; charset=utf-8", format: ".txt" }),
+    ).kind,
+  ).toBe("unavailable");
+  expect(
+    pdfViewState(rec, {
+      available: false,
+      has_text: false,
+      has_file: false,
+      matches_workspace: false,
+      text_url: null,
+      file_url: null,
+    }).kind,
+  ).toBe("unavailable");
+  expect(pdfViewState(rec, pdfDoc({ pages: [] })).kind).toBe("unavailable");
+});
+
+test("text sources offer no PDF view", () => {
+  const rec = pdfRecord();
+  rec.highlight = [
+    {
+      page: null,
+      char_start: 0,
+      char_end: 5,
+      page_char_start: null,
+      page_char_end: null,
+      boxes: null,
+    },
+  ];
+  expect(hasPdfBoxes(rec)).toBe(false);
+  expect(hasPdfBoxes(undefined)).toBe(false);
+  expect(hasPdfBoxes(pdfRecord())).toBe(true);
+  expect(pdfViewState(rec, pdfDoc()).kind).toBe("unavailable");
 });

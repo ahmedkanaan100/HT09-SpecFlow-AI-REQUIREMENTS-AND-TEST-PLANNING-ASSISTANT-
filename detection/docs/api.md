@@ -30,6 +30,8 @@ Then, in `frontend/`, run `npm run dev` and open http://localhost:3000. The UI u
 |---|---|---|---|
 | GET | `/api/health` | | `{status, schema_version, client, is_mock, requirements_loaded}` |
 | GET | `/api/workspace` | | everything the UI needs in one call (below) |
+| GET | `/api/document?include_text=` | | the document behind the current requirements, for source highlighting: `document_text`, `pages` (each page's text slice and `width`/`height` in PDF points), `file_url`, `matches_workspace` (below) |
+| GET | `/api/document/file` | | the original upload, byte for byte (`application/pdf`, DOCX, TXT or MD), served inline; `404` for JSON and sample inputs |
 | GET | `/api/versions` | | archived workspace snapshots, newest first; each includes `version_id`, `archived_at`, requirements, findings, tests and checks |
 | GET | `/api/requirements` | | Ali Aljasim records used for the last run |
 | GET | `/api/findings?requirement_id=&status=` | | findings; `requirement_id` also matches pair findings via `related_requirement_id` |
@@ -98,6 +100,20 @@ A later default (non-revision) run reconciles as described above and clears `req
 ```
 
 `requirement_status[<id>].version` is `unchanged`, `modified`, `added` or null (no revision yet). The `trace_flags` reasons are `requirement_removed`, `related_requirement_removed`, `evidence_no_longer_in_text`, `not_reproduced_after_change` and `requirement_modified`.
+
+### Source document and PDF highlighting (`GET /api/document`, `GET /api/document/file`)
+
+Added after the Week 12 frontend test, which found that the API returned each requirement's `highlight` boxes but not the document they belong to. Every `/api/analyze` response now carries `document` (the fields below, without the text). Each upload of a `.pdf`, `.docx`, `.txt` or `.md` stores its extracted text, its page sizes and the original file next to the requirements. A revision upload replaces them. A JSON bundle produced with `--include-text` stores the text and pages but has no file. JSON arrays and the sample set clear them.
+
+```json
+{ "available": true, "matches_workspace": true, "has_text": true, "has_file": true,
+  "filename": "door_controller_spec_v1.pdf", "media_type": "application/pdf", "doc_id": "door_controller_spec", "version": "v1",
+  "document_length": 1308, "file_sha256": "c74b...",
+  "pages": [ { "page": 1, "char_start": 0, "char_end": 750, "width": 612.0, "height": 842.0 } ],
+  "text_url": "/api/document", "file_url": "/api/document/file", "document_text": "..." }
+```
+
+To draw a requirement on the PDF, render page `h.page` with PDF.js from `file_url`. Then, for each `h` in `requirement.highlight`, draw each box in `h.boxes`. A box is `[x0, top, x1, bottom]` in PDF points, with the origin at the page's top-left, so multiply it by `renderedWidth / pages[h.page - 1].width`. For text highlighting, `document_text.slice(h.char_start, h.char_end)` returns the requirement text (code-point offsets). Joining all of a requirement's slices gives back `source_text`. Draw nothing when `matches_workspace` is false. `fetchSourceDocument()` and `sourceDocumentFileUrl()` in `frontend/src/lib/specflowApi.ts` wrap both calls. The UI does all of this in "View on PDF" (`frontend/src/components/PdfSourceView.tsx`, using PDF.js, with the decision logic in `frontend/src/lib/pdfHighlight.ts`). The panel sits under each requirement, finding and traceability row whose source is a PDF. During an analysis, both endpoints return `409`, like `/api/workspace`.
 
 ### Errors the UI should expect
 

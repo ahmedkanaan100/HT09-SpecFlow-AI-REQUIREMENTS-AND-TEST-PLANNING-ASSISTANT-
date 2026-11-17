@@ -26,6 +26,46 @@ export type AnalyzeResponse = {
   input_note?: string;
   // Week 12: the run_history record for this analysis; the UI reports its timing back to it.
   history_id?: number | null;
+  // The document behind these requirements (no text here; fetch it with fetchSourceDocument).
+  document?: SourceDocument;
+};
+
+// One page of the source document: its slice of document_text and its size in PDF points (null outside PDFs).
+export type SourcePage = {
+  page: number;
+  char_start: number;
+  char_end: number;
+  width: number | null;
+  height: number | null;
+};
+
+// GET /api/document. Each requirement's `highlight` entries index into document_text, and for PDFs carry
+// `boxes` as [x0, top, x1, bottom] in PDF points with a top-left origin: multiply by
+// renderedPageWidth / pages[i].width to draw them over a PDF.js page.
+export type SourceDocument = {
+  available: boolean;
+  has_text: boolean;
+  has_file: boolean;
+  // false when the stored document is not the one the current requirements came from: do not draw boxes
+  matches_workspace: boolean;
+  text_url: string | null;
+  file_url: string | null;
+  filename?: string;
+  media_type?: string;
+  source_doc?: string | null;
+  doc_id?: string | null;
+  version?: string | null;
+  format?: string;
+  document_sha256?: string | null;
+  file_sha256?: string | null;
+  document_length?: number | null;
+  pages?: SourcePage[];
+  extractor_version?: string | null;
+  warnings?: string[];
+  box_units?: string;
+  file_bytes?: number | null;
+  stored_at?: string | null;
+  document_text?: string | null;
 };
 
 export class ApiError extends Error {
@@ -77,6 +117,22 @@ async function request<T>(
 
 export function fetchWorkspace(): Promise<ContractWorkspace> {
   return request<ContractWorkspace>("/api/workspace", undefined, 4000);
+}
+
+export function fetchSourceDocument(includeText = true): Promise<SourceDocument> {
+  return request<SourceDocument>(
+    `/api/document?include_text=${includeText}`,
+    undefined,
+    10000,
+  );
+}
+
+// Absolute URL of the original upload, for PDF.js (getDocument(url)) or an <iframe>/<a href>.
+export function sourceDocumentFileUrl(doc?: Pick<SourceDocument, "file_url" | "file_sha256">): string | null {
+  if (!doc?.file_url) return null;
+  // the hash busts the browser cache when a new document replaces the old one at the same URL
+  const v = doc.file_sha256 ? `?v=${doc.file_sha256.slice(0, 12)}` : "";
+  return `${API_BASE_URL}${doc.file_url}${v}`;
 }
 
 export function fetchVersions(): Promise<ContractArchivedVersion[]> {
