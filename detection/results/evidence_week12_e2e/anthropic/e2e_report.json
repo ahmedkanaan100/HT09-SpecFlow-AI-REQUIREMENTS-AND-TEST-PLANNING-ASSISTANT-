@@ -1,0 +1,336 @@
+{
+  "generated_by": "detection/scripts/run_e2e_browser.py",
+  "client": "anthropic",
+  "is_mock": false,
+  "model": "claude-sonnet-5-5",
+  "browser": "chrome",
+  "documents": {
+    "v1": "door_controller_spec_v1.pdf",
+    "v2_revision": "door_controller_spec_v2.txt"
+  },
+  "assistant_mode": "offline",
+  "steps": [
+    {
+      "n": 1,
+      "step": "Open the reviewer UI and connect to the API",
+      "module": "D + C",
+      "seconds": 0.179,
+      "ok": true,
+      "detail": "Detection API connectedNo document analysed yet",
+      "screenshot": "01_open.png"
+    },
+    {
+      "n": 2,
+      "step": "Upload the door-controller PDF (full analysis)",
+      "module": "A, B, C, D",
+      "seconds": 37.321,
+      "ok": true,
+      "detail": "Analysed 16 requirements: 3 findings and 16 test cases.\n\nAli Aljasim extraction (extract_v1) + automatic candidate detection (Khalid Kanaan) \u00b7 Response time: 37,129 ms (request through received results).",
+      "screenshot": "02_upload_pdf.png"
+    },
+    {
+      "n": 3,
+      "step": "Requirements tab lists the extracted requirements",
+      "module": "A + D",
+      "seconds": 0.063,
+      "ok": true,
+      "detail": "16 requirements listed",
+      "screenshot": "03_requirements.png"
+    },
+    {
+      "n": 4,
+      "step": "Accept a finding",
+      "module": "C + D",
+      "seconds": 0.131,
+      "ok": true,
+      "detail": "F-REQ-805ED86514-missing_measure",
+      "screenshot": "04_accept_finding.png"
+    },
+    {
+      "n": 5,
+      "step": "Approve a generated test case",
+      "module": "C + D",
+      "seconds": 0.093,
+      "ok": true,
+      "detail": "TC-REQ-805ED86514-1",
+      "screenshot": "05_approve_test.png"
+    },
+    {
+      "n": 6,
+      "step": "Reload: decisions persisted in the backend",
+      "module": "C + D",
+      "seconds": 0.149,
+      "ok": true,
+      "detail": "accepted finding and approved test still shown after reload",
+      "screenshot": "06_after_reload.png"
+    },
+    {
+      "n": 7,
+      "step": "Export the traceability matrix",
+      "module": "D",
+      "seconds": 0.1,
+      "ok": true,
+      "detail": "16 requirements, 3 findings, 16 tests exported (live_model)",
+      "screenshot": "07_traceability.png"
+    },
+    {
+      "n": 8,
+      "step": "Upload the revised spec as a revision",
+      "module": "A, B, C, D",
+      "seconds": 6.947,
+      "ok": true,
+      "detail": "Revision applied: 0 modified, 2 added, 1 removed, 15 unchanged. Only changed requirements were re-analysed.\n\nAli Aljasim extraction (extract_v1) + automatic candidate detection (Khalid Kanaan) \u00b7 Response time: 6,645 ms (request through rece",
+      "screenshot": "08_revision.png"
+    },
+    {
+      "n": 9,
+      "step": "Live Runs shows both analyses, stage by stage",
+      "module": "all",
+      "seconds": 0.058,
+      "ok": true,
+      "detail": "2 runs listed with stage bars",
+      "screenshot": "09_live_runs.png"
+    },
+    {
+      "n": 10,
+      "step": "Assistant: how long did the last run take?",
+      "module": "C",
+      "seconds": 0.129,
+      "ok": true,
+      "detail": "How long did the last run take?\n\nRun #2 (upload:door_controller_spec_v2.txt, revision analysis, live model claude-sonnet-5-5) finished. Backend time 6.6 s, 6.7 s end to end in the browser.\n- Extract, Student A (Ali): 2 ms; requirements 17\n- Candidate pairs, Student B (Khalid): 25 ms; source automatic, pairs 0\n- Detection, Student C (Amyn): 2.2 s; llm calls 1, findings 1\n- Test generation, Student ",
+      "screenshot": "10_assistant_run.png"
+    },
+    {
+      "n": 11,
+      "step": "Assistant: how do I upload a revised version?",
+      "module": "C",
+      "seconds": 0.059,
+      "ok": true,
+      "detail": "How do I upload a revised version?\n\nLooking it up\u2026",
+      "screenshot": "11_assistant_guide.png"
+    }
+  ],
+  "steps_passed": 11,
+  "steps_total": 11,
+  "walk_total_s": 45.23,
+  "wall_clock_s": 50.4,
+  "browser_errors": [],
+  "analyses": [
+    {
+      "status": "ok",
+      "error": null,
+      "label": "upload:door_controller_spec_v1.pdf",
+      "mode": "full",
+      "client": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "is_mock": false,
+      "started_at": "2026-11-17T18:44:00Z",
+      "finished_at": "2026-11-17T18:44:37Z",
+      "backend_s": 37.1129,
+      "stages": [
+        {
+          "key": "extract",
+          "label": "Extract requirements",
+          "owner": "Student A (Ali)",
+          "state": "finished",
+          "seconds": 0.0373,
+          "detail": {
+            "requirements": 16,
+            "file": "door_controller_spec_v1.pdf",
+            "bytes": 3155,
+            "format": ".pdf"
+          }
+        },
+        {
+          "key": "candidate_pairs",
+          "label": "Find candidate pairs",
+          "owner": "Student B (Khalid)",
+          "state": "finished",
+          "seconds": 0.0225,
+          "detail": {
+            "source": "automatic",
+            "pairs": 7
+          }
+        },
+        {
+          "key": "detection",
+          "label": "Detect issues (LLM + validator)",
+          "owner": "Student C (Amyn)",
+          "state": "finished",
+          "seconds": 10.02,
+          "detail": {
+            "llm_calls": 4,
+            "findings": 3,
+            "ungrounded_rejections": 0,
+            "prompt": "detect_v2"
+          }
+        },
+        {
+          "key": "test_generation",
+          "label": "Generate test cases",
+          "owner": "Student C (Amyn)",
+          "state": "finished",
+          "seconds": 26.376,
+          "detail": {
+            "llm_calls": 4,
+            "tests": 16,
+            "prompt": "testgen_v1"
+          }
+        },
+        {
+          "key": "store_export",
+          "label": "Store and export",
+          "owner": "Student C (Amyn)",
+          "state": "finished",
+          "seconds": 0.002,
+          "detail": {}
+        },
+        {
+          "key": "frontend",
+          "label": "Show in reviewer UI",
+          "owner": "Student D (Ahmed)",
+          "state": "finished",
+          "seconds": 0.0282,
+          "detail": {
+            "round_trip_s": 37.129
+          }
+        }
+      ],
+      "counts": {
+        "requirements": 16,
+        "findings": 3,
+        "test_cases": 16,
+        "llm_calls": 8,
+        "input_tokens": 33955,
+        "output_tokens": 5163,
+        "ungrounded_rejections": 0
+      },
+      "detection_run_id": "run-20261117T184400Z-e86bbd",
+      "testgen_run_id": "tg-20261117T184410Z-25ee2d",
+      "revision": null,
+      "client_timing": {
+        "round_trip_ms": 37129.1,
+        "render_ms": 28.2,
+        "reported_at": "2026-11-17T18:44:37Z"
+      },
+      "end_to_end_s": 37.157,
+      "history_id": 1
+    },
+    {
+      "status": "ok",
+      "error": null,
+      "label": "upload:door_controller_spec_v2.txt",
+      "mode": "revision",
+      "client": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "is_mock": false,
+      "started_at": "2026-11-17T18:44:39Z",
+      "finished_at": "2026-11-17T18:44:45Z",
+      "backend_s": 6.6354,
+      "stages": [
+        {
+          "key": "extract",
+          "label": "Extract requirements",
+          "owner": "Student A (Ali)",
+          "state": "finished",
+          "seconds": 0.0015,
+          "detail": {
+            "requirements": 17,
+            "file": "door_controller_spec_v2.txt",
+            "bytes": 1349,
+            "format": ".txt"
+          }
+        },
+        {
+          "key": "candidate_pairs",
+          "label": "Find candidate pairs",
+          "owner": "Student B (Khalid)",
+          "state": "finished",
+          "seconds": 0.025,
+          "detail": {
+            "source": "automatic",
+            "pairs": 0
+          }
+        },
+        {
+          "key": "detection",
+          "label": "Detect issues (LLM + validator)",
+          "owner": "Student C (Amyn)",
+          "state": "finished",
+          "seconds": 2.2129,
+          "detail": {
+            "llm_calls": 1,
+            "findings": 1,
+            "ungrounded_rejections": 0,
+            "prompt": "detect_v2"
+          }
+        },
+        {
+          "key": "test_generation",
+          "label": "Generate test cases",
+          "owner": "Student C (Amyn)",
+          "state": "finished",
+          "seconds": 4.3837,
+          "detail": {
+            "llm_calls": 1,
+            "tests": 18,
+            "prompt": "testgen_v1"
+          }
+        },
+        {
+          "key": "store_export",
+          "label": "Store and export",
+          "owner": "Student C (Amyn)",
+          "state": "finished",
+          "seconds": 0.0014,
+          "detail": {}
+        },
+        {
+          "key": "frontend",
+          "label": "Show in reviewer UI",
+          "owner": "Student D (Ahmed)",
+          "state": "finished",
+          "seconds": 0.0296,
+          "detail": {
+            "round_trip_s": 6.645
+          }
+        }
+      ],
+      "counts": {
+        "requirements": 17,
+        "findings": 4,
+        "test_cases": 18,
+        "llm_calls": 2,
+        "input_tokens": 8011,
+        "output_tokens": 763,
+        "ungrounded_rejections": 0
+      },
+      "detection_run_id": "run-20261117T184439Z-19988c",
+      "testgen_run_id": "tg-20261117T184441Z-41c85e",
+      "revision": {
+        "counts": {
+          "unchanged": 15,
+          "modified": 0,
+          "added": 2,
+          "removed": 1
+        },
+        "retired": {
+          "findings_deleted": 0,
+          "test_cases_deleted": 0
+        },
+        "flagged": {
+          "findings": 1,
+          "test_cases": 1
+        }
+      },
+      "client_timing": {
+        "round_trip_ms": 6645.3,
+        "render_ms": 29.6,
+        "reported_at": "2026-11-17T18:44:45Z"
+      },
+      "end_to_end_s": 6.675,
+      "history_id": 2
+    }
+  ],
+  "note": "Live run with the model named above."
+}

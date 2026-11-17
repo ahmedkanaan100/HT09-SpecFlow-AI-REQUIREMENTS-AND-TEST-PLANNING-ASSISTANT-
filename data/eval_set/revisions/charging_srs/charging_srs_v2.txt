@@ -1,0 +1,43 @@
+Northgate Public Charging Network
+Station Controller and Back Office: Software Requirements Specification
+Version 1.3
+
+Change summary (v1.2 to v1.3): review findings addressed; pricing aligned with the operations addendum;
+charging-time status reports withdrawn; operator accounts moved to their own section.
+
+1 Introduction
+
+This document specifies the software for the station controllers and the back office of a public electric-vehicle charging network.
+In this document, "shall" marks a mandatory requirement and "should" a recommended one; "will" describes intent only.
+
+2 Sessions
+
+The station controller shall start a charging session within 3 seconds of a valid RFID card being presented.
+The station shall display the energy delivered in kWh during a session.
+On a power failure, the station shall release the charging cable.
+
+3 Pricing and payment
+
+The back office shall calculate the session price from the tariff in force when the session started, even if the tariff changes during the session.
+Receipts shall be sent to the driver within 60 seconds after the session ends.
+Idle fees shall be charged to the driver when the vehicle remains connected for 30 minutes after charging has finished.
+Overstay alerts shall be sent to the driver when the vehicle remains connected for 15 minutes after charging has finished.
+The back office shall support pre-paid credit accounts with a minimum top-up of $10.
+
+4 Status reporting
+
+When idle, each station shall send a status report to the back office every 60 seconds.
+When idle, each station shall send a heartbeat to the back office every 300 seconds.
+Rationale: a 60-second idle interval keeps mobile data costs within the operator's budget.
+The station display shall have a luminance of at least 1000 cd/m2 and a contrast ratio of at least 5:1 in direct sunlight.
+Faults shall be reported to the maintenance contractor named in the site service agreement.
+
+5 Security
+
+The back office shall store driver payment tokens only in encrypted form.
+The system shall lock out an RFID card after 5 failed authorisation attempts within 10 minutes.
+A locked RFID card shall be unlocked only by an operator.
+
+6 Operator accounts
+
+The system shall lock out an operator account after 5 failed login attempts within 10 minutes.

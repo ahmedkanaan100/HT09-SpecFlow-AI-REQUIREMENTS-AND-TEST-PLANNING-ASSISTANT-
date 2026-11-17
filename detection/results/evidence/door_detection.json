@@ -1,0 +1,539 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "run-20261019T191606Z-08e42b",
+  "started_at": "2026-10-19T19:16:06Z",
+  "finished_at": "2026-10-19T19:16:17Z",
+  "model": "claude-sonnet-5-5",
+  "is_mock": false,
+  "prompt_version": "detect_v1",
+  "prompt_sha256": "2df2d5c50dd0",
+  "input": "door_controller_spec_v1.pdf",
+  "config": {
+    "batch_size": 8,
+    "pair_batch_size": 6,
+    "max_batch_chars": 12000,
+    "long_requirement_chars": 4000,
+    "max_attempts": 2,
+    "min_confidence": 0.0,
+    "prompt_file": "detect_v1.md"
+  },
+  "stats": {
+    "requirements_total": 16,
+    "requirements_checked": 16,
+    "requirements_skipped_empty": 0,
+    "requirements_skipped_heading": 0,
+    "requirements_invalid": 0,
+    "requirements_error": 0,
+    "pairs_total": 7,
+    "pairs_checked": 7,
+    "pairs_skipped": 0,
+    "pairs_error": 0,
+    "llm_calls": 4,
+    "retries": 0,
+    "raw_findings": 3,
+    "accepted_findings": 3,
+    "rejected_findings": 0,
+    "ungrounded_rejections": 0,
+    "ungrounded_evidence_rate": 0.0,
+    "low_confidence_dropped": 0,
+    "rejections_by_reason": {},
+    "latency_s_total": 10.763,
+    "latency_s_mean": 2.691,
+    "latency_s_p95": 3.6351,
+    "input_tokens": 17886,
+    "output_tokens": 1398
+  },
+  "findings": [
+    {
+      "finding_id": "F-REQ-B2254FBE6E-ambiguous",
+      "requirement_id": "REQ-B2254FBE6E",
+      "issue_type": "ambiguous",
+      "evidence_quote": "acknowledge them",
+      "evidence_char_start": 16,
+      "evidence_char_end": 32,
+      "confidence": 0.7,
+      "explanation": "The pronoun 'them' has no referent within the requirement, so it is unclear which events or messages must be acknowledged.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:06Z"
+    },
+    {
+      "finding_id": "F-REQ-805ED86514-missing_measure",
+      "requirement_id": "REQ-805ED86514",
+      "issue_type": "missing_measure",
+      "evidence_quote": "load quickly",
+      "evidence_char_start": 20,
+      "evidence_char_end": 32,
+      "confidence": 0.92,
+      "explanation": "No load-time limit is given; a single bound such as 'within 3 seconds' would make this verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:09Z"
+    },
+    {
+      "finding_id": "F-REQ-E8E4B72630-ambiguous",
+      "requirement_id": "REQ-E8E4B72630",
+      "issue_type": "ambiguous",
+      "evidence_quote": "It should keep",
+      "evidence_char_start": 0,
+      "evidence_char_end": 14,
+      "confidence": 0.6,
+      "explanation": "The pronoun 'It' has no antecedent, so the component that must keep the events cannot be identified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:09Z"
+    }
+  ],
+  "checks": [
+    {
+      "check_key": "REQ-6D5B7500B0",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-03F205B99E",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-8BEBF54678",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-D24B79BF41",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-B2254FBE6E",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-E4E3A8CA6F",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-51B24C195B",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-27A1B4278A",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-1D568CE899",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-C3B5F222B6",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-6F7C943700",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-DC303471C4",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-267756399C",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-805ED86514",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-08E7DB5EDF",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-E8E4B72630",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-03F205B99E~REQ-8BEBF54678",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-51B24C195B~REQ-E4E3A8CA6F",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-27A1B4278A~REQ-E4E3A8CA6F",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-27A1B4278A~REQ-51B24C195B",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-1D568CE899~REQ-C3B5F222B6",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-1D568CE899~REQ-6F7C943700",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-6F7C943700~REQ-C3B5F222B6",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ],
+  "rejected": [],
+  "skipped_pairs": [],
+  "rejected_inputs": [],
+  "calls": [
+    {
+      "ts": "2026-10-19T19:16:09Z",
+      "run_id": "run-20261019T191606Z-08e42b",
+      "batch_id": "run-20261019T191606Z-08e42b-S001",
+      "attempt": 1,
+      "mode": "single",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "REQ-6D5B7500B0",
+        "REQ-03F205B99E",
+        "REQ-8BEBF54678",
+        "REQ-D24B79BF41",
+        "REQ-B2254FBE6E",
+        "REQ-E4E3A8CA6F",
+        "REQ-51B24C195B",
+        "REQ-27A1B4278A"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"REQ-6D5B7500B0\">\nThe access controller shall energize the door-release relay within 500 ms of receiving a valid badge read event.\n</requirement>\n<requirement id=\"REQ-03F205B99E\">\nThe access controller shall log every badge read.\n</requirement>\n<requirement id=\"REQ-8BEBF54678\">\nThe access controller shall reject badges that are not in the allow-list.\n</requirement>\n<requirement id=\"REQ-D24B79BF41\">\nThe gateway shall forward events to the server.\n</requirement>\n<requirement id=\"REQ-B2254FBE6E\">\nThe server must acknowledge them within 2 seconds.\n</requirement>\n<requirement id=\"REQ-E4E3A8CA6F\">\nThe system shall support the following alarm sources: door forced open.\n</requirement>\n<requirement id=\"REQ-51B24C195B\">\nThe system shall support the following alarm sources: door held open longer than 30 seconds.\n</requirement>\n<requirement id=\"REQ-27A1B4278A\">\nThe system shall support the following alarm sources: tamper switch on the reader housing.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "REQ-6D5B7500B0",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-03F205B99E",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-8BEBF54678",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-D24B79BF41",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-B2254FBE6E",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "acknowledge them",
+                "confidence": 0.7,
+                "explanation": "The pronoun 'them' has no referent within the requirement, so it is unclear which events or messages must be acknowledged."
+              }
+            ]
+          },
+          {
+            "requirement_id": "REQ-E4E3A8CA6F",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-51B24C195B",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-27A1B4278A",
+            "related_requirement_id": null,
+            "findings": []
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 3.6351,
+      "input_tokens": 4387,
+      "output_tokens": 448,
+      "accepted": 1,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-19T19:16:12Z",
+      "run_id": "run-20261019T191606Z-08e42b",
+      "batch_id": "run-20261019T191606Z-08e42b-S002",
+      "attempt": 1,
+      "mode": "single",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "REQ-1D568CE899",
+        "REQ-C3B5F222B6",
+        "REQ-6F7C943700",
+        "REQ-DC303471C4",
+        "REQ-267756399C",
+        "REQ-805ED86514",
+        "REQ-08E7DB5EDF",
+        "REQ-E8E4B72630"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"REQ-1D568CE899\">\nOn an alarm the system shall sound the local buzzer.\n</requirement>\n<requirement id=\"REQ-C3B5F222B6\">\nOn an alarm the system shall notify the security desk.\n</requirement>\n<requirement id=\"REQ-6F7C943700\">\nOn an alarm the system shall record the event with a timestamp.\n</requirement>\n<requirement id=\"REQ-DC303471C4\">\nThe dashboard should display active alarms, e.g. door forced open, in red.\n</requirement>\n<requirement id=\"REQ-267756399C\">\nThe system shall encrypt all badge data in transit using TLS 1.2 or later.\n</requirement>\n<requirement id=\"REQ-805ED86514\">\nThe dashboard shall load quickly.\n</requirement>\n<requirement id=\"REQ-08E7DB5EDF\">\nThe controller must resume normal operation within 60 s after a power loss.\n</requirement>\n<requirement id=\"REQ-E8E4B72630\">\nIt should keep the last 1000 events in non-volatile memory.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "REQ-1D568CE899",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-C3B5F222B6",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-6F7C943700",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-DC303471C4",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-267756399C",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-805ED86514",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "load quickly",
+                "confidence": 0.92,
+                "explanation": "No load-time limit is given; a single bound such as 'within 3 seconds' would make this verifiable."
+              }
+            ]
+          },
+          {
+            "requirement_id": "REQ-08E7DB5EDF",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-E8E4B72630",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "It should keep",
+                "confidence": 0.6,
+                "explanation": "The pronoun 'It' has no antecedent, so the component that must keep the events cannot be identified."
+              }
+            ]
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 2.9405,
+      "input_tokens": 4373,
+      "output_tokens": 508,
+      "accepted": 2,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-19T19:16:15Z",
+      "run_id": "run-20261019T191606Z-08e42b",
+      "batch_id": "run-20261019T191606Z-08e42b-P001",
+      "attempt": 1,
+      "mode": "pair",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "REQ-03F205B99E~REQ-8BEBF54678",
+        "REQ-51B24C195B~REQ-E4E3A8CA6F",
+        "REQ-27A1B4278A~REQ-E4E3A8CA6F",
+        "REQ-27A1B4278A~REQ-51B24C195B",
+        "REQ-1D568CE899~REQ-C3B5F222B6",
+        "REQ-1D568CE899~REQ-6F7C943700"
+      ],
+      "input": "<task mode=\"pair\">\nFor each candidate pair below decide whether it is a duplicate_meaning or a potential_conflict. Call report_findings once with exactly one entry per pair: requirement_id = id of requirement_a, related_requirement_id = id of requirement_b, evidence_quote copied from requirement_a. Use an empty findings array when the pair is neither.\n</task>\n<pairs>\n<pair>\n<similarity>0.6667</similarity>\n<suspected_type>duplicate</suspected_type>\n<requirement_a id=\"REQ-03F205B99E\">\nThe access controller shall log every badge read.\n</requirement_a>\n<requirement_b id=\"REQ-8BEBF54678\">\nThe access controller shall reject badges that are not in the allow-list.\n</requirement_b>\n</pair>\n<pair>\n<similarity>0.8176</similarity>\n<suspected_type>duplicate</suspected_type>\n<requirement_a id=\"REQ-E4E3A8CA6F\">\nThe system shall support the following alarm sources: door forced open.\n</requirement_a>\n<requirement_b id=\"REQ-51B24C195B\">\nThe system shall support the following alarm sources: door held open longer than 30 seconds.\n</requirement_b>\n</pair>\n<pair>\n<similarity>0.7643</similarity>\n<suspected_type>duplicate</suspected_type>\n<requirement_a id=\"REQ-E4E3A8CA6F\">\nThe system shall support the following alarm sources: door forced open.\n</requirement_a>\n<requirement_b id=\"REQ-27A1B4278A\">\nThe system shall support the following alarm sources: tamper switch on the reader housing.\n</requirement_b>\n</pair>\n<pair>\n<similarity>0.6742</similarity>\n<suspected_type>duplicate</suspected_type>\n<requirement_a id=\"REQ-51B24C195B\">\nThe system shall support the following alarm sources: door held open longer than 30 seconds.\n</requirement_a>\n<requirement_b id=\"REQ-27A1B4278A\">\nThe system shall support the following alarm sources: tamper switch on the reader housing.\n</requirement_b>\n</pair>\n<pair>\n<similarity>0.7308</similarity>\n<suspected_type>duplicate</suspected_type>\n<requirement_a id=\"REQ-1D568CE899\">\nOn an alarm the system shall sound the local buzzer.\n</requirement_a>\n<requirement_b id=\"REQ-C3B5F222B6\">\nOn an alarm the system shall notify the security desk.\n</requirement_b>\n</pair>\n<pair>\n<similarity>0.6903</similarity>\n<suspected_type>duplicate</suspected_type>\n<requirement_a id=\"REQ-1D568CE899\">\nOn an alarm the system shall sound the local buzzer.\n</requirement_a>\n<requirement_b id=\"REQ-6F7C943700\">\nOn an alarm the system shall record the event with a timestamp.\n</requirement_b>\n</pair>\n</pairs>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "REQ-03F205B99E",
+            "related_requirement_id": "REQ-8BEBF54678",
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-E4E3A8CA6F",
+            "related_requirement_id": "REQ-51B24C195B",
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-E4E3A8CA6F",
+            "related_requirement_id": "REQ-27A1B4278A",
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-51B24C195B",
+            "related_requirement_id": "REQ-27A1B4278A",
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-1D568CE899",
+            "related_requirement_id": "REQ-C3B5F222B6",
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-1D568CE899",
+            "related_requirement_id": "REQ-6F7C943700",
+            "findings": []
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 2.6504,
+      "input_tokens": 4927,
+      "output_tokens": 345,
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-19T19:16:17Z",
+      "run_id": "run-20261019T191606Z-08e42b",
+      "batch_id": "run-20261019T191606Z-08e42b-P002",
+      "attempt": 1,
+      "mode": "pair",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "REQ-6F7C943700~REQ-C3B5F222B6"
+      ],
+      "input": "<task mode=\"pair\">\nFor each candidate pair below decide whether it is a duplicate_meaning or a potential_conflict. Call report_findings once with exactly one entry per pair: requirement_id = id of requirement_a, related_requirement_id = id of requirement_b, evidence_quote copied from requirement_a. Use an empty findings array when the pair is neither.\n</task>\n<pairs>\n<pair>\n<similarity>0.713</similarity>\n<suspected_type>duplicate</suspected_type>\n<requirement_a id=\"REQ-C3B5F222B6\">\nOn an alarm the system shall notify the security desk.\n</requirement_a>\n<requirement_b id=\"REQ-6F7C943700\">\nOn an alarm the system shall record the event with a timestamp.\n</requirement_b>\n</pair>\n</pairs>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "REQ-C3B5F222B6",
+            "related_requirement_id": "REQ-6F7C943700",
+            "findings": []
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 1.5373,
+      "input_tokens": 4199,
+      "output_tokens": 97,
+      "accepted": 0,
+      "rejected": 0
+    }
+  ]
+}

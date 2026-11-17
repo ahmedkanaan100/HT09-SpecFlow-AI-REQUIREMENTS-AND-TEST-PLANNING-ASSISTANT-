@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import hashlib
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
+
+from . import constants as C
 
 PROMPT_DIR = Path(__file__).resolve().parent.parent / "prompts"
 _FRONT_MATTER = re.compile(r"\A---\s*\n(.*?)\n---\s*\n(.*)\Z", re.S)
@@ -15,13 +17,14 @@ class PromptTemplate:
     version: str
     system: str
     path: Path
+    meta: dict = field(default_factory=dict, compare=False)  # front-matter keys, e.g. second_look (detect_v3)
 
     @property
     def sha256(self) -> str:
         return hashlib.sha256(self.system.encode("utf-8")).hexdigest()[:12]
 
 
-def load_prompt(filename: str = "detect_v1.md") -> PromptTemplate:
+def load_prompt(filename: str = C.DEFAULT_DETECT_PROMPT) -> PromptTemplate:
     path = PROMPT_DIR / filename
     raw = path.read_text(encoding="utf-8")
     m = _FRONT_MATTER.match(raw)
@@ -34,11 +37,12 @@ def load_prompt(filename: str = "detect_v1.md") -> PromptTemplate:
             meta[k.strip()] = v.strip()
     if "prompt_version" not in meta:
         raise ValueError(f"{path} front matter has no prompt_version")
-    return PromptTemplate(version=meta["prompt_version"], system=m.group(2).strip(), path=path)
+    return PromptTemplate(version=meta["prompt_version"], system=m.group(2).strip(), path=path, meta=meta)
 
 
 _WRAPPER_TAGS = re.compile(
-    r"<(/?)(requirements?|pairs?|requirement_[ab]|related_requirement|findings?|text|similarity|suspected_type|task)\b", re.I
+    r"<(/?)(requirements?|pairs?|requirement_[ab]|related_requirement|findings?|text|similarity|suspected_type|task"
+    r"|already_reported|still_to_check)\b", re.I
 )
 
 
@@ -60,6 +64,29 @@ def build_single_message(batch: list[dict]) -> str:
     ]
     for r in batch:
         parts += [f'<requirement id="{r["requirement_id"]}">', safe_text(r["text"]), "</requirement>"]
+    parts.append("</requirements>")
+    return "\n".join(parts)
+
+
+def build_second_look_message(batch: list[dict]) -> str:
+    """detect_v3 second look. Each unit: requirement_id, text, already [(issue_type, quote)], still [issue_type]."""
+    parts = [
+        '<task mode="second_look">',
+        "Each requirement below already has the findings listed under already_reported. For each one, report only "
+        "NEW findings of the types under still_to_check, on a different phrase. Call report_findings once with exactly "
+        "one entry per requirement id (use an empty findings array when there is nothing more to report).",
+        "</task>",
+        "<requirements>",
+    ]
+    for r in batch:
+        done = "; ".join(f'{t}: "{safe_text(q)}"' for t, q in r["already"])
+        parts += [
+            f'<requirement id="{r["requirement_id"]}">',
+            safe_text(r["text"]),
+            f"<already_reported>{done}</already_reported>",
+            f"<still_to_check>{', '.join(r['still'])}</still_to_check>",
+            "</requirement>",
+        ]
     parts.append("</requirements>")
     return "\n".join(parts)
 

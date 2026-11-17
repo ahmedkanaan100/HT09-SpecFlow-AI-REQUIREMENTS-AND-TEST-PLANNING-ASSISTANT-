@@ -1,0 +1,15 @@
+model,prompt_version,requirement_id,related_requirement_id,issue_type,outcome,in_gold,in_pred,confidence,pred_evidence_quote,gold_evidence_quote,note
+claude-sonnet-5-5,detect_v1,AD16,AD17,duplicate_meaning,TP,1,1,0.93,send an SMS to the on-call technician when a fire alarm is triggered,send an SMS to the on-call technician when a fire alarm is triggered,
+claude-sonnet-5-5,detect_v1,AD18,AD19,potential_conflict,TP,1,1,0.93,lock an account after 5 consecutive failed login attempts,lock an account after 5 consecutive failed login attempts,
+claude-sonnet-5-5,detect_v1,AD11,,missing_measure,TP,1,1,0.9,quickly,quickly,
+claude-sonnet-5-5,detect_v1,AD11,,untestable,TP,1,1,0.85,user-friendly layout,user-friendly,
+claude-sonnet-5-5,detect_v1,AD12,,ambiguous,FN,1,0,,,it shall retry,
+claude-sonnet-5-5,detect_v1,AD12,,missing_measure,TP,1,1,0.88,retry promptly,promptly,
+claude-sonnet-5-5,detect_v1,AD13,,missing_measure,TP,1,1,0.88,an appropriate period,an appropriate period,
+claude-sonnet-5-5,detect_v1,AD13,,untestable,TP,1,1,0.85,intuitive,intuitive,
+claude-sonnet-5-5,detect_v1,AD14,,ambiguous,TP,1,1,0.8,"logging faults, retries, etc.",etc.,
+claude-sonnet-5-5,detect_v1,AD14,,missing_measure,TP,1,1,0.9,in a timely manner,in a timely manner,
+claude-sonnet-5-5,detect_v1,AD14,,untestable,TP,1,1,0.88,handle all possible error conditions,all possible error conditions,
+claude-sonnet-5-5,detect_v1,AD15,,ambiguous,TP,1,1,0.8,the data the user needs,the data the user needs,gold note: borderline call
+claude-sonnet-5-5,detect_v1,AD15,,missing_measure,TP,1,1,0.88,should be fast,fast,gold note: borderline call
+claude-sonnet-5-5,detect_v1,AD17,,missing_measure,FP,0,1,0.6,an SMS shall be sent,,

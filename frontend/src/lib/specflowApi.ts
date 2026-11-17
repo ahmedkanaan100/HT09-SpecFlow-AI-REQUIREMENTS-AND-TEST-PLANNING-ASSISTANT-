@@ -2,6 +2,7 @@
 // Base URL: NEXT_PUBLIC_SPECFLOW_API_URL (default http://localhost:8000).
 
 import type {
+  ContractArchivedVersion,
   ContractFinding,
   ContractStatus,
   ContractTestCase,
@@ -13,12 +14,18 @@ export const API_BASE_URL = (
 ).replace(/\/$/, "");
 
 export type AnalyzeResponse = {
+  mode?: "full" | "revision";
   summary: {
-    detection: { stats: Record<string, unknown>; is_mock: boolean; model: string };
+    revision?: {
+      counts: Record<"unchanged" | "modified" | "added" | "removed", number>;
+    };
+    detection: { stats: Record<string, unknown>; is_mock: boolean; model: string } | null;
     testgen: { stats: Record<string, unknown> } | null;
   };
   workspace: ContractWorkspace;
   input_note?: string;
+  // Week 12: the run_history record for this analysis; the UI reports its timing back to it.
+  history_id?: number | null;
 };
 
 export class ApiError extends Error {
@@ -72,6 +79,10 @@ export function fetchWorkspace(): Promise<ContractWorkspace> {
   return request<ContractWorkspace>("/api/workspace", undefined, 4000);
 }
 
+export function fetchVersions(): Promise<ContractArchivedVersion[]> {
+  return request<ContractArchivedVersion[]>("/api/versions");
+}
+
 export function patchFinding(
   findingId: string,
   body: { status?: ContractStatus; explanation?: string },
@@ -103,9 +114,17 @@ export function patchTestCase(
 // LLM runs can take a while for a full document: allow up to 10 minutes.
 const ANALYZE_TIMEOUT_MS = 600000;
 
-export function analyzeFile(file: File): Promise<AnalyzeResponse> {
+export function analyzeFile(
+  file: File,
+  asRevision = false,
+): Promise<AnalyzeResponse> {
   const form = new FormData();
   form.append("file", file);
+
+  // Week 7: treat the upload as a revision of the document already analysed.
+  if (asRevision) {
+    form.append("as_revision", "true");
+  }
 
   return request<AnalyzeResponse>(
     "/api/analyze",
@@ -128,4 +147,137 @@ export function regenerateTests(): Promise<{ workspace: ContractWorkspace }> {
     { method: "POST" },
     ANALYZE_TIMEOUT_MS,
   );
+}
+
+// --------------------------------------------------------------------------- Week 12: live runs
+// One record per analysis, covering every module plus this browser (detection/specflow_detect/run_history.py).
+export type RunStage = {
+  key:
+    | "extract"
+    | "candidate_pairs"
+    | "detection"
+    | "test_generation"
+    | "store_export"
+    | "frontend";
+  label: string;
+  owner: string;
+  state: string;
+  seconds: number | null;
+  detail: Record<string, string | number | boolean>;
+};
+
+export type RunRecord = {
+  history_id: number;
+  status: "ok" | "error";
+  error: string | null;
+  label: string;
+  mode: "full" | "revision";
+  client: string;
+  model: string | null;
+  is_mock: boolean;
+  started_at: string;
+  finished_at: string;
+  backend_s: number;
+  end_to_end_s?: number;
+  stages: RunStage[];
+  counts: Record<string, number | null>;
+  client_timing: { round_trip_ms: number; render_ms: number } | null;
+};
+
+export type ActiveRun = {
+  status: "running";
+  label: string;
+  mode: string;
+  client: string;
+  model: string | null;
+  started_at: string;
+  elapsed_s: number;
+  current: string;
+  stages: RunStage[];
+};
+
+export type RunsResponse = {
+  active: ActiveRun | null;
+  history: RunRecord[];
+  stages: { key: string; label: string; owner: string }[];
+};
+
+export function fetchRuns(limit = 15): Promise<RunsResponse> {
+  return request<RunsResponse>(`/api/runs?limit=${limit}`, undefined, 4000);
+}
+
+export function postClientTiming(
+  historyId: number,
+  roundTripMs: number,
+  renderMs: number,
+): Promise<RunRecord> {
+  return request<RunRecord>(`/api/runs/${historyId}/client-timing`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ round_trip_ms: roundTripMs, render_ms: renderMs }),
+  });
+}
+
+// --------------------------------------------------------------------------- Week 12: assistant
+export type GuideMeta = {
+  name: string;
+  source: "built-in" | "uploaded" | "file";
+  uploaded_at: string | null;
+  sections: string[];
+  characters: number;
+};
+
+export type AssistantStatus = {
+  ready: boolean;
+  mode: "model" | "offline";
+  detail: string;
+  model: string;
+  read_only: true;
+  offline_available: boolean;
+  guide: GuideMeta;
+};
+
+export type AssistantAnswer = {
+  answer?: string;
+  error?: string;
+  mode: "model" | "offline";
+  read_only: true;
+  sources?: { kind: string; id: string }[];
+  tools_used?: string[];
+  note?: string;
+  model?: string;
+  run?: RunRecord;
+};
+
+export function fetchAssistantStatus(): Promise<AssistantStatus> {
+  return request<AssistantStatus>("/api/assistant", undefined, 4000);
+}
+
+export function askAssistant(
+  question: string,
+  mode: "auto" | "offline" = "auto",
+): Promise<AssistantAnswer> {
+  // The model path makes several tool calls; give it time.
+  return request<AssistantAnswer>(
+    "/api/assistant/ask",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, mode }),
+    },
+    90000,
+  );
+}
+
+export function uploadGuide(file: File): Promise<GuideMeta> {
+  const form = new FormData();
+  form.append("file", file);
+  return request<GuideMeta>("/api/assistant/guide", {
+    method: "POST",
+    body: form,
+  });
+}
+
+export function resetGuide(): Promise<GuideMeta> {
+  return request<GuideMeta>("/api/assistant/guide", { method: "DELETE" });
 }

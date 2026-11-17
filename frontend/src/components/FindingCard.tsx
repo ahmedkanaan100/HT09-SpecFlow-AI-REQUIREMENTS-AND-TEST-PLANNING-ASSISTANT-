@@ -102,6 +102,12 @@ export default function FindingCard({
         </span>
       </div>
 
+      {finding.rereview_reason && (
+        <div className="mt-4 rounded-lg bg-orange-50 px-4 py-2 text-sm font-medium text-orange-700">
+          Needs re-review: {finding.rereview_reason}
+        </div>
+      )}
+
       <div className="mt-5 rounded-lg bg-gray-50 p-4">
         <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
           Source Requirement

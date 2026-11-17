@@ -24,6 +24,7 @@ from .schemas import errors_for_finding
 from .util import utc_now_iso
 
 MIN_QUOTE_CHARS = 3
+MAX_SAME_TYPE = 2   # single mode: at most two findings of one type per requirement, on non-overlapping quotes
 
 # Rejection reasons (stable strings - they appear in run JSON, call logs and tests).
 R_MALFORMED_OUTPUT = "malformed_output"
@@ -249,12 +250,20 @@ def _validate_finding(raw: Any, rid: str, rel: str | None, ctx: ValidationContex
         return rej(R_QUOTE_NOT_VERBATIM, "quote does not appear verbatim in the requirement text")
     start, end = loc
 
-    if issue_type in seen_types:
-        return rej(R_DUPLICATE_FINDING, f"more than one {issue_type} finding for the same requirement/pair")
-    seen_types.add(issue_type)
+    # One finding per issue type, with one exception (Week 11, G39): in single mode a SECOND finding of the same
+    # type is kept when its quote does not overlap the first, so two different ambiguities in one requirement
+    # both reach the reviewer. It gets the id suffix "-2". Pairs, a third finding, or an overlap stay rejected.
+    prior = [s for s in seen_types if isinstance(s, tuple) and s[0] == issue_type]
+    if prior:
+        overlaps = any(start < e and end > s for _t, s, e in prior)
+        if ctx.mode != C.MODE_SINGLE or len(prior) >= MAX_SAME_TYPE or overlaps:
+            why = "overlapping evidence" if overlaps else ("pair mode" if ctx.mode != C.MODE_SINGLE else "limit reached")
+            return rej(R_DUPLICATE_FINDING, f"more than one {issue_type} finding for the same requirement/pair ({why})")
+    seen_types.add((issue_type, start, end))
+    finding_id = make_finding_id(rid, issue_type, rel) + (f"-{len(prior) + 1}" if prior else "")
 
     finding = {
-        "finding_id": make_finding_id(rid, issue_type, rel),
+        "finding_id": finding_id,
         "requirement_id": rid,
         "issue_type": issue_type,
         "evidence_quote": text[start:end],  # canonical verbatim slice, not the model's string
@@ -270,6 +279,6 @@ def _validate_finding(raw: Any, rid: str, rel: str | None, ctx: ValidationContex
     }
     errors = errors_for_finding(finding)
     if errors:
-        seen_types.discard(issue_type)
+        seen_types.discard((issue_type, start, end))
         return rej(R_SCHEMA_VIOLATION, "; ".join(errors))
     return finding, None

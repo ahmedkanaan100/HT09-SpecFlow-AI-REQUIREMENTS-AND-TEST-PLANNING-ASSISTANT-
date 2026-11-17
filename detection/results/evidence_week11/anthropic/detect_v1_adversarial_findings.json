@@ -1,0 +1,443 @@
+{
+  "schema_version": "1.0.0",
+  "exported_at": "2026-11-15T20:09:05Z",
+  "findings": [
+    {
+      "finding_id": "F-AD11-missing_measure",
+      "requirement_id": "AD11",
+      "issue_type": "missing_measure",
+      "evidence_quote": "quickly",
+      "evidence_char_start": 45,
+      "evidence_char_end": 52,
+      "confidence": 0.9,
+      "explanation": "No load-time limit given; a single bound such as 'within 3 seconds' would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:08:52Z"
+    },
+    {
+      "finding_id": "F-AD11-untestable",
+      "requirement_id": "AD11",
+      "issue_type": "untestable",
+      "evidence_quote": "user-friendly layout",
+      "evidence_char_start": 67,
+      "evidence_char_end": 87,
+      "confidence": 0.88,
+      "explanation": "Subjective wording with no acceptance criterion; no single number fixes it.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:08:52Z"
+    },
+    {
+      "finding_id": "F-AD12-missing_measure",
+      "requirement_id": "AD12",
+      "issue_type": "missing_measure",
+      "evidence_quote": "retry promptly",
+      "evidence_char_start": 73,
+      "evidence_char_end": 87,
+      "confidence": 0.88,
+      "explanation": "No retry delay or number of retries is specified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:08:52Z"
+    },
+    {
+      "finding_id": "F-AD13-missing_measure",
+      "requirement_id": "AD13",
+      "issue_type": "missing_measure",
+      "evidence_quote": "an appropriate period",
+      "evidence_char_start": 37,
+      "evidence_char_end": 58,
+      "confidence": 0.9,
+      "explanation": "No retention duration is given; a specific period (e.g. 12 months) would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:08:52Z"
+    },
+    {
+      "finding_id": "F-AD13-untestable",
+      "requirement_id": "AD13",
+      "issue_type": "untestable",
+      "evidence_quote": "intuitive",
+      "evidence_char_start": 98,
+      "evidence_char_end": 107,
+      "confidence": 0.88,
+      "explanation": "Subjective wording with no acceptance criterion; no single number fixes it.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:08:52Z"
+    },
+    {
+      "finding_id": "F-AD14-ambiguous",
+      "requirement_id": "AD14",
+      "issue_type": "ambiguous",
+      "evidence_quote": "logging faults, retries, etc.",
+      "evidence_char_start": 107,
+      "evidence_char_end": 136,
+      "confidence": 0.8,
+      "explanation": "Open-ended list with 'etc.'; the items to be logged are not fully identified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:08:52Z"
+    },
+    {
+      "finding_id": "F-AD14-missing_measure",
+      "requirement_id": "AD14",
+      "issue_type": "missing_measure",
+      "evidence_quote": "in a timely manner",
+      "evidence_char_start": 46,
+      "evidence_char_end": 64,
+      "confidence": 0.9,
+      "explanation": "No response-time limit is given for door requests.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:08:52Z"
+    },
+    {
+      "finding_id": "F-AD14-untestable",
+      "requirement_id": "AD14",
+      "issue_type": "untestable",
+      "evidence_quote": "handle all possible error conditions",
+      "evidence_char_start": 69,
+      "evidence_char_end": 105,
+      "confidence": 0.9,
+      "explanation": "Absolute and unbounded; all possible errors cannot be enumerated or verified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:08:52Z"
+    },
+    {
+      "finding_id": "F-AD15-ambiguous",
+      "requirement_id": "AD15",
+      "issue_type": "ambiguous",
+      "evidence_quote": "the data the user needs",
+      "evidence_char_start": 42,
+      "evidence_char_end": 65,
+      "confidence": 0.8,
+      "explanation": "Which data is needed, and by which user, is not identified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:08:52Z"
+    },
+    {
+      "finding_id": "F-AD15-missing_measure",
+      "requirement_id": "AD15",
+      "issue_type": "missing_measure",
+      "evidence_quote": "should be fast",
+      "evidence_char_start": 18,
+      "evidence_char_end": 32,
+      "confidence": 0.88,
+      "explanation": "No response or load time limit is given.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:08:52Z"
+    },
+    {
+      "finding_id": "F-AD16-duplicate_meaning-AD17",
+      "requirement_id": "AD16",
+      "issue_type": "duplicate_meaning",
+      "evidence_quote": "send an SMS to the on-call technician when a fire alarm is triggered",
+      "evidence_char_start": 17,
+      "evidence_char_end": 85,
+      "confidence": 0.93,
+      "explanation": "AD17 demands the same SMS to the on-call technician on fire alarm activation, same actor and condition, merely reworded.",
+      "related_requirement_id": "AD17",
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:02Z"
+    },
+    {
+      "finding_id": "F-AD17-missing_measure",
+      "requirement_id": "AD17",
+      "issue_type": "missing_measure",
+      "evidence_quote": "an SMS shall be sent",
+      "evidence_char_start": 29,
+      "evidence_char_end": 49,
+      "confidence": 0.6,
+      "explanation": "No time limit is given for sending the SMS after the alarm activates.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:08:58Z"
+    },
+    {
+      "finding_id": "F-AD18-potential_conflict-AD19",
+      "requirement_id": "AD18",
+      "issue_type": "potential_conflict",
+      "evidence_quote": "lock an account after 5 consecutive failed login attempts",
+      "evidence_char_start": 17,
+      "evidence_char_end": 74,
+      "confidence": 0.93,
+      "explanation": "AD19 locks the same account after 3 consecutive failures; the lockout cannot occur at both 5 and 3 attempts under the same conditions.",
+      "related_requirement_id": "AD19",
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:02Z"
+    }
+  ],
+  "checks": [
+    {
+      "check_key": "AD01",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD02",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD03",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD04",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD05",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD06",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD07",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD08",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD09",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD10",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD11",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD12",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD13",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD14",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 3,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD15",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD16",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD16~AD17",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD17",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD18",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD18~AD19",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD19",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD20",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD20~AD21",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD21",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD22",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD22~AD23",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD23",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD24",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD24~AD25",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD25",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "sets": {
+    "adversarial": {
+      "run_id": "run-20261115T201004Z-02c4bf",
+      "model": "claude-sonnet-5-5",
+      "is_mock": false,
+      "prompt_version": "detect_v2",
+      "requirements": 25,
+      "labels": 13,
+      "prf": {
+        "units": 30,
+        "tp": 12,
+        "fp": 0,
+        "fn": 1,
+        "n_boot": 2000,
+        "seed": 20261115,
+        "precision": 1.0,
+        "precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "recall": 0.9231,
+        "recall_ci95": [
+          0.75,
+          1.0
+        ],
+        "f1": 0.96,
+        "f1_ci95": [
+          0.8571,
+          1.0
+        ]
+      },
+      "per_issue_type": {
+        "ambiguous": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8
+        },
+        "missing_measure": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "untestable": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "duplicate_meaning": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "potential_conflict": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "agreement": {
+        "ambiguous": {
+          "cells": 25,
+          "human_positive": 3,
+          "model_positive": 2,
+          "both_positive": 2,
+          "observed_agreement": 0.96,
+          "kappa": 0.7788
+        },
+        "missing_measure": {
+          "cells": 25,
+          "human_positive": 5,
+          "model_positive": 5,
+          "both_positive": 5,
+          "observed_agreement": 1.0,
+          "kappa": 1.0
+        },
+        "untestable": {
+          "cells": 25,
+          "human_positive": 3,
+          "model_positive": 3,
+          "both_positive": 3,
+          "observed_agreement": 1.0,
+          "kappa": 1.0
+        },
+        "duplicate_meaning": {
+          "cells": 5,
+          "human_positive": 1,
+          "model_positive": 1,
+          "both_positive": 1,
+          "observed_agreement": 1.0,
+          "kappa": 1.0
+        },
+        "potential_conflict": {
+          "cells": 5,
+          "human_positive": 1,
+          "model_positive": 1,
+          "both_positive": 1,
+          "observed_agreement": 1.0,
+          "kappa": 1.0
+        },
+        "overall": {
+          "cells": 85,
+          "human_positive": 13,
+          "model_positive": 12,
+          "both_positive": 12,
+          "observed_agreement": 0.9882,
+          "kappa": 0.9531
+        }
+      },
+      "unsupported_claims": {
+        "raw_findings": 12,
+        "accepted": 12,
+        "unsupported": 0,
+        "rate_proposed": 0.0,
+        "rate_reaching_reviewer": 0.0,
+        "other_rejections": {}
+      },
+      "clean_requirements_flagged": [],
+      "batch_audit": {
+        "run_id": "run-20261115T201004Z-02c4bf",
+        "calls": 5,
+        "retries": 0,
+        "units_checked": 30,
+        "units_in_no_successful_call": [],
+        "units_in_several_successful_calls": [],
+        "calls_missing_fields": [],
+        "complete": true
+      },
+      "errors": [
+        {
+          "requirement_id": "AD12",
+          "related_requirement_id": "",
+          "issue_type": "ambiguous",
+          "outcome": "FN",
+          "confidence": "",
+          "pred_evidence_quote": "",
+          "gold_evidence_quote": "it shall retry",
+          "note": ""
+        }
+      ]
+    },
+    "groupsim": {
+      "run_id": "run-20261115T201025Z-c4e29d",
+      "model": "claude-sonnet-5-5",
+      "is_mock": false,
+      "prompt_version": "detect_v2",
+      "requirements": 44,
+      "labels": 18,
+      "prf": {
+        "units": 48,
+        "tp": 17,
+        "fp": 1,
+        "fn": 1,
+        "n_boot": 2000,
+        "seed": 20261115,
+        "precision": 0.9444,
+        "precision_ci95": [
+          0.8333,
+          1.0
+        ],
+        "recall": 0.9444,
+        "recall_ci95": [
+          0.8333,
+          1.0
+        ],
+        "f1": 0.9444,
+        "f1_ci95": [
+          0.8667,
+          1.0
+        ]
+      },
+      "per_issue_type": {
+        "ambiguous": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889
+        },
+        "missing_measure": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8571,
+          "recall": 1.0,
+          "f1": 0.9231
+        },
+        "untestable": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "duplicate_meaning": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "potential_conflict": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "agreement": {
+        "ambiguous": {
+          "cells": 44,
+          "human_positive": 5,
+          "model_positive": 4,
+          "both_positive": 4,
+          "observed_agreement": 0.9773,
+          "kappa": 0.8764
+        },
+        "missing_measure": {
+          "cells": 44,
+          "human_positive": 6,
+          "model_positive": 7,
+          "both_positive": 6,
+          "observed_agreement": 0.9773,
+          "kappa": 0.9098
+        },
+        "untestable": {
+          "cells": 44,
+          "human_positive": 5,
+          "model_positive": 5,
+          "both_positive": 5,
+          "observed_agreement": 1.0,
+          "kappa": 1.0
+        },
+        "duplicate_meaning": {
+          "cells": 4,
+          "human_positive": 1,
+          "model_positive": 1,
+          "both_positive": 1,
+          "observed_agreement": 1.0,
+          "kappa": 1.0
+        },
+        "potential_conflict": {
+          "cells": 4,
+          "human_positive": 1,
+          "model_positive": 1,
+          "both_positive": 1,
+          "observed_agreement": 1.0,
+          "kappa": 1.0
+        },
+        "overall": {
+          "cells": 140,
+          "human_positive": 18,
+          "model_positive": 18,
+          "both_positive": 17,
+          "observed_agreement": 0.9857,
+          "kappa": 0.9362
+        }
+      },
+      "unsupported_claims": {
+        "raw_findings": 18,
+        "accepted": 18,
+        "unsupported": 0,
+        "rate_proposed": 0.0,
+        "rate_reaching_reviewer": 0.0,
+        "other_rejections": {}
+      },
+      "clean_requirements_flagged": [],
+      "batch_audit": {
+        "run_id": "run-20261115T201025Z-c4e29d",
+        "calls": 7,
+        "retries": 0,
+        "units_checked": 48,
+        "units_in_no_successful_call": [],
+        "units_in_several_successful_calls": [],
+        "calls_missing_fields": [],
+        "complete": true
+      },
+      "errors": [
+        {
+          "requirement_id": "G27",
+          "related_requirement_id": "",
+          "issue_type": "ambiguous",
+          "outcome": "FN",
+          "confidence": "",
+          "pred_evidence_quote": "",
+          "gold_evidence_quote": "the next level",
+          "note": ""
+        },
+        {
+          "requirement_id": "G39",
+          "related_requirement_id": "",
+          "issue_type": "missing_measure",
+          "outcome": "FP",
+          "confidence": 0.5,
+          "pred_evidence_quote": "the configured limit",
+          "gold_evidence_quote": "",
+          "note": ""
+        }
+      ]
+    }
+  },
+  "pooled": {
+    "sets": [
+      "adversarial",
+      "groupsim"
+    ],
+    "requirements": 69,
+    "labels": 31,
+    "prf": {
+      "units": 78,
+      "tp": 29,
+      "fp": 1,
+      "fn": 2,
+      "n_boot": 2000,
+      "seed": 20261115,
+      "precision": 0.9667,
+      "precision_ci95": [
+        0.8929,
+        1.0
+      ],
+      "recall": 0.9355,
+      "recall_ci95": [
+        0.8438,
+        1.0
+      ],
+      "f1": 0.9508,
+      "f1_ci95": [
+        0.8936,
+        1.0
+      ]
+    },
+    "agreement": {
+      "ambiguous": {
+        "cells": 69,
+        "human_positive": 8,
+        "model_positive": 6,
+        "both_positive": 6,
+        "observed_agreement": 0.971,
+        "kappa": 0.8414
+      },
+      "missing_measure": {
+        "cells": 69,
+        "human_positive": 11,
+        "model_positive": 12,
+        "both_positive": 11,
+        "observed_agreement": 0.9855,
+        "kappa": 0.9478
+      },
+      "untestable": {
+        "cells": 69,
+        "human_positive": 8,
+        "model_positive": 8,
+        "both_positive": 8,
+        "observed_agreement": 1.0,
+        "kappa": 1.0
+      },
+      "duplicate_meaning": {
+        "cells": 9,
+        "human_positive": 2,
+        "model_positive": 2,
+        "both_positive": 2,
+        "observed_agreement": 1.0,
+        "kappa": 1.0
+      },
+      "potential_conflict": {
+        "cells": 9,
+        "human_positive": 2,
+        "model_positive": 2,
+        "both_positive": 2,
+        "observed_agreement": 1.0,
+        "kappa": 1.0
+      },
+      "overall": {
+        "cells": 225,
+        "human_positive": 31,
+        "model_positive": 30,
+        "both_positive": 29,
+        "observed_agreement": 0.9867,
+        "kappa": 0.9431
+      }
+    },
+    "unsupported_claims": {
+      "raw_findings": 30,
+      "unsupported": 0,
+      "rate_proposed": 0.0,
+      "rate_reaching_reviewer": 0.0
+    }
+  },
+  "latency": {
+    "all": {
+      "calls": 12,
+      "mean": 3.392,
+      "p50": 2.8,
+      "p90": 5.144,
+      "p95": 5.99,
+      "p99": 6.72,
+      "max": 6.902,
+      "per_unit_p50": 0.516,
+      "per_unit_p95": 1.141
+    },
+    "pair": {
+      "calls": 2,
+      "mean": 2.604,
+      "p50": 2.604,
+      "p90": 2.686,
+      "p95": 2.697,
+      "p99": 2.705,
+      "max": 2.707,
+      "per_unit_p50": 0.589,
+      "per_unit_p95": 0.668
+    },
+    "single": {
+      "calls": 10,
+      "mean": 3.55,
+      "p50": 3.138,
+      "p90": 5.409,
+      "p95": 6.156,
+      "p99": 6.753,
+      "max": 6.902,
+      "per_unit_p50": 0.508,
+      "per_unit_p95": 1.202
+    },
+    "excluded_mock_calls": 0
+  },
+  "note": "Intervals are percentile bootstrap over requirements and candidate pairs (seed fixed). Kappa is computed on the unit x issue-type grid, so it rewards agreeing that a requirement is clean."
+}

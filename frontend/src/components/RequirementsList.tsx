@@ -64,6 +64,19 @@ export default function RequirementsList({
                 <span className="text-xs font-medium text-gray-500">
                   {requirement.version}
                 </span>
+
+                {(requirement.version_change === "modified" ||
+                  requirement.version_change === "added") && (
+                  <span
+                    className={`rounded-md px-2 py-0.5 text-xs font-semibold capitalize ${
+                      requirement.version_change === "added"
+                        ? "bg-green-100 text-green-700"
+                        : "bg-blue-100 text-blue-700"
+                    }`}
+                  >
+                    {requirement.version_change}
+                  </span>
+                )}
               </div>
 
               <span className="text-xs text-gray-500">

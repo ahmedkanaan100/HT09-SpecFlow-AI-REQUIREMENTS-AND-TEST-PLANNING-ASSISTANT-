@@ -1,0 +1,55 @@
+{
+  "sheet": "/tmp/claude-0/-home-claude/a03af459-f258-5ec4-86c0-def34d4a5652/scratchpad/main/detection/results/evidence_week9/adversarial_mock_baseline_rubric.csv",
+  "tests": 29,
+  "suggested": {
+    "n": 29,
+    "scored": 29,
+    "verifies": {
+      "n": 29,
+      "mean": 1.24,
+      "min": 1,
+      "max": 2,
+      "distribution": {
+        "1": 22,
+        "2": 7,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "concrete": {
+      "n": 29,
+      "mean": 4.72,
+      "min": 4,
+      "max": 5,
+      "distribution": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 8,
+        "5": 21
+      }
+    },
+    "measurable": {
+      "n": 29,
+      "mean": 5.0,
+      "min": 5,
+      "max": 5,
+      "distribution": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 29
+      }
+    },
+    "total": {
+      "mean": 10.97,
+      "min": 10,
+      "max": 12,
+      "max_possible": 15,
+      "at_or_above_12": 6,
+      "below_9": 0
+    }
+  }
+}

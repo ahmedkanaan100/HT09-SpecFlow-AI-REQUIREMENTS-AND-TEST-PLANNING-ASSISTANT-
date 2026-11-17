@@ -1,0 +1,841 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "tg-20261019T191619Z-570e44",
+  "started_at": "2026-10-19T19:16:19Z",
+  "finished_at": "2026-10-19T19:16:44Z",
+  "model": "claude-sonnet-5-5",
+  "is_mock": false,
+  "prompt_version": "testgen_v1",
+  "prompt_sha256": "875108f0c03c",
+  "config": {
+    "batch_size": 5,
+    "max_batch_chars": 12000,
+    "long_requirement_chars": 4000,
+    "max_attempts": 2,
+    "skip_reviewed": true,
+    "prompt_file": "testgen_v1.md"
+  },
+  "stats": {
+    "requirements_total": 16,
+    "requirements_generated": 16,
+    "requirements_partial": 0,
+    "requirements_error": 0,
+    "requirements_skipped_reviewed": 0,
+    "llm_calls": 4,
+    "retries": 0,
+    "raw_tests": 16,
+    "accepted_tests": 16,
+    "rejected_tests": 0,
+    "invalid_test_rate": 0.0,
+    "tests_with_assumed_values": 1,
+    "rejections_by_reason": {},
+    "latency_s_total": 25.122,
+    "latency_s_mean": 6.281,
+    "latency_s_p95": 7.6844,
+    "input_tokens": 12585,
+    "output_tokens": 3649
+  },
+  "test_cases": [
+    {
+      "test_case_id": "TC-REQ-6D5B7500B0-1",
+      "requirement_id": "REQ-6D5B7500B0",
+      "finding_id": null,
+      "title": "Relay energizes within 500 ms of valid badge read",
+      "preconditions": [
+        "Access controller powered and running with door-release relay connected to a logic analyzer or oscilloscope",
+        "Badge ID 1001 is in the allow-list and is valid"
+      ],
+      "steps": [
+        "Present badge 1001 to the reader 50 times, spaced at least 5 s apart",
+        "For each presentation, record the time of the badge read event and the time the relay output goes active",
+        "Compute the elapsed time for each presentation"
+      ],
+      "expected_result": "The relay is energized in all 50 presentations, and the maximum elapsed time from badge read event to relay energized is at most 500 ms.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:26Z"
+    },
+    {
+      "test_case_id": "TC-REQ-03F205B99E-1",
+      "requirement_id": "REQ-03F205B99E",
+      "finding_id": null,
+      "title": "Every badge read produces a log entry",
+      "preconditions": [
+        "Access controller running with empty read log",
+        "Badge 1001 is in the allow-list; badge 9999 is not in the allow-list"
+      ],
+      "steps": [
+        "Present badge 1001 10 times",
+        "Present badge 9999 10 times",
+        "Export the controller log"
+      ],
+      "expected_result": "The log contains exactly 20 badge read entries: 10 for badge 1001 and 10 for badge 9999, each with a timestamp and badge ID.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:26Z"
+    },
+    {
+      "test_case_id": "TC-REQ-8BEBF54678-1",
+      "requirement_id": "REQ-8BEBF54678",
+      "finding_id": null,
+      "title": "Badge absent from allow-list is rejected",
+      "preconditions": [
+        "Access controller running with an allow-list containing badge 1001 but not badge 9999",
+        "Door-release relay output monitored"
+      ],
+      "steps": [
+        "Present badge 9999 to the reader",
+        "Observe the door-release relay output for 5 s",
+        "Present badge 1001 to the reader"
+      ],
+      "expected_result": "For badge 9999 the relay remains de-energized (0 activations in 5 s) and the read is reported as rejected; for badge 1001 the relay energizes once.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:26Z"
+    },
+    {
+      "test_case_id": "TC-REQ-D24B79BF41-1",
+      "requirement_id": "REQ-D24B79BF41",
+      "finding_id": null,
+      "title": "Gateway forwards events to server",
+      "preconditions": [
+        "Gateway connected to the server over the network",
+        "Server event receiver logging incoming events",
+        "Event source able to send events to the gateway"
+      ],
+      "steps": [
+        "Send 100 distinct events with sequence numbers 1 to 100 to the gateway",
+        "Collect the events received by the server"
+      ],
+      "expected_result": "The server receives all 100 events, each with its original sequence number and content, with 0 events missing.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:26Z"
+    },
+    {
+      "test_case_id": "TC-REQ-B2254FBE6E-1",
+      "requirement_id": "REQ-B2254FBE6E",
+      "finding_id": "F-REQ-B2254FBE6E-ambiguous",
+      "title": "Server acknowledges forwarded events within 2 s",
+      "preconditions": [
+        "Interpretation: 'them' refers to the events forwarded by the gateway to the server (see REQ-D24B79BF41)",
+        "Gateway and server connected; packet capture running on the gateway-server link"
+      ],
+      "steps": [
+        "Send 100 events through the gateway to the server",
+        "From the packet capture, record the time each event reaches the server and the time the server's acknowledgement is sent",
+        "Compute the elapsed time per event"
+      ],
+      "expected_result": "An acknowledgement is observed for all 100 events, and the maximum elapsed time between event receipt and acknowledgement is at most 2.0 s.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:26Z"
+    },
+    {
+      "test_case_id": "TC-REQ-E4E3A8CA6F-1",
+      "requirement_id": "REQ-E4E3A8CA6F",
+      "finding_id": null,
+      "title": "Door forced open raises alarm",
+      "preconditions": [
+        "Access control system armed and operational",
+        "Door closed and locked with no valid credential presented",
+        "Alarm log is empty"
+      ],
+      "steps": [
+        "Force the door open without presenting a valid credential",
+        "Observe the alarm log and alarm status within 5 seconds"
+      ],
+      "expected_result": "Exactly 1 alarm event with source 'door forced open' is recorded for that door, and alarm state is ACTIVE.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:33Z"
+    },
+    {
+      "test_case_id": "TC-REQ-51B24C195B-1",
+      "requirement_id": "REQ-51B24C195B",
+      "finding_id": null,
+      "title": "Door held open beyond 30 seconds raises alarm",
+      "preconditions": [
+        "Access control system operational",
+        "Door closed",
+        "Alarm log is empty"
+      ],
+      "steps": [
+        "Present a valid credential and open the door",
+        "Hold the door open for 25 seconds and check the alarm log",
+        "Continue holding the door open until 35 seconds have elapsed and check the alarm log again"
+      ],
+      "expected_result": "No 'door held open' alarm is logged at 25 s; exactly 1 alarm event with source 'door held open' is logged between 30 s and 31 s after opening.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:33Z"
+    },
+    {
+      "test_case_id": "TC-REQ-27A1B4278A-1",
+      "requirement_id": "REQ-27A1B4278A",
+      "finding_id": null,
+      "title": "Reader housing tamper switch raises alarm",
+      "preconditions": [
+        "Access control system operational",
+        "Reader housing closed with tamper switch engaged",
+        "Alarm log is empty"
+      ],
+      "steps": [
+        "Open or remove the reader housing so the tamper switch is released",
+        "Observe the alarm log and alarm status within 5 seconds"
+      ],
+      "expected_result": "Exactly 1 alarm event with source 'tamper switch' is recorded for that reader, and alarm state is ACTIVE.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:33Z"
+    },
+    {
+      "test_case_id": "TC-REQ-1D568CE899-1",
+      "requirement_id": "REQ-1D568CE899",
+      "finding_id": null,
+      "title": "Local buzzer sounds on alarm",
+      "preconditions": [
+        "Access control system operational with local buzzer connected and silent",
+        "Sound level meter placed 1 m from the buzzer"
+      ],
+      "steps": [
+        "Trigger a door forced open alarm",
+        "Observe the buzzer state and measure sound for 5 seconds"
+      ],
+      "expected_result": "Buzzer sounds within 2 s of the alarm event and remains audible while the alarm is active, measured above ambient noise by at least 10 dB.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:33Z"
+    },
+    {
+      "test_case_id": "TC-REQ-C3B5F222B6-1",
+      "requirement_id": "REQ-C3B5F222B6",
+      "finding_id": null,
+      "title": "Security desk notified on alarm",
+      "preconditions": [
+        "Access control system connected to the security desk console",
+        "Security desk console shows no active alarms"
+      ],
+      "steps": [
+        "Trigger a door forced open alarm",
+        "Observe the security desk console for 10 seconds",
+        "Check the notification contents"
+      ],
+      "expected_result": "Exactly 1 notification appears at the security desk within 10 s, identifying the alarm source and the door/reader location.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:33Z"
+    },
+    {
+      "test_case_id": "TC-REQ-6F7C943700-1",
+      "requirement_id": "REQ-6F7C943700",
+      "finding_id": null,
+      "title": "Alarm event recorded with timestamp",
+      "preconditions": [
+        "System running with event log empty of alarm entries",
+        "System clock synchronized to a reference time source"
+      ],
+      "steps": [
+        "Trigger a door-forced-open alarm and note the wall-clock time of the trigger",
+        "Open the system event log",
+        "Locate the entry for the alarm event and read its timestamp"
+      ],
+      "expected_result": "Exactly 1 event record for the alarm exists and contains a timestamp within 2 s of the noted trigger time.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:41Z"
+    },
+    {
+      "test_case_id": "TC-REQ-DC303471C4-1",
+      "requirement_id": "REQ-DC303471C4",
+      "finding_id": null,
+      "title": "Active alarms shown in red on dashboard",
+      "preconditions": [
+        "Dashboard open in a supported browser",
+        "No active alarms present"
+      ],
+      "steps": [
+        "Trigger a door-forced-open alarm",
+        "Observe the alarm entry on the dashboard",
+        "Sample the displayed color of the alarm indicator",
+        "Clear the alarm and observe the entry again"
+      ],
+      "expected_result": "While the alarm is active, the alarm entry is rendered in red (RGB approx. 255,0,0, dominant red channel); after clearing, it is no longer shown in red.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:41Z"
+    },
+    {
+      "test_case_id": "TC-REQ-267756399C-1",
+      "requirement_id": "REQ-267756399C",
+      "finding_id": null,
+      "title": "Badge data encrypted with TLS 1.2 or later",
+      "preconditions": [
+        "Packet capture tool running on the network path between badge reader and server",
+        "TLS scanner available"
+      ],
+      "steps": [
+        "Present a badge to the reader to generate badge data traffic",
+        "Inspect the captured handshake for the negotiated protocol version",
+        "Run a TLS scan attempting connections with TLS 1.0, TLS 1.1, and plaintext",
+        "Search captured payload for the badge ID in plaintext"
+      ],
+      "expected_result": "Negotiated version is TLS 1.2 or TLS 1.3; TLS 1.0, TLS 1.1 and plaintext connections are rejected (0 successful); badge ID appears in plaintext in 0 captured packets.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:41Z"
+    },
+    {
+      "test_case_id": "TC-REQ-805ED86514-1",
+      "requirement_id": "REQ-805ED86514",
+      "finding_id": "F-REQ-805ED86514-missing_measure",
+      "title": "Dashboard load time",
+      "preconditions": [
+        "Dashboard deployed on the reference server",
+        "Signed-in user",
+        "Browser cache cleared before each load"
+      ],
+      "steps": [
+        "Open the dashboard URL 30 times",
+        "Record time from request to fully rendered page for each load",
+        "Compute the maximum and 95th percentile"
+      ],
+      "expected_result": "At least 29 of 30 loads complete within 3 s (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:41Z"
+    },
+    {
+      "test_case_id": "TC-REQ-08E7DB5EDF-1",
+      "requirement_id": "REQ-08E7DB5EDF",
+      "finding_id": null,
+      "title": "Controller recovery within 60 s of power loss",
+      "preconditions": [
+        "Controller operating normally with a badge reader and door connected",
+        "Ability to cut and restore mains power"
+      ],
+      "steps": [
+        "Cut power to the controller",
+        "Restore power and start a timer at the moment of restoration",
+        "Present a valid badge at intervals of 1 s until the door unlocks",
+        "Stop the timer and record the elapsed time"
+      ],
+      "expected_result": "Controller grants access to the valid badge within 60 s of power restoration in each of 5 repeated trials.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:41Z"
+    },
+    {
+      "test_case_id": "TC-REQ-E8E4B72630-1",
+      "requirement_id": "REQ-E8E4B72630",
+      "finding_id": "F-REQ-E8E4B72630-ambiguous",
+      "title": "Last 1000 events retained across power cycle",
+      "preconditions": [
+        "Interpretation: 'It' refers to the system's event logging component of the device under test, and 'last 1000 events' means the 1000 most recent events by occurrence time",
+        "Event log is empty (cleared to factory state)",
+        "A means exists to generate numbered events and to read the stored event log after reboot"
+      ],
+      "steps": [
+        "Generate 1100 sequential events numbered 1 to 1100",
+        "Power off the device and remove power for 30 s",
+        "Power on the device and read the event log from non-volatile memory",
+        "Count the stored events and record the lowest and highest event numbers"
+      ],
+      "expected_result": "Exactly 1000 events are present, the lowest is event 101 and the highest is event 1100, in order, with no gaps; events 1 to 100 are absent.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:44Z"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "REQ-6D5B7500B0",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-03F205B99E",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-8BEBF54678",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-D24B79BF41",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-B2254FBE6E",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-E4E3A8CA6F",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-51B24C195B",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-27A1B4278A",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-1D568CE899",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-C3B5F222B6",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-6F7C943700",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-DC303471C4",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-267756399C",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-805ED86514",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-08E7DB5EDF",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-E8E4B72630",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ],
+  "rejected": [],
+  "calls": [
+    {
+      "ts": "2026-10-19T19:16:26Z",
+      "run_id": "tg-20261019T191619Z-570e44",
+      "batch_id": "tg-20261019T191619Z-570e44-T001",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "REQ-6D5B7500B0",
+        "REQ-03F205B99E",
+        "REQ-8BEBF54678",
+        "REQ-D24B79BF41",
+        "REQ-B2254FBE6E"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"REQ-6D5B7500B0\">\n<text>\nThe access controller shall energize the door-release relay within 500 ms of receiving a valid badge read event.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"REQ-03F205B99E\">\n<text>\nThe access controller shall log every badge read.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"REQ-8BEBF54678\">\n<text>\nThe access controller shall reject badges that are not in the allow-list.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"REQ-D24B79BF41\">\n<text>\nThe gateway shall forward events to the server.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"REQ-B2254FBE6E\">\n<text>\nThe server must acknowledge them within 2 seconds.\n</text>\n<findings>\n<finding id=\"F-REQ-B2254FBE6E-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"acknowledge them\">The pronoun 'them' has no referent within the requirement, so it is unclear which events or messages must be acknowledged.</finding>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "REQ-6D5B7500B0",
+            "finding_id": null,
+            "title": "Relay energizes within 500 ms of valid badge read",
+            "preconditions": [
+              "Access controller powered and running with door-release relay connected to a logic analyzer or oscilloscope",
+              "Badge ID 1001 is in the allow-list and is valid"
+            ],
+            "steps": [
+              "Present badge 1001 to the reader 50 times, spaced at least 5 s apart",
+              "For each presentation, record the time of the badge read event and the time the relay output goes active",
+              "Compute the elapsed time for each presentation"
+            ],
+            "expected_result": "The relay is energized in all 50 presentations, and the maximum elapsed time from badge read event to relay energized is at most 500 ms."
+          },
+          {
+            "requirement_id": "REQ-03F205B99E",
+            "finding_id": null,
+            "title": "Every badge read produces a log entry",
+            "preconditions": [
+              "Access controller running with empty read log",
+              "Badge 1001 is in the allow-list; badge 9999 is not in the allow-list"
+            ],
+            "steps": [
+              "Present badge 1001 10 times",
+              "Present badge 9999 10 times",
+              "Export the controller log"
+            ],
+            "expected_result": "The log contains exactly 20 badge read entries: 10 for badge 1001 and 10 for badge 9999, each with a timestamp and badge ID."
+          },
+          {
+            "requirement_id": "REQ-8BEBF54678",
+            "finding_id": null,
+            "title": "Badge absent from allow-list is rejected",
+            "preconditions": [
+              "Access controller running with an allow-list containing badge 1001 but not badge 9999",
+              "Door-release relay output monitored"
+            ],
+            "steps": [
+              "Present badge 9999 to the reader",
+              "Observe the door-release relay output for 5 s",
+              "Present badge 1001 to the reader"
+            ],
+            "expected_result": "For badge 9999 the relay remains de-energized (0 activations in 5 s) and the read is reported as rejected; for badge 1001 the relay energizes once."
+          },
+          {
+            "requirement_id": "REQ-D24B79BF41",
+            "finding_id": null,
+            "title": "Gateway forwards events to server",
+            "preconditions": [
+              "Gateway connected to the server over the network",
+              "Server event receiver logging incoming events",
+              "Event source able to send events to the gateway"
+            ],
+            "steps": [
+              "Send 100 distinct events with sequence numbers 1 to 100 to the gateway",
+              "Collect the events received by the server"
+            ],
+            "expected_result": "The server receives all 100 events, each with its original sequence number and content, with 0 events missing."
+          },
+          {
+            "requirement_id": "REQ-B2254FBE6E",
+            "finding_id": "F-REQ-B2254FBE6E-ambiguous",
+            "title": "Server acknowledges forwarded events within 2 s",
+            "preconditions": [
+              "Interpretation: 'them' refers to the events forwarded by the gateway to the server (see REQ-D24B79BF41)",
+              "Gateway and server connected; packet capture running on the gateway-server link"
+            ],
+            "steps": [
+              "Send 100 events through the gateway to the server",
+              "From the packet capture, record the time each event reaches the server and the time the server's acknowledgement is sent",
+              "Compute the elapsed time per event"
+            ],
+            "expected_result": "An acknowledgement is observed for all 100 events, and the maximum elapsed time between event receipt and acknowledgement is at most 2.0 s."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 7.6516,
+      "input_tokens": 3234,
+      "output_tokens": 1144,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-19T19:16:33Z",
+      "run_id": "tg-20261019T191619Z-570e44",
+      "batch_id": "tg-20261019T191619Z-570e44-T002",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "REQ-E4E3A8CA6F",
+        "REQ-51B24C195B",
+        "REQ-27A1B4278A",
+        "REQ-1D568CE899",
+        "REQ-C3B5F222B6"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"REQ-E4E3A8CA6F\">\n<text>\nThe system shall support the following alarm sources: door forced open.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"REQ-51B24C195B\">\n<text>\nThe system shall support the following alarm sources: door held open longer than 30 seconds.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"REQ-27A1B4278A\">\n<text>\nThe system shall support the following alarm sources: tamper switch on the reader housing.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"REQ-1D568CE899\">\n<text>\nOn an alarm the system shall sound the local buzzer.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"REQ-C3B5F222B6\">\n<text>\nOn an alarm the system shall notify the security desk.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "REQ-E4E3A8CA6F",
+            "finding_id": null,
+            "title": "Door forced open raises alarm",
+            "preconditions": [
+              "Access control system armed and operational",
+              "Door closed and locked with no valid credential presented",
+              "Alarm log is empty"
+            ],
+            "steps": [
+              "Force the door open without presenting a valid credential",
+              "Observe the alarm log and alarm status within 5 seconds"
+            ],
+            "expected_result": "Exactly 1 alarm event with source 'door forced open' is recorded for that door, and alarm state is ACTIVE."
+          },
+          {
+            "requirement_id": "REQ-51B24C195B",
+            "finding_id": null,
+            "title": "Door held open beyond 30 seconds raises alarm",
+            "preconditions": [
+              "Access control system operational",
+              "Door closed",
+              "Alarm log is empty"
+            ],
+            "steps": [
+              "Present a valid credential and open the door",
+              "Hold the door open for 25 seconds and check the alarm log",
+              "Continue holding the door open until 35 seconds have elapsed and check the alarm log again"
+            ],
+            "expected_result": "No 'door held open' alarm is logged at 25 s; exactly 1 alarm event with source 'door held open' is logged between 30 s and 31 s after opening."
+          },
+          {
+            "requirement_id": "REQ-27A1B4278A",
+            "finding_id": null,
+            "title": "Reader housing tamper switch raises alarm",
+            "preconditions": [
+              "Access control system operational",
+              "Reader housing closed with tamper switch engaged",
+              "Alarm log is empty"
+            ],
+            "steps": [
+              "Open or remove the reader housing so the tamper switch is released",
+              "Observe the alarm log and alarm status within 5 seconds"
+            ],
+            "expected_result": "Exactly 1 alarm event with source 'tamper switch' is recorded for that reader, and alarm state is ACTIVE."
+          },
+          {
+            "requirement_id": "REQ-1D568CE899",
+            "finding_id": null,
+            "title": "Local buzzer sounds on alarm",
+            "preconditions": [
+              "Access control system operational with local buzzer connected and silent",
+              "Sound level meter placed 1 m from the buzzer"
+            ],
+            "steps": [
+              "Trigger a door forced open alarm",
+              "Observe the buzzer state and measure sound for 5 seconds"
+            ],
+            "expected_result": "Buzzer sounds within 2 s of the alarm event and remains audible while the alarm is active, measured above ambient noise by at least 10 dB."
+          },
+          {
+            "requirement_id": "REQ-C3B5F222B6",
+            "finding_id": null,
+            "title": "Security desk notified on alarm",
+            "preconditions": [
+              "Access control system connected to the security desk console",
+              "Security desk console shows no active alarms"
+            ],
+            "steps": [
+              "Trigger a door forced open alarm",
+              "Observe the security desk console for 10 seconds",
+              "Check the notification contents"
+            ],
+            "expected_result": "Exactly 1 notification appears at the security desk within 10 s, identifying the alarm source and the door/reader location."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 6.8859,
+      "input_tokens": 3150,
+      "output_tokens": 1007,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-19T19:16:41Z",
+      "run_id": "tg-20261019T191619Z-570e44",
+      "batch_id": "tg-20261019T191619Z-570e44-T003",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "REQ-6F7C943700",
+        "REQ-DC303471C4",
+        "REQ-267756399C",
+        "REQ-805ED86514",
+        "REQ-08E7DB5EDF"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"REQ-6F7C943700\">\n<text>\nOn an alarm the system shall record the event with a timestamp.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"REQ-DC303471C4\">\n<text>\nThe dashboard should display active alarms, e.g. door forced open, in red.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"REQ-267756399C\">\n<text>\nThe system shall encrypt all badge data in transit using TLS 1.2 or later.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"REQ-805ED86514\">\n<text>\nThe dashboard shall load quickly.\n</text>\n<findings>\n<finding id=\"F-REQ-805ED86514-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"load quickly\">No load-time limit is given; a single bound such as 'within 3 seconds' would make this verifiable.</finding>\n</findings>\n</requirement>\n<requirement id=\"REQ-08E7DB5EDF\">\n<text>\nThe controller must resume normal operation within 60 s after a power loss.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "REQ-6F7C943700",
+            "finding_id": null,
+            "title": "Alarm event recorded with timestamp",
+            "preconditions": [
+              "System running with event log empty of alarm entries",
+              "System clock synchronized to a reference time source"
+            ],
+            "steps": [
+              "Trigger a door-forced-open alarm and note the wall-clock time of the trigger",
+              "Open the system event log",
+              "Locate the entry for the alarm event and read its timestamp"
+            ],
+            "expected_result": "Exactly 1 event record for the alarm exists and contains a timestamp within 2 s of the noted trigger time."
+          },
+          {
+            "requirement_id": "REQ-DC303471C4",
+            "finding_id": null,
+            "title": "Active alarms shown in red on dashboard",
+            "preconditions": [
+              "Dashboard open in a supported browser",
+              "No active alarms present"
+            ],
+            "steps": [
+              "Trigger a door-forced-open alarm",
+              "Observe the alarm entry on the dashboard",
+              "Sample the displayed color of the alarm indicator",
+              "Clear the alarm and observe the entry again"
+            ],
+            "expected_result": "While the alarm is active, the alarm entry is rendered in red (RGB approx. 255,0,0, dominant red channel); after clearing, it is no longer shown in red."
+          },
+          {
+            "requirement_id": "REQ-267756399C",
+            "finding_id": null,
+            "title": "Badge data encrypted with TLS 1.2 or later",
+            "preconditions": [
+              "Packet capture tool running on the network path between badge reader and server",
+              "TLS scanner available"
+            ],
+            "steps": [
+              "Present a badge to the reader to generate badge data traffic",
+              "Inspect the captured handshake for the negotiated protocol version",
+              "Run a TLS scan attempting connections with TLS 1.0, TLS 1.1, and plaintext",
+              "Search captured payload for the badge ID in plaintext"
+            ],
+            "expected_result": "Negotiated version is TLS 1.2 or TLS 1.3; TLS 1.0, TLS 1.1 and plaintext connections are rejected (0 successful); badge ID appears in plaintext in 0 captured packets."
+          },
+          {
+            "requirement_id": "REQ-805ED86514",
+            "finding_id": "F-REQ-805ED86514-missing_measure",
+            "title": "Dashboard load time",
+            "preconditions": [
+              "Dashboard deployed on the reference server",
+              "Signed-in user",
+              "Browser cache cleared before each load"
+            ],
+            "steps": [
+              "Open the dashboard URL 30 times",
+              "Record time from request to fully rendered page for each load",
+              "Compute the maximum and 95th percentile"
+            ],
+            "expected_result": "At least 29 of 30 loads complete within 3 s (assumed threshold - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "REQ-08E7DB5EDF",
+            "finding_id": null,
+            "title": "Controller recovery within 60 s of power loss",
+            "preconditions": [
+              "Controller operating normally with a badge reader and door connected",
+              "Ability to cut and restore mains power"
+            ],
+            "steps": [
+              "Cut power to the controller",
+              "Restore power and start a timer at the moment of restoration",
+              "Present a valid badge at intervals of 1 s until the door unlocks",
+              "Stop the timer and record the elapsed time"
+            ],
+            "expected_result": "Controller grants access to the valid badge within 60 s of power restoration in each of 5 repeated trials."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 7.6844,
+      "input_tokens": 3227,
+      "output_tokens": 1136,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-19T19:16:44Z",
+      "run_id": "tg-20261019T191619Z-570e44",
+      "batch_id": "tg-20261019T191619Z-570e44-T004",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "REQ-E8E4B72630"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"REQ-E8E4B72630\">\n<text>\nIt should keep the last 1000 events in non-volatile memory.\n</text>\n<findings>\n<finding id=\"F-REQ-E8E4B72630-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"It should keep\">The pronoun 'It' has no antecedent, so the component that must keep the events cannot be identified.</finding>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "REQ-E8E4B72630",
+            "finding_id": "F-REQ-E8E4B72630-ambiguous",
+            "title": "Last 1000 events retained across power cycle",
+            "preconditions": [
+              "Interpretation: 'It' refers to the system's event logging component of the device under test, and 'last 1000 events' means the 1000 most recent events by occurrence time",
+              "Event log is empty (cleared to factory state)",
+              "A means exists to generate numbered events and to read the stored event log after reboot"
+            ],
+            "steps": [
+              "Generate 1100 sequential events numbered 1 to 1100",
+              "Power off the device and remove power for 30 s",
+              "Power on the device and read the event log from non-volatile memory",
+              "Count the stored events and record the lowest and highest event numbers"
+            ],
+            "expected_result": "Exactly 1000 events are present, the lowest is event 101 and the highest is event 1100, in order, with no gaps; events 1 to 100 are absent."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 2.9004,
+      "input_tokens": 2974,
+      "output_tokens": 362,
+      "accepted": 1,
+      "rejected": 0
+    }
+  ]
+}

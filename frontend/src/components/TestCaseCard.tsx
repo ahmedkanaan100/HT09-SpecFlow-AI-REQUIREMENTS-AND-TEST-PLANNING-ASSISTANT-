@@ -145,6 +145,35 @@ export default function TestCaseCard({
           <p className="mt-3 text-sm">
             <strong>Expected result:</strong> {test.expected_result}
           </p>
+          {test.assumptions && test.assumptions.length > 0 && (
+            <div
+              data-testid="test-assumptions"
+              className="mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm"
+            >
+              <p className="text-xs font-semibold uppercase tracking-wide text-amber-800">
+                {test.assumptions.length === 1
+                  ? "This test assumes a value – confirm it"
+                  : `This test makes ${test.assumptions.length} assumptions – confirm them`}
+              </p>
+              <ul className="mt-2 space-y-1 text-amber-900">
+                {test.assumptions.map((assumption, index) => (
+                  <li key={index} className="flex gap-2">
+                    <span className="font-semibold">
+                      {assumption.kind === "threshold"
+                        ? "Threshold:"
+                        : "Reading:"}
+                    </span>
+                    <span>{assumption.text}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-xs text-amber-700">
+                The requirement does not state this. Edit the test to use the
+                agreed value, or confirm it with the requirement owner before
+                approving.
+              </p>
+            </div>
+          )}
         </>
       )}
       <p className="mt-3 text-xs text-gray-600">

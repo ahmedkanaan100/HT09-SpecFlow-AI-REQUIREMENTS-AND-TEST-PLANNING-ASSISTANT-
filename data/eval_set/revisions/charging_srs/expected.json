@@ -1,0 +1,91 @@
+{
+  "note": "v1 = data/eval_set/charging_srs.txt (v1.2). v1.3 is the author's response to review: CHA04 clause added (conflict with the addendum resolved), CHA05 'promptly' -> 'within 60 seconds', CHA06 15 -> 30 minutes (aligned with the addendum), CHA10 rewritten as a measurable display requirement (heavy rewording: a real modification that a text matcher may read as removed + added), CHA11 referent named, CHA09 withdrawn, three requirements added (one near-copy of an unchanged requirement, as a trap for one-to-one matching), operator-account lockout moved to a new section 6. Drafted by Student C for Student A (Ali Ali Aljasim) to review.",
+  "rows": [
+    {
+      "old": "The station controller shall start a charging session within 3 seconds of a valid RFID card being presented.",
+      "new": "The station controller shall start a charging session within 3 seconds of a valid RFID card being presented.",
+      "change": "unchanged"
+    },
+    {
+      "old": "The station shall display the energy delivered in kWh during a session.",
+      "new": "The station shall display the energy delivered in kWh during a session.",
+      "change": "unchanged"
+    },
+    {
+      "old": "On a power failure, the station shall release the charging cable.",
+      "new": "On a power failure, the station shall release the charging cable.",
+      "change": "unchanged"
+    },
+    {
+      "old": "The back office shall calculate the session price from the tariff in force when the session started.",
+      "new": "The back office shall calculate the session price from the tariff in force when the session started, even if the tariff changes during the session.",
+      "change": "modified"
+    },
+    {
+      "old": "Receipts shall be sent to the driver promptly after the session ends.",
+      "new": "Receipts shall be sent to the driver within 60 seconds after the session ends.",
+      "change": "modified"
+    },
+    {
+      "old": "Idle fees shall be charged to the driver when the vehicle remains connected for 15 minutes after charging has finished.",
+      "new": "Idle fees shall be charged to the driver when the vehicle remains connected for 30 minutes after charging has finished.",
+      "change": "modified"
+    },
+    {
+      "old": "Overstay alerts shall be sent to the driver when the vehicle remains connected for 15 minutes after charging has finished.",
+      "new": "Overstay alerts shall be sent to the driver when the vehicle remains connected for 15 minutes after charging has finished.",
+      "change": "unchanged"
+    },
+    {
+      "old": null,
+      "new": "The back office shall support pre-paid credit accounts with a minimum top-up of $10.",
+      "change": "added"
+    },
+    {
+      "old": "When idle, each station shall send a status report to the back office every 60 seconds.",
+      "new": "When idle, each station shall send a status report to the back office every 60 seconds.",
+      "change": "unchanged"
+    },
+    {
+      "old": null,
+      "new": "When idle, each station shall send a heartbeat to the back office every 300 seconds.",
+      "change": "added"
+    },
+    {
+      "old": "While charging, each station shall send a status report to the back office every 10 seconds.",
+      "new": null,
+      "change": "removed"
+    },
+    {
+      "old": "The station display shall be easy to read in all lighting conditions.",
+      "new": "The station display shall have a luminance of at least 1000 cd/m2 and a contrast ratio of at least 5:1 in direct sunlight.",
+      "change": "modified"
+    },
+    {
+      "old": "Faults shall be reported to the appropriate maintenance contractor.",
+      "new": "Faults shall be reported to the maintenance contractor named in the site service agreement.",
+      "change": "modified"
+    },
+    {
+      "old": "The back office shall store driver payment tokens only in encrypted form.",
+      "new": "The back office shall store driver payment tokens only in encrypted form.",
+      "change": "unchanged"
+    },
+    {
+      "old": "The system shall lock out an RFID card after 5 failed authorisation attempts within 10 minutes.",
+      "new": "The system shall lock out an RFID card after 5 failed authorisation attempts within 10 minutes.",
+      "change": "unchanged"
+    },
+    {
+      "old": null,
+      "new": "A locked RFID card shall be unlocked only by an operator.",
+      "change": "added"
+    },
+    {
+      "old": "The system shall lock out an operator account after 5 failed login attempts within 10 minutes.",
+      "new": "The system shall lock out an operator account after 5 failed login attempts within 10 minutes.",
+      "change": "unchanged",
+      "moved": true
+    }
+  ]
+}

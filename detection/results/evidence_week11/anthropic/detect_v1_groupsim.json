@@ -1,0 +1,1333 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "run-20261115T200911Z-0c3aa2",
+  "started_at": "2026-11-15T20:09:11Z",
+  "finished_at": "2026-11-15T20:09:34Z",
+  "model": "claude-sonnet-5-5",
+  "is_mock": false,
+  "prompt_version": "detect_v1",
+  "prompt_sha256": "2df2d5c50dd0",
+  "input": "data/group_eval_set_SIMULATED.json",
+  "config": {
+    "batch_size": 8,
+    "pair_batch_size": 6,
+    "max_batch_chars": 12000,
+    "long_requirement_chars": 4000,
+    "max_attempts": 2,
+    "min_confidence": 0.0,
+    "prompt_file": "detect_v1.md"
+  },
+  "stats": {
+    "requirements_total": 44,
+    "requirements_checked": 44,
+    "requirements_skipped_empty": 0,
+    "requirements_skipped_heading": 0,
+    "requirements_invalid": 0,
+    "requirements_error": 0,
+    "pairs_total": 4,
+    "pairs_checked": 4,
+    "pairs_skipped": 0,
+    "pairs_error": 0,
+    "llm_calls": 7,
+    "retries": 0,
+    "raw_findings": 20,
+    "accepted_findings": 20,
+    "rejected_findings": 0,
+    "ungrounded_rejections": 0,
+    "ungrounded_evidence_rate": 0.0,
+    "low_confidence_dropped": 0,
+    "rejections_by_reason": {},
+    "latency_s_total": 23.314,
+    "latency_s_mean": 3.331,
+    "latency_s_p95": 4.0141,
+    "input_tokens": 30513,
+    "output_tokens": 3322
+  },
+  "findings": [
+    {
+      "finding_id": "F-G03-missing_measure",
+      "requirement_id": "G03",
+      "issue_type": "missing_measure",
+      "evidence_quote": "quickly",
+      "evidence_char_start": 45,
+      "evidence_char_end": 52,
+      "confidence": 0.92,
+      "explanation": "No reconnection time limit is given; a single bound such as 'within 10 seconds' would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:11Z"
+    },
+    {
+      "finding_id": "F-G05-untestable",
+      "requirement_id": "G05",
+      "issue_type": "untestable",
+      "evidence_quote": "robust against all possible network faults",
+      "evidence_char_start": 33,
+      "evidence_char_end": 75,
+      "confidence": 0.93,
+      "explanation": "Absolute, unbounded wording ('robust', 'all possible faults'); no single number fixes it, and the fault set is not enumerable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:11Z"
+    },
+    {
+      "finding_id": "F-G07-ambiguous",
+      "requirement_id": "G07",
+      "issue_type": "ambiguous",
+      "evidence_quote": "it shall acknowledge receipt",
+      "evidence_char_start": 58,
+      "evidence_char_end": 86,
+      "confidence": 0.8,
+      "explanation": "The pronoun 'it' could refer to the controller or the server; it is unclear who acknowledges receipt.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:11Z"
+    },
+    {
+      "finding_id": "F-G08-ambiguous",
+      "requirement_id": "G08",
+      "issue_type": "ambiguous",
+      "evidence_quote": "resume normal operation",
+      "evidence_char_start": 21,
+      "evidence_char_end": 44,
+      "confidence": 0.5,
+      "explanation": "'Normal operation' is not defined, so the completion point of the 60-second limit is unclear.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:11Z"
+    },
+    {
+      "finding_id": "F-G10-missing_measure",
+      "requirement_id": "G10",
+      "issue_type": "missing_measure",
+      "evidence_quote": "a sufficient period",
+      "evidence_char_start": 48,
+      "evidence_char_end": 67,
+      "confidence": 0.92,
+      "explanation": "No retention duration is given; a single value such as '90 days' would make this verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:15Z"
+    },
+    {
+      "finding_id": "F-G14-untestable",
+      "requirement_id": "G14",
+      "issue_type": "untestable",
+      "evidence_quote": "easy for facilities staff to use",
+      "evidence_char_start": 31,
+      "evidence_char_end": 63,
+      "confidence": 0.88,
+      "explanation": "Subjective usability wording with no acceptance criterion; no single number fixes it.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:15Z"
+    },
+    {
+      "finding_id": "F-G16-ambiguous",
+      "requirement_id": "G16",
+      "issue_type": "ambiguous",
+      "evidence_quote": "the appropriate team",
+      "evidence_char_start": 23,
+      "evidence_char_end": 43,
+      "confidence": 0.82,
+      "explanation": "It is not stated which team (role or group) receives the alert.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:15Z"
+    },
+    {
+      "finding_id": "F-G18-missing_measure",
+      "requirement_id": "G18",
+      "issue_type": "missing_measure",
+      "evidence_quote": "smoothly",
+      "evidence_char_start": 35,
+      "evidence_char_end": 43,
+      "confidence": 0.8,
+      "explanation": "No ramp rate or limit (e.g., maximum change per second, or time to reach target speed) is given, so 'smoothly' cannot be verified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:17Z"
+    },
+    {
+      "finding_id": "F-G21-ambiguous",
+      "requirement_id": "G21",
+      "issue_type": "ambiguous",
+      "evidence_quote": "all relevant information",
+      "evidence_char_start": 28,
+      "evidence_char_end": 52,
+      "confidence": 0.8,
+      "explanation": "What counts as relevant information is undefined, and it is unclear who decides.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:17Z"
+    },
+    {
+      "finding_id": "F-G21-untestable",
+      "requirement_id": "G21",
+      "issue_type": "untestable",
+      "evidence_quote": "every zone",
+      "evidence_char_start": 57,
+      "evidence_char_end": 67,
+      "confidence": 0.4,
+      "explanation": "Unbounded.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:17Z"
+    },
+    {
+      "finding_id": "F-G25-missing_measure",
+      "requirement_id": "G25",
+      "issue_type": "missing_measure",
+      "evidence_quote": "frequently",
+      "evidence_char_start": 43,
+      "evidence_char_end": 53,
+      "confidence": 0.92,
+      "explanation": "No refresh interval is given; a single bound such as 'every 5 seconds' would make this verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:21Z"
+    },
+    {
+      "finding_id": "F-G27-missing_measure",
+      "requirement_id": "G27",
+      "issue_type": "missing_measure",
+      "evidence_quote": "a short delay",
+      "evidence_char_start": 74,
+      "evidence_char_end": 87,
+      "confidence": 0.92,
+      "explanation": "No escalation delay duration is specified; a single time value would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:21Z"
+    },
+    {
+      "finding_id": "F-G29-untestable",
+      "requirement_id": "G29",
+      "issue_type": "untestable",
+      "evidence_quote": "intuitive for new operators",
+      "evidence_char_start": 53,
+      "evidence_char_end": 80,
+      "confidence": 0.88,
+      "explanation": "Subjective wording with no acceptance criterion; no single number fixes it.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:21Z"
+    },
+    {
+      "finding_id": "F-G33-ambiguous",
+      "requirement_id": "G33",
+      "issue_type": "ambiguous",
+      "evidence_quote": "they shall be recorded",
+      "evidence_char_start": 49,
+      "evidence_char_end": 71,
+      "confidence": 0.6,
+      "explanation": "The pronoun 'they' could refer to operators or alarms; the referent is unresolved.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:25Z"
+    },
+    {
+      "finding_id": "F-G36-missing_measure",
+      "requirement_id": "G36",
+      "issue_type": "missing_measure",
+      "evidence_quote": "a reasonable amount of time",
+      "evidence_char_start": 53,
+      "evidence_char_end": 80,
+      "confidence": 0.92,
+      "explanation": "No buffering duration is given; a specific time (e.g. 'at least 4 hours') would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:25Z"
+    },
+    {
+      "finding_id": "F-G39-ambiguous",
+      "requirement_id": "G39",
+      "issue_type": "ambiguous",
+      "evidence_quote": "buffer them, etc.",
+      "evidence_char_start": 70,
+      "evidence_char_end": 87,
+      "confidence": 0.88,
+      "explanation": "Open-ended 'etc.' leaves further required behaviours unidentified; 'them' is also unclear (payloads or compressed ones).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:25Z"
+    },
+    {
+      "finding_id": "F-G39-missing_measure",
+      "requirement_id": "G39",
+      "issue_type": "missing_measure",
+      "evidence_quote": "the configured limit",
+      "evidence_char_start": 48,
+      "evidence_char_end": 68,
+      "confidence": 0.5,
+      "explanation": "No limit value or default is specified for the payload size threshold.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:25Z"
+    },
+    {
+      "finding_id": "F-G42-untestable",
+      "requirement_id": "G42",
+      "issue_type": "untestable",
+      "evidence_quote": "best possible throughput",
+      "evidence_char_start": 30,
+      "evidence_char_end": 54,
+      "confidence": 0.9,
+      "explanation": "Absolute, unbounded wording; no single number defines 'best possible', so it cannot be verified without rewriting.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:28Z"
+    },
+    {
+      "finding_id": "F-G11-duplicate_meaning-G23",
+      "requirement_id": "G11",
+      "issue_type": "duplicate_meaning",
+      "evidence_quote": "sound the local buzzer for 10 seconds when a door is forced open",
+      "evidence_char_start": 21,
+      "evidence_char_end": 85,
+      "confidence": 0.93,
+      "explanation": "G23 demands the same buzzer behaviour, trigger and duration (ten seconds) in different words, so one is redundant.",
+      "related_requirement_id": "G23",
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:31Z"
+    },
+    {
+      "finding_id": "F-G20-potential_conflict-G31",
+      "requirement_id": "G20",
+      "issue_type": "potential_conflict",
+      "evidence_quote": "retain zone telemetry for 24 months",
+      "evidence_char_start": 17,
+      "evidence_char_end": 52,
+      "confidence": 0.9,
+      "explanation": "G20 requires keeping zone telemetry 24 months while G31 requires deleting it after 12 months; both cannot hold for the same data.",
+      "related_requirement_id": "G31",
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-15T20:09:31Z"
+    }
+  ],
+  "checks": [
+    {
+      "check_key": "G01",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G02",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G03",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G04",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G05",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G06",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G07",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G08",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G09",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G10",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G11",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G12",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G13",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G14",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G15",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G16",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G17",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G18",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G19",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G20",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G21",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G22",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G23",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G24",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G25",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G26",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G27",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G28",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G29",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G30",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G31",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G32",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G33",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G34",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G35",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G36",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G37",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G38",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G39",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G40",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G41",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G42",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G43",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G44",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G11~G23",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G20~G31",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G40~G43",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G35~G44",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ],
+  "rejected": [],
+  "skipped_pairs": [],
+  "rejected_inputs": [],
+  "calls": [
+    {
+      "ts": "2026-11-15T20:09:15Z",
+      "run_id": "run-20261115T200911Z-0c3aa2",
+      "batch_id": "run-20261115T200911Z-0c3aa2-S001",
+      "attempt": 1,
+      "mode": "single",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"G01\">\nThe controller shall energize the door-release relay within 400 ms of a valid badge read.\n</requirement>\n<requirement id=\"G02\">\nThe controller shall log every badge read with a timestamp accurate to 1 second.\n</requirement>\n<requirement id=\"G03\">\nThe controller shall reconnect to the server quickly after a network outage.\n</requirement>\n<requirement id=\"G04\">\nThe controller shall store the last 1,000 access events in non-volatile memory.\n</requirement>\n<requirement id=\"G05\">\nThe controller firmware shall be robust against all possible network faults.\n</requirement>\n<requirement id=\"G06\">\nThe controller shall reject a badge that is absent from the allow-list and return reason code DENY_UNKNOWN.\n</requirement>\n<requirement id=\"G07\">\nThe controller shall forward the event to the server, and it shall acknowledge receipt within 2 seconds.\n</requirement>\n<requirement id=\"G08\">\nThe controller shall resume normal operation within 60 seconds of power being restored.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "G01",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G02",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G03",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "quickly",
+                "confidence": 0.92,
+                "explanation": "No reconnection time limit is given; a single bound such as 'within 10 seconds' would make it verifiable."
+              }
+            ]
+          },
+          {
+            "requirement_id": "G04",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G05",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "robust against all possible network faults",
+                "confidence": 0.93,
+                "explanation": "Absolute, unbounded wording ('robust', 'all possible faults'); no single number fixes it, and the fault set is not enumerable."
+              }
+            ]
+          },
+          {
+            "requirement_id": "G06",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G07",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "it shall acknowledge receipt",
+                "confidence": 0.8,
+                "explanation": "The pronoun 'it' could refer to the controller or the server; it is unclear who acknowledges receipt."
+              }
+            ]
+          },
+          {
+            "requirement_id": "G08",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "resume normal operation",
+                "confidence": 0.5,
+                "explanation": "'Normal operation' is not defined, so the completion point of the 60-second limit is unclear."
+              }
+            ]
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 4.0141,
+      "input_tokens": 4359,
+      "output_tokens": 614,
+      "accepted": 4,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-11-15T20:09:17Z",
+      "run_id": "run-20261115T200911Z-0c3aa2",
+      "batch_id": "run-20261115T200911Z-0c3aa2-S002",
+      "attempt": 1,
+      "mode": "single",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15",
+        "G16"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"G09\">\nThe controller shall accept a firmware update only over TLS 1.3.\n</requirement>\n<requirement id=\"G10\">\nThe controller shall retain diagnostic logs for a sufficient period.\n</requirement>\n<requirement id=\"G11\">\nThe controller shall sound the local buzzer for 10 seconds when a door is forced open.\n</requirement>\n<requirement id=\"G12\">\nThe controller shall report its health status to the server every 30 seconds.\n</requirement>\n<requirement id=\"G13\">\nThe HVAC controller shall maintain zone temperature within 1.5 °C of the setpoint.\n</requirement>\n<requirement id=\"G14\">\nThe scheduling screen shall be easy for facilities staff to use.\n</requirement>\n<requirement id=\"G15\">\nThe system shall log every setpoint change with the operator ID and a timestamp.\n</requirement>\n<requirement id=\"G16\">\nThe system shall alert the appropriate team when a zone exceeds its setpoint by 3 °C.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "G09",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G10",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "a sufficient period",
+                "confidence": 0.92,
+                "explanation": "No retention duration is given; a single value such as '90 days' would make this verifiable."
+              }
+            ]
+          },
+          {
+            "requirement_id": "G11",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G12",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G13",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G14",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "easy for facilities staff to use",
+                "confidence": 0.88,
+                "explanation": "Subjective usability wording with no acceptance criterion; no single number fixes it."
+              }
+            ]
+          },
+          {
+            "requirement_id": "G15",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G16",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "the appropriate team",
+                "confidence": 0.82,
+                "explanation": "It is not stated which team (role or group) receives the alert."
+              }
+            ]
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 2.8975,
+      "input_tokens": 4350,
+      "output_tokens": 494,
+      "accepted": 3,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-11-15T20:09:21Z",
+      "run_id": "run-20261115T200911Z-0c3aa2",
+      "batch_id": "run-20261115T200911Z-0c3aa2-S003",
+      "attempt": 1,
+      "mode": "single",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "G17",
+        "G18",
+        "G19",
+        "G20",
+        "G21",
+        "G22",
+        "G23",
+        "G24"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"G17\">\nThe system shall sample each zone sensor at least once every 60 seconds.\n</requirement>\n<requirement id=\"G18\">\nThe system shall ramp fan speed up smoothly when demand increases.\n</requirement>\n<requirement id=\"G19\">\nThe system shall switch to economy mode when the building is unoccupied for more than 2 hours.\n</requirement>\n<requirement id=\"G20\">\nThe system shall retain zone telemetry for 24 months.\n</requirement>\n<requirement id=\"G21\">\nThe dashboard shall present all relevant information for every zone.\n</requirement>\n<requirement id=\"G22\">\nThe system shall raise a fault when a sensor reports no reading for 5 consecutive samples.\n</requirement>\n<requirement id=\"G23\">\nWhen a door is forced open, the local buzzer shall sound for ten seconds.\n</requirement>\n<requirement id=\"G24\">\nThe dashboard shall display an active alarm within 2 seconds of receiving the alarm event.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "G17",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G18",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "smoothly",
+                "confidence": 0.8,
+                "explanation": "No ramp rate or limit (e.g., maximum change per second, or time to reach target speed) is given, so 'smoothly' cannot be verified."
+              }
+            ]
+          },
+          {
+            "requirement_id": "G19",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G20",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G21",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "all relevant information",
+                "confidence": 0.8,
+                "explanation": "What counts as relevant information is undefined, and it is unclear who decides."
+              },
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "every zone",
+                "confidence": 0.4,
+                "explanation": "Unbounded."
+              }
+            ]
+          },
+          {
+            "requirement_id": "G22",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G23",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G24",
+            "related_requirement_id": null,
+            "findings": []
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 3.6879,
+      "input_tokens": 4344,
+      "output_tokens": 494,
+      "accepted": 3,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-11-15T20:09:25Z",
+      "run_id": "run-20261115T200911Z-0c3aa2",
+      "batch_id": "run-20261115T200911Z-0c3aa2-S004",
+      "attempt": 1,
+      "mode": "single",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "G25",
+        "G26",
+        "G27",
+        "G28",
+        "G29",
+        "G30",
+        "G31",
+        "G32"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"G25\">\nThe dashboard shall refresh the alarm list frequently.\n</requirement>\n<requirement id=\"G26\">\nThe dashboard shall show each alarm's zone, type and time raised.\n</requirement>\n<requirement id=\"G27\">\nThe system shall escalate an unacknowledged alarm to the next level after a short delay.\n</requirement>\n<requirement id=\"G28\">\nThe dashboard shall require re-authentication after 15 minutes of inactivity.\n</requirement>\n<requirement id=\"G29\">\nAlarm colours shall be chosen so that the display is intuitive for new operators.\n</requirement>\n<requirement id=\"G30\">\nThe dashboard shall allow an operator to acknowledge an alarm in no more than 2 clicks.\n</requirement>\n<requirement id=\"G31\">\nThe system shall delete zone telemetry 12 months after it is recorded.\n</requirement>\n<requirement id=\"G32\">\nThe dashboard shall list the 50 most recent alarms per page.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "G25",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "frequently",
+                "confidence": 0.92,
+                "explanation": "No refresh interval is given; a single bound such as 'every 5 seconds' would make this verifiable."
+              }
+            ]
+          },
+          {
+            "requirement_id": "G26",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G27",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "a short delay",
+                "confidence": 0.92,
+                "explanation": "No escalation delay duration is specified; a single time value would make it verifiable."
+              }
+            ]
+          },
+          {
+            "requirement_id": "G28",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G29",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "intuitive for new operators",
+                "confidence": 0.88,
+                "explanation": "Subjective wording with no acceptance criterion; no single number fixes it."
+              }
+            ]
+          },
+          {
+            "requirement_id": "G30",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G31",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G32",
+            "related_requirement_id": null,
+            "findings": []
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 3.527,
+      "input_tokens": 4346,
+      "output_tokens": 498,
+      "accepted": 3,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-11-15T20:09:28Z",
+      "run_id": "run-20261115T200911Z-0c3aa2",
+      "batch_id": "run-20261115T200911Z-0c3aa2-S005",
+      "attempt": 1,
+      "mode": "single",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "G33",
+        "G34",
+        "G35",
+        "G36",
+        "G37",
+        "G38",
+        "G39",
+        "G40"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"G33\">\nThe system shall notify operators of alarms, and they shall be recorded in the audit log.\n</requirement>\n<requirement id=\"G34\">\nThe dashboard shall export the current alarm list as a CSV file.\n</requirement>\n<requirement id=\"G35\">\nThe gateway shall forward each event to the server within 1 second of receipt.\n</requirement>\n<requirement id=\"G36\">\nThe gateway shall buffer events during an outage for a reasonable amount of time.\n</requirement>\n<requirement id=\"G37\">\nThe gateway shall retry a failed upload 3 times at 10-second intervals.\n</requirement>\n<requirement id=\"G38\">\nThe gateway shall authenticate to the server using a client certificate.\n</requirement>\n<requirement id=\"G39\">\nThe gateway shall compress payloads larger than the configured limit, buffer them, etc.\n</requirement>\n<requirement id=\"G40\">\nThe gateway shall archive outbound message logs 30 days after they are created.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "G33",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "they shall be recorded",
+                "confidence": 0.6,
+                "explanation": "The pronoun 'they' could refer to operators or alarms; the referent is unresolved."
+              }
+            ]
+          },
+          {
+            "requirement_id": "G34",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G35",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G36",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "a reasonable amount of time",
+                "confidence": 0.92,
+                "explanation": "No buffering duration is given; a specific time (e.g. 'at least 4 hours') would make it verifiable."
+              }
+            ]
+          },
+          {
+            "requirement_id": "G37",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G38",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G39",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "buffer them, etc.",
+                "confidence": 0.88,
+                "explanation": "Open-ended 'etc.' leaves further required behaviours unidentified; 'them' is also unclear (payloads or compressed ones)."
+              },
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "the configured limit",
+                "confidence": 0.5,
+                "explanation": "No limit value or default is specified for the payload size threshold."
+              }
+            ]
+          },
+          {
+            "requirement_id": "G40",
+            "related_requirement_id": null,
+            "findings": []
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 3.7541,
+      "input_tokens": 4342,
+      "output_tokens": 604,
+      "accepted": 4,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-11-15T20:09:31Z",
+      "run_id": "run-20261115T200911Z-0c3aa2",
+      "batch_id": "run-20261115T200911Z-0c3aa2-S006",
+      "attempt": 1,
+      "mode": "single",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "G41",
+        "G42",
+        "G43",
+        "G44"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"G41\">\nThe gateway shall expose a health endpoint that returns HTTP 200 when all links are up.\n</requirement>\n<requirement id=\"G42\">\nThe gateway shall deliver the best possible throughput on the site network.\n</requirement>\n<requirement id=\"G43\">\nThe gateway shall archive inbound message logs 30 days after they are created.\n</requirement>\n<requirement id=\"G44\">\nThe gateway shall forward each alarm to the paging service within 1 second of receipt.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "G41",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G42",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "best possible throughput",
+                "confidence": 0.9,
+                "explanation": "Absolute, unbounded wording; no single number defines 'best possible', so it cannot be verified without rewriting."
+              }
+            ]
+          },
+          {
+            "requirement_id": "G43",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "G44",
+            "related_requirement_id": null,
+            "findings": []
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 2.5106,
+      "input_tokens": 4182,
+      "output_tokens": 244,
+      "accepted": 1,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-11-15T20:09:34Z",
+      "run_id": "run-20261115T200911Z-0c3aa2",
+      "batch_id": "run-20261115T200911Z-0c3aa2-P001",
+      "attempt": 1,
+      "mode": "pair",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "G11~G23",
+        "G20~G31",
+        "G40~G43",
+        "G35~G44"
+      ],
+      "input": "<task mode=\"pair\">\nFor each candidate pair below decide whether it is a duplicate_meaning or a potential_conflict. Call report_findings once with exactly one entry per pair: requirement_id = id of requirement_a, related_requirement_id = id of requirement_b, evidence_quote copied from requirement_a. Use an empty findings array when the pair is neither.\n</task>\n<pairs>\n<pair>\n<similarity>0.86</similarity>\n<suspected_type>duplicate</suspected_type>\n<requirement_a id=\"G11\">\nThe controller shall sound the local buzzer for 10 seconds when a door is forced open.\n</requirement_a>\n<requirement_b id=\"G23\">\nWhen a door is forced open, the local buzzer shall sound for ten seconds.\n</requirement_b>\n</pair>\n<pair>\n<similarity>0.79</similarity>\n<suspected_type>conflict</suspected_type>\n<requirement_a id=\"G20\">\nThe system shall retain zone telemetry for 24 months.\n</requirement_a>\n<requirement_b id=\"G31\">\nThe system shall delete zone telemetry 12 months after it is recorded.\n</requirement_b>\n</pair>\n<pair>\n<similarity>0.94</similarity>\n<suspected_type>duplicate</suspected_type>\n<requirement_a id=\"G40\">\nThe gateway shall archive outbound message logs 30 days after they are created.\n</requirement_a>\n<requirement_b id=\"G43\">\nThe gateway shall archive inbound message logs 30 days after they are created.\n</requirement_b>\n</pair>\n<pair>\n<similarity>0.87</similarity>\n<suspected_type>duplicate</suspected_type>\n<requirement_a id=\"G35\">\nThe gateway shall forward each event to the server within 1 second of receipt.\n</requirement_a>\n<requirement_b id=\"G44\">\nThe gateway shall forward each alarm to the paging service within 1 second of receipt.\n</requirement_b>\n</pair>\n</pairs>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "G11",
+            "related_requirement_id": "G23",
+            "findings": [
+              {
+                "issue_type": "duplicate_meaning",
+                "evidence_quote": "sound the local buzzer for 10 seconds when a door is forced open",
+                "confidence": 0.93,
+                "explanation": "G23 demands the same buzzer behaviour, trigger and duration (ten seconds) in different words, so one is redundant."
+              }
+            ]
+          },
+          {
+            "requirement_id": "G20",
+            "related_requirement_id": "G31",
+            "findings": [
+              {
+                "issue_type": "potential_conflict",
+                "evidence_quote": "retain zone telemetry for 24 months",
+                "confidence": 0.9,
+                "explanation": "G20 requires keeping zone telemetry 24 months while G31 requires deleting it after 12 months; both cannot hold for the same data."
+              }
+            ]
+          },
+          {
+            "requirement_id": "G40",
+            "related_requirement_id": "G43",
+            "findings": []
+          },
+          {
+            "requirement_id": "G35",
+            "related_requirement_id": "G44",
+            "findings": []
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 2.9228,
+      "input_tokens": 4590,
+      "output_tokens": 374,
+      "accepted": 2,
+      "rejected": 0
+    }
+  ]
+}

@@ -25,6 +25,15 @@ const tabs: { id: Tab; label: string }[] = [
     id: "traceability",
     label: "Traceability",
   },
+  // Week 12 (Amyn): what each analysis did, stage by stage, and the read-only assistant.
+  {
+    id: "runs",
+    label: "Live Runs",
+  },
+  {
+    id: "assistant",
+    label: "Assistant",
+  },
 ];
 
 export default function NavigationTabs({

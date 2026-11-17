@@ -19,6 +19,8 @@ type UploadPanelProps = {
   isAnalyzing?: boolean;
   notice?: AnalysisNotice | null;
   dataSource?: DataSource;
+  asRevision?: boolean;
+  onAsRevisionChange?: (value: boolean) => void;
 };
 
 function getNoticeClass(type: AnalysisNotice["type"]) {
@@ -44,6 +46,8 @@ export default function UploadPanel({
   isAnalyzing = false,
   notice = null,
   dataSource,
+  asRevision = false,
+  onAsRevisionChange,
 }: UploadPanelProps) {
   const [isDragging, setIsDragging] = useState(false);
 
@@ -131,6 +135,21 @@ export default function UploadPanel({
             >
               {isAnalyzing ? "Analysing…" : "Choose File"}
             </label>
+
+            {onAsRevisionChange && (
+              <label className="mt-4 flex items-center justify-center gap-2 text-sm text-gray-600">
+                <input
+                  type="checkbox"
+                  checked={asRevision}
+                  onChange={(event) =>
+                    onAsRevisionChange(event.target.checked)
+                  }
+                  disabled={isAnalyzing}
+                  className="h-4 w-4 accent-blue-600"
+                />
+                Upload as a revision of the current document
+              </label>
+            )}
 
             {selectedFile && (
               <p className="mt-4 text-sm font-medium text-green-700">

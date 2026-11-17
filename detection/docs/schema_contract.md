@@ -146,6 +146,13 @@ Source of truth is a SQLite file (default `output/specflow_findings.db`, tables 
 
 Ahmed Kanaan's UI reads all of the above through `specflow_detect/api.py` (`GET /api/workspace`, `PATCH /api/findings/{id}`, `PATCH /api/test-cases/{id}`, `POST /api/analyze`). See `docs/api.md`. The API serves the contract shapes unchanged. `output/test_cases.json` is the flat-file export for test cases (`{schema_version, exported_at, test_cases, testgen_checks}`).
 
+### Document revisions (Week 7)
+
+When a revised document is analysed with the same requirement IDs (Student A's stable IDs, or a `change_type` field per record), `specflow_detect/versioning.py` classifies each requirement as `unchanged`, `modified`, `added` or `removed`.
+
+- Only `added` and `modified` requirements, and candidate pairs touching them, are re-run.
+- Finding and test-case shapes do **not** change, and no new statuses are added. Instead, `trace_flags` (store table and API) lists reviewed items whose requirement changed after the decision. The `requirement_changes` table holds the per-requirement change type for the latest revision.
+
 ## 8. Changing the contract
 
 1. Open a PR that changes `schemas/*.json`, this file and (if needed) `specflow_detect/constants.py`.

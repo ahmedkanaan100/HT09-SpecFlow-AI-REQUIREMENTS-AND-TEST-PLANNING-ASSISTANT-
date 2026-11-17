@@ -57,9 +57,20 @@ class AnthropicClient:
         if temperature is None:
             env = os.environ.get("SPECFLOW_TEMPERATURE", "0")
             temperature = None if env.strip().lower() == "none" else float(env)
-        self.temperature = temperature  # None = do not send the parameter
+        # Newer SDK versions no longer accept `temperature` (and some models reject it); only send it when
+        # the installed SDK's messages.create still has the parameter.
+        import inspect
+        params = inspect.signature(anthropic.resources.messages.Messages.create).parameters
+        self.temperature = temperature if "temperature" in params else None  # None = do not send the parameter
         self.max_tokens = max_tokens
-        self._client = anthropic.Anthropic(api_key=api_key, max_retries=max_retries, timeout=timeout)
+        # Keys that are not scoped to a workspace need a workspace id (ANTHROPIC_WORKSPACE_ID).
+        self.workspace_id = os.environ.get("ANTHROPIC_WORKSPACE_ID") or None
+        self._workspace_kwarg = "workspace_id" in params
+        headers = {"anthropic-workspace-id": self.workspace_id} if self.workspace_id and not self._workspace_kwarg else None
+        self._client = anthropic.Anthropic(api_key=api_key, max_retries=max_retries, timeout=timeout, default_headers=headers)
+        # Some newer models reject a forced tool_choice; we then fall back to "auto" plus an explicit
+        # instruction (the validators still reject any reply that is not a proper tool call).
+        self.forced_tool_choice = os.environ.get("SPECFLOW_TOOL_CHOICE", "forced").strip().lower() != "auto"
 
     def complete(self, system: str, user: str, tool: dict) -> LLMResponse:
         kwargs: dict[str, Any] = dict(
@@ -68,13 +79,22 @@ class AnthropicClient:
             system=system,
             messages=[{"role": "user", "content": user}],
             tools=[tool],
-            tool_choice={"type": "tool", "name": tool["name"]},
         )
         if self.temperature is not None:
             kwargs["temperature"] = self.temperature
+        if self.workspace_id and self._workspace_kwarg:
+            kwargs["workspace_id"] = self.workspace_id
         t0 = time.perf_counter()
         try:
-            resp = self._client.messages.create(**kwargs)
+            resp = self._create(kwargs, system, tool)
+        except self._anthropic.BadRequestError as exc:
+            if not (self.forced_tool_choice and "tool_choice" in str(exc)):
+                return LLMResponse(None, self.model, time.perf_counter() - t0, error=f"{type(exc).__name__}: {exc}")
+            self.forced_tool_choice = False  # remember for the rest of the run
+            try:
+                resp = self._create(kwargs, system, tool)
+            except self._anthropic.APIError as exc2:
+                return LLMResponse(None, self.model, time.perf_counter() - t0, error=f"{type(exc2).__name__}: {exc2}")
         except self._anthropic.APIError as exc:
             return LLMResponse(None, self.model, time.perf_counter() - t0, error=f"{type(exc).__name__}: {exc}")
         latency = time.perf_counter() - t0
@@ -93,6 +113,14 @@ class AnthropicClient:
             stop_reason=resp.stop_reason,
             error=None if tool_input is not None else "model did not call the tool",
         )
+
+    def _create(self, kwargs: dict, system: str, tool: dict):
+        if self.forced_tool_choice:
+            call = {**kwargs, "tool_choice": {"type": "tool", "name": tool["name"]}}
+        else:
+            call = {**kwargs, "tool_choice": {"type": "auto"},
+                    "system": system + f"\n\nRespond only by calling the {tool['name']} tool exactly once; do not reply in prose."}
+        return self._client.messages.create(**call)
 
 
 # --------------------------------------------------------------------------- scripted test double
@@ -177,9 +205,15 @@ class MockClient:
         results = []
         for m in _REQ_RE.finditer(user):
             findings = []
+            body = m.group("text")
+            still = re.search(r"<still_to_check>(.*?)</still_to_check>", body)
+            allowed = {t.strip() for t in still.group(1).split(",")} if still else None
+            text = body.split("\n<already_reported>")[0]
             for issue_type, patterns in _LEXICON.items():
+                if allowed is not None and issue_type not in allowed:
+                    continue
                 for pat in patterns:
-                    hit = pat.search(m.group("text"))
+                    hit = pat.search(text)
                     if hit:
                         findings.append(
                             {

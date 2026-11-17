@@ -1,0 +1,6 @@
+# Optional extra for the reviewer assistant (specflow_detect/assistant.py).
+# The pipeline does not need these: detection, test generation, validation and the API all run without them.
+#   pip install -r requirements-assistant.txt
+#   export SPECFLOW_ASSISTANT=on
+langchain>=1.0,<2
+langchain-anthropic>=1.0,<2

@@ -1,0 +1,55 @@
+{
+  "sheet": "results/evidence_week10/rubric_suggested_after_fix.csv",
+  "tests": 75,
+  "suggested": {
+    "n": 75,
+    "scored": 75,
+    "verifies": {
+      "n": 75,
+      "mean": 4.67,
+      "min": 3,
+      "max": 5,
+      "distribution": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 21,
+        "5": 52
+      }
+    },
+    "concrete": {
+      "n": 75,
+      "mean": 4.65,
+      "min": 3,
+      "max": 5,
+      "distribution": {
+        "1": 0,
+        "2": 0,
+        "3": 7,
+        "4": 12,
+        "5": 56
+      }
+    },
+    "measurable": {
+      "n": 75,
+      "mean": 4.93,
+      "min": 3,
+      "max": 5,
+      "distribution": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 1,
+        "5": 72
+      }
+    },
+    "total": {
+      "mean": 14.25,
+      "min": 11,
+      "max": 15,
+      "max_possible": 15,
+      "at_or_above_12": 74,
+      "below_9": 0
+    }
+  }
+}

@@ -1,0 +1,558 @@
+{
+  "meta": {
+    "title": "Week 12 stacked-issue probe set (blind)",
+    "owner": "Independent annotator (written without access to the detection prompts, data or results)",
+    "domain": "Mixed engineering domains: agricultural crop spraying, agricultural irrigation, aircraft cabin pressurisation, airport baggage handling, dairy pasteurisation, dam spillway gates, delivery drones, elevator control, grain drying, haemodialysis, hospital pneumatic tube, hydraulic presses, infusion pumps, level crossings, mechanical ventilators, mine ventilation, pipeline leak detection, port cranes, rail axle counters, rail passenger doors, rail signalling, road tunnel ventilation, satellite ground station, ship ballast water treatment, warehouse robots, wastewater pumping, water treatment, wind turbines",
+    "source_doc": "week12_stacked_probe_set.txt",
+    "version": "v1",
+    "created": "2026-11-15",
+    "purpose": "Held-out check for the dropped second issue in stacked requirements, with one-issue and clean controls to catch over-reporting.",
+    "families": {
+      "stacked": "16 requirements with exactly two labels of different types on different phrases: 8 ambiguous+missing_measure, 4 ambiguous+untestable, 4 missing_measure+untestable.",
+      "single_with_lure": "8 requirements with exactly one label (3 ambiguous, 3 missing_measure, 2 untestable) plus one phrase that looks like an issue but is not (recorded in 'lure').",
+      "clean": "6 specific, measurable requirements with zero labels, each containing a lure (recorded in 'lure')."
+    },
+    "labelling_rules": [
+      "ambiguous: two competent engineers could build or verify different things because of the wording (undefined referent, pronoun with two plausible antecedents, open-ended list, scope escape hatch).",
+      "missing_measure: the requirement names a quality or quantity and leaves it unbounded, and one number with a unit would fix it.",
+      "untestable: subjective, superlative, absolute or unbounded wording that no single number would fix.",
+      "missing_measure vs untestable decided by 'would one number fix this?'; never both on the same phrase.",
+      "A deadline or limit the requirement never mentions is not missing_measure.",
+      "A configurable parameter with a stated default or range is not missing_measure.",
+      "A pronoun with only one sensible antecedent is not ambiguous.",
+      "A subjective word immediately defined by a measurable criterion is not untestable; bounded robustness and testable proxies are not untestable.",
+      "Style, grammar, 'should' vs 'shall', missing rationale and compound wording are not issues.",
+      "At most one label per issue type per requirement, each on a different, non-overlapping phrase.",
+      "evidence_quote is the shortest verbatim substring carrying the issue."
+    ],
+    "label_status": "Labelled by a single independent annotator from the written definitions only. Self-check: check_probe_set.py (IDs, verbatim quotes, no duplicate types, no overlapping quotes, family counts and combos) passes; followed by a blind re-read of each sentence against the definitions, with sentences rewritten where an extra or disputed issue was possible. BORDERLINE items: 0."
+  },
+  "requirements": [
+    {
+      "requirement_id": "PR01",
+      "family": "single_with_lure",
+      "category": "single_with_lure",
+      "domain": "hospital pneumatic tube",
+      "text": "The pneumatic tube system shall deliver specimen carriers gently, with peak deceleration not exceeding 2 g, and shall retry a failed dispatch after a short wait.",
+      "labels": [
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "a short wait",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "missing_measure: retry delay named without a value (fix: 'after 30 s').",
+      "lure": "'gently' is subjective but immediately defined by 'peak deceleration not exceeding 2 g'."
+    },
+    {
+      "requirement_id": "PR02",
+      "family": "single_with_lure",
+      "category": "single_with_lure",
+      "domain": "wastewater pumping",
+      "text": "When the wet-well level exceeds the start level (configurable, default 2.5 m, range 1.0–4.0 m), the pump controller shall notify the telemetry outstation, and it shall log the event.",
+      "labels": [
+        {
+          "issue_type": "ambiguous",
+          "evidence_quote": "it shall log",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "ambiguous: 'it' can be the pump controller or the telemetry outstation; both keep logs.",
+      "lure": "'the start level' is a configurable parameter with a stated default and range, so not missing_measure."
+    },
+    {
+      "requirement_id": "PR03",
+      "family": "stacked",
+      "category": "stacked",
+      "domain": "pipeline leak detection",
+      "text": "The pipeline leak detection system shall detect small leaks and shall present leak alarms to control-room operators in the most effective way possible.",
+      "labels": [
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "small leaks",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "untestable",
+          "evidence_quote": "the most effective way possible",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "missing_measure: leak size named without a threshold (fix: 'leaks of 1 % of nominal flow'). untestable: superlative 'the most effective way possible'. No detection time is mentioned, so none is missing.",
+      "lure": null
+    },
+    {
+      "requirement_id": "PR04",
+      "family": "stacked",
+      "category": "stacked",
+      "domain": "elevator control",
+      "text": "The elevator group controller shall transfer a hall call from a stalled car to a standby car, and it shall announce the change to waiting passengers after a brief pause.",
+      "labels": [
+        {
+          "issue_type": "ambiguous",
+          "evidence_quote": "it shall announce",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "a brief pause",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "ambiguous: 'it' can be the group controller or the standby car (both plausibly drive announcements). missing_measure: 'a brief pause' is a delay with no value (fix: 'after 2 s').",
+      "lure": null
+    },
+    {
+      "requirement_id": "PR05",
+      "family": "stacked",
+      "category": "stacked",
+      "domain": "infusion pumps",
+      "text": "The infusion pump shall retain each event-log entry for an extended period and shall log dose changes, occlusion alarms, door openings, etc.",
+      "labels": [
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "an extended period",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "ambiguous",
+          "evidence_quote": "etc.",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "missing_measure: retention period named but unbounded (fix: 'for 90 days'). ambiguous: open-ended list 'etc.' leaves the set of logged events undetermined.",
+      "lure": null
+    },
+    {
+      "requirement_id": "PR06",
+      "family": "single_with_lure",
+      "category": "single_with_lure",
+      "domain": "agricultural crop spraying",
+      "text": "The crop sprayer terminal shall let the operator change the application rate in at most 3 touches and shall have an attractive display layout.",
+      "labels": [
+        {
+          "issue_type": "untestable",
+          "evidence_quote": "attractive",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "untestable: 'attractive' is subjective.",
+      "lure": "'in at most 3 touches' is a testable usability proxy."
+    },
+    {
+      "requirement_id": "PR07",
+      "family": "single_with_lure",
+      "category": "single_with_lure",
+      "domain": "dam spillway gates",
+      "text": "The spillway gate controller should raise each gate slowly and shall stop gate travel when the 95 % open limit switch is reached.",
+      "labels": [
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "slowly",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "missing_measure: gate speed named without a value (fix: 'at no more than 0.2 m/min').",
+      "lure": "'should' instead of 'shall' is style, not an issue."
+    },
+    {
+      "requirement_id": "PR08",
+      "family": "stacked",
+      "category": "stacked",
+      "domain": "water treatment",
+      "text": "The chlorine dosing controller shall hold outlet residual chlorine between 0.5 and 1.0 mg/L and shall alert the appropriate staff whenever the residual changes rapidly.",
+      "labels": [
+        {
+          "issue_type": "ambiguous",
+          "evidence_quote": "the appropriate staff",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "changes rapidly",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "ambiguous: 'the appropriate staff' is an undefined referent. missing_measure: 'changes rapidly' names a rate of change with no threshold (fix: 'by more than 0.2 mg/L per minute'). The 0.5-1.0 mg/L band is specific.",
+      "lure": null
+    },
+    {
+      "requirement_id": "PR09",
+      "family": "single_with_lure",
+      "category": "single_with_lure",
+      "domain": "airport baggage handling",
+      "text": "The baggage handling system shall send an e-mail to the relevant airline office whenever a bag misses its connecting flight.",
+      "labels": [
+        {
+          "issue_type": "ambiguous",
+          "evidence_quote": "the relevant airline office",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "ambiguous: 'the relevant airline office' is an undefined referent (operating or marketing carrier, origin or transfer station?).",
+      "lure": "No e-mail delivery time is given, but the sentence never names a speed, so this is not missing_measure; 'its' can only mean the bag."
+    },
+    {
+      "requirement_id": "PR10",
+      "family": "single_with_lure",
+      "category": "single_with_lure",
+      "domain": "rail axle counters",
+      "text": "The trackside axle counter shall retain its count data through 10 000 power interruptions and shall provide a state-of-the-art maintenance interface.",
+      "labels": [
+        {
+          "issue_type": "untestable",
+          "evidence_quote": "state-of-the-art",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "untestable: 'state-of-the-art' is subjective; no single number makes it verifiable.",
+      "lure": "'through 10 000 power interruptions' is bounded robustness, testable."
+    },
+    {
+      "requirement_id": "PR11",
+      "family": "stacked",
+      "category": "stacked",
+      "domain": "agricultural irrigation",
+      "text": "The irrigation controller shall open a zone's valve when that zone's soil moisture falls below 22 % and, where applicable, shall postpone watering during heavy rainfall.",
+      "labels": [
+        {
+          "issue_type": "ambiguous",
+          "evidence_quote": "where applicable",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "heavy rainfall",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "ambiguous: 'where applicable' is a scope escape hatch (which zones or conditions?). missing_measure: 'heavy rainfall' names a rainfall intensity with no threshold (fix: 'above 5 mm/h'). The 22 % trigger is specific.",
+      "lure": null
+    },
+    {
+      "requirement_id": "PR12",
+      "family": "clean",
+      "category": "clean",
+      "domain": "elevator control",
+      "text": "The elevator controller shall record every door-reversal event, with car number, floor and time stamp, in the maintenance log.",
+      "labels": [],
+      "notes": "Clean: closed list of recorded fields; single log.",
+      "lure": "No recording deadline is given, but none is named, so not missing_measure."
+    },
+    {
+      "requirement_id": "PR13",
+      "family": "stacked",
+      "category": "stacked",
+      "domain": "warehouse robots",
+      "text": "When a picking robot hands a tote to a conveyor robot, it shall scan the tote barcode, and the fleet controller shall reassign the tote to another conveyor robot if no scan completes quickly.",
+      "labels": [
+        {
+          "issue_type": "ambiguous",
+          "evidence_quote": "it shall scan",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "quickly",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "ambiguous: 'it' can mean either the picking robot or the conveyor robot; both could carry a scanner. missing_measure: 'quickly' is a scan deadline with no value (fix: 'within 5 s').",
+      "lure": null
+    },
+    {
+      "requirement_id": "PR14",
+      "family": "stacked",
+      "category": "stacked",
+      "domain": "mine ventilation",
+      "text": "The mine ventilation system shall monitor methane, carbon monoxide, airflow and similar parameters in every working heading and shall remain robust against all possible fan failures.",
+      "labels": [
+        {
+          "issue_type": "ambiguous",
+          "evidence_quote": "and similar parameters",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "untestable",
+          "evidence_quote": "robust against all possible fan failures",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "ambiguous: 'and similar parameters' is an open list. untestable: 'robust against all possible fan failures' is unbounded robustness.",
+      "lure": null
+    },
+    {
+      "requirement_id": "PR15",
+      "family": "stacked",
+      "category": "stacked",
+      "domain": "haemodialysis",
+      "text": "The dialysis machine shall show treatment progress in a user-friendly format and shall forward each completed session record to the applicable clinical system.",
+      "labels": [
+        {
+          "issue_type": "untestable",
+          "evidence_quote": "user-friendly",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "ambiguous",
+          "evidence_quote": "the applicable clinical system",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "untestable: 'user-friendly' is subjective with no acceptance criterion. ambiguous: 'the applicable clinical system' is an undefined referent (EHR, renal registry, billing?).",
+      "lure": null
+    },
+    {
+      "requirement_id": "PR16",
+      "family": "clean",
+      "category": "clean",
+      "domain": "hydraulic presses",
+      "text": "The hydraulic press controller shall stop the ram within 50 ms when hydraulic pressure exceeds the overpressure setpoint, which is configurable from 180 to 250 bar with a default of 210 bar.",
+      "labels": [],
+      "notes": "Clean: stop time specific; setpoint defined.",
+      "lure": "Overpressure setpoint is a configurable parameter with stated default and range."
+    },
+    {
+      "requirement_id": "PR17",
+      "family": "stacked",
+      "category": "stacked",
+      "domain": "wind turbines",
+      "text": "The turbine controller shall feather the blades when wind speed exceeds 25 m/s and, if appropriate, restart the turbine after wind speed stays below 20 m/s for a sustained period.",
+      "labels": [
+        {
+          "issue_type": "ambiguous",
+          "evidence_quote": "if appropriate",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "a sustained period",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "ambiguous: 'if appropriate' is an escape hatch; the restart conditions cannot be identified. missing_measure: 'a sustained period' is a duration with no value (fix: 'for 10 min'). Both wind-speed thresholds are specific.",
+      "lure": null
+    },
+    {
+      "requirement_id": "PR18",
+      "family": "stacked",
+      "category": "stacked",
+      "domain": "rail passenger doors",
+      "text": "The train door controller shall reopen a door quickly when an obstruction is detected and shall give passengers a comfortable boarding experience.",
+      "labels": [
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "quickly",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "untestable",
+          "evidence_quote": "a comfortable boarding experience",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "missing_measure: reopening time named without a value (fix: 'within 1 s'). untestable: 'a comfortable boarding experience' is subjective.",
+      "lure": null
+    },
+    {
+      "requirement_id": "PR19",
+      "family": "clean",
+      "category": "clean",
+      "domain": "satellite ground station",
+      "text": "The ground station antenna shall track accurately, meaning a pointing error below 0.05° throughout every pass above 10° elevation.",
+      "labels": [],
+      "notes": "Clean: 'accurately' defined by a measurable criterion; scope bounded to passes above 10°.",
+      "lure": "'accurately' is a vague word immediately defined by 'a pointing error below 0.05°'."
+    },
+    {
+      "requirement_id": "PR20",
+      "family": "clean",
+      "category": "clean",
+      "domain": "level crossings",
+      "text": "The level-crossing barrier mechanism shall complete 1 000 000 raise-lower cycles without mechanical failure, and each lowering shall take between 6 s and 10 s.",
+      "labels": [],
+      "notes": "Clean: bounded endurance and bounded timing.",
+      "lure": "'without mechanical failure' looks like an absolute but is bounded to 1 000 000 cycles."
+    },
+    {
+      "requirement_id": "PR21",
+      "family": "clean",
+      "category": "clean",
+      "domain": "road tunnel ventilation",
+      "text": "The tunnel ventilation controller shall start all jet fans within 60 s of receiving a smoke detection signal, and they shall reach full speed within 120 s of starting.",
+      "labels": [],
+      "notes": "Clean: both timings specific.",
+      "lure": "'they' has only one plural antecedent (the jet fans)."
+    },
+    {
+      "requirement_id": "PR22",
+      "family": "stacked",
+      "category": "stacked",
+      "domain": "rail signalling",
+      "text": "The interlocking shall set the signals protecting a failed point machine to danger promptly and shall report the fault to the relevant signalling centre.",
+      "labels": [
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "promptly",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "ambiguous",
+          "evidence_quote": "the relevant signalling centre",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "missing_measure: 'promptly' names a response time with no bound (fix: 'within 2 s'). ambiguous: 'the relevant signalling centre' is an undefined referent (controlling centre, fringe centre, maintenance centre?).",
+      "lure": null
+    },
+    {
+      "requirement_id": "PR23",
+      "family": "stacked",
+      "category": "stacked",
+      "domain": "delivery drones",
+      "text": "The delivery drone shall return to its home base when its battery charge is low and shall operate safely in all weather conditions.",
+      "labels": [
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "is low",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "untestable",
+          "evidence_quote": "safely in all weather conditions",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "missing_measure: low battery named without a threshold (fix: 'below 20 %'). untestable: 'safely in all weather conditions' is an unbounded universal. 'its' can only mean the drone.",
+      "lure": null
+    },
+    {
+      "requirement_id": "PR24",
+      "family": "stacked",
+      "category": "stacked",
+      "domain": "satellite ground station",
+      "text": "The ground station shall start antenna tracking shortly before each scheduled acquisition of signal and shall archive telemetry, housekeeping data, payload data and so on to the mission archive.",
+      "labels": [
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "shortly before",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "ambiguous",
+          "evidence_quote": "and so on",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "missing_measure: lead time named but unbounded (fix: '120 s before'). ambiguous: 'and so on' leaves the archived data set open. 'the mission archive' is a single specific referent.",
+      "lure": null
+    },
+    {
+      "requirement_id": "PR25",
+      "family": "stacked",
+      "category": "stacked",
+      "domain": "port cranes",
+      "text": "The ship-to-shore crane shall, where practicable, limit container sway to 0.3 m during trolley travel and shall provide a pleasant working environment for the cab operator.",
+      "labels": [
+        {
+          "issue_type": "ambiguous",
+          "evidence_quote": "where practicable",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "untestable",
+          "evidence_quote": "a pleasant working environment",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "ambiguous: 'where practicable' is an escape hatch on the sway limit. untestable: 'a pleasant working environment' is subjective. The 0.3 m sway limit is specific.",
+      "lure": null
+    },
+    {
+      "requirement_id": "PR26",
+      "family": "clean",
+      "category": "clean",
+      "domain": "mechanical ventilators",
+      "text": "The ventilator should sound a high-priority alarm within 5 s when airway pressure exceeds the set upper limit by more than 5 cmH2O.",
+      "labels": [],
+      "notes": "Clean: timing and threshold specific; upper limit is the operator-set value.",
+      "lure": "'should' instead of 'shall' is style, not an issue."
+    },
+    {
+      "requirement_id": "PR27",
+      "family": "single_with_lure",
+      "category": "single_with_lure",
+      "domain": "grain drying",
+      "text": "The grain dryer panel shall raise an alarm for burner faults, fan faults, auger jams and so on, and shall display each active alarm with its time stamp.",
+      "labels": [
+        {
+          "issue_type": "ambiguous",
+          "evidence_quote": "and so on",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "ambiguous: 'and so on' leaves the set of alarm conditions open. No other issue.",
+      "lure": "'its time stamp': pronoun with only one sensible antecedent (the alarm)."
+    },
+    {
+      "requirement_id": "PR28",
+      "family": "single_with_lure",
+      "category": "single_with_lure",
+      "domain": "ship ballast water treatment",
+      "text": "The ballast water treatment system shall raise an alarm when UV lamp intensity is low and shall display a completion message on the bridge console when each treatment cycle ends.",
+      "labels": [
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "intensity is low",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "missing_measure: low UV intensity named without a threshold (fix: 'below 250 W/m2').",
+      "lure": "No display deadline is given for the completion message, but none is named, so not missing_measure."
+    },
+    {
+      "requirement_id": "PR29",
+      "family": "stacked",
+      "category": "stacked",
+      "domain": "aircraft cabin pressurisation",
+      "text": "The cabin pressure controller shall send cabin altitude to the flight warning computer, and it shall handle any sensor fault without loss of function.",
+      "labels": [
+        {
+          "issue_type": "ambiguous",
+          "evidence_quote": "it shall handle",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "untestable",
+          "evidence_quote": "any sensor fault",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "ambiguous: 'it' can be the cabin pressure controller or the flight warning computer. untestable: 'any sensor fault' is an unbounded universal; no single number makes it verifiable.",
+      "lure": null
+    },
+    {
+      "requirement_id": "PR30",
+      "family": "stacked",
+      "category": "stacked",
+      "domain": "dairy pasteurisation",
+      "text": "The pasteuriser shall divert product that falls below 72 °C to the balance tank within a short time and shall operate with complete reliability.",
+      "labels": [
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "a short time",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "untestable",
+          "evidence_quote": "complete reliability",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "missing_measure: diversion time named without a value (fix: 'within 1 s'). untestable: 'complete reliability' is absolute. The 72 °C threshold is specific.",
+      "lure": null
+    }
+  ],
+  "candidate_pairs": [],
+  "candidate_pairs_note": "Single-requirement probe set; no pairs."
+}

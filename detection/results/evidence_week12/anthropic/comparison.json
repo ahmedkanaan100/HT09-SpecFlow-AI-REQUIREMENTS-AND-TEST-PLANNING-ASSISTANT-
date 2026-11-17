@@ -1,0 +1,343 @@
+{
+  "client": "anthropic",
+  "scope": "single-mode findings (pair findings are unchanged by v3)",
+  "per_set": {
+    "probe_w12": {
+      "detect_v2": {
+        "tp": 38,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.95,
+        "f1": 0.9744
+      },
+      "detect_v3": {
+        "tp": 39,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.975,
+        "f1": 0.9873
+      },
+      "detect_v3_main_pass_only": {
+        "tp": 39,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.975,
+        "f1": 0.9873
+      }
+    },
+    "adversarial": {
+      "detect_v2": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9091,
+        "f1": 0.9524
+      },
+      "detect_v3": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9091,
+        "f1": 0.9524
+      },
+      "detect_v3_main_pass_only": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9091,
+        "f1": 0.9524
+      }
+    },
+    "groupsim": {
+      "detect_v2": {
+        "tp": 16,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9412,
+        "recall": 1.0,
+        "f1": 0.9697
+      },
+      "detect_v3": {
+        "tp": 16,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.8889,
+        "recall": 1.0,
+        "f1": 0.9412
+      },
+      "detect_v3_main_pass_only": {
+        "tp": 16,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.8889,
+        "recall": 1.0,
+        "f1": 0.9412
+      }
+    },
+    "student_b_draft": {
+      "detect_v2": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "detect_v3": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "detect_v3_main_pass_only": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "probe_families": {
+    "detect_v2": {
+      "stacked": {
+        "requirements": 16,
+        "tp": 31,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9688,
+        "f1": 0.9841,
+        "labels_found": {
+          "both": 15,
+          "one": 1,
+          "none": 0
+        }
+      },
+      "single_with_lure": {
+        "requirements": 8,
+        "tp": 7,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333
+      },
+      "clean": {
+        "requirements": 6,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "clean_or_lure_requirements_with_any_false_positive": []
+    },
+    "detect_v3": {
+      "stacked": {
+        "requirements": 16,
+        "tp": 31,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9688,
+        "f1": 0.9841,
+        "labels_found": {
+          "both": 15,
+          "one": 1,
+          "none": 0
+        }
+      },
+      "single_with_lure": {
+        "requirements": 8,
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "clean": {
+        "requirements": 6,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "clean_or_lure_requirements_with_any_false_positive": []
+    },
+    "detect_v3_main_pass_only": {
+      "stacked": {
+        "requirements": 16,
+        "tp": 31,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9688,
+        "f1": 0.9841,
+        "labels_found": {
+          "both": 15,
+          "one": 1,
+          "none": 0
+        }
+      },
+      "single_with_lure": {
+        "requirements": 8,
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "clean": {
+        "requirements": 6,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "clean_or_lure_requirements_with_any_false_positive": []
+    }
+  },
+  "second_look": {
+    "probe_w12": {
+      "added": 0,
+      "added_correct": 0,
+      "added_wrong": 0,
+      "findings": []
+    },
+    "adversarial": {
+      "added": 0,
+      "added_correct": 0,
+      "added_wrong": 0,
+      "findings": []
+    },
+    "groupsim": {
+      "added": 0,
+      "added_correct": 0,
+      "added_wrong": 0,
+      "findings": []
+    },
+    "student_b_draft": {
+      "added": 0,
+      "added_correct": 0,
+      "added_wrong": 0,
+      "findings": []
+    }
+  },
+  "v2_vs_v3_main_run_to_run": {
+    "probe_w12": 1,
+    "adversarial": 0,
+    "groupsim": 1,
+    "student_b_draft": 0
+  },
+  "changes_v2_to_v3": {
+    "probe_w12": {
+      "gained": [
+        {
+          "key": [
+            "single",
+            "PR02",
+            "ambiguous"
+          ],
+          "correct": true
+        }
+      ],
+      "lost": []
+    },
+    "adversarial": {
+      "gained": [],
+      "lost": []
+    },
+    "groupsim": {
+      "gained": [
+        {
+          "key": [
+            "single",
+            "G21",
+            "ambiguous"
+          ],
+          "correct": false
+        }
+      ],
+      "lost": []
+    },
+    "student_b_draft": {
+      "gained": [],
+      "lost": []
+    }
+  },
+  "existing_pooled": {
+    "detect_v2": {
+      "tp": 32,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.9697,
+      "recall": 0.9697,
+      "f1": 0.9697
+    },
+    "detect_v3": {
+      "tp": 32,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.9412,
+      "recall": 0.9697,
+      "f1": 0.9552
+    }
+  },
+  "promotion_rule": {
+    "R1_probe_f1_higher": {
+      "v2": 0.9744,
+      "v3": 0.9873,
+      "pass": true
+    },
+    "R2_probe_precision_drop_at_most_0.05": {
+      "v2": 1.0,
+      "v3": 1.0,
+      "pass": true
+    },
+    "R3_existing_sets_no_correct_finding_lost": {
+      "lost": [],
+      "pass": true
+    },
+    "R4_existing_pooled_precision_drop_at_most_0.05": {
+      "v2": 0.9697,
+      "v3": 0.9412,
+      "pass": true
+    },
+    "R5_second_look_adds_more_correct_than_wrong": {
+      "added_correct": 0,
+      "added_wrong": 0,
+      "pass": false
+    }
+  },
+  "verdict": "keep detect_v2",
+  "verdict_under_r1_to_r4_only": "promote detect_v3",
+  "latency": {
+    "detect_v2": {
+      "p50": 3.38,
+      "p95": 6.115,
+      "calls": 21
+    },
+    "detect_v3": {
+      "p50": 2.92,
+      "p95": 6.041,
+      "calls": 28
+    }
+  }
+}

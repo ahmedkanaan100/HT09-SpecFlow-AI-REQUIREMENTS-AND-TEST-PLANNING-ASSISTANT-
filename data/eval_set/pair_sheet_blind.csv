@@ -1,0 +1,12 @@
+﻿id_a,id_b,text_a,text_b,relation (duplicate / conflict / none),evidence_quote,annotator,comment
+CHA03,OPE04,"On a power failure, the station shall release the charging cable.","On a power failure, the station shall keep the charging cable locked.",,,,
+CHA06,CHA07,Idle fees shall be charged to the driver when the vehicle remains connected for 15 minutes after charging has finished.,Overstay alerts shall be sent to the driver when the vehicle remains connected for 15 minutes after charging has finished.,,,,
+CHA08,CHA09,"When idle, each station shall send a status report to the back office every 60 seconds.","While charging, each station shall send a status report to the back office every 10 seconds.",,,,
+CHA12,OPE08,The back office shall store driver payment tokens only in encrypted form.,The back office shall store payment tokens of drivers only in encrypted form.,,,,
+CHA13,CHA14,The system shall lock out an RFID card after 5 failed authorisation attempts within 10 minutes.,The system shall lock out an operator account after 5 failed login attempts within 10 minutes.,,,,
+,,,,,,,add any other related pair you find
+,,,,,,,add any other related pair you find
+,,,,,,,add any other related pair you find
+,,,,,,,add any other related pair you find
+,,,,,,,add any other related pair you find
+,,,,,,,add any other related pair you find

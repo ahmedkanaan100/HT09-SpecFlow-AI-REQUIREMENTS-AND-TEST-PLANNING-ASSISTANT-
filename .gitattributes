@@ -1,0 +1,37 @@
+# Line-ending policy for HT09 SpecFlow.
+#
+# Why this file exists:
+#   1. Without it, a Windows checkout stores CRLF in the working tree while the repo stores LF,
+#      so `git status` reports ~98 files as modified that nobody touched, and committing them
+#      rewrites every line of those files in the diff.
+#   2. The extraction tests assert character offsets against the sample documents byte for byte.
+#      A CRLF checkout shifts every offset by one per line and two of Student A's tests fail.
+#
+# Effect: the repository always stores LF. Checkouts get the platform's native endings, except
+# for the file types below which stay LF everywhere because their bytes are significant.
+
+* text=auto
+
+# Read byte-for-byte or offset-asserted: must be LF on every platform.
+*.txt   text eol=lf
+*.json  text eol=lf
+*.jsonl text eol=lf
+*.csv   text eol=lf
+*.md    text eol=lf
+
+# Never touch these.
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.docx  binary
+*.xlsx  binary
+*.pptx  binary
+*.gz    binary
+*.zip   binary
+*.db    binary
+
+# Fixtures whose exact line endings ARE the test (Student A's CRLF offset test). Keep bytes as-is.
+extraction/tests/fixtures/edge/crlf.txt -text

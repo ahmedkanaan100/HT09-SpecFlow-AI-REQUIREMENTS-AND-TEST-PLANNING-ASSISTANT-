@@ -1,0 +1,37 @@
+Northgate Public Charging Network
+Station Controller and Back Office: Software Requirements Specification
+Version 1.2
+
+1 Introduction
+
+This document specifies the software for the station controllers and the back office of a public electric-vehicle charging network.
+In this document, "shall" marks a mandatory requirement and "should" a recommended one; "will" describes intent only.
+
+2 Sessions
+
+The station controller shall start a charging session within 3 seconds of a valid RFID card being presented.
+The station shall display the energy delivered in kWh during a session.
+On a power failure, the station shall release the charging cable.
+
+3 Pricing and payment
+
+The back office shall calculate the session price from the tariff in force when the session started.
+Receipts shall be sent to the driver promptly after the session ends.
+Idle fees shall be charged to the driver when the vehicle remains connected for 15 minutes after charging has finished.
+Overstay alerts shall be sent to the driver when the vehicle remains connected for 15 minutes after charging has finished.
+The back office will support pre-paid credit in a later release.
+
+4 Status reporting
+
+When idle, each station shall send a status report to the back office every 60 seconds.
+While charging, each station shall send a status report to the back office every 10 seconds.
+Rationale: a 60-second idle interval keeps mobile data costs within the operator's budget.
+The station display shall be easy to read in all lighting conditions.
+Faults shall be reported to the appropriate maintenance contractor.
+Should drivers be able to start a session from the mobile app without an RFID card?
+
+5 Security
+
+The back office shall store driver payment tokens only in encrypted form.
+The system shall lock out an RFID card after 5 failed authorisation attempts within 10 minutes.
+The system shall lock out an operator account after 5 failed login attempts within 10 minutes.

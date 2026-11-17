@@ -1,0 +1,14 @@
+
+> frontend@0.1.0 dev
+> next dev --port 3000
+
+▲ Next.js 16.4.5 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://10.16.141.65:3000
+✓ Ready in 179ms
+✓ Running next.config.ts took 16ms
+
+ GET / 200 in 139ms (next.js: 80ms, application-code: 60ms)
+ GET / 200 in 20ms (next.js: 1.4ms, application-code: 18ms)
+ GET / 200 in 17ms (next.js: 1.0ms, application-code: 16ms)
+[?25h

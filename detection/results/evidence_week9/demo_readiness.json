@@ -1,0 +1,261 @@
+{
+  "generated": "2026-10-29T17:28:01Z",
+  "document": "door_controller_spec_v1.pdf",
+  "client": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "demo_ready": true,
+  "stages_passed": 6,
+  "stages_total": 6,
+  "seconds_total": 63.1,
+  "counts": {
+    "requirements": 16,
+    "findings": 3,
+    "test_cases": 16,
+    "llm_calls": 8
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "name": "ingest",
+      "pass": true,
+      "seconds": 37.92,
+      "checks": [
+        {
+          "check": "POST /api/analyze returns 200",
+          "pass": true,
+          "detail": "status 200; this one call covers ingest, detect and test generation"
+        },
+        {
+          "check": "document produced requirement records",
+          "pass": true,
+          "detail": "16 requirements"
+        },
+        {
+          "check": "every requirement matches the upstream schema",
+          "pass": true,
+          "detail": "bad: []"
+        },
+        {
+          "check": "requirement IDs are unique",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "no empty requirement text reached the store",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "name": "detect",
+      "pass": true,
+      "seconds": 10.93,
+      "checks": [
+        {
+          "check": "detection ran against the real model",
+          "pass": true,
+          "detail": "model claude-sonnet-5-5"
+        },
+        {
+          "check": "requirements were sent to the model",
+          "pass": true,
+          "detail": "16 checked, 4 calls"
+        },
+        {
+          "check": "every finding matches the finding schema",
+          "pass": true,
+          "detail": "3 findings"
+        },
+        {
+          "check": "every evidence quote is verbatim in its requirement",
+          "pass": true,
+          "detail": "ungrounded: []"
+        },
+        {
+          "check": "no finding was rejected as ungrounded",
+          "pass": true,
+          "detail": "rate 0.0"
+        },
+        {
+          "check": "every issue type is in the closed list",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "pair findings reported",
+          "pass": true,
+          "detail": "0 pair(s)"
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "name": "propose tests",
+      "pass": true,
+      "seconds": 26.8,
+      "checks": [
+        {
+          "check": "test cases were generated",
+          "pass": true,
+          "detail": "16 tests"
+        },
+        {
+          "check": "every test case matches the test-case schema",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "every live finding has a test",
+          "pass": true,
+          "detail": "missing: []"
+        },
+        {
+          "check": "every requirement with no finding has a direct test",
+          "pass": true,
+          "detail": "uncovered: []"
+        },
+        {
+          "check": "no test was rejected as invalid",
+          "pass": true,
+          "detail": "rate 0.0"
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "name": "reviewer decision",
+      "pass": true,
+      "seconds": 25.16,
+      "checks": [
+        {
+          "check": "accept and reject are accepted by the API",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "accept persisted",
+          "pass": true,
+          "detail": "accepted"
+        },
+        {
+          "check": "reject persisted",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "edit is accepted by the API",
+          "pass": true,
+          "detail": "status 200"
+        },
+        {
+          "check": "edited text persisted",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "edited status persisted",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "regenerate runs after review",
+          "pass": true,
+          "detail": "status 200"
+        },
+        {
+          "check": "a reviewed test is not overwritten by a re-run",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "stage": 5,
+      "name": "traceability",
+      "pass": true,
+      "seconds": 0.0,
+      "checks": [
+        {
+          "check": "no finding points at a missing requirement",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "check": "no test points at a missing requirement",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "check": "no test points at a missing finding",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "check": "every requirement reaches at least one test",
+          "pass": true,
+          "detail": "0 with none"
+        },
+        {
+          "check": "traceability export written",
+          "pass": true,
+          "detail": "/tmp/claude-0/-home-claude/a03af459-f258-5ec4-86c0-def34d4a5652/scratchpad/w9/out/traceability_matrix.csv"
+        }
+      ]
+    },
+    {
+      "stage": 6,
+      "name": "schema drift",
+      "pass": true,
+      "seconds": 0.0,
+      "checks": [
+        {
+          "check": "workspace reports the contract schema version",
+          "pass": true,
+          "detail": "1.0.0 vs 1.0.0"
+        },
+        {
+          "check": "every requirement still matches its schema on re-read",
+          "pass": true,
+          "detail": "0 drifted: []"
+        },
+        {
+          "check": "every finding still matches its schema on re-read",
+          "pass": true,
+          "detail": "0 drifted: []"
+        },
+        {
+          "check": "every test case still matches its schema on re-read",
+          "pass": true,
+          "detail": "0 drifted: []"
+        },
+        {
+          "check": "workspace still exposes 'requirements' for the UI",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "workspace still exposes 'findings' for the UI",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "workspace still exposes 'test_cases' for the UI",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "workspace still exposes 'checks' for the UI",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "workspace still exposes 'requirement_status' for the UI",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+The controller shall energize the door-release relay within 400 ms of a valid badge read.
+The controller shall log every badge read with a timestamp accurate to 1 second.
+The controller shall reconnect to the server quickly after a network outage.
+The controller shall store the last 1,000 access events in non-volatile memory.
+The controller firmware shall be robust against all possible network faults.
+The controller shall reject a badge that is absent from the allow-list and return reason code DENY_UNKNOWN.
+The controller shall forward the event to the server, and it shall acknowledge receipt within 2 seconds.
+The controller shall resume normal operation within 60 seconds of power being restored.
+The controller shall accept a firmware update only over TLS 1.3.
+The controller shall retain diagnostic logs for a sufficient period.
+The controller shall sound the local buzzer for 10 seconds when a door is forced open.
+The controller shall report its health status to the server every 30 seconds.
+The HVAC controller shall maintain zone temperature within 1.5 °C of the setpoint.
+The scheduling screen shall be easy for facilities staff to use.
+The system shall log every setpoint change with the operator ID and a timestamp.
+The system shall alert the appropriate team when a zone exceeds its setpoint by 3 °C.
+The system shall sample each zone sensor at least once every 60 seconds.
+The system shall ramp fan speed up smoothly when demand increases.
+The system shall switch to economy mode when the building is unoccupied for more than 2 hours.
+The system shall retain zone telemetry for 24 months.
+The dashboard shall present all relevant information for every zone.
+The system shall raise a fault when a sensor reports no reading for 5 consecutive samples.
+When a door is forced open, the local buzzer shall sound for ten seconds.
+The dashboard shall display an active alarm within 2 seconds of receiving the alarm event.
+The dashboard shall refresh the alarm list frequently.
+The dashboard shall show each alarm's zone, type and time raised.
+The system shall escalate an unacknowledged alarm to the next level after a short delay.
+The dashboard shall require re-authentication after 15 minutes of inactivity.
+Alarm colours shall be chosen so that the display is intuitive for new operators.
+The dashboard shall allow an operator to acknowledge an alarm in no more than 2 clicks.
+The system shall delete zone telemetry 12 months after it is recorded.
+The dashboard shall list the 50 most recent alarms per page.
+The system shall notify operators of alarms, and they shall be recorded in the audit log.
+The dashboard shall export the current alarm list as a CSV file.
+The gateway shall forward each event to the server within 1 second of receipt.
+The gateway shall buffer events during an outage for a reasonable amount of time.
+The gateway shall retry a failed upload 3 times at 10-second intervals.
+The gateway shall authenticate to the server using a client certificate.
+The gateway shall compress payloads larger than the configured limit, buffer them, etc.
+The gateway shall archive outbound message logs 30 days after they are created.
+The gateway shall expose a health endpoint that returns HTTP 200 when all links are up.
+The gateway shall deliver the best possible throughput on the site network.
+The gateway shall archive inbound message logs 30 days after they are created.
+The gateway shall forward each alarm to the paging service within 1 second of receipt.

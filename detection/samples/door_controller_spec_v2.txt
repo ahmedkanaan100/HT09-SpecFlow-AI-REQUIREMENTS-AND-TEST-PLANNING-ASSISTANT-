@@ -1,0 +1,26 @@
+Door Controller Software Requirements Specification
+
+
+1 Introduction
+This document specifies the door controller used in the building access system. Requirements use shall for mandatory behaviour and should for recommended behaviour.
+
+2 Functional Requirements
+
+2.1 Access Control
+The access controller shall energize the door-release relay within 500 ms of receiving a valid badge read event.
+The access controller shall log every badge read and shall reject badges that are not in the allow-list.
+The gateway shall forward events to the server, and the server must acknowledge them within 2 seconds.
+
+2.2 Alarms
+The system shall support the following alarm sources:
+- door forced open
+- door held open longer than 30 seconds
+- tamper switch on the reader housing
+On an alarm the system shall: (a) sound the local buzzer; (b) notify the security desk; and (c) record the event with a timestamp.
+The dashboard should display active alarms, e.g. door forced open, in red.
+
+3 Non-Functional Requirements
+The system shall encrypt all badge data in transit using TLS 1.2 or later.
+The controller shall keep audit logs for an appropriate period.
+The dashboard shall load within 3 seconds on the reference workstation.
+The controller must resume normal operation within 60 s after a power loss. It should keep the last 1000 events in non-volatile memory.

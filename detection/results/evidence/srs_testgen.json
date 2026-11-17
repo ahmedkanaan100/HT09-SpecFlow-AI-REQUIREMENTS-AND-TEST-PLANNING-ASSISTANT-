@@ -1,0 +1,669 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "tg-20261019T191703Z-58e60d",
+  "started_at": "2026-10-19T19:17:03Z",
+  "finished_at": "2026-10-19T19:17:24Z",
+  "model": "claude-sonnet-5-5",
+  "is_mock": false,
+  "prompt_version": "testgen_v1",
+  "prompt_sha256": "875108f0c03c",
+  "config": {
+    "batch_size": 5,
+    "max_batch_chars": 12000,
+    "long_requirement_chars": 4000,
+    "max_attempts": 2,
+    "skip_reviewed": true,
+    "prompt_file": "testgen_v1.md"
+  },
+  "stats": {
+    "requirements_total": 12,
+    "requirements_generated": 12,
+    "requirements_partial": 0,
+    "requirements_error": 0,
+    "requirements_skipped_reviewed": 0,
+    "llm_calls": 3,
+    "retries": 0,
+    "raw_tests": 12,
+    "accepted_tests": 12,
+    "rejected_tests": 0,
+    "invalid_test_rate": 0.0,
+    "tests_with_assumed_values": 1,
+    "rejections_by_reason": {},
+    "latency_s_total": 21.071,
+    "latency_s_mean": 7.024,
+    "latency_s_p95": 8.0199,
+    "input_tokens": 9312,
+    "output_tokens": 2877
+  },
+  "test_cases": [
+    {
+      "test_case_id": "TC-REQ-41DF45163F-1",
+      "requirement_id": "REQ-41DF45163F",
+      "finding_id": null,
+      "title": "Student registration with university email",
+      "preconditions": [
+        "Registration page is accessible",
+        "University email student01@university.edu is not yet registered",
+        "Mail inbox for that address is accessible"
+      ],
+      "steps": [
+        "Open the registration page",
+        "Enter student01@university.edu, a valid name and a password meeting policy",
+        "Submit the registration form",
+        "Check the account list for the new account"
+      ],
+      "expected_result": "Registration is accepted, HTTP 200/201 or a confirmation page is shown, and exactly 1 account exists with email student01@university.edu.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:17:10Z"
+    },
+    {
+      "test_case_id": "TC-REQ-2C66FA145B-1",
+      "requirement_id": "REQ-2C66FA145B",
+      "finding_id": null,
+      "title": "Failed login attempts are logged",
+      "preconditions": [
+        "Registered active user account 'user1' with known password",
+        "Access to the authentication log",
+        "Log has no entries for user1 failures"
+      ],
+      "steps": [
+        "Attempt login as user1 with a wrong password 3 times",
+        "Open the authentication log and filter by user1",
+        "Count entries of type failed login"
+      ],
+      "expected_result": "Exactly 3 failed-login entries for user1 are logged, each with timestamp and username, and none of them is missing.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:17:10Z"
+    },
+    {
+      "test_case_id": "TC-REQ-2DF769ECEA-1",
+      "requirement_id": "REQ-2DF769ECEA",
+      "finding_id": null,
+      "title": "Account lock after five consecutive failures",
+      "preconditions": [
+        "Registered active account 'user2' with known password",
+        "Account status is ACTIVE with 0 failed attempts"
+      ],
+      "steps": [
+        "Attempt login as user2 with a wrong password 4 times and check the account status",
+        "Attempt login a 5th time with a wrong password",
+        "Attempt login a 6th time with the correct password",
+        "Check the account status"
+      ],
+      "expected_result": "After 4 failures status is ACTIVE; after the 5th failure status is LOCKED; the 6th login with the correct password is rejected.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:17:10Z"
+    },
+    {
+      "test_case_id": "TC-REQ-D06C965237-1",
+      "requirement_id": "REQ-D06C965237",
+      "finding_id": null,
+      "title": "Password reset initiated from login page",
+      "preconditions": [
+        "Registered user with verified email",
+        "Login page is accessible",
+        "Mail inbox of the user is accessible"
+      ],
+      "steps": [
+        "Open the login page",
+        "Click the password reset link",
+        "Enter the registered email and submit",
+        "Follow the reset link received and set a new valid password",
+        "Log in with the new password"
+      ],
+      "expected_result": "Reset link is present on the login page, reset email is received, and login with the new password succeeds while login with the old password fails.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:17:10Z"
+    },
+    {
+      "test_case_id": "TC-REQ-9B364D028F-1",
+      "requirement_id": "REQ-9B364D028F",
+      "finding_id": null,
+      "title": "Permit payment by credit and debit card",
+      "preconditions": [
+        "Permit purchase available for a test user",
+        "Payment gateway in test mode",
+        "Valid test credit card and valid test debit card numbers available"
+      ],
+      "steps": [
+        "Start a permit purchase and pay with the test credit card",
+        "Record the payment result",
+        "Start a second permit purchase and pay with the test debit card",
+        "Record the payment result"
+      ],
+      "expected_result": "Both payments are approved, 2 payment confirmations are shown, and 2 permits have status PAID.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:17:10Z"
+    },
+    {
+      "test_case_id": "TC-REQ-9BE6F06AC5-1",
+      "requirement_id": "REQ-9BE6F06AC5",
+      "finding_id": null,
+      "title": "Permit generated within 10 s of payment",
+      "preconditions": [
+        "Student account with a permit purchase in cart",
+        "Payment gateway in test mode configured to approve payments",
+        "System clock synchronized with the server logs"
+      ],
+      "steps": [
+        "Submit a payment of the permit fee using a test card that is approved",
+        "Record the timestamp of the payment success confirmation",
+        "Record the timestamp at which the digital permit becomes available in the student's account",
+        "Repeat steps 1-3 for 20 separate purchases"
+      ],
+      "expected_result": "For each of the 20 purchases, a digital permit exists and the time between payment success and permit generation is at most 10 s.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:17:18Z"
+    },
+    {
+      "test_case_id": "TC-REQ-C489CDC699-1",
+      "requirement_id": "REQ-C489CDC699",
+      "finding_id": null,
+      "title": "Permit copy emailed to student",
+      "preconditions": [
+        "Student account with a verified email address",
+        "A permit has been issued to the student",
+        "Test mailbox for the student's address is accessible"
+      ],
+      "steps": [
+        "Trigger permit issuance for the student by completing a purchase",
+        "Check the student's test mailbox for a new message",
+        "Open the message and inspect its attachment or body for the permit"
+      ],
+      "expected_result": "Exactly 1 email is received at the student's address containing a copy of the permit, whose permit ID matches the issued permit.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:17:18Z"
+    },
+    {
+      "test_case_id": "TC-REQ-D06E2C9733-1",
+      "requirement_id": "REQ-D06E2C9733",
+      "finding_id": null,
+      "title": "Administrator CSV export of active permits",
+      "preconditions": [
+        "Signed in as administrator",
+        "Database contains 10 active permits and 5 expired permits with known IDs"
+      ],
+      "steps": [
+        "Open the active permits list in the administrator interface",
+        "Select the export to CSV function",
+        "Open the downloaded CSV file in a text editor"
+      ],
+      "expected_result": "A .csv file is downloaded containing exactly 10 data rows, one per active permit, matching the 10 known active permit IDs, with none of the 5 expired permits present.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:17:18Z"
+    },
+    {
+      "test_case_id": "TC-REQ-EC87B8E3C1-1",
+      "requirement_id": "REQ-EC87B8E3C1",
+      "finding_id": null,
+      "title": "Permit lookup 95th percentile under 2 s",
+      "preconditions": [
+        "System running on the reference environment with at least 1000 permits stored",
+        "Load tool able to record per-request response times"
+      ],
+      "steps": [
+        "Send 1000 permit lookup requests using valid permit IDs at a steady rate of 10 requests per second",
+        "Record the response time of each request",
+        "Compute the 95th percentile response time"
+      ],
+      "expected_result": "At least 950 of the 1000 requests (95%) have a response time of at most 2 s, and the 95th percentile is at most 2 s.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:17:18Z"
+    },
+    {
+      "test_case_id": "TC-REQ-F372D9EFC1-1",
+      "requirement_id": "REQ-F372D9EFC1",
+      "finding_id": null,
+      "title": "500 concurrent users supported",
+      "preconditions": [
+        "System deployed in the reference environment",
+        "Load tool configured with 500 distinct user sessions performing permit lookups"
+      ],
+      "steps": [
+        "Ramp up to 500 simultaneous active user sessions within 5 minutes",
+        "Hold 500 concurrent sessions for 15 minutes with each session issuing a request every 10 s",
+        "Record error responses and session drops during the hold period"
+      ],
+      "expected_result": "All 500 sessions remain active for 15 minutes, with 0 sessions dropped and an error rate (HTTP 5xx or timeouts) of 0 out of all requests.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:17:18Z"
+    },
+    {
+      "test_case_id": "TC-REQ-7C16DD4CF3-1",
+      "requirement_id": "REQ-7C16DD4CF3",
+      "finding_id": "F-REQ-7C16DD4CF3-untestable",
+      "title": "First-time user task completion rate",
+      "preconditions": [
+        "Interface build deployed in a test environment",
+        "10 participants who have never used the interface recruited",
+        "A list of 5 core tasks defined, each with a clear end state",
+        "No training or help given to participants"
+      ],
+      "steps": [
+        "Give each participant the 5 core tasks one at a time",
+        "Observe each participant and record whether each task is completed without outside assistance",
+        "Record the time taken for each task",
+        "Ask each participant to complete a 10-item System Usability Scale questionnaire after the tasks"
+      ],
+      "expected_result": "At least 90% of task attempts (45 of 50) are completed unaided, and the mean SUS score is at least 70 (assumed criterion - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:17:24Z"
+    },
+    {
+      "test_case_id": "TC-REQ-7B4B4468A7-1",
+      "requirement_id": "REQ-7B4B4468A7",
+      "finding_id": null,
+      "title": "WCAG 2.1 AA conformance of all pages",
+      "preconditions": [
+        "Complete list of all application pages and states is available",
+        "Automated accessibility scanner supporting WCAG 2.1 AA (e.g. axe-core) is installed",
+        "Screen reader (e.g. NVDA) is available"
+      ],
+      "steps": [
+        "Run the automated scanner against every page in the page list",
+        "Record every violation tagged WCAG 2.1 A or AA",
+        "Navigate each page using only the keyboard and check that all interactive elements are reachable, operable and show a visible focus indicator",
+        "Check text contrast ratios on each page with a contrast tool",
+        "Navigate the key pages with the screen reader and check that labels, headings and alt text are announced"
+      ],
+      "expected_result": "The scanner reports 0 WCAG 2.1 A/AA violations on 100% of pages. Text contrast is at least 4.5:1 for normal text and 3:1 for large text. All functions are operable by keyboard alone. The screen reader announces a label for every control and alt text for every informative image.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:17:24Z"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "REQ-41DF45163F",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-2C66FA145B",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-2DF769ECEA",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-D06C965237",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-9B364D028F",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-9BE6F06AC5",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-C489CDC699",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-D06E2C9733",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-EC87B8E3C1",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-F372D9EFC1",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-7C16DD4CF3",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-7B4B4468A7",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ],
+  "rejected": [],
+  "calls": [
+    {
+      "ts": "2026-10-19T19:17:10Z",
+      "run_id": "tg-20261019T191703Z-58e60d",
+      "batch_id": "tg-20261019T191703Z-58e60d-T001",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "REQ-41DF45163F",
+        "REQ-2C66FA145B",
+        "REQ-2DF769ECEA",
+        "REQ-D06C965237",
+        "REQ-9B364D028F"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"REQ-41DF45163F\">\n<text>\nThe system shall allow students to register using their university email address.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"REQ-2C66FA145B\">\n<text>\nThe system shall log all failed login attempts.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"REQ-2DF769ECEA\">\n<text>\nThe system shall lock the account after five consecutive failures.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"REQ-D06C965237\">\n<text>\nUsers must be able to reset their password from the login page.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"REQ-9B364D028F\">\n<text>\nThe system shall support permit payment by credit card and debit card.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "REQ-41DF45163F",
+            "finding_id": null,
+            "title": "Student registration with university email",
+            "preconditions": [
+              "Registration page is accessible",
+              "University email student01@university.edu is not yet registered",
+              "Mail inbox for that address is accessible"
+            ],
+            "steps": [
+              "Open the registration page",
+              "Enter student01@university.edu, a valid name and a password meeting policy",
+              "Submit the registration form",
+              "Check the account list for the new account"
+            ],
+            "expected_result": "Registration is accepted, HTTP 200/201 or a confirmation page is shown, and exactly 1 account exists with email student01@university.edu."
+          },
+          {
+            "requirement_id": "REQ-2C66FA145B",
+            "finding_id": null,
+            "title": "Failed login attempts are logged",
+            "preconditions": [
+              "Registered active user account 'user1' with known password",
+              "Access to the authentication log",
+              "Log has no entries for user1 failures"
+            ],
+            "steps": [
+              "Attempt login as user1 with a wrong password 3 times",
+              "Open the authentication log and filter by user1",
+              "Count entries of type failed login"
+            ],
+            "expected_result": "Exactly 3 failed-login entries for user1 are logged, each with timestamp and username, and none of them is missing."
+          },
+          {
+            "requirement_id": "REQ-2DF769ECEA",
+            "finding_id": null,
+            "title": "Account lock after five consecutive failures",
+            "preconditions": [
+              "Registered active account 'user2' with known password",
+              "Account status is ACTIVE with 0 failed attempts"
+            ],
+            "steps": [
+              "Attempt login as user2 with a wrong password 4 times and check the account status",
+              "Attempt login a 5th time with a wrong password",
+              "Attempt login a 6th time with the correct password",
+              "Check the account status"
+            ],
+            "expected_result": "After 4 failures status is ACTIVE; after the 5th failure status is LOCKED; the 6th login with the correct password is rejected."
+          },
+          {
+            "requirement_id": "REQ-D06C965237",
+            "finding_id": null,
+            "title": "Password reset initiated from login page",
+            "preconditions": [
+              "Registered user with verified email",
+              "Login page is accessible",
+              "Mail inbox of the user is accessible"
+            ],
+            "steps": [
+              "Open the login page",
+              "Click the password reset link",
+              "Enter the registered email and submit",
+              "Follow the reset link received and set a new valid password",
+              "Log in with the new password"
+            ],
+            "expected_result": "Reset link is present on the login page, reset email is received, and login with the new password succeeds while login with the old password fails."
+          },
+          {
+            "requirement_id": "REQ-9B364D028F",
+            "finding_id": null,
+            "title": "Permit payment by credit and debit card",
+            "preconditions": [
+              "Permit purchase available for a test user",
+              "Payment gateway in test mode",
+              "Valid test credit card and valid test debit card numbers available"
+            ],
+            "steps": [
+              "Start a permit purchase and pay with the test credit card",
+              "Record the payment result",
+              "Start a second permit purchase and pay with the test debit card",
+              "Record the payment result"
+            ],
+            "expected_result": "Both payments are approved, 2 payment confirmations are shown, and 2 permits have status PAID."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 7.3582,
+      "input_tokens": 3120,
+      "output_tokens": 1019,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-19T19:17:18Z",
+      "run_id": "tg-20261019T191703Z-58e60d",
+      "batch_id": "tg-20261019T191703Z-58e60d-T002",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "REQ-9BE6F06AC5",
+        "REQ-C489CDC699",
+        "REQ-D06E2C9733",
+        "REQ-EC87B8E3C1",
+        "REQ-F372D9EFC1"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"REQ-9BE6F06AC5\">\n<text>\nThe system shall generate a digital permit within 10 seconds of a successful payment.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"REQ-C489CDC699\">\n<text>\nThe system shall email a copy of the permit to the student.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"REQ-D06E2C9733\">\n<text>\nThe administrator should be able to export the list of active permits\nto a CSV file.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"REQ-EC87B8E3C1\">\n<text>\nThe system shall respond to permit lookup requests within 2 seconds for 95% of requests.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"REQ-F372D9EFC1\">\n<text>\nThe SYSTEM SHALL support at least 500 concurrent users.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "REQ-9BE6F06AC5",
+            "finding_id": null,
+            "title": "Permit generated within 10 s of payment",
+            "preconditions": [
+              "Student account with a permit purchase in cart",
+              "Payment gateway in test mode configured to approve payments",
+              "System clock synchronized with the server logs"
+            ],
+            "steps": [
+              "Submit a payment of the permit fee using a test card that is approved",
+              "Record the timestamp of the payment success confirmation",
+              "Record the timestamp at which the digital permit becomes available in the student's account",
+              "Repeat steps 1-3 for 20 separate purchases"
+            ],
+            "expected_result": "For each of the 20 purchases, a digital permit exists and the time between payment success and permit generation is at most 10 s."
+          },
+          {
+            "requirement_id": "REQ-C489CDC699",
+            "finding_id": null,
+            "title": "Permit copy emailed to student",
+            "preconditions": [
+              "Student account with a verified email address",
+              "A permit has been issued to the student",
+              "Test mailbox for the student's address is accessible"
+            ],
+            "steps": [
+              "Trigger permit issuance for the student by completing a purchase",
+              "Check the student's test mailbox for a new message",
+              "Open the message and inspect its attachment or body for the permit"
+            ],
+            "expected_result": "Exactly 1 email is received at the student's address containing a copy of the permit, whose permit ID matches the issued permit."
+          },
+          {
+            "requirement_id": "REQ-D06E2C9733",
+            "finding_id": null,
+            "title": "Administrator CSV export of active permits",
+            "preconditions": [
+              "Signed in as administrator",
+              "Database contains 10 active permits and 5 expired permits with known IDs"
+            ],
+            "steps": [
+              "Open the active permits list in the administrator interface",
+              "Select the export to CSV function",
+              "Open the downloaded CSV file in a text editor"
+            ],
+            "expected_result": "A .csv file is downloaded containing exactly 10 data rows, one per active permit, matching the 10 known active permit IDs, with none of the 5 expired permits present."
+          },
+          {
+            "requirement_id": "REQ-EC87B8E3C1",
+            "finding_id": null,
+            "title": "Permit lookup 95th percentile under 2 s",
+            "preconditions": [
+              "System running on the reference environment with at least 1000 permits stored",
+              "Load tool able to record per-request response times"
+            ],
+            "steps": [
+              "Send 1000 permit lookup requests using valid permit IDs at a steady rate of 10 requests per second",
+              "Record the response time of each request",
+              "Compute the 95th percentile response time"
+            ],
+            "expected_result": "At least 950 of the 1000 requests (95%) have a response time of at most 2 s, and the 95th percentile is at most 2 s."
+          },
+          {
+            "requirement_id": "REQ-F372D9EFC1",
+            "finding_id": null,
+            "title": "500 concurrent users supported",
+            "preconditions": [
+              "System deployed in the reference environment",
+              "Load tool configured with 500 distinct user sessions performing permit lookups"
+            ],
+            "steps": [
+              "Ramp up to 500 simultaneous active user sessions within 5 minutes",
+              "Hold 500 concurrent sessions for 15 minutes with each session issuing a request every 10 s",
+              "Record error responses and session drops during the hold period"
+            ],
+            "expected_result": "All 500 sessions remain active for 15 minutes, with 0 sessions dropped and an error rate (HTTP 5xx or timeouts) of 0 out of all requests."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 8.0199,
+      "input_tokens": 3165,
+      "output_tokens": 1148,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-19T19:17:24Z",
+      "run_id": "tg-20261019T191703Z-58e60d",
+      "batch_id": "tg-20261019T191703Z-58e60d-T003",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "REQ-7C16DD4CF3",
+        "REQ-7B4B4468A7"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"REQ-7C16DD4CF3\">\n<text>\nThe interface should be easy to use.\n</text>\n<findings>\n<finding id=\"F-REQ-7C16DD4CF3-untestable\" issue_type=\"untestable\" evidence_quote=\"easy to use\">Subjective wording with no acceptance criterion; no single number fixes it.</finding>\n</findings>\n</requirement>\n<requirement id=\"REQ-7B4B4468A7\">\n<text>\nAll pages must meet WCAG 2.1 AA accessibility guidelines.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "REQ-7C16DD4CF3",
+            "finding_id": "F-REQ-7C16DD4CF3-untestable",
+            "title": "First-time user task completion rate",
+            "preconditions": [
+              "Interface build deployed in a test environment",
+              "10 participants who have never used the interface recruited",
+              "A list of 5 core tasks defined, each with a clear end state",
+              "No training or help given to participants"
+            ],
+            "steps": [
+              "Give each participant the 5 core tasks one at a time",
+              "Observe each participant and record whether each task is completed without outside assistance",
+              "Record the time taken for each task",
+              "Ask each participant to complete a 10-item System Usability Scale questionnaire after the tasks"
+            ],
+            "expected_result": "At least 90% of task attempts (45 of 50) are completed unaided, and the mean SUS score is at least 70 (assumed criterion - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "REQ-7B4B4468A7",
+            "finding_id": null,
+            "title": "WCAG 2.1 AA conformance of all pages",
+            "preconditions": [
+              "Complete list of all application pages and states is available",
+              "Automated accessibility scanner supporting WCAG 2.1 AA (e.g. axe-core) is installed",
+              "Screen reader (e.g. NVDA) is available"
+            ],
+            "steps": [
+              "Run the automated scanner against every page in the page list",
+              "Record every violation tagged WCAG 2.1 A or AA",
+              "Navigate each page using only the keyboard and check that all interactive elements are reachable, operable and show a visible focus indicator",
+              "Check text contrast ratios on each page with a contrast tool",
+              "Navigate the key pages with the screen reader and check that labels, headings and alt text are announced"
+            ],
+            "expected_result": "The scanner reports 0 WCAG 2.1 A/AA violations on 100% of pages. Text contrast is at least 4.5:1 for normal text and 3:1 for large text. All functions are operable by keyboard alone. The screen reader announces a label for every control and alt text for every informative image."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 5.6933,
+      "input_tokens": 3027,
+      "output_tokens": 710,
+      "accepted": 2,
+      "rejected": 0
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "generated": "2026-10-29",
+  "model": "claude-sonnet-5-5",
+  "runs": {
+    "adversarial": {
+      "overall": {
+        "tp": 12,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9231,
+        "recall": 0.9231,
+        "f1": 0.9231
+      },
+      "over_flagging": {
+        "clean_requirements": 16,
+        "clean_requirements_flagged": [],
+        "false_positive_rate_requirements": 0.0,
+        "decoy_pairs": [
+          "AD20~AD21",
+          "AD22~AD23",
+          "AD24~AD25"
+        ],
+        "decoy_pairs_flagged": [],
+        "false_positive_rate_pairs": 0.0
+      },
+      "by_family": {
+        "perfect": {
+          "requirements": 10,
+          "gold_labels": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "false_negative_rate": null
+        },
+        "stacked": {
+          "requirements": 5,
+          "gold_labels": 11,
+          "tp": 10,
+          "fp": 0,
+          "fn": 1,
+          "false_negative_rate": 0.0909
+        },
+        "near_duplicate_true": {
+          "requirements": 4,
+          "gold_labels": 2,
+          "tp": 2,
+          "fp": 1,
+          "fn": 0,
+          "false_negative_rate": 0.0
+        },
+        "near_duplicate_decoy": {
+          "requirements": 6,
+          "gold_labels": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "false_negative_rate": null
+        }
+      },
+      "stacked": [
+        {
+          "requirement_id": "AD11",
+          "expected": [
+            "missing_measure",
+            "untestable"
+          ],
+          "reported": [
+            "missing_measure",
+            "untestable"
+          ],
+          "all_reported": true,
+          "extra": []
+        },
+        {
+          "requirement_id": "AD12",
+          "expected": [
+            "ambiguous",
+            "missing_measure"
+          ],
+          "reported": [
+            "missing_measure"
+          ],
+          "all_reported": false,
+          "extra": []
+        },
+        {
+          "requirement_id": "AD13",
+          "expected": [
+            "missing_measure",
+            "untestable"
+          ],
+          "reported": [
+            "missing_measure",
+            "untestable"
+          ],
+          "all_reported": true,
+          "extra": []
+        },
+        {
+          "requirement_id": "AD14",
+          "expected": [
+            "ambiguous",
+            "missing_measure",
+            "untestable"
+          ],
+          "reported": [
+            "ambiguous",
+            "missing_measure",
+            "untestable"
+          ],
+          "all_reported": true,
+          "extra": []
+        },
+        {
+          "requirement_id": "AD15",
+          "expected": [
+            "ambiguous",
+            "missing_measure"
+          ],
+          "reported": [
+            "ambiguous",
+            "missing_measure"
+          ],
+          "all_reported": true,
+          "extra": []
+        }
+      ],
+      "ungrounded_evidence_rate": 0.0,
+      "testgen": {
+        "requirements_total": 25,
+        "requirements_generated": 25,
+        "requirements_partial": 0,
+        "requirements_error": 0,
+        "requirements_skipped_reviewed": 0,
+        "llm_calls": 5,
+        "retries": 0,
+        "raw_tests": 30,
+        "accepted_tests": 30,
+        "rejected_tests": 0,
+        "invalid_test_rate": 0.0,
+        "tests_with_assumed_values": 9,
+        "rejections_by_reason": {},
+        "latency_s_total": 47.595,
+        "latency_s_mean": 9.519,
+        "latency_s_p95": 14.2416,
+        "input_tokens": 16880,
+        "output_tokens": 6864
+      }
+    },
+    "adversarial_keyword_baseline": {
+      "overall": {
+        "tp": 9,
+        "fp": 5,
+        "fn": 4,
+        "precision": 0.6429,
+        "recall": 0.6923,
+        "f1": 0.6667
+      },
+      "over_flagging": {
+        "clean_requirements": 16,
+        "clean_requirements_flagged": [
+          "AD20",
+          "AD21",
+          "AD22",
+          "AD23",
+          "AD24",
+          "AD25"
+        ],
+        "false_positive_rate_requirements": 0.375,
+        "decoy_pairs": [
+          "AD20~AD21",
+          "AD22~AD23",
+          "AD24~AD25"
+        ],
+        "decoy_pairs_flagged": [
+          "AD20~AD21",
+          "AD22~AD23",
+          "AD24~AD25"
+        ],
+        "false_positive_rate_pairs": 1.0
+      }
+    },
+    "group_simulated": {
+      "overall": {
+        "tp": 17,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.8947,
+        "recall": 0.9444,
+        "f1": 0.9189
+      },
+      "over_flagging": {
+        "clean_requirements": 25,
+        "clean_requirements_flagged": [],
+        "false_positive_rate_requirements": 0.0,
+        "decoy_pairs": [
+          "G40~G43",
+          "G35~G44"
+        ],
+        "decoy_pairs_flagged": [],
+        "false_positive_rate_pairs": 0.0
+      },
+      "ungrounded_evidence_rate": 0.0,
+      "testgen": {
+        "requirements_total": 44,
+        "requirements_generated": 43,
+        "requirements_partial": 0,
+        "requirements_error": 1,
+        "requirements_skipped_reviewed": 0,
+        "llm_calls": 10,
+        "retries": 1,
+        "raw_tests": 47,
+        "accepted_tests": 45,
+        "rejected_tests": 2,
+        "invalid_test_rate": 0.0426,
+        "tests_with_assumed_values": 11,
+        "rejections_by_reason": {
+          "vague_expected_result": 2
+        },
+        "latency_s_total": 81.352,
+        "latency_s_mean": 8.135,
+        "latency_s_p95": 10.027,
+        "input_tokens": 32591,
+        "output_tokens": 11292
+      },
+      "WARNING": "SIMULATED set - not the group's official precision/recall"
+    },
+    "demo_readiness": {
+      "demo_ready": true,
+      "stages": "6/6",
+      "seconds_total": 63.1,
+      "counts": {
+        "requirements": 16,
+        "findings": 3,
+        "test_cases": 16,
+        "llm_calls": 8
+      }
+    }
+  },
+  "rubric": {
+    "adversarial": {
+      "n": 30,
+      "scored": 30,
+      "verifies": {
+        "n": 30,
+        "mean": 4.33,
+        "min": 2,
+        "max": 5,
+        "distribution": {
+          "1": 0,
+          "2": 2,
+          "3": 4,
+          "4": 6,
+          "5": 18
+        }
+      },
+      "concrete": {
+        "n": 30,
+        "mean": 4.6,
+        "min": 3,
+        "max": 5,
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 4,
+          "4": 4,
+          "5": 22
+        }
+      },
+      "measurable": {
+        "n": 30,
+        "mean": 4.93,
+        "min": 3,
+        "max": 5,
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 0,
+          "5": 29
+        }
+      },
+      "total": {
+        "mean": 13.87,
+        "min": 10,
+        "max": 15,
+        "max_possible": 15,
+        "at_or_above_12": 27,
+        "below_9": 0
+      }
+    },
+    "group_simulated": {
+      "n": 45,
+      "scored": 45,
+      "verifies": {
+        "n": 45,
+        "mean": 4.78,
+        "min": 4,
+        "max": 5,
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 10,
+          "5": 35
+        }
+      },
+      "concrete": {
+        "n": 45,
+        "mean": 4.69,
+        "min": 3,
+        "max": 5,
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 3,
+          "4": 8,
+          "5": 34
+        }
+      },
+      "measurable": {
+        "n": 45,
+        "mean": 4.93,
+        "min": 3,
+        "max": 5,
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 1,
+          "5": 43
+        }
+      },
+      "total": {
+        "mean": 14.4,
+        "min": 11,
+        "max": 15,
+        "max_possible": 15,
+        "at_or_above_12": 44,
+        "below_9": 0
+      }
+    },
+    "note": "suggested (rule-based prefill); reviewer columns are empty pending Student C's pass"
+  },
+  "calls": {
+    "real_model_calls": 38,
+    "errors": 0,
+    "by_mode": {
+      "single": 12,
+      "pair": 4,
+      "testgen": 22
+    },
+    "input_tokens": 142073,
+    "output_tokens": 32336,
+    "estimated_cost_usd": 0.61,
+    "latency_mean_s": 6.08,
+    "latency_p95_s": 9.94
+  }
+}

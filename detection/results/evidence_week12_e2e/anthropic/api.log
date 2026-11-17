@@ -1,0 +1,36 @@
+INFO:     Started server process [73505]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60244 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60256 - "GET /api/workspace HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60256 - "GET /api/workspace HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60256 - "GET /api/versions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60256 - "POST /api/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60256 - "GET /api/versions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60256 - "OPTIONS /api/runs/1/client-timing HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60257 - "POST /api/runs/1/client-timing HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60257 - "OPTIONS /api/findings/F-REQ-805ED86514-missing_measure HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60256 - "PATCH /api/findings/F-REQ-805ED86514-missing_measure HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60256 - "OPTIONS /api/test-cases/TC-REQ-805ED86514-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60257 - "PATCH /api/test-cases/TC-REQ-805ED86514-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60257 - "GET /api/workspace HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60256 - "GET /api/workspace HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60256 - "GET /api/versions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60256 - "POST /api/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60256 - "GET /api/versions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60256 - "OPTIONS /api/runs/2/client-timing HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60256 - "POST /api/runs/2/client-timing HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60256 - "GET /api/runs?limit=15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60281 - "GET /api/runs?limit=15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60281 - "GET /api/assistant HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60256 - "GET /api/assistant HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60256 - "OPTIONS /api/assistant/ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60281 - "POST /api/assistant/ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60281 - "POST /api/assistant/ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60282 - "GET /api/runs?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60283 - "GET /api/assistant HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [73505]

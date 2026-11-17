@@ -1,0 +1,478 @@
+{
+  "sets": {
+    "adversarial": {
+      "run_id": "run-20261115T200849Z-f68b68",
+      "model": "claude-sonnet-5-5",
+      "is_mock": false,
+      "prompt_version": "detect_v1",
+      "requirements": 25,
+      "labels": 13,
+      "prf": {
+        "units": 30,
+        "tp": 12,
+        "fp": 1,
+        "fn": 1,
+        "n_boot": 2000,
+        "seed": 20261115,
+        "precision": 0.9231,
+        "precision_ci95": [
+          0.7141,
+          1.0
+        ],
+        "recall": 0.9231,
+        "recall_ci95": [
+          0.75,
+          1.0
+        ],
+        "f1": 0.9231,
+        "f1_ci95": [
+          0.7692,
+          1.0
+        ]
+      },
+      "per_issue_type": {
+        "ambiguous": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8
+        },
+        "missing_measure": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1.0,
+          "f1": 0.9091
+        },
+        "untestable": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "duplicate_meaning": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "potential_conflict": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "agreement": {
+        "ambiguous": {
+          "cells": 25,
+          "human_positive": 3,
+          "model_positive": 2,
+          "both_positive": 2,
+          "observed_agreement": 0.96,
+          "kappa": 0.7788
+        },
+        "missing_measure": {
+          "cells": 25,
+          "human_positive": 5,
+          "model_positive": 6,
+          "both_positive": 5,
+          "observed_agreement": 0.96,
+          "kappa": 0.8837
+        },
+        "untestable": {
+          "cells": 25,
+          "human_positive": 3,
+          "model_positive": 3,
+          "both_positive": 3,
+          "observed_agreement": 1.0,
+          "kappa": 1.0
+        },
+        "duplicate_meaning": {
+          "cells": 5,
+          "human_positive": 1,
+          "model_positive": 1,
+          "both_positive": 1,
+          "observed_agreement": 1.0,
+          "kappa": 1.0
+        },
+        "potential_conflict": {
+          "cells": 5,
+          "human_positive": 1,
+          "model_positive": 1,
+          "both_positive": 1,
+          "observed_agreement": 1.0,
+          "kappa": 1.0
+        },
+        "overall": {
+          "cells": 85,
+          "human_positive": 13,
+          "model_positive": 13,
+          "both_positive": 12,
+          "observed_agreement": 0.9765,
+          "kappa": 0.9092
+        }
+      },
+      "unsupported_claims": {
+        "raw_findings": 13,
+        "accepted": 13,
+        "unsupported": 0,
+        "rate_proposed": 0.0,
+        "rate_reaching_reviewer": 0.0,
+        "other_rejections": {}
+      },
+      "clean_requirements_flagged": [],
+      "batch_audit": {
+        "run_id": "run-20261115T200849Z-f68b68",
+        "calls": 5,
+        "retries": 0,
+        "units_checked": 30,
+        "units_in_no_successful_call": [],
+        "units_in_several_successful_calls": [],
+        "calls_missing_fields": [],
+        "complete": true
+      },
+      "errors": [
+        {
+          "requirement_id": "AD12",
+          "related_requirement_id": "",
+          "issue_type": "ambiguous",
+          "outcome": "FN",
+          "confidence": "",
+          "pred_evidence_quote": "",
+          "gold_evidence_quote": "it shall retry",
+          "note": ""
+        },
+        {
+          "requirement_id": "AD17",
+          "related_requirement_id": "",
+          "issue_type": "missing_measure",
+          "outcome": "FP",
+          "confidence": 0.6,
+          "pred_evidence_quote": "an SMS shall be sent",
+          "gold_evidence_quote": "",
+          "note": ""
+        }
+      ]
+    },
+    "groupsim": {
+      "run_id": "run-20261115T200911Z-0c3aa2",
+      "model": "claude-sonnet-5-5",
+      "is_mock": false,
+      "prompt_version": "detect_v1",
+      "requirements": 44,
+      "labels": 18,
+      "prf": {
+        "units": 48,
+        "tp": 17,
+        "fp": 3,
+        "fn": 1,
+        "n_boot": 2000,
+        "seed": 20261115,
+        "precision": 0.85,
+        "precision_ci95": [
+          0.7,
+          1.0
+        ],
+        "recall": 0.9444,
+        "recall_ci95": [
+          0.8333,
+          1.0
+        ],
+        "f1": 0.8947,
+        "f1_ci95": [
+          0.8,
+          0.9744
+        ]
+      },
+      "per_issue_type": {
+        "ambiguous": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.6667,
+          "recall": 0.8,
+          "f1": 0.7273
+        },
+        "missing_measure": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8571,
+          "recall": 1.0,
+          "f1": 0.9231
+        },
+        "untestable": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "duplicate_meaning": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "potential_conflict": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "agreement": {
+        "ambiguous": {
+          "cells": 44,
+          "human_positive": 5,
+          "model_positive": 6,
+          "both_positive": 4,
+          "observed_agreement": 0.9318,
+          "kappa": 0.6887
+        },
+        "missing_measure": {
+          "cells": 44,
+          "human_positive": 6,
+          "model_positive": 7,
+          "both_positive": 6,
+          "observed_agreement": 0.9773,
+          "kappa": 0.9098
+        },
+        "untestable": {
+          "cells": 44,
+          "human_positive": 5,
+          "model_positive": 5,
+          "both_positive": 5,
+          "observed_agreement": 1.0,
+          "kappa": 1.0
+        },
+        "duplicate_meaning": {
+          "cells": 4,
+          "human_positive": 1,
+          "model_positive": 1,
+          "both_positive": 1,
+          "observed_agreement": 1.0,
+          "kappa": 1.0
+        },
+        "potential_conflict": {
+          "cells": 4,
+          "human_positive": 1,
+          "model_positive": 1,
+          "both_positive": 1,
+          "observed_agreement": 1.0,
+          "kappa": 1.0
+        },
+        "overall": {
+          "cells": 140,
+          "human_positive": 18,
+          "model_positive": 20,
+          "both_positive": 17,
+          "observed_agreement": 0.9714,
+          "kappa": 0.8783
+        }
+      },
+      "unsupported_claims": {
+        "raw_findings": 20,
+        "accepted": 20,
+        "unsupported": 0,
+        "rate_proposed": 0.0,
+        "rate_reaching_reviewer": 0.0,
+        "other_rejections": {}
+      },
+      "clean_requirements_flagged": [
+        "G08"
+      ],
+      "batch_audit": {
+        "run_id": "run-20261115T200911Z-0c3aa2",
+        "calls": 7,
+        "retries": 0,
+        "units_checked": 48,
+        "units_in_no_successful_call": [],
+        "units_in_several_successful_calls": [],
+        "calls_missing_fields": [],
+        "complete": true
+      },
+      "errors": [
+        {
+          "requirement_id": "G08",
+          "related_requirement_id": "",
+          "issue_type": "ambiguous",
+          "outcome": "FP",
+          "confidence": 0.5,
+          "pred_evidence_quote": "resume normal operation",
+          "gold_evidence_quote": "",
+          "note": ""
+        },
+        {
+          "requirement_id": "G21",
+          "related_requirement_id": "",
+          "issue_type": "ambiguous",
+          "outcome": "FP",
+          "confidence": 0.8,
+          "pred_evidence_quote": "all relevant information",
+          "gold_evidence_quote": "",
+          "note": ""
+        },
+        {
+          "requirement_id": "G27",
+          "related_requirement_id": "",
+          "issue_type": "ambiguous",
+          "outcome": "FN",
+          "confidence": "",
+          "pred_evidence_quote": "",
+          "gold_evidence_quote": "the next level",
+          "note": ""
+        },
+        {
+          "requirement_id": "G39",
+          "related_requirement_id": "",
+          "issue_type": "missing_measure",
+          "outcome": "FP",
+          "confidence": 0.5,
+          "pred_evidence_quote": "the configured limit",
+          "gold_evidence_quote": "",
+          "note": ""
+        }
+      ]
+    }
+  },
+  "pooled": {
+    "sets": [
+      "adversarial",
+      "groupsim"
+    ],
+    "requirements": 69,
+    "labels": 31,
+    "prf": {
+      "units": 78,
+      "tp": 29,
+      "fp": 4,
+      "fn": 2,
+      "n_boot": 2000,
+      "seed": 20261115,
+      "precision": 0.8788,
+      "precision_ci95": [
+        0.7647,
+        0.9714
+      ],
+      "recall": 0.9355,
+      "recall_ci95": [
+        0.8438,
+        1.0
+      ],
+      "f1": 0.9062,
+      "f1_ci95": [
+        0.8333,
+        0.9697
+      ]
+    },
+    "agreement": {
+      "ambiguous": {
+        "cells": 69,
+        "human_positive": 8,
+        "model_positive": 8,
+        "both_positive": 6,
+        "observed_agreement": 0.942,
+        "kappa": 0.7172
+      },
+      "missing_measure": {
+        "cells": 69,
+        "human_positive": 11,
+        "model_positive": 13,
+        "both_positive": 11,
+        "observed_agreement": 0.971,
+        "kappa": 0.8993
+      },
+      "untestable": {
+        "cells": 69,
+        "human_positive": 8,
+        "model_positive": 8,
+        "both_positive": 8,
+        "observed_agreement": 1.0,
+        "kappa": 1.0
+      },
+      "duplicate_meaning": {
+        "cells": 9,
+        "human_positive": 2,
+        "model_positive": 2,
+        "both_positive": 2,
+        "observed_agreement": 1.0,
+        "kappa": 1.0
+      },
+      "potential_conflict": {
+        "cells": 9,
+        "human_positive": 2,
+        "model_positive": 2,
+        "both_positive": 2,
+        "observed_agreement": 1.0,
+        "kappa": 1.0
+      },
+      "overall": {
+        "cells": 225,
+        "human_positive": 31,
+        "model_positive": 33,
+        "both_positive": 29,
+        "observed_agreement": 0.9733,
+        "kappa": 0.8907
+      }
+    },
+    "unsupported_claims": {
+      "raw_findings": 33,
+      "unsupported": 0,
+      "rate_proposed": 0.0,
+      "rate_reaching_reviewer": 0.0
+    }
+  },
+  "latency": {
+    "all": {
+      "calls": 12,
+      "mean": 3.238,
+      "p50": 2.91,
+      "p90": 3.988,
+      "p95": 4.803,
+      "p99": 5.575,
+      "max": 5.768,
+      "per_unit_p50": 0.486,
+      "per_unit_p95": 1.093
+    },
+    "pair": {
+      "calls": 2,
+      "mean": 2.821,
+      "p50": 2.821,
+      "p90": 2.903,
+      "p95": 2.913,
+      "p99": 2.921,
+      "max": 2.923,
+      "per_unit_p50": 0.637,
+      "per_unit_p95": 0.721
+    },
+    "single": {
+      "calls": 10,
+      "mean": 3.322,
+      "p50": 3.212,
+      "p90": 4.189,
+      "p95": 4.979,
+      "p99": 5.61,
+      "max": 5.768,
+      "per_unit_p50": 0.465,
+      "per_unit_p95": 1.169
+    },
+    "excluded_mock_calls": 0
+  },
+  "note": "Intervals are percentile bootstrap over requirements and candidate pairs (seed fixed). Kappa is computed on the unit x issue-type grid, so it rewards agreeing that a requirement is clean."
+}

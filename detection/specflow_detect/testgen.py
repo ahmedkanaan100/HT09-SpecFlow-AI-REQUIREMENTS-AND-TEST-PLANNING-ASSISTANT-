@@ -81,6 +81,39 @@ _OBSERVABLE = re.compile(
 )
 MIN_STEP_WORDS = 3
 
+# --------------------------------------------------------------------------- assumptions a reviewer must confirm
+# When a requirement gives no number, the generator proposes one and marks it; when a requirement is ambiguous,
+# the generator states the reading it chose. Both are the test's own decision rather than the requirement's, so
+# both have to be visible to the reviewer. These are DERIVED FROM THE TEXT on every read (see storage._test_row),
+# never stored: if a reviewer edits the marker away after confirming the value, the flag clears by itself.
+ASSUMPTION_THRESHOLD = "threshold"        # an invented number, e.g. "(assumed threshold - confirm with requirement owner)"
+ASSUMPTION_INTERPRETATION = "interpretation"   # a chosen reading, e.g. "Interpretation: 'they' refers to the alarms"
+_ASSUMED_PAREN = re.compile(r"\((?:assumed|assuming|assumption)\b[^)]*\)", re.I)
+_INTERPRETATION = re.compile(r"^\s*(?:interpretation|assumed|assumption)\b\s*[:\-]\s*(.+)$", re.I | re.S)
+
+
+def assumptions(test: dict) -> list[dict]:
+    """Every value or reading this test chose for itself, as {kind, field, text}.
+
+    Empty list means the test rests only on what the requirement actually says."""
+    out = []
+    for i, pre in enumerate(test.get("preconditions") or []):
+        m = _INTERPRETATION.match(pre)
+        if m:
+            kind = ASSUMPTION_INTERPRETATION if pre.lower().lstrip().startswith("interp") else ASSUMPTION_THRESHOLD
+            out.append({"kind": kind, "field": "preconditions", "index": i, "text": pre.strip()})
+            continue
+        for hit in _ASSUMED_PAREN.finditer(pre):
+            out.append({"kind": ASSUMPTION_THRESHOLD, "field": "preconditions", "index": i, "text": hit.group(0)})
+    for hit in _ASSUMED_PAREN.finditer(test.get("expected_result") or ""):
+        out.append({"kind": ASSUMPTION_THRESHOLD, "field": "expected_result", "index": 0, "text": hit.group(0)})
+    return out
+
+
+def has_assumptions(test: dict) -> bool:
+    return bool(assumptions(test))
+
+
 
 def _norm(s: str) -> str:
     return re.sub(r"\W+", " ", s).strip().lower()
@@ -338,19 +371,18 @@ class TestCaseGenerator:
     def build_units(requirements: list[dict], findings: list[dict], checked_ids: set | None = None) -> list[TestgenUnit]:
         """One unit per usable requirement. A finding is attached to its requirement_id (for pair findings,
         the requirement the evidence was quoted from), so each finding gets exactly one test."""
-        texts: dict[str, str] = {}
-        order: list[str] = []
+        texts: dict[str, str] = {}   # every usable requirement (context for pair findings)
+        order: list[str] = []         # requirements that get tests in this run
         for rec in requirements:
             rid, text, pre = check_requirement_record(rec)
             if rid is None or pre.status != "ok" or rid in texts:
                 continue
-            if checked_ids is not None and rid not in checked_ids:
-                continue
             texts[rid] = text
-            order.append(rid)
+            if checked_ids is None or rid in checked_ids:
+                order.append(rid)
         owned: dict = defaultdict(list)
         for f in findings:
-            if f.get("status") in EXCLUDED_FINDING_STATUSES or f.get("requirement_id") not in texts:
+            if f.get("status") in EXCLUDED_FINDING_STATUSES or f.get("requirement_id") not in order:
                 continue
             owned[f["requirement_id"]].append(f)
         units = []
@@ -479,7 +511,7 @@ class TestCaseGenerator:
         by_status = Counter(c["status"] for c in self._checks.values())
         reasons = Counter(r.reason for r in self._rejections)
         lat = sorted(c["latency_s"] for c in self._calls)
-        assumed = sum(1 for t in self._tests if "(assumed" in t["expected_result"].lower())
+        assumed = sum(1 for t in self._tests if has_assumptions(t))
         return {
             "requirements_total": n_units,
             **{f"requirements_{s}": by_status.get(s, 0) for s in TESTGEN_STATUSES},

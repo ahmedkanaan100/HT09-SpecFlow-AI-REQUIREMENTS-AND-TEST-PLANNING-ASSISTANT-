@@ -1,0 +1,154 @@
+{
+  "client": "anthropic",
+  "targets": [
+    {
+      "set": "adversarial",
+      "requirement_id": "AD12",
+      "issue_type": "ambiguous",
+      "v2_should": "find",
+      "reported_v1": false,
+      "reported_v2": false,
+      "status": "still_wrong",
+      "fixed": false
+    },
+    {
+      "set": "groupsim",
+      "requirement_id": "G27",
+      "issue_type": "ambiguous",
+      "v2_should": "find",
+      "reported_v1": false,
+      "reported_v2": false,
+      "status": "still_wrong",
+      "fixed": false
+    },
+    {
+      "set": "adversarial",
+      "requirement_id": "AD17",
+      "issue_type": "missing_measure",
+      "v2_should": "drop",
+      "reported_v1": true,
+      "reported_v2": false,
+      "status": "fixed",
+      "fixed": true
+    },
+    {
+      "set": "groupsim",
+      "requirement_id": "G16",
+      "issue_type": "missing_measure",
+      "v2_should": "drop",
+      "reported_v1": false,
+      "reported_v2": false,
+      "status": "already_right_in_v1_rerun",
+      "fixed": false
+    }
+  ],
+  "changes": {
+    "adversarial": {
+      "gained_by_v2": [],
+      "lost_by_v2": [
+        {
+          "key": [
+            "single",
+            "AD17",
+            "missing_measure"
+          ],
+          "was_correct": false
+        }
+      ],
+      "v1_vs_29_oct_differences": 0
+    },
+    "groupsim": {
+      "gained_by_v2": [],
+      "lost_by_v2": [
+        {
+          "key": [
+            "single",
+            "G08",
+            "ambiguous"
+          ],
+          "was_correct": false
+        },
+        {
+          "key": [
+            "single",
+            "G21",
+            "ambiguous"
+          ],
+          "was_correct": false
+        }
+      ],
+      "v1_vs_29_oct_differences": 3
+    },
+    "student_b_draft": {
+      "gained_by_v2": [],
+      "lost_by_v2": [
+        {
+          "key": [
+            "single",
+            "CHA12",
+            "missing_measure"
+          ],
+          "was_correct": false
+        },
+        {
+          "key": [
+            "single",
+            "OPE04",
+            "missing_measure"
+          ],
+          "was_correct": false
+        }
+      ]
+    }
+  },
+  "summary": {
+    "detect_v1": {
+      "held_out_pooled": {
+        "precision": 0.8788,
+        "recall": 0.9355,
+        "f1": 0.9062,
+        "precision_ci95": [
+          0.7647,
+          0.9714
+        ],
+        "recall_ci95": [
+          0.8438,
+          1.0
+        ]
+      },
+      "kappa_held_out": 0.8907,
+      "student_b_draft": {
+        "precision": 0.8571,
+        "recall": 1.0,
+        "f1": 0.9231
+      },
+      "unsupported_rate": 0.0,
+      "latency_p50": 3.126,
+      "latency_p95": 5.374
+    },
+    "detect_v2": {
+      "held_out_pooled": {
+        "precision": 0.9667,
+        "recall": 0.9355,
+        "f1": 0.9508,
+        "precision_ci95": [
+          0.8929,
+          1.0
+        ],
+        "recall_ci95": [
+          0.8438,
+          1.0
+        ]
+      },
+      "kappa_held_out": 0.9431,
+      "student_b_draft": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "unsupported_rate": 0.0,
+      "latency_p50": 2.892,
+      "latency_p95": 5.575
+    }
+  }
+}

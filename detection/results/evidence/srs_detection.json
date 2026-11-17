@@ -1,0 +1,293 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "run-20261019T191655Z-d79845",
+  "started_at": "2026-10-19T19:16:55Z",
+  "finished_at": "2026-10-19T19:17:01Z",
+  "model": "claude-sonnet-5-5",
+  "is_mock": false,
+  "prompt_version": "detect_v1",
+  "prompt_sha256": "2df2d5c50dd0",
+  "input": "sample_srs.txt",
+  "config": {
+    "batch_size": 8,
+    "pair_batch_size": 6,
+    "max_batch_chars": 12000,
+    "long_requirement_chars": 4000,
+    "max_attempts": 2,
+    "min_confidence": 0.0,
+    "prompt_file": "detect_v1.md"
+  },
+  "stats": {
+    "requirements_total": 12,
+    "requirements_checked": 12,
+    "requirements_skipped_empty": 0,
+    "requirements_skipped_heading": 0,
+    "requirements_invalid": 0,
+    "requirements_error": 0,
+    "pairs_total": 0,
+    "pairs_checked": 0,
+    "pairs_skipped": 0,
+    "pairs_error": 0,
+    "llm_calls": 2,
+    "retries": 0,
+    "raw_findings": 1,
+    "accepted_findings": 1,
+    "rejected_findings": 0,
+    "ungrounded_rejections": 0,
+    "ungrounded_evidence_rate": 0.0,
+    "low_confidence_dropped": 0,
+    "rejections_by_reason": {},
+    "latency_s_total": 6.203,
+    "latency_s_mean": 3.101,
+    "latency_s_p95": 3.5956,
+    "input_tokens": 8572,
+    "output_tokens": 631
+  },
+  "findings": [
+    {
+      "finding_id": "F-REQ-7C16DD4CF3-untestable",
+      "requirement_id": "REQ-7C16DD4CF3",
+      "issue_type": "untestable",
+      "evidence_quote": "easy to use",
+      "evidence_char_start": 24,
+      "evidence_char_end": 35,
+      "confidence": 0.9,
+      "explanation": "Subjective wording with no acceptance criterion; no single number fixes it.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:16:58Z"
+    }
+  ],
+  "checks": [
+    {
+      "check_key": "REQ-41DF45163F",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-2C66FA145B",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-2DF769ECEA",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-D06C965237",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-9B364D028F",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-9BE6F06AC5",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-C489CDC699",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-D06E2C9733",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-EC87B8E3C1",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-F372D9EFC1",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-7C16DD4CF3",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-7B4B4468A7",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ],
+  "rejected": [],
+  "skipped_pairs": [],
+  "rejected_inputs": [],
+  "calls": [
+    {
+      "ts": "2026-10-19T19:16:58Z",
+      "run_id": "run-20261019T191655Z-d79845",
+      "batch_id": "run-20261019T191655Z-d79845-S001",
+      "attempt": 1,
+      "mode": "single",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "REQ-41DF45163F",
+        "REQ-2C66FA145B",
+        "REQ-2DF769ECEA",
+        "REQ-D06C965237",
+        "REQ-9B364D028F",
+        "REQ-9BE6F06AC5",
+        "REQ-C489CDC699",
+        "REQ-D06E2C9733"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"REQ-41DF45163F\">\nThe system shall allow students to register using their university email address.\n</requirement>\n<requirement id=\"REQ-2C66FA145B\">\nThe system shall log all failed login attempts.\n</requirement>\n<requirement id=\"REQ-2DF769ECEA\">\nThe system shall lock the account after five consecutive failures.\n</requirement>\n<requirement id=\"REQ-D06C965237\">\nUsers must be able to reset their password from the login page.\n</requirement>\n<requirement id=\"REQ-9B364D028F\">\nThe system shall support permit payment by credit card and debit card.\n</requirement>\n<requirement id=\"REQ-9BE6F06AC5\">\nThe system shall generate a digital permit within 10 seconds of a successful payment.\n</requirement>\n<requirement id=\"REQ-C489CDC699\">\nThe system shall email a copy of the permit to the student.\n</requirement>\n<requirement id=\"REQ-D06E2C9733\">\nThe administrator should be able to export the list of active permits\nto a CSV file.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "REQ-41DF45163F",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-2C66FA145B",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-2DF769ECEA",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-D06C965237",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-9B364D028F",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-9BE6F06AC5",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-C489CDC699",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-D06E2C9733",
+            "related_requirement_id": null,
+            "findings": []
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 3.5956,
+      "input_tokens": 4361,
+      "output_tokens": 360,
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-19T19:17:01Z",
+      "run_id": "run-20261019T191655Z-d79845",
+      "batch_id": "run-20261019T191655Z-d79845-S002",
+      "attempt": 1,
+      "mode": "single",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "REQ-EC87B8E3C1",
+        "REQ-F372D9EFC1",
+        "REQ-7C16DD4CF3",
+        "REQ-7B4B4468A7"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"REQ-EC87B8E3C1\">\nThe system shall respond to permit lookup requests within 2 seconds for 95% of requests.\n</requirement>\n<requirement id=\"REQ-F372D9EFC1\">\nThe SYSTEM SHALL support at least 500 concurrent users.\n</requirement>\n<requirement id=\"REQ-7C16DD4CF3\">\nThe interface should be easy to use.\n</requirement>\n<requirement id=\"REQ-7B4B4468A7\">\nAll pages must meet WCAG 2.1 AA accessibility guidelines.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "REQ-EC87B8E3C1",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-F372D9EFC1",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "REQ-7C16DD4CF3",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "easy to use",
+                "confidence": 0.9,
+                "explanation": "Subjective wording with no acceptance criterion; no single number fixes it."
+              }
+            ]
+          },
+          {
+            "requirement_id": "REQ-7B4B4468A7",
+            "related_requirement_id": null,
+            "findings": []
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 2.6072,
+      "input_tokens": 4211,
+      "output_tokens": 271,
+      "accepted": 1,
+      "rejected": 0
+    }
+  ]
+}

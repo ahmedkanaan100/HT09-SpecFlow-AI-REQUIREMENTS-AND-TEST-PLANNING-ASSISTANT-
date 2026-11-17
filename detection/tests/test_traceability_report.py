@@ -31,3 +31,16 @@ def test_invalid_reports_fail(mutation):
     elif mutation == "bad_schema":
         data["requirements"][0]["text"] = 1
     assert report_errors(data)
+
+
+def test_revision_archived_section_is_valid_and_kept_out_of_the_matrix():
+    """Week 7 revisions: a finding on a removed requirement is exported under `archived`, not as an orphan."""
+    data = deepcopy(report())
+    data["archived"] = {"findings": [{
+        "finding_id": "F-OLD", "requirement_id": "R-REMOVED", "related_requirement_id": None,
+        "issue_type": "ambiguous", "evidence_quote": "fast", "evidence_char_start": 0, "evidence_char_end": 4,
+        "confidence": 0.8, "explanation": "Vague.", "status": "accepted"}],
+        "test_cases": [], "trace_flags": [{"item_type": "finding", "item_id": "F-OLD", "reason": "requirement_removed"}]}
+    assert report_errors(data) == []
+    data["findings"] = data["archived"]["findings"]
+    assert any("orphan finding" in e for e in report_errors(data))

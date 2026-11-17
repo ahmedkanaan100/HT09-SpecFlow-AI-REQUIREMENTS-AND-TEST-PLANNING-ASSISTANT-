@@ -1,0 +1,1861 @@
+{
+  "report_schema_version": "1.0.0",
+  "schema_version": "1.0.0",
+  "exported_at": "2026-11-17T18:44:38.769Z",
+  "provenance": {
+    "detection": {
+      "run_id": "run-20261117T184400Z-e86bbd",
+      "kind": "detection",
+      "started_at": "2026-11-17T18:44:00Z",
+      "finished_at": "2026-11-17T18:44:10Z",
+      "model": "claude-sonnet-5-5",
+      "is_mock": false,
+      "prompt_version": "detect_v2",
+      "input_label": "upload:door_controller_spec_v1.pdf",
+      "stats": {
+        "requirements_total": 16,
+        "requirements_checked": 16,
+        "requirements_skipped_empty": 0,
+        "requirements_skipped_heading": 0,
+        "requirements_invalid": 0,
+        "requirements_error": 0,
+        "pairs_total": 7,
+        "pairs_checked": 7,
+        "pairs_skipped": 0,
+        "pairs_error": 0,
+        "llm_calls": 4,
+        "retries": 0,
+        "raw_findings": 3,
+        "accepted_findings": 3,
+        "rejected_findings": 0,
+        "ungrounded_rejections": 0,
+        "ungrounded_evidence_rate": 0,
+        "low_confidence_dropped": 0,
+        "rejections_by_reason": {},
+        "latency_s_total": 10.004,
+        "latency_s_mean": 2.501,
+        "latency_s_p95": 3.8721,
+        "input_tokens": 21370,
+        "output_tokens": 1391,
+        "candidate_detection_s": 0.0225,
+        "candidate_pairs_source": "automatic"
+      }
+    },
+    "testgen": {
+      "run_id": "tg-20261117T184410Z-25ee2d",
+      "kind": "testgen",
+      "started_at": "2026-11-17T18:44:10Z",
+      "finished_at": "2026-11-17T18:44:37Z",
+      "model": "claude-sonnet-5-5",
+      "is_mock": false,
+      "prompt_version": "testgen_v1",
+      "input_label": "upload:door_controller_spec_v1.pdf",
+      "stats": {
+        "requirements_total": 16,
+        "requirements_generated": 16,
+        "requirements_partial": 0,
+        "requirements_error": 0,
+        "requirements_skipped_reviewed": 0,
+        "llm_calls": 4,
+        "retries": 0,
+        "raw_tests": 16,
+        "accepted_tests": 16,
+        "rejected_tests": 0,
+        "invalid_test_rate": 0,
+        "tests_with_assumed_values": 3,
+        "rejections_by_reason": {},
+        "latency_s_total": 26.355,
+        "latency_s_mean": 6.589,
+        "latency_s_p95": 8.4931,
+        "input_tokens": 12585,
+        "output_tokens": 3772
+      }
+    },
+    "validation_mode": "live_model"
+  },
+  "requirements": [
+    {
+      "requirement_id": "REQ-6D5B7500B0",
+      "text": "The access controller shall energize the door-release relay within 500 ms of receiving a valid badge read event.",
+      "source_text": "The access controller shall energize the door-release relay within 500 ms of receiving a valid badge read event.",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 1, 2.1 Access Control",
+      "char_start": 277,
+      "char_end": 389,
+      "page": 1,
+      "page_end": 1,
+      "section": "2.1",
+      "section_title": "Access Control",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "The access controller shall energize the door-release relay within 500 ms of receiving a valid badge read event.",
+      "split": null,
+      "highlight": [
+        {
+          "page": 1,
+          "char_start": 277,
+          "char_end": 389,
+          "page_char_start": 277,
+          "page_char_end": 389,
+          "boxes": [
+            [
+              72,
+              282,
+              406.6,
+              292
+            ],
+            [
+              72,
+              300,
+              227.1,
+              310
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-03F205B99E",
+      "text": "The access controller shall log every badge read.",
+      "source_text": "The access controller shall log every badge read",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 1, 2.1 Access Control",
+      "char_start": 390,
+      "char_end": 438,
+      "page": 1,
+      "page_end": 1,
+      "section": "2.1",
+      "section_title": "Access Control",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "The access controller shall log every badge read.",
+      "split": {
+        "group": "G-D8C09DB7",
+        "index": 1,
+        "count": 2,
+        "reason": "multiple_modals"
+      },
+      "highlight": [
+        {
+          "page": 1,
+          "char_start": 390,
+          "char_end": 438,
+          "page_char_start": 390,
+          "page_char_end": 438,
+          "boxes": [
+            [
+              72,
+              318,
+              287.1,
+              328
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-8BEBF54678",
+      "text": "The access controller shall reject badges that are not in the allow-list.",
+      "source_text": "shall reject badges that are not in the allow-list.",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 1, 2.1 Access Control",
+      "char_start": 443,
+      "char_end": 494,
+      "page": 1,
+      "page_end": 1,
+      "section": "2.1",
+      "section_title": "Access Control",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "The access controller shall reject badges that are not in the allow-list.",
+      "split": {
+        "group": "G-D8C09DB7",
+        "index": 2,
+        "count": 2,
+        "reason": "multiple_modals"
+      },
+      "highlight": [
+        {
+          "page": 1,
+          "char_start": 443,
+          "char_end": 494,
+          "page_char_start": 443,
+          "page_char_end": 494,
+          "boxes": [
+            [
+              309.3,
+              318,
+              412.2,
+              328
+            ],
+            [
+              72,
+              336,
+              174.3,
+              346
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-D24B79BF41",
+      "text": "The gateway shall forward events to the server.",
+      "source_text": "The gateway shall forward events to the server",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 1, 2.1 Access Control",
+      "char_start": 495,
+      "char_end": 541,
+      "page": 1,
+      "page_end": 1,
+      "section": "2.1",
+      "section_title": "Access Control",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "The gateway shall forward events to the server.",
+      "split": {
+        "group": "G-82819519",
+        "index": 1,
+        "count": 2,
+        "reason": "multiple_modals"
+      },
+      "highlight": [
+        {
+          "page": 1,
+          "char_start": 495,
+          "char_end": 541,
+          "page_char_start": 495,
+          "page_char_end": 541,
+          "boxes": [
+            [
+              72,
+              354,
+              279.3,
+              364
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-B2254FBE6E",
+      "text": "The server must acknowledge them within 2 seconds.",
+      "source_text": "the server must acknowledge them within 2 seconds.",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 1, 2.1 Access Control",
+      "char_start": 547,
+      "char_end": 597,
+      "page": 1,
+      "page_end": 1,
+      "section": "2.1",
+      "section_title": "Access Control",
+      "label": null,
+      "modal": "must",
+      "normalized_text": "The server must acknowledge them within 2 seconds.",
+      "split": {
+        "group": "G-82819519",
+        "index": 2,
+        "count": 2,
+        "reason": "multiple_modals"
+      },
+      "highlight": [
+        {
+          "page": 1,
+          "char_start": 547,
+          "char_end": 597,
+          "page_char_start": 547,
+          "page_char_end": 597,
+          "boxes": [
+            [
+              304.3,
+              354,
+              434.4,
+              364
+            ],
+            [
+              72,
+              372,
+              173.7,
+              382
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-E4E3A8CA6F",
+      "text": "The system shall support the following alarm sources: door forced open.",
+      "source_text": "door forced open",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 1, 2.2 Alarms",
+      "char_start": 733,
+      "char_end": 749,
+      "page": 1,
+      "page_end": 1,
+      "section": "2.2",
+      "section_title": "Alarms",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "The system shall support the following alarm sources: door forced open.",
+      "split": {
+        "group": "G-E5688FD2",
+        "index": 1,
+        "count": 3,
+        "reason": "list_items"
+      },
+      "highlight": [
+        {
+          "page": 1,
+          "char_start": 733,
+          "char_end": 749,
+          "page_char_start": 733,
+          "page_char_end": 749,
+          "boxes": [
+            [
+              78.1,
+              464,
+              153.7,
+              474
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-51B24C195B",
+      "text": "The system shall support the following alarm sources: door held open longer than 30 seconds.",
+      "source_text": "door held open longer than 30 seconds",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 2.2 Alarms",
+      "char_start": 752,
+      "char_end": 789,
+      "page": 2,
+      "page_end": 2,
+      "section": "2.2",
+      "section_title": "Alarms",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "The system shall support the following alarm sources: door held open longer than 30 seconds.",
+      "split": {
+        "group": "G-E5688FD2",
+        "index": 2,
+        "count": 3,
+        "reason": "list_items"
+      },
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 752,
+          "char_end": 789,
+          "page_char_start": 2,
+          "page_char_end": 39,
+          "boxes": [
+            [
+              78.1,
+              74,
+              251.6,
+              84
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-27A1B4278A",
+      "text": "The system shall support the following alarm sources: tamper switch on the reader housing.",
+      "source_text": "tamper switch on the reader housing",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 2.2 Alarms",
+      "char_start": 792,
+      "char_end": 827,
+      "page": 2,
+      "page_end": 2,
+      "section": "2.2",
+      "section_title": "Alarms",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "The system shall support the following alarm sources: tamper switch on the reader housing.",
+      "split": {
+        "group": "G-E5688FD2",
+        "index": 3,
+        "count": 3,
+        "reason": "list_items"
+      },
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 792,
+          "char_end": 827,
+          "page_char_start": 42,
+          "page_char_end": 77,
+          "boxes": [
+            [
+              78.1,
+              92,
+              239.8,
+              102
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-1D568CE899",
+      "text": "On an alarm the system shall sound the local buzzer.",
+      "source_text": "sound the local buzzer",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 2.2 Alarms",
+      "char_start": 862,
+      "char_end": 884,
+      "page": 2,
+      "page_end": 2,
+      "section": "2.2",
+      "section_title": "Alarms",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "On an alarm the system shall sound the local buzzer.",
+      "split": {
+        "group": "G-B29D66D6",
+        "index": 1,
+        "count": 3,
+        "reason": "enumeration"
+      },
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 862,
+          "char_end": 884,
+          "page_char_start": 112,
+          "page_char_end": 134,
+          "boxes": [
+            [
+              222.1,
+              110,
+              322.1,
+              120
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-C3B5F222B6",
+      "text": "On an alarm the system shall notify the security desk.",
+      "source_text": "notify the security desk",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 2.2 Alarms",
+      "char_start": 890,
+      "char_end": 914,
+      "page": 2,
+      "page_end": 2,
+      "section": "2.2",
+      "section_title": "Alarms",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "On an alarm the system shall notify the security desk.",
+      "split": {
+        "group": "G-B29D66D6",
+        "index": 2,
+        "count": 3,
+        "reason": "enumeration"
+      },
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 890,
+          "char_end": 914,
+          "page_char_start": 140,
+          "page_char_end": 164,
+          "boxes": [
+            [
+              342.7,
+              110,
+              383.2,
+              120
+            ],
+            [
+              72,
+              128,
+              130.3,
+              138
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-6F7C943700",
+      "text": "On an alarm the system shall record the event with a timestamp.",
+      "source_text": "record the event with a timestamp.",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 2.2 Alarms",
+      "char_start": 924,
+      "char_end": 958,
+      "page": 2,
+      "page_end": 2,
+      "section": "2.2",
+      "section_title": "Alarms",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "On an alarm the system shall record the event with a timestamp.",
+      "split": {
+        "group": "G-B29D66D6",
+        "index": 3,
+        "count": 3,
+        "reason": "enumeration"
+      },
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 924,
+          "char_end": 958,
+          "page_char_start": 174,
+          "page_char_end": 208,
+          "boxes": [
+            [
+              169.8,
+              128,
+              322.6,
+              138
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-DC303471C4",
+      "text": "The dashboard should display active alarms, e.g. door forced open, in red.",
+      "source_text": "The dashboard should display active alarms, e.g. door forced open, in red.",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 2.2 Alarms",
+      "char_start": 959,
+      "char_end": 1033,
+      "page": 2,
+      "page_end": 2,
+      "section": "2.2",
+      "section_title": "Alarms",
+      "label": null,
+      "modal": "should",
+      "normalized_text": "The dashboard should display active alarms, e.g. door forced open, in red.",
+      "split": null,
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 959,
+          "char_end": 1033,
+          "page_char_start": 209,
+          "page_char_end": 283,
+          "boxes": [
+            [
+              72,
+              146,
+              401.1,
+              156
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-267756399C",
+      "text": "The system shall encrypt all badge data in transit using TLS 1.2 or later.",
+      "source_text": "The system shall encrypt all badge data in transit using TLS 1.2 or later.",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 3 Non-Functional Requirements",
+      "char_start": 1064,
+      "char_end": 1138,
+      "page": 2,
+      "page_end": 2,
+      "section": "3",
+      "section_title": "Non-Functional Requirements",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "The system shall encrypt all badge data in transit using TLS 1.2 or later.",
+      "split": null,
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 1064,
+          "char_end": 1138,
+          "page_char_start": 314,
+          "page_char_end": 388,
+          "boxes": [
+            [
+              72,
+              202,
+              389.9,
+              212
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-805ED86514",
+      "text": "The dashboard shall load quickly.",
+      "source_text": "The dashboard shall load quickly.",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 3 Non-Functional Requirements",
+      "char_start": 1139,
+      "char_end": 1172,
+      "page": 2,
+      "page_end": 2,
+      "section": "3",
+      "section_title": "Non-Functional Requirements",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "The dashboard shall load quickly.",
+      "split": null,
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 1139,
+          "char_end": 1172,
+          "page_char_start": 389,
+          "page_char_end": 422,
+          "boxes": [
+            [
+              72,
+              220,
+              220.4,
+              230
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-08E7DB5EDF",
+      "text": "The controller must resume normal operation within 60 s after a power loss.",
+      "source_text": "The controller must resume normal operation within 60 s after a power loss.",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 3 Non-Functional Requirements",
+      "char_start": 1173,
+      "char_end": 1248,
+      "page": 2,
+      "page_end": 2,
+      "section": "3",
+      "section_title": "Non-Functional Requirements",
+      "label": null,
+      "modal": "must",
+      "normalized_text": "The controller must resume normal operation within 60 s after a power loss.",
+      "split": null,
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 1173,
+          "char_end": 1248,
+          "page_char_start": 423,
+          "page_char_end": 498,
+          "boxes": [
+            [
+              72,
+              238,
+              406,
+              248
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-E8E4B72630",
+      "text": "It should keep the last 1000 events in non-volatile memory.",
+      "source_text": "It should keep the last 1000 events in non-volatile memory.",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 3 Non-Functional Requirements",
+      "char_start": 1249,
+      "char_end": 1308,
+      "page": 2,
+      "page_end": 2,
+      "section": "3",
+      "section_title": "Non-Functional Requirements",
+      "label": null,
+      "modal": "should",
+      "normalized_text": "It should keep the last 1000 events in non-volatile memory.",
+      "split": null,
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 1249,
+          "char_end": 1308,
+          "page_char_start": 499,
+          "page_char_end": 558,
+          "boxes": [
+            [
+              408.8,
+              238,
+              414.4,
+              248
+            ],
+            [
+              72,
+              256,
+              324.3,
+              266
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F-REQ-805ED86514-missing_measure",
+      "requirement_id": "REQ-805ED86514",
+      "issue_type": "missing_measure",
+      "evidence_quote": "load quickly",
+      "evidence_char_start": 20,
+      "evidence_char_end": 32,
+      "confidence": 0.92,
+      "explanation": "No load-time limit is given; a bound such as 'within 3 seconds' would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "accepted",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-17T18:44:04Z"
+    },
+    {
+      "finding_id": "F-REQ-B2254FBE6E-ambiguous",
+      "requirement_id": "REQ-B2254FBE6E",
+      "issue_type": "ambiguous",
+      "evidence_quote": "acknowledge them",
+      "evidence_char_start": 16,
+      "evidence_char_end": 32,
+      "confidence": 0.7,
+      "explanation": "The pronoun 'them' has no referent within this requirement; it is unclear which events or messages are to be acknowledged.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-17T18:44:00Z"
+    },
+    {
+      "finding_id": "F-REQ-E8E4B72630-ambiguous",
+      "requirement_id": "REQ-E8E4B72630",
+      "issue_type": "ambiguous",
+      "evidence_quote": "It should keep",
+      "evidence_char_start": 0,
+      "evidence_char_end": 14,
+      "confidence": 0.6,
+      "explanation": "The pronoun 'It' has no referent in the text, so the subject that must retain events cannot be identified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-17T18:44:04Z"
+    }
+  ],
+  "test_cases": [
+    {
+      "test_case_id": "TC-REQ-03F205B99E-1",
+      "requirement_id": "REQ-03F205B99E",
+      "finding_id": null,
+      "title": "Every badge read produces a log entry",
+      "preconditions": [
+        "Access controller running with empty event log",
+        "Badge 0001234 is in the allow-list and badge 0009999 is not",
+        "Log is accessible for reading"
+      ],
+      "steps": [
+        "Present allow-listed badge 0001234 to the reader 10 times",
+        "Present non-allow-listed badge 0009999 to the reader 10 times",
+        "Export the controller log"
+      ],
+      "expected_result": "The log contains exactly 20 badge read entries: 10 for badge 0001234 and 10 for badge 0009999, each with a timestamp and badge ID.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-17T18:44:18Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-08E7DB5EDF-1",
+      "requirement_id": "REQ-08E7DB5EDF",
+      "finding_id": null,
+      "title": "Controller recovery within 60 s of power loss",
+      "preconditions": [
+        "Controller operating normally with door and badge reader connected",
+        "Switchable power supply and stopwatch available"
+      ],
+      "steps": [
+        "Cut power to the controller",
+        "Restore power and start the stopwatch at restoration",
+        "Present a valid test badge every 5 s and note the first time the door unlocks and status reports normal",
+        "Repeat the test 5 times"
+      ],
+      "expected_result": "In all 5 runs the controller reports normal operation and grants access to a valid badge within 60 s of power restoration.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-17T18:44:33Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-1D568CE899-1",
+      "requirement_id": "REQ-1D568CE899",
+      "finding_id": null,
+      "title": "Local buzzer sounds on alarm",
+      "preconditions": [
+        "Local buzzer installed and connected",
+        "System running with no active alarm",
+        "Sound level meter placed 1 m from the buzzer"
+      ],
+      "steps": [
+        "Trigger an alarm by actuating the reader tamper switch",
+        "Observe the buzzer and read the sound level meter within 5 seconds"
+      ],
+      "expected_result": "The local buzzer is audibly active within 5 s of the alarm event, with a measured level above ambient noise by at least 10 dB.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-17T18:44:25Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-267756399C-1",
+      "requirement_id": "REQ-267756399C",
+      "finding_id": null,
+      "title": "Badge data transmitted only over TLS 1.2+",
+      "preconditions": [
+        "Badge reader and server connected over a test network",
+        "Packet capture tool and TLS scanner available"
+      ],
+      "steps": [
+        "Start a packet capture on the badge data link",
+        "Swipe a test badge so badge data is sent to the server",
+        "Inspect the captured handshake for the negotiated TLS version",
+        "Attempt connections to the server endpoint using TLS 1.1, TLS 1.0 and plaintext",
+        "Search the capture for the test badge ID in plaintext"
+      ],
+      "expected_result": "Negotiated version is TLS 1.2 or TLS 1.3; connections with TLS 1.1, TLS 1.0 and plaintext are refused (0 successful); the badge ID appears in plaintext in 0 captured packets.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-17T18:44:33Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-27A1B4278A-1",
+      "requirement_id": "REQ-27A1B4278A",
+      "finding_id": null,
+      "title": "Reader housing tamper switch raises alarm",
+      "preconditions": [
+        "Access control system running",
+        "Reader housing tamper switch connected and closed",
+        "Alarm log is empty"
+      ],
+      "steps": [
+        "Open the reader housing to actuate the tamper switch",
+        "Observe the alarm log within 5 seconds"
+      ],
+      "expected_result": "Exactly 1 alarm event with source 'tamper switch' for this reader is logged within 5 s of actuation.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-17T18:44:25Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-51B24C195B-1",
+      "requirement_id": "REQ-51B24C195B",
+      "finding_id": null,
+      "title": "Door held open over 30 seconds raises alarm",
+      "preconditions": [
+        "Access control system running",
+        "Door closed with door contact sensor connected",
+        "Alarm log is empty"
+      ],
+      "steps": [
+        "Present a valid credential and open the door",
+        "Hold the door open for 29 seconds and check the alarm log",
+        "Continue holding the door open until 32 seconds have elapsed and check the alarm log"
+      ],
+      "expected_result": "No 'door held open' alarm is logged at 29 s; exactly 1 alarm event with source 'door held open' is logged between 30 s and 32 s after opening.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-17T18:44:25Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-6D5B7500B0-1",
+      "requirement_id": "REQ-6D5B7500B0",
+      "finding_id": null,
+      "title": "Relay energizes within 500 ms of valid badge read",
+      "preconditions": [
+        "Access controller powered and connected to a door-release relay with an oscilloscope or logic analyzer on the relay coil",
+        "Badge ID 0001234 is in the allow-list",
+        "Badge reader simulator connected to the controller input"
+      ],
+      "steps": [
+        "Present badge 0001234 to the reader simulator and mark the time the badge read event is received by the controller",
+        "Record the time at which the relay coil is energized",
+        "Repeat steps 1-2 for 50 reads and compute the latency of each"
+      ],
+      "expected_result": "In all 50 reads the relay coil is energized and the latency from badge read event to relay energized is at most 500 ms.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-17T18:44:18Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-6F7C943700-1",
+      "requirement_id": "REQ-6F7C943700",
+      "finding_id": null,
+      "title": "Alarm event recorded with timestamp",
+      "preconditions": [
+        "System running with event logging enabled",
+        "System clock synchronized and known",
+        "Door sensor simulator connected"
+      ],
+      "steps": [
+        "Note the current system time T0",
+        "Trigger a door-forced-open alarm from the sensor simulator",
+        "Note the time T1 immediately after the alarm is raised",
+        "Open the event log and find the entry for the alarm"
+      ],
+      "expected_result": "Exactly 1 event log entry exists for the alarm, containing a timestamp between T0 and T1 (tolerance ±1 s).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-17T18:44:33Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-805ED86514-1",
+      "requirement_id": "REQ-805ED86514",
+      "finding_id": "F-REQ-805ED86514-missing_measure",
+      "title": "Dashboard load time measurement",
+      "preconditions": [
+        "Dashboard running on the reference server",
+        "Signed-in operator",
+        "Typical data set loaded (e.g. 50 active alarms)"
+      ],
+      "steps": [
+        "Open the dashboard 50 times with a cleared browser cache",
+        "Record the time from request to fully rendered page for each load",
+        "Compute the number of loads within 3 s"
+      ],
+      "expected_result": "At least 48 of 50 loads complete within 3 s (assumed threshold - confirm with requirement owner).",
+      "status": "approved",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-17T18:44:33Z",
+      "assumptions": [
+        {
+          "kind": "threshold",
+          "field": "expected_result",
+          "index": 0,
+          "text": "(assumed threshold - confirm with requirement owner)"
+        }
+      ]
+    },
+    {
+      "test_case_id": "TC-REQ-8BEBF54678-1",
+      "requirement_id": "REQ-8BEBF54678",
+      "finding_id": null,
+      "title": "Badge absent from allow-list is rejected",
+      "preconditions": [
+        "Access controller running with allow-list containing badge 0001234 only",
+        "Door-release relay output monitored"
+      ],
+      "steps": [
+        "Present badge 0009999, which is not in the allow-list, to the reader",
+        "Observe the door-release relay state for 5 s",
+        "Present badge 0001234 and observe the relay"
+      ],
+      "expected_result": "For badge 0009999 the relay remains de-energized for the full 5 s (0 activations) and the read is flagged as rejected; for badge 0001234 the relay energizes once.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-17T18:44:18Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-B2254FBE6E-1",
+      "requirement_id": "REQ-B2254FBE6E",
+      "finding_id": "F-REQ-B2254FBE6E-ambiguous",
+      "title": "Server acknowledgement of forwarded events within 2 s",
+      "preconditions": [
+        "Interpretation: 'them' refers to the events forwarded by the gateway to the server",
+        "Gateway and server running with synchronized clocks",
+        "Network capture available on the server"
+      ],
+      "steps": [
+        "Send 50 uniquely numbered events from the gateway to the server",
+        "Record the send time of each event and the receive time of its acknowledgement",
+        "Compute the elapsed time for each event"
+      ],
+      "expected_result": "Each of the 50 events is acknowledged by the server, and the elapsed time from event receipt to acknowledgement is at most 2 s for all 50.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-17T18:44:18Z",
+      "assumptions": [
+        {
+          "kind": "interpretation",
+          "field": "preconditions",
+          "index": 0,
+          "text": "Interpretation: 'them' refers to the events forwarded by the gateway to the server"
+        }
+      ]
+    },
+    {
+      "test_case_id": "TC-REQ-C3B5F222B6-1",
+      "requirement_id": "REQ-C3B5F222B6",
+      "finding_id": null,
+      "title": "Security desk notified on alarm",
+      "preconditions": [
+        "Security desk console connected and logged in",
+        "System running with no active alarm"
+      ],
+      "steps": [
+        "Trigger an alarm by forcing the door open",
+        "Observe the security desk console for up to 10 seconds"
+      ],
+      "expected_result": "Exactly 1 notification identifying the door and alarm source appears on the security desk console within 10 s of the alarm event.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-17T18:44:25Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-D24B79BF41-1",
+      "requirement_id": "REQ-D24B79BF41",
+      "finding_id": null,
+      "title": "Gateway forwards events to the server",
+      "preconditions": [
+        "Gateway connected to a test server with network capture enabled",
+        "Event source able to send 100 uniquely numbered events to the gateway"
+      ],
+      "steps": [
+        "Send 100 uniquely numbered events to the gateway",
+        "Capture the traffic received at the server for 60 s",
+        "Compare received event IDs with sent event IDs"
+      ],
+      "expected_result": "The server receives all 100 events, each exactly once, with payload content identical to what was sent.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-17T18:44:18Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-DC303471C4-1",
+      "requirement_id": "REQ-DC303471C4",
+      "finding_id": null,
+      "title": "Active alarm shown in red on dashboard",
+      "preconditions": [
+        "Dashboard open in a supported browser",
+        "No active alarms present",
+        "Door sensor simulator connected"
+      ],
+      "steps": [
+        "Trigger a door-forced-open alarm from the simulator",
+        "Locate the active alarm entry on the dashboard",
+        "Sample the rendered color of the alarm entry",
+        "Clear the alarm and observe the entry again"
+      ],
+      "expected_result": "While active, the alarm entry is displayed in red (RGB approx. 255,0,0; red channel ≥ 200, green and blue ≤ 60). After clearing, it is no longer displayed as an active red alarm.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-17T18:44:33Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-E4E3A8CA6F-1",
+      "requirement_id": "REQ-E4E3A8CA6F",
+      "finding_id": null,
+      "title": "Door forced open raises alarm",
+      "preconditions": [
+        "Access control system running and armed",
+        "Door closed and locked with door contact sensor connected",
+        "Alarm log is empty"
+      ],
+      "steps": [
+        "Force the door open without presenting a valid credential",
+        "Observe the alarm log and alarm status within 5 seconds"
+      ],
+      "expected_result": "Exactly 1 alarm event with source 'door forced open' for this door is logged within 5 s of the door opening.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-17T18:44:25Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-E8E4B72630-1",
+      "requirement_id": "REQ-E8E4B72630",
+      "finding_id": "F-REQ-E8E4B72630-ambiguous",
+      "title": "Event log retains last 1000 events across power cycle",
+      "preconditions": [
+        "Interpretation: 'It' refers to the device's event logging function, which must retain the 1000 most recent events in non-volatile memory, discarding the oldest first",
+        "Event log is cleared and device is running",
+        "A means to generate numbered events and to read the stored event log is available"
+      ],
+      "steps": [
+        "Generate 1200 distinct events numbered 1 to 1200 in sequence",
+        "Power off the device and wait 60 s",
+        "Power on the device and read the stored event log from non-volatile memory",
+        "Compare the stored event numbers with the generated sequence"
+      ],
+      "expected_result": "The log contains exactly 1000 events, numbered 201 to 1200 in order. Events 1 to 200 are absent, and no stored event is missing or corrupted.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-17T18:44:37Z",
+      "assumptions": [
+        {
+          "kind": "interpretation",
+          "field": "preconditions",
+          "index": 0,
+          "text": "Interpretation: 'It' refers to the device's event logging function, which must retain the 1000 most recent events in non-volatile memory, discarding the oldest first"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "check_key": "REQ-03F205B99E",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-03F205B99E~REQ-8BEBF54678",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-08E7DB5EDF",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-1D568CE899",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-1D568CE899~REQ-6F7C943700",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-1D568CE899~REQ-C3B5F222B6",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-267756399C",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-27A1B4278A",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-27A1B4278A~REQ-51B24C195B",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-27A1B4278A~REQ-E4E3A8CA6F",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-51B24C195B",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-51B24C195B~REQ-E4E3A8CA6F",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-6D5B7500B0",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-6F7C943700",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-6F7C943700~REQ-C3B5F222B6",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-805ED86514",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-8BEBF54678",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-B2254FBE6E",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-C3B5F222B6",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-D24B79BF41",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-DC303471C4",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-E4E3A8CA6F",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-E8E4B72630",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ],
+  "testgen_checks": [
+    {
+      "requirement_id": "REQ-03F205B99E",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-08E7DB5EDF",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-1D568CE899",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-267756399C",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-27A1B4278A",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-51B24C195B",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-6D5B7500B0",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-6F7C943700",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-805ED86514",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-8BEBF54678",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-B2254FBE6E",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-C3B5F222B6",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-D24B79BF41",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-DC303471C4",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-E4E3A8CA6F",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-E8E4B72630",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ],
+  "traceability": [
+    {
+      "requirement_id": "REQ-6D5B7500B0",
+      "detection": {
+        "check_key": "REQ-6D5B7500B0",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-6D5B7500B0",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-6D5B7500B0-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-6D5B7500B0-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-03F205B99E",
+      "detection": {
+        "check_key": "REQ-03F205B99E",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-03F205B99E",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-03F205B99E-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-03F205B99E-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-8BEBF54678",
+      "detection": {
+        "check_key": "REQ-8BEBF54678",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-8BEBF54678",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-8BEBF54678-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-8BEBF54678-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-D24B79BF41",
+      "detection": {
+        "check_key": "REQ-D24B79BF41",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-D24B79BF41",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-D24B79BF41-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-D24B79BF41-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-B2254FBE6E",
+      "detection": {
+        "check_key": "REQ-B2254FBE6E",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-B2254FBE6E",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [
+        "F-REQ-B2254FBE6E-ambiguous"
+      ],
+      "test_case_ids": [
+        "TC-REQ-B2254FBE6E-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-B2254FBE6E-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-E4E3A8CA6F",
+      "detection": {
+        "check_key": "REQ-E4E3A8CA6F",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-E4E3A8CA6F",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-E4E3A8CA6F-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-E4E3A8CA6F-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-51B24C195B",
+      "detection": {
+        "check_key": "REQ-51B24C195B",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-51B24C195B",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-51B24C195B-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-51B24C195B-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-27A1B4278A",
+      "detection": {
+        "check_key": "REQ-27A1B4278A",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-27A1B4278A",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-27A1B4278A-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-27A1B4278A-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-1D568CE899",
+      "detection": {
+        "check_key": "REQ-1D568CE899",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-1D568CE899",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-1D568CE899-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-1D568CE899-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-C3B5F222B6",
+      "detection": {
+        "check_key": "REQ-C3B5F222B6",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-C3B5F222B6",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-C3B5F222B6-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-C3B5F222B6-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-6F7C943700",
+      "detection": {
+        "check_key": "REQ-6F7C943700",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-6F7C943700",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-6F7C943700-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-6F7C943700-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-DC303471C4",
+      "detection": {
+        "check_key": "REQ-DC303471C4",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-DC303471C4",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-DC303471C4-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-DC303471C4-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-267756399C",
+      "detection": {
+        "check_key": "REQ-267756399C",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-267756399C",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-267756399C-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-267756399C-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-805ED86514",
+      "detection": {
+        "check_key": "REQ-805ED86514",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-805ED86514",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [
+        "F-REQ-805ED86514-missing_measure"
+      ],
+      "test_case_ids": [
+        "TC-REQ-805ED86514-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-805ED86514-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-08E7DB5EDF",
+      "detection": {
+        "check_key": "REQ-08E7DB5EDF",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-08E7DB5EDF",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-08E7DB5EDF-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-08E7DB5EDF-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-E8E4B72630",
+      "detection": {
+        "check_key": "REQ-E8E4B72630",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-E8E4B72630",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [
+        "F-REQ-E8E4B72630-ambiguous"
+      ],
+      "test_case_ids": [
+        "TC-REQ-E8E4B72630-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-E8E4B72630-1"
+      ]
+    }
+  ]
+}

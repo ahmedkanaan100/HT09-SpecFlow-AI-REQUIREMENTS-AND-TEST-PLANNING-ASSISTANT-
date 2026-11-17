@@ -1,0 +1,1905 @@
+{
+  "report_schema_version": "1.0.0",
+  "schema_version": "1.0.0",
+  "exported_at": "2026-11-17T16:46:37.548Z",
+  "provenance": {
+    "detection": {
+      "run_id": "run-20261117T164634Z-d81b22",
+      "kind": "detection",
+      "started_at": "2026-11-17T16:46:34Z",
+      "finished_at": "2026-11-17T16:46:34Z",
+      "model": "mock-heuristic",
+      "is_mock": true,
+      "prompt_version": "detect_v2",
+      "input_label": "upload:door_controller_spec_v1.pdf",
+      "stats": {
+        "requirements_total": 16,
+        "requirements_checked": 16,
+        "requirements_skipped_empty": 0,
+        "requirements_skipped_heading": 0,
+        "requirements_invalid": 0,
+        "requirements_error": 0,
+        "pairs_total": 7,
+        "pairs_checked": 7,
+        "pairs_skipped": 0,
+        "pairs_error": 0,
+        "llm_calls": 4,
+        "retries": 0,
+        "raw_findings": 5,
+        "accepted_findings": 5,
+        "rejected_findings": 0,
+        "ungrounded_rejections": 0,
+        "ungrounded_evidence_rate": 0,
+        "low_confidence_dropped": 0,
+        "rejections_by_reason": {},
+        "latency_s_total": 0.001,
+        "latency_s_mean": 0,
+        "latency_s_p95": 0.0003,
+        "input_tokens": 1381,
+        "output_tokens": 920,
+        "candidate_detection_s": 0.0239,
+        "candidate_pairs_source": "automatic"
+      }
+    },
+    "testgen": {
+      "run_id": "tg-20261117T164634Z-e61077",
+      "kind": "testgen",
+      "started_at": "2026-11-17T16:46:34Z",
+      "finished_at": "2026-11-17T16:46:34Z",
+      "model": "mock-heuristic",
+      "is_mock": true,
+      "prompt_version": "testgen_v1",
+      "input_label": "upload:door_controller_spec_v1.pdf",
+      "stats": {
+        "requirements_total": 16,
+        "requirements_generated": 16,
+        "requirements_partial": 0,
+        "requirements_error": 0,
+        "requirements_skipped_reviewed": 0,
+        "llm_calls": 4,
+        "retries": 0,
+        "raw_tests": 17,
+        "accepted_tests": 17,
+        "rejected_tests": 0,
+        "invalid_test_rate": 0,
+        "tests_with_assumed_values": 1,
+        "rejections_by_reason": {},
+        "latency_s_total": 0,
+        "latency_s_mean": 0,
+        "latency_s_p95": 0.0001,
+        "input_tokens": 1399,
+        "output_tokens": 680
+      }
+    },
+    "validation_mode": "offline_mock"
+  },
+  "requirements": [
+    {
+      "requirement_id": "REQ-6D5B7500B0",
+      "text": "The access controller shall energize the door-release relay within 500 ms of receiving a valid badge read event.",
+      "source_text": "The access controller shall energize the door-release relay within 500 ms of receiving a valid badge read event.",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 1, 2.1 Access Control",
+      "char_start": 277,
+      "char_end": 389,
+      "page": 1,
+      "page_end": 1,
+      "section": "2.1",
+      "section_title": "Access Control",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "The access controller shall energize the door-release relay within 500 ms of receiving a valid badge read event.",
+      "split": null,
+      "highlight": [
+        {
+          "page": 1,
+          "char_start": 277,
+          "char_end": 389,
+          "page_char_start": 277,
+          "page_char_end": 389,
+          "boxes": [
+            [
+              72,
+              282,
+              406.6,
+              292
+            ],
+            [
+              72,
+              300,
+              227.1,
+              310
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-03F205B99E",
+      "text": "The access controller shall log every badge read.",
+      "source_text": "The access controller shall log every badge read",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 1, 2.1 Access Control",
+      "char_start": 390,
+      "char_end": 438,
+      "page": 1,
+      "page_end": 1,
+      "section": "2.1",
+      "section_title": "Access Control",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "The access controller shall log every badge read.",
+      "split": {
+        "group": "G-D8C09DB7",
+        "index": 1,
+        "count": 2,
+        "reason": "multiple_modals"
+      },
+      "highlight": [
+        {
+          "page": 1,
+          "char_start": 390,
+          "char_end": 438,
+          "page_char_start": 390,
+          "page_char_end": 438,
+          "boxes": [
+            [
+              72,
+              318,
+              287.1,
+              328
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-8BEBF54678",
+      "text": "The access controller shall reject badges that are not in the allow-list.",
+      "source_text": "shall reject badges that are not in the allow-list.",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 1, 2.1 Access Control",
+      "char_start": 443,
+      "char_end": 494,
+      "page": 1,
+      "page_end": 1,
+      "section": "2.1",
+      "section_title": "Access Control",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "The access controller shall reject badges that are not in the allow-list.",
+      "split": {
+        "group": "G-D8C09DB7",
+        "index": 2,
+        "count": 2,
+        "reason": "multiple_modals"
+      },
+      "highlight": [
+        {
+          "page": 1,
+          "char_start": 443,
+          "char_end": 494,
+          "page_char_start": 443,
+          "page_char_end": 494,
+          "boxes": [
+            [
+              309.3,
+              318,
+              412.2,
+              328
+            ],
+            [
+              72,
+              336,
+              174.3,
+              346
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-D24B79BF41",
+      "text": "The gateway shall forward events to the server.",
+      "source_text": "The gateway shall forward events to the server",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 1, 2.1 Access Control",
+      "char_start": 495,
+      "char_end": 541,
+      "page": 1,
+      "page_end": 1,
+      "section": "2.1",
+      "section_title": "Access Control",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "The gateway shall forward events to the server.",
+      "split": {
+        "group": "G-82819519",
+        "index": 1,
+        "count": 2,
+        "reason": "multiple_modals"
+      },
+      "highlight": [
+        {
+          "page": 1,
+          "char_start": 495,
+          "char_end": 541,
+          "page_char_start": 495,
+          "page_char_end": 541,
+          "boxes": [
+            [
+              72,
+              354,
+              279.3,
+              364
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-B2254FBE6E",
+      "text": "The server must acknowledge them within 2 seconds.",
+      "source_text": "the server must acknowledge them within 2 seconds.",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 1, 2.1 Access Control",
+      "char_start": 547,
+      "char_end": 597,
+      "page": 1,
+      "page_end": 1,
+      "section": "2.1",
+      "section_title": "Access Control",
+      "label": null,
+      "modal": "must",
+      "normalized_text": "The server must acknowledge them within 2 seconds.",
+      "split": {
+        "group": "G-82819519",
+        "index": 2,
+        "count": 2,
+        "reason": "multiple_modals"
+      },
+      "highlight": [
+        {
+          "page": 1,
+          "char_start": 547,
+          "char_end": 597,
+          "page_char_start": 547,
+          "page_char_end": 597,
+          "boxes": [
+            [
+              304.3,
+              354,
+              434.4,
+              364
+            ],
+            [
+              72,
+              372,
+              173.7,
+              382
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-E4E3A8CA6F",
+      "text": "The system shall support the following alarm sources: door forced open.",
+      "source_text": "door forced open",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 1, 2.2 Alarms",
+      "char_start": 733,
+      "char_end": 749,
+      "page": 1,
+      "page_end": 1,
+      "section": "2.2",
+      "section_title": "Alarms",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "The system shall support the following alarm sources: door forced open.",
+      "split": {
+        "group": "G-E5688FD2",
+        "index": 1,
+        "count": 3,
+        "reason": "list_items"
+      },
+      "highlight": [
+        {
+          "page": 1,
+          "char_start": 733,
+          "char_end": 749,
+          "page_char_start": 733,
+          "page_char_end": 749,
+          "boxes": [
+            [
+              78.1,
+              464,
+              153.7,
+              474
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-51B24C195B",
+      "text": "The system shall support the following alarm sources: door held open longer than 30 seconds.",
+      "source_text": "door held open longer than 30 seconds",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 2.2 Alarms",
+      "char_start": 752,
+      "char_end": 789,
+      "page": 2,
+      "page_end": 2,
+      "section": "2.2",
+      "section_title": "Alarms",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "The system shall support the following alarm sources: door held open longer than 30 seconds.",
+      "split": {
+        "group": "G-E5688FD2",
+        "index": 2,
+        "count": 3,
+        "reason": "list_items"
+      },
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 752,
+          "char_end": 789,
+          "page_char_start": 2,
+          "page_char_end": 39,
+          "boxes": [
+            [
+              78.1,
+              74,
+              251.6,
+              84
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-27A1B4278A",
+      "text": "The system shall support the following alarm sources: tamper switch on the reader housing.",
+      "source_text": "tamper switch on the reader housing",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 2.2 Alarms",
+      "char_start": 792,
+      "char_end": 827,
+      "page": 2,
+      "page_end": 2,
+      "section": "2.2",
+      "section_title": "Alarms",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "The system shall support the following alarm sources: tamper switch on the reader housing.",
+      "split": {
+        "group": "G-E5688FD2",
+        "index": 3,
+        "count": 3,
+        "reason": "list_items"
+      },
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 792,
+          "char_end": 827,
+          "page_char_start": 42,
+          "page_char_end": 77,
+          "boxes": [
+            [
+              78.1,
+              92,
+              239.8,
+              102
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-1D568CE899",
+      "text": "On an alarm the system shall sound the local buzzer.",
+      "source_text": "sound the local buzzer",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 2.2 Alarms",
+      "char_start": 862,
+      "char_end": 884,
+      "page": 2,
+      "page_end": 2,
+      "section": "2.2",
+      "section_title": "Alarms",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "On an alarm the system shall sound the local buzzer.",
+      "split": {
+        "group": "G-B29D66D6",
+        "index": 1,
+        "count": 3,
+        "reason": "enumeration"
+      },
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 862,
+          "char_end": 884,
+          "page_char_start": 112,
+          "page_char_end": 134,
+          "boxes": [
+            [
+              222.1,
+              110,
+              322.1,
+              120
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-C3B5F222B6",
+      "text": "On an alarm the system shall notify the security desk.",
+      "source_text": "notify the security desk",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 2.2 Alarms",
+      "char_start": 890,
+      "char_end": 914,
+      "page": 2,
+      "page_end": 2,
+      "section": "2.2",
+      "section_title": "Alarms",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "On an alarm the system shall notify the security desk.",
+      "split": {
+        "group": "G-B29D66D6",
+        "index": 2,
+        "count": 3,
+        "reason": "enumeration"
+      },
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 890,
+          "char_end": 914,
+          "page_char_start": 140,
+          "page_char_end": 164,
+          "boxes": [
+            [
+              342.7,
+              110,
+              383.2,
+              120
+            ],
+            [
+              72,
+              128,
+              130.3,
+              138
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-6F7C943700",
+      "text": "On an alarm the system shall record the event with a timestamp.",
+      "source_text": "record the event with a timestamp.",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 2.2 Alarms",
+      "char_start": 924,
+      "char_end": 958,
+      "page": 2,
+      "page_end": 2,
+      "section": "2.2",
+      "section_title": "Alarms",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "On an alarm the system shall record the event with a timestamp.",
+      "split": {
+        "group": "G-B29D66D6",
+        "index": 3,
+        "count": 3,
+        "reason": "enumeration"
+      },
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 924,
+          "char_end": 958,
+          "page_char_start": 174,
+          "page_char_end": 208,
+          "boxes": [
+            [
+              169.8,
+              128,
+              322.6,
+              138
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-DC303471C4",
+      "text": "The dashboard should display active alarms, e.g. door forced open, in red.",
+      "source_text": "The dashboard should display active alarms, e.g. door forced open, in red.",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 2.2 Alarms",
+      "char_start": 959,
+      "char_end": 1033,
+      "page": 2,
+      "page_end": 2,
+      "section": "2.2",
+      "section_title": "Alarms",
+      "label": null,
+      "modal": "should",
+      "normalized_text": "The dashboard should display active alarms, e.g. door forced open, in red.",
+      "split": null,
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 959,
+          "char_end": 1033,
+          "page_char_start": 209,
+          "page_char_end": 283,
+          "boxes": [
+            [
+              72,
+              146,
+              401.1,
+              156
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-267756399C",
+      "text": "The system shall encrypt all badge data in transit using TLS 1.2 or later.",
+      "source_text": "The system shall encrypt all badge data in transit using TLS 1.2 or later.",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 3 Non-Functional Requirements",
+      "char_start": 1064,
+      "char_end": 1138,
+      "page": 2,
+      "page_end": 2,
+      "section": "3",
+      "section_title": "Non-Functional Requirements",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "The system shall encrypt all badge data in transit using TLS 1.2 or later.",
+      "split": null,
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 1064,
+          "char_end": 1138,
+          "page_char_start": 314,
+          "page_char_end": 388,
+          "boxes": [
+            [
+              72,
+              202,
+              389.9,
+              212
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-805ED86514",
+      "text": "The dashboard shall load quickly.",
+      "source_text": "The dashboard shall load quickly.",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 3 Non-Functional Requirements",
+      "char_start": 1139,
+      "char_end": 1172,
+      "page": 2,
+      "page_end": 2,
+      "section": "3",
+      "section_title": "Non-Functional Requirements",
+      "label": null,
+      "modal": "shall",
+      "normalized_text": "The dashboard shall load quickly.",
+      "split": null,
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 1139,
+          "char_end": 1172,
+          "page_char_start": 389,
+          "page_char_end": 422,
+          "boxes": [
+            [
+              72,
+              220,
+              220.4,
+              230
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-08E7DB5EDF",
+      "text": "The controller must resume normal operation within 60 s after a power loss.",
+      "source_text": "The controller must resume normal operation within 60 s after a power loss.",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 3 Non-Functional Requirements",
+      "char_start": 1173,
+      "char_end": 1248,
+      "page": 2,
+      "page_end": 2,
+      "section": "3",
+      "section_title": "Non-Functional Requirements",
+      "label": null,
+      "modal": "must",
+      "normalized_text": "The controller must resume normal operation within 60 s after a power loss.",
+      "split": null,
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 1173,
+          "char_end": 1248,
+          "page_char_start": 423,
+          "page_char_end": 498,
+          "boxes": [
+            [
+              72,
+              238,
+              406,
+              248
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-E8E4B72630",
+      "text": "It should keep the last 1000 events in non-volatile memory.",
+      "source_text": "It should keep the last 1000 events in non-volatile memory.",
+      "source_doc": "door_controller_spec_v1.pdf",
+      "doc_id": "door_controller_spec",
+      "version": "v1",
+      "page_section": "p. 2, 3 Non-Functional Requirements",
+      "char_start": 1249,
+      "char_end": 1308,
+      "page": 2,
+      "page_end": 2,
+      "section": "3",
+      "section_title": "Non-Functional Requirements",
+      "label": null,
+      "modal": "should",
+      "normalized_text": "It should keep the last 1000 events in non-volatile memory.",
+      "split": null,
+      "highlight": [
+        {
+          "page": 2,
+          "char_start": 1249,
+          "char_end": 1308,
+          "page_char_start": 499,
+          "page_char_end": 558,
+          "boxes": [
+            [
+              408.8,
+              238,
+              414.4,
+              248
+            ],
+            [
+              72,
+              256,
+              324.3,
+              266
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F-REQ-1D568CE899-duplicate_meaning-REQ-C3B5F222B6",
+      "requirement_id": "REQ-1D568CE899",
+      "issue_type": "duplicate_meaning",
+      "evidence_quote": "On an alarm the system shall sound the",
+      "evidence_char_start": 0,
+      "evidence_char_end": 38,
+      "confidence": 0.6,
+      "explanation": "Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.7308); not an LLM judgement.",
+      "related_requirement_id": "REQ-C3B5F222B6",
+      "status": "accepted",
+      "prompt_version": "detect_v2",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z"
+    },
+    {
+      "finding_id": "F-REQ-805ED86514-missing_measure",
+      "requirement_id": "REQ-805ED86514",
+      "issue_type": "missing_measure",
+      "evidence_quote": "quickly",
+      "evidence_char_start": 25,
+      "evidence_char_end": 32,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'quickly' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z"
+    },
+    {
+      "finding_id": "F-REQ-6F7C943700-duplicate_meaning-REQ-C3B5F222B6",
+      "requirement_id": "REQ-C3B5F222B6",
+      "issue_type": "duplicate_meaning",
+      "evidence_quote": "On an alarm the system shall notify the",
+      "evidence_char_start": 0,
+      "evidence_char_end": 39,
+      "confidence": 0.6,
+      "explanation": "Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.713); not an LLM judgement.",
+      "related_requirement_id": "REQ-6F7C943700",
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z"
+    },
+    {
+      "finding_id": "F-REQ-51B24C195B-duplicate_meaning-REQ-E4E3A8CA6F",
+      "requirement_id": "REQ-E4E3A8CA6F",
+      "issue_type": "duplicate_meaning",
+      "evidence_quote": "The system shall support the following alarm sources:",
+      "evidence_char_start": 0,
+      "evidence_char_end": 53,
+      "confidence": 0.6,
+      "explanation": "Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.8176); not an LLM judgement.",
+      "related_requirement_id": "REQ-51B24C195B",
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z"
+    },
+    {
+      "finding_id": "F-REQ-27A1B4278A-duplicate_meaning-REQ-E4E3A8CA6F",
+      "requirement_id": "REQ-E4E3A8CA6F",
+      "issue_type": "duplicate_meaning",
+      "evidence_quote": "The system shall support the following alarm sources:",
+      "evidence_char_start": 0,
+      "evidence_char_end": 53,
+      "confidence": 0.6,
+      "explanation": "Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.7643); not an LLM judgement.",
+      "related_requirement_id": "REQ-27A1B4278A",
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z"
+    }
+  ],
+  "test_cases": [
+    {
+      "test_case_id": "TC-REQ-03F205B99E-1",
+      "requirement_id": "REQ-03F205B99E",
+      "finding_id": null,
+      "title": "Verify REQ-03F205B99E as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in REQ-03F205B99E 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in REQ-03F205B99E is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-08E7DB5EDF-1",
+      "requirement_id": "REQ-08E7DB5EDF",
+      "finding_id": null,
+      "title": "Verify REQ-08E7DB5EDF as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in REQ-08E7DB5EDF 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in REQ-08E7DB5EDF is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-1D568CE899-1",
+      "requirement_id": "REQ-1D568CE899",
+      "finding_id": "F-REQ-1D568CE899-duplicate_meaning-REQ-C3B5F222B6",
+      "title": "Shared behaviour of REQ-1D568CE899 and REQ-C3B5F222B6",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour described in both REQ-1D568CE899 and REQ-C3B5F222B6",
+        "Record the observed outcome"
+      ],
+      "expected_result": "The behaviour is observed in 10 of 10 attempts and is recorded against both REQ-1D568CE899 and REQ-C3B5F222B6.",
+      "status": "approved",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-267756399C-1",
+      "requirement_id": "REQ-267756399C",
+      "finding_id": null,
+      "title": "Verify REQ-267756399C as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in REQ-267756399C 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in REQ-267756399C is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-27A1B4278A-1",
+      "requirement_id": "REQ-27A1B4278A",
+      "finding_id": null,
+      "title": "Verify REQ-27A1B4278A as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in REQ-27A1B4278A 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in REQ-27A1B4278A is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-51B24C195B-1",
+      "requirement_id": "REQ-51B24C195B",
+      "finding_id": null,
+      "title": "Verify REQ-51B24C195B as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in REQ-51B24C195B 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in REQ-51B24C195B is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-6D5B7500B0-1",
+      "requirement_id": "REQ-6D5B7500B0",
+      "finding_id": null,
+      "title": "Verify REQ-6D5B7500B0 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in REQ-6D5B7500B0 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in REQ-6D5B7500B0 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-6F7C943700-1",
+      "requirement_id": "REQ-6F7C943700",
+      "finding_id": null,
+      "title": "Verify REQ-6F7C943700 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in REQ-6F7C943700 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in REQ-6F7C943700 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-805ED86514-1",
+      "requirement_id": "REQ-805ED86514",
+      "finding_id": "F-REQ-805ED86514-missing_measure",
+      "title": "Measure 'quickly' in REQ-805ED86514",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Exercise the behaviour described by 'quickly' 20 times",
+        "Record the measured value for each attempt"
+      ],
+      "expected_result": "At least 19 of 20 measurements are within 2 s (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z",
+      "assumptions": [
+        {
+          "kind": "threshold",
+          "field": "expected_result",
+          "index": 0,
+          "text": "(assumed threshold - confirm with requirement owner)"
+        }
+      ]
+    },
+    {
+      "test_case_id": "TC-REQ-8BEBF54678-1",
+      "requirement_id": "REQ-8BEBF54678",
+      "finding_id": null,
+      "title": "Verify REQ-8BEBF54678 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in REQ-8BEBF54678 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in REQ-8BEBF54678 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-B2254FBE6E-1",
+      "requirement_id": "REQ-B2254FBE6E",
+      "finding_id": null,
+      "title": "Verify REQ-B2254FBE6E as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in REQ-B2254FBE6E 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in REQ-B2254FBE6E is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-C3B5F222B6-1",
+      "requirement_id": "REQ-C3B5F222B6",
+      "finding_id": "F-REQ-6F7C943700-duplicate_meaning-REQ-C3B5F222B6",
+      "title": "Shared behaviour of REQ-C3B5F222B6 and REQ-6F7C943700",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour described in both REQ-C3B5F222B6 and REQ-6F7C943700",
+        "Record the observed outcome"
+      ],
+      "expected_result": "The behaviour is observed in 10 of 10 attempts and is recorded against both REQ-C3B5F222B6 and REQ-6F7C943700.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-D24B79BF41-1",
+      "requirement_id": "REQ-D24B79BF41",
+      "finding_id": null,
+      "title": "Verify REQ-D24B79BF41 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in REQ-D24B79BF41 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in REQ-D24B79BF41 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-DC303471C4-1",
+      "requirement_id": "REQ-DC303471C4",
+      "finding_id": null,
+      "title": "Verify REQ-DC303471C4 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in REQ-DC303471C4 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in REQ-DC303471C4 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-E4E3A8CA6F-1",
+      "requirement_id": "REQ-E4E3A8CA6F",
+      "finding_id": "F-REQ-27A1B4278A-duplicate_meaning-REQ-E4E3A8CA6F",
+      "title": "Shared behaviour of REQ-E4E3A8CA6F and REQ-27A1B4278A",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour described in both REQ-E4E3A8CA6F and REQ-27A1B4278A",
+        "Record the observed outcome"
+      ],
+      "expected_result": "The behaviour is observed in 10 of 10 attempts and is recorded against both REQ-E4E3A8CA6F and REQ-27A1B4278A.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-E4E3A8CA6F-2",
+      "requirement_id": "REQ-E4E3A8CA6F",
+      "finding_id": "F-REQ-51B24C195B-duplicate_meaning-REQ-E4E3A8CA6F",
+      "title": "Shared behaviour of REQ-E4E3A8CA6F and REQ-51B24C195B",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour described in both REQ-E4E3A8CA6F and REQ-51B24C195B",
+        "Record the observed outcome"
+      ],
+      "expected_result": "The behaviour is observed in 10 of 10 attempts and is recorded against both REQ-E4E3A8CA6F and REQ-51B24C195B.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z",
+      "assumptions": []
+    },
+    {
+      "test_case_id": "TC-REQ-E8E4B72630-1",
+      "requirement_id": "REQ-E8E4B72630",
+      "finding_id": null,
+      "title": "Verify REQ-E8E4B72630 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in REQ-E8E4B72630 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in REQ-E8E4B72630 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-11-17T16:46:34Z",
+      "assumptions": []
+    }
+  ],
+  "checks": [
+    {
+      "check_key": "REQ-03F205B99E",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-03F205B99E~REQ-8BEBF54678",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-08E7DB5EDF",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-1D568CE899",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-1D568CE899~REQ-6F7C943700",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-1D568CE899~REQ-C3B5F222B6",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-267756399C",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-27A1B4278A",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-27A1B4278A~REQ-51B24C195B",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-27A1B4278A~REQ-E4E3A8CA6F",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-51B24C195B",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-51B24C195B~REQ-E4E3A8CA6F",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-6D5B7500B0",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-6F7C943700",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-6F7C943700~REQ-C3B5F222B6",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-805ED86514",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-8BEBF54678",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-B2254FBE6E",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-C3B5F222B6",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-D24B79BF41",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-DC303471C4",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-E4E3A8CA6F",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "REQ-E8E4B72630",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ],
+  "testgen_checks": [
+    {
+      "requirement_id": "REQ-03F205B99E",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-08E7DB5EDF",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-1D568CE899",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-267756399C",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-27A1B4278A",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-51B24C195B",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-6D5B7500B0",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-6F7C943700",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-805ED86514",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-8BEBF54678",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-B2254FBE6E",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-C3B5F222B6",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-D24B79BF41",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-DC303471C4",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-E4E3A8CA6F",
+      "status": "generated",
+      "tests_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "REQ-E8E4B72630",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ],
+  "traceability": [
+    {
+      "requirement_id": "REQ-6D5B7500B0",
+      "detection": {
+        "check_key": "REQ-6D5B7500B0",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-6D5B7500B0",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-6D5B7500B0-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-6D5B7500B0-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-03F205B99E",
+      "detection": {
+        "check_key": "REQ-03F205B99E",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-03F205B99E",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-03F205B99E-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-03F205B99E-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-8BEBF54678",
+      "detection": {
+        "check_key": "REQ-8BEBF54678",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-8BEBF54678",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-8BEBF54678-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-8BEBF54678-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-D24B79BF41",
+      "detection": {
+        "check_key": "REQ-D24B79BF41",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-D24B79BF41",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-D24B79BF41-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-D24B79BF41-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-B2254FBE6E",
+      "detection": {
+        "check_key": "REQ-B2254FBE6E",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-B2254FBE6E",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-B2254FBE6E-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-B2254FBE6E-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-E4E3A8CA6F",
+      "detection": {
+        "check_key": "REQ-E4E3A8CA6F",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-E4E3A8CA6F",
+        "status": "generated",
+        "tests_count": 2,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [
+        "F-REQ-51B24C195B-duplicate_meaning-REQ-E4E3A8CA6F",
+        "F-REQ-27A1B4278A-duplicate_meaning-REQ-E4E3A8CA6F"
+      ],
+      "test_case_ids": [
+        "TC-REQ-E4E3A8CA6F-1",
+        "TC-REQ-E4E3A8CA6F-2"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-E4E3A8CA6F-1",
+        "TC-REQ-E4E3A8CA6F-2"
+      ]
+    },
+    {
+      "requirement_id": "REQ-51B24C195B",
+      "detection": {
+        "check_key": "REQ-51B24C195B",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-51B24C195B",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [
+        "F-REQ-51B24C195B-duplicate_meaning-REQ-E4E3A8CA6F"
+      ],
+      "test_case_ids": [
+        "TC-REQ-51B24C195B-1",
+        "TC-REQ-E4E3A8CA6F-2"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-51B24C195B-1",
+        "TC-REQ-E4E3A8CA6F-2"
+      ]
+    },
+    {
+      "requirement_id": "REQ-27A1B4278A",
+      "detection": {
+        "check_key": "REQ-27A1B4278A",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-27A1B4278A",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [
+        "F-REQ-27A1B4278A-duplicate_meaning-REQ-E4E3A8CA6F"
+      ],
+      "test_case_ids": [
+        "TC-REQ-27A1B4278A-1",
+        "TC-REQ-E4E3A8CA6F-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-27A1B4278A-1",
+        "TC-REQ-E4E3A8CA6F-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-1D568CE899",
+      "detection": {
+        "check_key": "REQ-1D568CE899",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-1D568CE899",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [
+        "F-REQ-1D568CE899-duplicate_meaning-REQ-C3B5F222B6"
+      ],
+      "test_case_ids": [
+        "TC-REQ-1D568CE899-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-1D568CE899-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-C3B5F222B6",
+      "detection": {
+        "check_key": "REQ-C3B5F222B6",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-C3B5F222B6",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [
+        "F-REQ-1D568CE899-duplicate_meaning-REQ-C3B5F222B6",
+        "F-REQ-6F7C943700-duplicate_meaning-REQ-C3B5F222B6"
+      ],
+      "test_case_ids": [
+        "TC-REQ-1D568CE899-1",
+        "TC-REQ-C3B5F222B6-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-1D568CE899-1",
+        "TC-REQ-C3B5F222B6-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-6F7C943700",
+      "detection": {
+        "check_key": "REQ-6F7C943700",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-6F7C943700",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [
+        "F-REQ-6F7C943700-duplicate_meaning-REQ-C3B5F222B6"
+      ],
+      "test_case_ids": [
+        "TC-REQ-6F7C943700-1",
+        "TC-REQ-C3B5F222B6-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-6F7C943700-1",
+        "TC-REQ-C3B5F222B6-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-DC303471C4",
+      "detection": {
+        "check_key": "REQ-DC303471C4",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-DC303471C4",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-DC303471C4-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-DC303471C4-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-267756399C",
+      "detection": {
+        "check_key": "REQ-267756399C",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-267756399C",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-267756399C-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-267756399C-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-805ED86514",
+      "detection": {
+        "check_key": "REQ-805ED86514",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-805ED86514",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [
+        "F-REQ-805ED86514-missing_measure"
+      ],
+      "test_case_ids": [
+        "TC-REQ-805ED86514-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-805ED86514-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-08E7DB5EDF",
+      "detection": {
+        "check_key": "REQ-08E7DB5EDF",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-08E7DB5EDF",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-08E7DB5EDF-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-08E7DB5EDF-1"
+      ]
+    },
+    {
+      "requirement_id": "REQ-E8E4B72630",
+      "detection": {
+        "check_key": "REQ-E8E4B72630",
+        "kind": "requirement",
+        "status": "checked",
+        "findings_count": 0,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "testgen": {
+        "requirement_id": "REQ-E8E4B72630",
+        "status": "generated",
+        "tests_count": 1,
+        "rejected_count": 0,
+        "detail": ""
+      },
+      "finding_ids": [],
+      "test_case_ids": [
+        "TC-REQ-E8E4B72630-1"
+      ],
+      "eligible_test_case_ids": [
+        "TC-REQ-E8E4B72630-1"
+      ]
+    }
+  ]
+}

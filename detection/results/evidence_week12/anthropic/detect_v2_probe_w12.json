@@ -1,0 +1,1393 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "run-20261116T014618Z-d4cf16",
+  "started_at": "2026-11-16T01:46:18Z",
+  "finished_at": "2026-11-16T01:46:43Z",
+  "model": "claude-sonnet-5-5",
+  "is_mock": false,
+  "prompt_version": "detect_v2",
+  "prompt_sha256": "2f75bffbe9e5",
+  "input": "data/week12_stacked_probe_set.json",
+  "config": {
+    "batch_size": 8,
+    "pair_batch_size": 6,
+    "max_batch_chars": 12000,
+    "long_requirement_chars": 4000,
+    "max_attempts": 2,
+    "min_confidence": 0.0,
+    "prompt_file": "detect_v2.md",
+    "second_look_min_confidence": 0.7
+  },
+  "stats": {
+    "requirements_total": 30,
+    "requirements_checked": 30,
+    "requirements_skipped_empty": 0,
+    "requirements_skipped_heading": 0,
+    "requirements_invalid": 0,
+    "requirements_error": 0,
+    "pairs_total": 0,
+    "pairs_checked": 0,
+    "pairs_skipped": 0,
+    "pairs_error": 0,
+    "llm_calls": 4,
+    "retries": 0,
+    "raw_findings": 38,
+    "accepted_findings": 38,
+    "rejected_findings": 0,
+    "ungrounded_rejections": 0,
+    "ungrounded_evidence_rate": 0.0,
+    "low_confidence_dropped": 0,
+    "rejections_by_reason": {},
+    "latency_s_total": 25.211,
+    "latency_s_mean": 6.303,
+    "latency_s_p95": 7.3336,
+    "input_tokens": 21588,
+    "output_tokens": 3838
+  },
+  "findings": [
+    {
+      "finding_id": "F-PR01-missing_measure",
+      "requirement_id": "PR01",
+      "issue_type": "missing_measure",
+      "evidence_quote": "a short wait",
+      "evidence_char_start": 148,
+      "evidence_char_end": 160,
+      "confidence": 0.88,
+      "explanation": "No duration is given for the wait before retrying a failed dispatch; a time bound would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:18Z"
+    },
+    {
+      "finding_id": "F-PR03-missing_measure",
+      "requirement_id": "PR03",
+      "issue_type": "missing_measure",
+      "evidence_quote": "small leaks",
+      "evidence_char_start": 48,
+      "evidence_char_end": 59,
+      "confidence": 0.88,
+      "explanation": "No leak size or flow-rate threshold is given for what counts as a small leak.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:18Z"
+    },
+    {
+      "finding_id": "F-PR03-untestable",
+      "requirement_id": "PR03",
+      "issue_type": "untestable",
+      "evidence_quote": "in the most effective way possible",
+      "evidence_char_start": 116,
+      "evidence_char_end": 150,
+      "confidence": 0.88,
+      "explanation": "Subjective, unbounded wording; no acceptance criterion can verify the 'most effective' presentation.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:18Z"
+    },
+    {
+      "finding_id": "F-PR04-missing_measure",
+      "requirement_id": "PR04",
+      "issue_type": "missing_measure",
+      "evidence_quote": "after a brief pause",
+      "evidence_char_start": 149,
+      "evidence_char_end": 168,
+      "confidence": 0.88,
+      "explanation": "No duration is given for the pause before the announcement.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:18Z"
+    },
+    {
+      "finding_id": "F-PR05-missing_measure",
+      "requirement_id": "PR05",
+      "issue_type": "missing_measure",
+      "evidence_quote": "an extended period",
+      "evidence_char_start": 56,
+      "evidence_char_end": 74,
+      "confidence": 0.9,
+      "explanation": "No retention duration is stated; a time value would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:18Z"
+    },
+    {
+      "finding_id": "F-PR05-ambiguous",
+      "requirement_id": "PR05",
+      "issue_type": "ambiguous",
+      "evidence_quote": "etc.",
+      "evidence_char_start": 136,
+      "evidence_char_end": 140,
+      "confidence": 0.88,
+      "explanation": "Open-ended list of events to log; the full set of logged events cannot be identified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:18Z"
+    },
+    {
+      "finding_id": "F-PR06-untestable",
+      "requirement_id": "PR06",
+      "issue_type": "untestable",
+      "evidence_quote": "an attractive display layout",
+      "evidence_char_start": 113,
+      "evidence_char_end": 141,
+      "confidence": 0.9,
+      "explanation": "Subjective wording with no acceptance criterion; no single number fixes it.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:18Z"
+    },
+    {
+      "finding_id": "F-PR07-missing_measure",
+      "requirement_id": "PR07",
+      "issue_type": "missing_measure",
+      "evidence_quote": "raise each gate slowly",
+      "evidence_char_start": 36,
+      "evidence_char_end": 58,
+      "confidence": 0.88,
+      "explanation": "No gate travel speed or limit is given for 'slowly'.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:18Z"
+    },
+    {
+      "finding_id": "F-PR08-ambiguous",
+      "requirement_id": "PR08",
+      "issue_type": "ambiguous",
+      "evidence_quote": "the appropriate staff",
+      "evidence_char_start": 108,
+      "evidence_char_end": 129,
+      "confidence": 0.8,
+      "explanation": "It is not stated which staff role or person is to be alerted.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:18Z"
+    },
+    {
+      "finding_id": "F-PR08-missing_measure",
+      "requirement_id": "PR08",
+      "issue_type": "missing_measure",
+      "evidence_quote": "changes rapidly",
+      "evidence_char_start": 152,
+      "evidence_char_end": 167,
+      "confidence": 0.88,
+      "explanation": "No rate-of-change threshold is given for what counts as a rapid change in residual.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:18Z"
+    },
+    {
+      "finding_id": "F-PR09-ambiguous",
+      "requirement_id": "PR09",
+      "issue_type": "ambiguous",
+      "evidence_quote": "the relevant airline office",
+      "evidence_char_start": 52,
+      "evidence_char_end": 79,
+      "confidence": 0.8,
+      "explanation": "It is not stated which airline office (operating, marketing, origin or destination airline) receives the e-mail, so the recipient cannot be identified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:26Z"
+    },
+    {
+      "finding_id": "F-PR10-untestable",
+      "requirement_id": "PR10",
+      "issue_type": "untestable",
+      "evidence_quote": "state-of-the-art maintenance interface",
+      "evidence_char_start": 110,
+      "evidence_char_end": 148,
+      "confidence": 0.85,
+      "explanation": "'State-of-the-art' is subjective and changes over time; no acceptance criterion can be verified without rewriting.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:26Z"
+    },
+    {
+      "finding_id": "F-PR11-ambiguous",
+      "requirement_id": "PR11",
+      "issue_type": "ambiguous",
+      "evidence_quote": "where applicable",
+      "evidence_char_start": 105,
+      "evidence_char_end": 121,
+      "confidence": 0.7,
+      "explanation": "The conditions under which postponement applies are not defined.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:26Z"
+    },
+    {
+      "finding_id": "F-PR11-missing_measure",
+      "requirement_id": "PR11",
+      "issue_type": "missing_measure",
+      "evidence_quote": "heavy rainfall",
+      "evidence_char_start": 154,
+      "evidence_char_end": 168,
+      "confidence": 0.85,
+      "explanation": "No rainfall rate threshold is given; a value such as mm/h would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:26Z"
+    },
+    {
+      "finding_id": "F-PR13-ambiguous",
+      "requirement_id": "PR13",
+      "issue_type": "ambiguous",
+      "evidence_quote": "it shall scan the tote barcode",
+      "evidence_char_start": 55,
+      "evidence_char_end": 85,
+      "confidence": 0.6,
+      "explanation": "The pronoun 'it' could refer to the picking robot, the tote or the conveyor robot.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:26Z"
+    },
+    {
+      "finding_id": "F-PR13-missing_measure",
+      "requirement_id": "PR13",
+      "issue_type": "missing_measure",
+      "evidence_quote": "quickly",
+      "evidence_char_start": 183,
+      "evidence_char_end": 190,
+      "confidence": 0.9,
+      "explanation": "No time limit is given for the scan to complete before reassignment; a bound in seconds would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:26Z"
+    },
+    {
+      "finding_id": "F-PR14-ambiguous",
+      "requirement_id": "PR14",
+      "issue_type": "ambiguous",
+      "evidence_quote": "and similar parameters",
+      "evidence_char_start": 76,
+      "evidence_char_end": 98,
+      "confidence": 0.8,
+      "explanation": "Open-ended list; the other parameters to be monitored cannot be identified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:26Z"
+    },
+    {
+      "finding_id": "F-PR14-untestable",
+      "requirement_id": "PR14",
+      "issue_type": "untestable",
+      "evidence_quote": "remain robust against all possible fan failures",
+      "evidence_char_start": 134,
+      "evidence_char_end": 181,
+      "confidence": 0.88,
+      "explanation": "'Robust' is subjective and 'all possible failures' is unbounded, so it cannot be verified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:26Z"
+    },
+    {
+      "finding_id": "F-PR15-untestable",
+      "requirement_id": "PR15",
+      "issue_type": "untestable",
+      "evidence_quote": "user-friendly format",
+      "evidence_char_start": 56,
+      "evidence_char_end": 76,
+      "confidence": 0.85,
+      "explanation": "Subjective wording with no acceptance criterion; no single number fixes it.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:26Z"
+    },
+    {
+      "finding_id": "F-PR15-ambiguous",
+      "requirement_id": "PR15",
+      "issue_type": "ambiguous",
+      "evidence_quote": "the applicable clinical system",
+      "evidence_char_start": 128,
+      "evidence_char_end": 158,
+      "confidence": 0.8,
+      "explanation": "It is not stated which clinical system receives the record, so the target cannot be identified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:26Z"
+    },
+    {
+      "finding_id": "F-PR17-ambiguous",
+      "requirement_id": "PR17",
+      "issue_type": "ambiguous",
+      "evidence_quote": "if appropriate",
+      "evidence_char_start": 84,
+      "evidence_char_end": 98,
+      "confidence": 0.8,
+      "explanation": "The condition under which restart is appropriate is not defined, so the restart behaviour cannot be determined.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:31Z"
+    },
+    {
+      "finding_id": "F-PR17-missing_measure",
+      "requirement_id": "PR17",
+      "issue_type": "missing_measure",
+      "evidence_quote": "a sustained period",
+      "evidence_char_start": 160,
+      "evidence_char_end": 178,
+      "confidence": 0.88,
+      "explanation": "No duration is given for how long wind speed must stay below 20 m/s before restart.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:31Z"
+    },
+    {
+      "finding_id": "F-PR18-missing_measure",
+      "requirement_id": "PR18",
+      "issue_type": "missing_measure",
+      "evidence_quote": "quickly",
+      "evidence_char_start": 46,
+      "evidence_char_end": 53,
+      "confidence": 0.9,
+      "explanation": "No time limit is given for reopening the door after obstruction detection.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:31Z"
+    },
+    {
+      "finding_id": "F-PR18-untestable",
+      "requirement_id": "PR18",
+      "issue_type": "untestable",
+      "evidence_quote": "comfortable boarding experience",
+      "evidence_char_start": 114,
+      "evidence_char_end": 145,
+      "confidence": 0.9,
+      "explanation": "Subjective wording with no acceptance criterion; no single number fixes it.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:31Z"
+    },
+    {
+      "finding_id": "F-PR22-missing_measure",
+      "requirement_id": "PR22",
+      "issue_type": "missing_measure",
+      "evidence_quote": "promptly",
+      "evidence_char_start": 83,
+      "evidence_char_end": 91,
+      "confidence": 0.9,
+      "explanation": "No time limit is given for setting the signals to danger.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:31Z"
+    },
+    {
+      "finding_id": "F-PR22-ambiguous",
+      "requirement_id": "PR22",
+      "issue_type": "ambiguous",
+      "evidence_quote": "the relevant signalling centre",
+      "evidence_char_start": 122,
+      "evidence_char_end": 152,
+      "confidence": 0.78,
+      "explanation": "It is not stated which signalling centre is meant, so the recipient cannot be identified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:31Z"
+    },
+    {
+      "finding_id": "F-PR23-missing_measure",
+      "requirement_id": "PR23",
+      "issue_type": "missing_measure",
+      "evidence_quote": "battery charge is low",
+      "evidence_char_start": 58,
+      "evidence_char_end": 79,
+      "confidence": 0.88,
+      "explanation": "No charge threshold is given for when the battery counts as low.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:31Z"
+    },
+    {
+      "finding_id": "F-PR23-untestable",
+      "requirement_id": "PR23",
+      "issue_type": "untestable",
+      "evidence_quote": "operate safely in all weather conditions",
+      "evidence_char_start": 90,
+      "evidence_char_end": 130,
+      "confidence": 0.9,
+      "explanation": "Absolute and unbounded: all weather and 'safely' cannot be verified without a rewrite.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:31Z"
+    },
+    {
+      "finding_id": "F-PR24-missing_measure",
+      "requirement_id": "PR24",
+      "issue_type": "missing_measure",
+      "evidence_quote": "shortly before",
+      "evidence_char_start": 48,
+      "evidence_char_end": 62,
+      "confidence": 0.88,
+      "explanation": "No lead time is given for starting tracking before acquisition of signal.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:31Z"
+    },
+    {
+      "finding_id": "F-PR24-ambiguous",
+      "requirement_id": "PR24",
+      "issue_type": "ambiguous",
+      "evidence_quote": "and so on",
+      "evidence_char_start": 161,
+      "evidence_char_end": 170,
+      "confidence": 0.88,
+      "explanation": "Open-ended list; the data types to archive are not fully identified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:31Z"
+    },
+    {
+      "finding_id": "F-PR25-ambiguous",
+      "requirement_id": "PR25",
+      "issue_type": "ambiguous",
+      "evidence_quote": "where practicable",
+      "evidence_char_start": 31,
+      "evidence_char_end": 48,
+      "confidence": 0.6,
+      "explanation": "Escape clause leaves open who decides practicability and when the sway limit applies, so compliance is not determinable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:37Z"
+    },
+    {
+      "finding_id": "F-PR25-untestable",
+      "requirement_id": "PR25",
+      "issue_type": "untestable",
+      "evidence_quote": "pleasant working environment",
+      "evidence_char_start": 122,
+      "evidence_char_end": 150,
+      "confidence": 0.9,
+      "explanation": "Subjective wording with no acceptance criterion; no single number fixes it.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:37Z"
+    },
+    {
+      "finding_id": "F-PR27-ambiguous",
+      "requirement_id": "PR27",
+      "issue_type": "ambiguous",
+      "evidence_quote": "and so on",
+      "evidence_char_start": 85,
+      "evidence_char_end": 94,
+      "confidence": 0.88,
+      "explanation": "Open-ended list of faults; the full set of alarm conditions cannot be identified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:37Z"
+    },
+    {
+      "finding_id": "F-PR28-missing_measure",
+      "requirement_id": "PR28",
+      "issue_type": "missing_measure",
+      "evidence_quote": "UV lamp intensity is low",
+      "evidence_char_start": 61,
+      "evidence_char_end": 85,
+      "confidence": 0.85,
+      "explanation": "No intensity threshold defines 'low'; a limit value would make the alarm verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:37Z"
+    },
+    {
+      "finding_id": "F-PR29-ambiguous",
+      "requirement_id": "PR29",
+      "issue_type": "ambiguous",
+      "evidence_quote": "it shall handle",
+      "evidence_char_start": 92,
+      "evidence_char_end": 107,
+      "confidence": 0.5,
+      "explanation": "Pronoun 'it' could refer to the controller or the flight warning computer.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:37Z"
+    },
+    {
+      "finding_id": "F-PR29-untestable",
+      "requirement_id": "PR29",
+      "issue_type": "untestable",
+      "evidence_quote": "handle any sensor fault without loss of function",
+      "evidence_char_start": 101,
+      "evidence_char_end": 149,
+      "confidence": 0.8,
+      "explanation": "Unbounded: 'any' sensor fault and 'without loss of function' cannot be exhaustively verified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:37Z"
+    },
+    {
+      "finding_id": "F-PR30-missing_measure",
+      "requirement_id": "PR30",
+      "issue_type": "missing_measure",
+      "evidence_quote": "within a short time",
+      "evidence_char_start": 80,
+      "evidence_char_end": 99,
+      "confidence": 0.9,
+      "explanation": "No time limit is given for diversion; a bound such as 'within 2 seconds' would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:37Z"
+    },
+    {
+      "finding_id": "F-PR30-untestable",
+      "requirement_id": "PR30",
+      "issue_type": "untestable",
+      "evidence_quote": "complete reliability",
+      "evidence_char_start": 123,
+      "evidence_char_end": 143,
+      "confidence": 0.92,
+      "explanation": "Absolute, unbounded claim; cannot be verified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:46:37Z"
+    }
+  ],
+  "checks": [
+    {
+      "check_key": "PR01",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR02",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR03",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR04",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR05",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR06",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR07",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR08",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR09",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR10",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR11",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR12",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR13",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR14",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR15",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR16",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR17",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR18",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR19",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR20",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR21",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR22",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR23",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR24",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR25",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR26",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR27",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR28",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR29",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "PR30",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ],
+  "rejected": [],
+  "skipped_pairs": [],
+  "rejected_inputs": [],
+  "calls": [
+    {
+      "ts": "2026-11-16T01:46:26Z",
+      "run_id": "run-20261116T014618Z-d4cf16",
+      "batch_id": "run-20261116T014618Z-d4cf16-S001",
+      "attempt": 1,
+      "mode": "single",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "detect_v2",
+      "system_sha256": "2f75bffbe9e5",
+      "units": [
+        "PR01",
+        "PR02",
+        "PR03",
+        "PR04",
+        "PR05",
+        "PR06",
+        "PR07",
+        "PR08"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"PR01\">\nThe pneumatic tube system shall deliver specimen carriers gently, with peak deceleration not exceeding 2 g, and shall retry a failed dispatch after a short wait.\n</requirement>\n<requirement id=\"PR02\">\nWhen the wet-well level exceeds the start level (configurable, default 2.5 m, range 1.0–4.0 m), the pump controller shall notify the telemetry outstation, and it shall log the event.\n</requirement>\n<requirement id=\"PR03\">\nThe pipeline leak detection system shall detect small leaks and shall present leak alarms to control-room operators in the most effective way possible.\n</requirement>\n<requirement id=\"PR04\">\nThe elevator group controller shall transfer a hall call from a stalled car to a standby car, and it shall announce the change to waiting passengers after a brief pause.\n</requirement>\n<requirement id=\"PR05\">\nThe infusion pump shall retain each event-log entry for an extended period and shall log dose changes, occlusion alarms, door openings, etc.\n</requirement>\n<requirement id=\"PR06\">\nThe crop sprayer terminal shall let the operator change the application rate in at most 3 touches and shall have an attractive display layout.\n</requirement>\n<requirement id=\"PR07\">\nThe spillway gate controller should raise each gate slowly and shall stop gate travel when the 95 % open limit switch is reached.\n</requirement>\n<requirement id=\"PR08\">\nThe chlorine dosing controller shall hold outlet residual chlorine between 0.5 and 1.0 mg/L and shall alert the appropriate staff whenever the residual changes rapidly.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "PR01",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "a short wait",
+                "confidence": 0.88,
+                "explanation": "No duration is given for the wait before retrying a failed dispatch; a time bound would make it verifiable."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR02",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "PR03",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "small leaks",
+                "confidence": 0.88,
+                "explanation": "No leak size or flow-rate threshold is given for what counts as a small leak."
+              },
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "in the most effective way possible",
+                "confidence": 0.88,
+                "explanation": "Subjective, unbounded wording; no acceptance criterion can verify the 'most effective' presentation."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR04",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "after a brief pause",
+                "confidence": 0.88,
+                "explanation": "No duration is given for the pause before the announcement."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR05",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "an extended period",
+                "confidence": 0.9,
+                "explanation": "No retention duration is stated; a time value would make it verifiable."
+              },
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "etc.",
+                "confidence": 0.88,
+                "explanation": "Open-ended list of events to log; the full set of logged events cannot be identified."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR06",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "an attractive display layout",
+                "confidence": 0.9,
+                "explanation": "Subjective wording with no acceptance criterion; no single number fixes it."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR07",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "raise each gate slowly",
+                "confidence": 0.88,
+                "explanation": "No gate travel speed or limit is given for 'slowly'."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR08",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "the appropriate staff",
+                "confidence": 0.8,
+                "explanation": "It is not stated which staff role or person is to be alerted."
+              },
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "changes rapidly",
+                "confidence": 0.88,
+                "explanation": "No rate-of-change threshold is given for what counts as a rapid change in residual."
+              }
+            ]
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 7.3336,
+      "input_tokens": 5434,
+      "output_tokens": 981,
+      "accepted": 10,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-11-16T01:46:31Z",
+      "run_id": "run-20261116T014618Z-d4cf16",
+      "batch_id": "run-20261116T014618Z-d4cf16-S002",
+      "attempt": 1,
+      "mode": "single",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "detect_v2",
+      "system_sha256": "2f75bffbe9e5",
+      "units": [
+        "PR09",
+        "PR10",
+        "PR11",
+        "PR12",
+        "PR13",
+        "PR14",
+        "PR15",
+        "PR16"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"PR09\">\nThe baggage handling system shall send an e-mail to the relevant airline office whenever a bag misses its connecting flight.\n</requirement>\n<requirement id=\"PR10\">\nThe trackside axle counter shall retain its count data through 10 000 power interruptions and shall provide a state-of-the-art maintenance interface.\n</requirement>\n<requirement id=\"PR11\">\nThe irrigation controller shall open a zone's valve when that zone's soil moisture falls below 22 % and, where applicable, shall postpone watering during heavy rainfall.\n</requirement>\n<requirement id=\"PR12\">\nThe elevator controller shall record every door-reversal event, with car number, floor and time stamp, in the maintenance log.\n</requirement>\n<requirement id=\"PR13\">\nWhen a picking robot hands a tote to a conveyor robot, it shall scan the tote barcode, and the fleet controller shall reassign the tote to another conveyor robot if no scan completes quickly.\n</requirement>\n<requirement id=\"PR14\">\nThe mine ventilation system shall monitor methane, carbon monoxide, airflow and similar parameters in every working heading and shall remain robust against all possible fan failures.\n</requirement>\n<requirement id=\"PR15\">\nThe dialysis machine shall show treatment progress in a user-friendly format and shall forward each completed session record to the applicable clinical system.\n</requirement>\n<requirement id=\"PR16\">\nThe hydraulic press controller shall stop the ram within 50 ms when hydraulic pressure exceeds the overpressure setpoint, which is configurable from 180 to 250 bar with a default of 210 bar.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "PR09",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "the relevant airline office",
+                "confidence": 0.8,
+                "explanation": "It is not stated which airline office (operating, marketing, origin or destination airline) receives the e-mail, so the recipient cannot be identified."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR10",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "state-of-the-art maintenance interface",
+                "confidence": 0.85,
+                "explanation": "'State-of-the-art' is subjective and changes over time; no acceptance criterion can be verified without rewriting."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR11",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "where applicable",
+                "confidence": 0.7,
+                "explanation": "The conditions under which postponement applies are not defined."
+              },
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "heavy rainfall",
+                "confidence": 0.85,
+                "explanation": "No rainfall rate threshold is given; a value such as mm/h would make it verifiable."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR12",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "PR13",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "it shall scan the tote barcode",
+                "confidence": 0.6,
+                "explanation": "The pronoun 'it' could refer to the picking robot, the tote or the conveyor robot."
+              },
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "quickly",
+                "confidence": 0.9,
+                "explanation": "No time limit is given for the scan to complete before reassignment; a bound in seconds would make it verifiable."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR14",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "and similar parameters",
+                "confidence": 0.8,
+                "explanation": "Open-ended list; the other parameters to be monitored cannot be identified."
+              },
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "remain robust against all possible fan failures",
+                "confidence": 0.88,
+                "explanation": "'Robust' is subjective and 'all possible failures' is unbounded, so it cannot be verified."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR15",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "user-friendly format",
+                "confidence": 0.85,
+                "explanation": "Subjective wording with no acceptance criterion; no single number fixes it."
+              },
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "the applicable clinical system",
+                "confidence": 0.8,
+                "explanation": "It is not stated which clinical system receives the record, so the target cannot be identified."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR16",
+            "related_requirement_id": null,
+            "findings": []
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 5.749,
+      "input_tokens": 5437,
+      "output_tokens": 1057,
+      "accepted": 10,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-11-16T01:46:37Z",
+      "run_id": "run-20261116T014618Z-d4cf16",
+      "batch_id": "run-20261116T014618Z-d4cf16-S003",
+      "attempt": 1,
+      "mode": "single",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "detect_v2",
+      "system_sha256": "2f75bffbe9e5",
+      "units": [
+        "PR17",
+        "PR18",
+        "PR19",
+        "PR20",
+        "PR21",
+        "PR22",
+        "PR23",
+        "PR24"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"PR17\">\nThe turbine controller shall feather the blades when wind speed exceeds 25 m/s and, if appropriate, restart the turbine after wind speed stays below 20 m/s for a sustained period.\n</requirement>\n<requirement id=\"PR18\">\nThe train door controller shall reopen a door quickly when an obstruction is detected and shall give passengers a comfortable boarding experience.\n</requirement>\n<requirement id=\"PR19\">\nThe ground station antenna shall track accurately, meaning a pointing error below 0.05° throughout every pass above 10° elevation.\n</requirement>\n<requirement id=\"PR20\">\nThe level-crossing barrier mechanism shall complete 1 000 000 raise-lower cycles without mechanical failure, and each lowering shall take between 6 s and 10 s.\n</requirement>\n<requirement id=\"PR21\">\nThe tunnel ventilation controller shall start all jet fans within 60 s of receiving a smoke detection signal, and they shall reach full speed within 120 s of starting.\n</requirement>\n<requirement id=\"PR22\">\nThe interlocking shall set the signals protecting a failed point machine to danger promptly and shall report the fault to the relevant signalling centre.\n</requirement>\n<requirement id=\"PR23\">\nThe delivery drone shall return to its home base when its battery charge is low and shall operate safely in all weather conditions.\n</requirement>\n<requirement id=\"PR24\">\nThe ground station shall start antenna tracking shortly before each scheduled acquisition of signal and shall archive telemetry, housekeeping data, payload data and so on to the mission archive.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "PR17",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "if appropriate",
+                "confidence": 0.8,
+                "explanation": "The condition under which restart is appropriate is not defined, so the restart behaviour cannot be determined."
+              },
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "a sustained period",
+                "confidence": 0.88,
+                "explanation": "No duration is given for how long wind speed must stay below 20 m/s before restart."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR18",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "quickly",
+                "confidence": 0.9,
+                "explanation": "No time limit is given for reopening the door after obstruction detection."
+              },
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "comfortable boarding experience",
+                "confidence": 0.9,
+                "explanation": "Subjective wording with no acceptance criterion; no single number fixes it."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR19",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "PR20",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "PR21",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "PR22",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "promptly",
+                "confidence": 0.9,
+                "explanation": "No time limit is given for setting the signals to danger."
+              },
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "the relevant signalling centre",
+                "confidence": 0.78,
+                "explanation": "It is not stated which signalling centre is meant, so the recipient cannot be identified."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR23",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "battery charge is low",
+                "confidence": 0.88,
+                "explanation": "No charge threshold is given for when the battery counts as low."
+              },
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "operate safely in all weather conditions",
+                "confidence": 0.9,
+                "explanation": "Absolute and unbounded: all weather and 'safely' cannot be verified without a rewrite."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR24",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "shortly before",
+                "confidence": 0.88,
+                "explanation": "No lead time is given for starting tracking before acquisition of signal."
+              },
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "and so on",
+                "confidence": 0.88,
+                "explanation": "Open-ended list; the data types to archive are not fully identified."
+              }
+            ]
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 6.1146,
+      "input_tokens": 5428,
+      "output_tokens": 978,
+      "accepted": 10,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-11-16T01:46:43Z",
+      "run_id": "run-20261116T014618Z-d4cf16",
+      "batch_id": "run-20261116T014618Z-d4cf16-S004",
+      "attempt": 1,
+      "mode": "single",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "detect_v2",
+      "system_sha256": "2f75bffbe9e5",
+      "units": [
+        "PR25",
+        "PR26",
+        "PR27",
+        "PR28",
+        "PR29",
+        "PR30"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"PR25\">\nThe ship-to-shore crane shall, where practicable, limit container sway to 0.3 m during trolley travel and shall provide a pleasant working environment for the cab operator.\n</requirement>\n<requirement id=\"PR26\">\nThe ventilator should sound a high-priority alarm within 5 s when airway pressure exceeds the set upper limit by more than 5 cmH2O.\n</requirement>\n<requirement id=\"PR27\">\nThe grain dryer panel shall raise an alarm for burner faults, fan faults, auger jams and so on, and shall display each active alarm with its time stamp.\n</requirement>\n<requirement id=\"PR28\">\nThe ballast water treatment system shall raise an alarm when UV lamp intensity is low and shall display a completion message on the bridge console when each treatment cycle ends.\n</requirement>\n<requirement id=\"PR29\">\nThe cabin pressure controller shall send cabin altitude to the flight warning computer, and it shall handle any sensor fault without loss of function.\n</requirement>\n<requirement id=\"PR30\">\nThe pasteuriser shall divert product that falls below 72 °C to the balance tank within a short time and shall operate with complete reliability.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "PR25",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "where practicable",
+                "confidence": 0.6,
+                "explanation": "Escape clause leaves open who decides practicability and when the sway limit applies, so compliance is not determinable."
+              },
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "pleasant working environment",
+                "confidence": 0.9,
+                "explanation": "Subjective wording with no acceptance criterion; no single number fixes it."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR26",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "PR27",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "and so on",
+                "confidence": 0.88,
+                "explanation": "Open-ended list of faults; the full set of alarm conditions cannot be identified."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR28",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "UV lamp intensity is low",
+                "confidence": 0.85,
+                "explanation": "No intensity threshold defines 'low'; a limit value would make the alarm verifiable."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR29",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "it shall handle",
+                "confidence": 0.5,
+                "explanation": "Pronoun 'it' could refer to the controller or the flight warning computer."
+              },
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "handle any sensor fault without loss of function",
+                "confidence": 0.8,
+                "explanation": "Unbounded: 'any' sensor fault and 'without loss of function' cannot be exhaustively verified."
+              }
+            ]
+          },
+          {
+            "requirement_id": "PR30",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "within a short time",
+                "confidence": 0.9,
+                "explanation": "No time limit is given for diversion; a bound such as 'within 2 seconds' would make it verifiable."
+              },
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "complete reliability",
+                "confidence": 0.92,
+                "explanation": "Absolute, unbounded claim; cannot be verified."
+              }
+            ]
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 6.0137,
+      "input_tokens": 5289,
+      "output_tokens": 822,
+      "accepted": 8,
+      "rejected": 0
+    }
+  ]
+}

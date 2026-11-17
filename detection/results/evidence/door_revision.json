@@ -1,0 +1,236 @@
+{
+  "accepted_before_revision": [
+    "F-REQ-805ED86514-missing_measure"
+  ],
+  "summary": {
+    "revision": {
+      "counts": {
+        "unchanged": 15,
+        "modified": 0,
+        "added": 2,
+        "removed": 1
+      },
+      "retired": {
+        "findings_deleted": 0,
+        "test_cases_deleted": 1
+      },
+      "flagged": {
+        "findings": 1,
+        "test_cases": 0
+      }
+    },
+    "detection": {
+      "run_id": "run-20261019T191646Z-8249ce",
+      "model": "claude-sonnet-5-5",
+      "is_mock": false,
+      "prompt_version": "detect_v1",
+      "stats": {
+        "requirements_total": 2,
+        "requirements_checked": 2,
+        "requirements_skipped_empty": 0,
+        "requirements_skipped_heading": 0,
+        "requirements_invalid": 0,
+        "requirements_error": 0,
+        "pairs_total": 0,
+        "pairs_checked": 0,
+        "pairs_skipped": 0,
+        "pairs_error": 0,
+        "llm_calls": 1,
+        "retries": 0,
+        "raw_findings": 1,
+        "accepted_findings": 1,
+        "rejected_findings": 0,
+        "ungrounded_rejections": 0,
+        "ungrounded_evidence_rate": 0.0,
+        "low_confidence_dropped": 0,
+        "rejections_by_reason": {},
+        "latency_s_total": 2.048,
+        "latency_s_mean": 2.048,
+        "latency_s_p95": 2.0481,
+        "input_tokens": 4105,
+        "output_tokens": 193
+      }
+    },
+    "testgen": {
+      "run_id": "tg-20261019T191648Z-3bba56",
+      "model": "claude-sonnet-5-5",
+      "is_mock": false,
+      "prompt_version": "testgen_v1",
+      "stats": {
+        "requirements_total": 2,
+        "requirements_generated": 2,
+        "requirements_partial": 0,
+        "requirements_error": 0,
+        "requirements_skipped_reviewed": 0,
+        "llm_calls": 1,
+        "retries": 0,
+        "raw_tests": 2,
+        "accepted_tests": 2,
+        "rejected_tests": 0,
+        "invalid_test_rate": 0.0,
+        "tests_with_assumed_values": 1,
+        "rejections_by_reason": {},
+        "latency_s_total": 4.655,
+        "latency_s_mean": 4.655,
+        "latency_s_p95": 4.6554,
+        "input_tokens": 3034,
+        "output_tokens": 596
+      }
+    }
+  },
+  "trace_flags": [
+    {
+      "item_type": "finding",
+      "item_id": "F-REQ-805ED86514-missing_measure",
+      "requirement_id": "REQ-805ED86514",
+      "reason": "requirement_removed",
+      "detail": "status was 'accepted'"
+    }
+  ],
+  "changes": [
+    {
+      "requirement_id": "REQ-03F205B99E",
+      "change_type": "unchanged",
+      "from_version": "v1",
+      "to_version": "v2",
+      "old_text": "The access controller shall log every badge read.",
+      "new_text": "The access controller shall log every badge read."
+    },
+    {
+      "requirement_id": "REQ-08E7DB5EDF",
+      "change_type": "unchanged",
+      "from_version": "v1",
+      "to_version": "v2",
+      "old_text": "The controller must resume normal operation within 60 s after a power loss.",
+      "new_text": "The controller must resume normal operation within 60 s after a power loss."
+    },
+    {
+      "requirement_id": "REQ-1AF516EC69",
+      "change_type": "added",
+      "from_version": null,
+      "to_version": "v2",
+      "old_text": null,
+      "new_text": "The controller shall keep audit logs for an appropriate period."
+    },
+    {
+      "requirement_id": "REQ-1D568CE899",
+      "change_type": "unchanged",
+      "from_version": "v1",
+      "to_version": "v2",
+      "old_text": "On an alarm the system shall sound the local buzzer.",
+      "new_text": "On an alarm the system shall sound the local buzzer."
+    },
+    {
+      "requirement_id": "REQ-267756399C",
+      "change_type": "unchanged",
+      "from_version": "v1",
+      "to_version": "v2",
+      "old_text": "The system shall encrypt all badge data in transit using TLS 1.2 or later.",
+      "new_text": "The system shall encrypt all badge data in transit using TLS 1.2 or later."
+    },
+    {
+      "requirement_id": "REQ-27A1B4278A",
+      "change_type": "unchanged",
+      "from_version": "v1",
+      "to_version": "v2",
+      "old_text": "The system shall support the following alarm sources: tamper switch on the reader housing.",
+      "new_text": "The system shall support the following alarm sources: tamper switch on the reader housing."
+    },
+    {
+      "requirement_id": "REQ-51B24C195B",
+      "change_type": "unchanged",
+      "from_version": "v1",
+      "to_version": "v2",
+      "old_text": "The system shall support the following alarm sources: door held open longer than 30 seconds.",
+      "new_text": "The system shall support the following alarm sources: door held open longer than 30 seconds."
+    },
+    {
+      "requirement_id": "REQ-53781DA434",
+      "change_type": "added",
+      "from_version": null,
+      "to_version": "v2",
+      "old_text": null,
+      "new_text": "The dashboard shall load within 3 seconds on the reference workstation."
+    },
+    {
+      "requirement_id": "REQ-6D5B7500B0",
+      "change_type": "unchanged",
+      "from_version": "v1",
+      "to_version": "v2",
+      "old_text": "The access controller shall energize the door-release relay within 500 ms of receiving a valid badge read event.",
+      "new_text": "The access controller shall energize the door-release relay within 500 ms of receiving a valid badge read event."
+    },
+    {
+      "requirement_id": "REQ-6F7C943700",
+      "change_type": "unchanged",
+      "from_version": "v1",
+      "to_version": "v2",
+      "old_text": "On an alarm the system shall record the event with a timestamp.",
+      "new_text": "On an alarm the system shall record the event with a timestamp."
+    },
+    {
+      "requirement_id": "REQ-805ED86514",
+      "change_type": "removed",
+      "from_version": "v1",
+      "to_version": null,
+      "old_text": "The dashboard shall load quickly.",
+      "new_text": null
+    },
+    {
+      "requirement_id": "REQ-8BEBF54678",
+      "change_type": "unchanged",
+      "from_version": "v1",
+      "to_version": "v2",
+      "old_text": "The access controller shall reject badges that are not in the allow-list.",
+      "new_text": "The access controller shall reject badges that are not in the allow-list."
+    },
+    {
+      "requirement_id": "REQ-B2254FBE6E",
+      "change_type": "unchanged",
+      "from_version": "v1",
+      "to_version": "v2",
+      "old_text": "The server must acknowledge them within 2 seconds.",
+      "new_text": "The server must acknowledge them within 2 seconds."
+    },
+    {
+      "requirement_id": "REQ-C3B5F222B6",
+      "change_type": "unchanged",
+      "from_version": "v1",
+      "to_version": "v2",
+      "old_text": "On an alarm the system shall notify the security desk.",
+      "new_text": "On an alarm the system shall notify the security desk."
+    },
+    {
+      "requirement_id": "REQ-D24B79BF41",
+      "change_type": "unchanged",
+      "from_version": "v1",
+      "to_version": "v2",
+      "old_text": "The gateway shall forward events to the server.",
+      "new_text": "The gateway shall forward events to the server."
+    },
+    {
+      "requirement_id": "REQ-DC303471C4",
+      "change_type": "unchanged",
+      "from_version": "v1",
+      "to_version": "v2",
+      "old_text": "The dashboard should display active alarms, e.g. door forced open, in red.",
+      "new_text": "The dashboard should display active alarms, e.g. door forced open, in red."
+    },
+    {
+      "requirement_id": "REQ-E4E3A8CA6F",
+      "change_type": "unchanged",
+      "from_version": "v1",
+      "to_version": "v2",
+      "old_text": "The system shall support the following alarm sources: door forced open.",
+      "new_text": "The system shall support the following alarm sources: door forced open."
+    },
+    {
+      "requirement_id": "REQ-E8E4B72630",
+      "change_type": "unchanged",
+      "from_version": "v1",
+      "to_version": "v2",
+      "old_text": "It should keep the last 1000 events in non-volatile memory.",
+      "new_text": "It should keep the last 1000 events in non-volatile memory."
+    }
+  ]
+}

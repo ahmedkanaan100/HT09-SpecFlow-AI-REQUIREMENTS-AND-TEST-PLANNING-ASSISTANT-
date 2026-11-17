@@ -1,0 +1,17 @@
+﻿requirement_id,requirement_text,findings,issue_types,finding_ids,finding_statuses,test_cases,test_case_ids,test_statuses
+REQ-6D5B7500B0,The access controller shall energize the door-release relay within 500 ms of receiving a valid badge read event.,0,,,,1,TC-REQ-6D5B7500B0-1,pending
+REQ-03F205B99E,The access controller shall log every badge read.,0,,,,1,TC-REQ-03F205B99E-1,changed
+REQ-8BEBF54678,The access controller shall reject badges that are not in the allow-list.,0,,,,1,TC-REQ-8BEBF54678-1,pending
+REQ-D24B79BF41,The gateway shall forward events to the server.,0,,,,1,TC-REQ-D24B79BF41-1,pending
+REQ-B2254FBE6E,The server must acknowledge them within 2 seconds.,1,ambiguous,F-REQ-B2254FBE6E-ambiguous,pending,1,TC-REQ-B2254FBE6E-1,pending
+REQ-E4E3A8CA6F,The system shall support the following alarm sources: door forced open.,0,,,,1,TC-REQ-E4E3A8CA6F-1,pending
+REQ-51B24C195B,The system shall support the following alarm sources: door held open longer than 30 seconds.,0,,,,1,TC-REQ-51B24C195B-1,pending
+REQ-27A1B4278A,The system shall support the following alarm sources: tamper switch on the reader housing.,0,,,,1,TC-REQ-27A1B4278A-1,pending
+REQ-1D568CE899,On an alarm the system shall sound the local buzzer.,0,,,,1,TC-REQ-1D568CE899-1,pending
+REQ-C3B5F222B6,On an alarm the system shall notify the security desk.,0,,,,1,TC-REQ-C3B5F222B6-1,pending
+REQ-6F7C943700,On an alarm the system shall record the event with a timestamp.,0,,,,1,TC-REQ-6F7C943700-1,pending
+REQ-DC303471C4,"The dashboard should display active alarms, e.g. door forced open, in red.",0,,,,1,TC-REQ-DC303471C4-1,pending
+REQ-267756399C,The system shall encrypt all badge data in transit using TLS 1.2 or later.,0,,,,1,TC-REQ-267756399C-1,pending
+REQ-805ED86514,The dashboard shall load quickly.,1,missing_measure,F-REQ-805ED86514-missing_measure,accepted,1,TC-REQ-805ED86514-1,pending
+REQ-08E7DB5EDF,The controller must resume normal operation within 60 s after a power loss.,0,,,,1,TC-REQ-08E7DB5EDF-1,pending
+REQ-E8E4B72630,It should keep the last 1000 events in non-volatile memory.,1,ambiguous,F-REQ-E8E4B72630-ambiguous,not_accepted,1,TC-REQ-E8E4B72630-2,pending

@@ -24,17 +24,18 @@ def test_real_extraction_file_loads_and_matches_the_upstream_schema():
     assert len(reqs) == 16 and all(list(v.iter_errors(r)) == [] for r in reqs)
 
 
-@pytest.mark.parametrize("ext", ["txt", "pdf", "docx"])
-def test_every_extracted_requirement_is_checked_none_rejected(store, ext):
-    reqs = extract_file(SAMPLES / f"door_controller_spec_v1.{ext}").records
-    res = Detector(MockClient(), DetectConfig(), store=store).run(reqs, [], input_label=ext)
-    # No record is lost to detection's pre-checks (empty / heading / invalid id) - including split pieces.
-    assert res.rejected_inputs == []
-    assert res.stats["requirements_checked"] == len(reqs)
-    assert res.stats["rejected_findings"] == 0
-    texts = {r["requirement_id"]: r["text"] for r in reqs}
-    for f in res.findings:
-        assert texts[f["requirement_id"]][f["evidence_char_start"]:f["evidence_char_end"]] == f["evidence_quote"]
+def test_every_extracted_requirement_is_checked_none_rejected(store):
+    """All three formats of the same spec: no record is lost to detection's pre-checks
+    (empty / heading / invalid id), including split pieces, and every quote is grounded."""
+    for ext in ("txt", "pdf", "docx"):
+        reqs = extract_file(SAMPLES / f"door_controller_spec_v1.{ext}").records
+        res = Detector(MockClient(), DetectConfig(), store=store).run(reqs, [], input_label=ext)
+        assert res.rejected_inputs == [], ext
+        assert res.stats["requirements_checked"] == len(reqs), ext
+        assert res.stats["rejected_findings"] == 0, ext
+        texts = {r["requirement_id"]: r["text"] for r in reqs}
+        for f in res.findings:
+            assert texts[f["requirement_id"]][f["evidence_char_start"]:f["evidence_char_end"]] == f["evidence_quote"], ext
 
 
 def test_stable_ids_keep_reviewer_decisions_across_formats(store):
@@ -58,19 +59,17 @@ def client(tmp_path, monkeypatch):
     api.set_client_for_tests(None)
 
 
-@pytest.mark.parametrize("ext,mime", [
-    ("pdf", "application/pdf"),
-    ("docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
-])
-def test_api_accepts_pdf_and_docx_uploads(client, ext, mime):
-    name = f"door_controller_spec_v1.{ext}"
-    out = client.post("/api/analyze", files={"file": (name, (SAMPLES / name).read_bytes(), mime)})
-    assert out.status_code == 200, out.text
-    ws = out.json()["workspace"]
-    assert len(ws["requirements"]) >= 16 and all(r["source_doc"] == name for r in ws["requirements"])
-    assert all(r["requirement_id"].startswith("REQ-") for r in ws["requirements"])
-    assert all(s["detection"]["status"] == "checked" for s in ws["requirement_status"].values())
-    assert "Ali Aljasim extraction" in out.json()["input_note"]
+def test_api_accepts_pdf_and_docx_uploads(client):
+    for ext, mime in (("pdf", "application/pdf"),
+                      ("docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document")):
+        name = f"door_controller_spec_v1.{ext}"
+        out = client.post("/api/analyze", files={"file": (name, (SAMPLES / name).read_bytes(), mime)})
+        assert out.status_code == 200, out.text
+        ws = out.json()["workspace"]
+        assert len(ws["requirements"]) >= 16 and all(r["source_doc"] == name for r in ws["requirements"])
+        assert all(r["requirement_id"].startswith("REQ-") for r in ws["requirements"])
+        assert all(s["detection"]["status"] == "checked" for s in ws["requirement_status"].values())
+        assert "Ali Aljasim extraction" in out.json()["input_note"]
 
 
 def test_api_accepts_the_real_extraction_json(client):

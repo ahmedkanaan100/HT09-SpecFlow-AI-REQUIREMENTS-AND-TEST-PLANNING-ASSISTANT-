@@ -1,0 +1,457 @@
+{
+  "runs": {
+    "gold": {
+      "detection": {
+        "requirements_total": 19,
+        "requirements_checked": 19,
+        "requirements_skipped_empty": 0,
+        "requirements_skipped_heading": 0,
+        "requirements_invalid": 0,
+        "requirements_error": 0,
+        "pairs_total": 3,
+        "pairs_checked": 3,
+        "pairs_skipped": 0,
+        "pairs_error": 0,
+        "llm_calls": 4,
+        "retries": 0,
+        "raw_findings": 15,
+        "accepted_findings": 15,
+        "rejected_findings": 0,
+        "ungrounded_rejections": 0,
+        "ungrounded_evidence_rate": 0.0,
+        "low_confidence_dropped": 0,
+        "rejections_by_reason": {},
+        "latency_s_total": 13.542,
+        "latency_s_mean": 3.386,
+        "latency_s_p95": 5.933,
+        "input_tokens": 17304,
+        "output_tokens": 1937,
+        "model": "claude-sonnet-5-5",
+        "is_mock": false
+      },
+      "testgen": {
+        "requirements_total": 19,
+        "requirements_generated": 19,
+        "requirements_partial": 0,
+        "requirements_error": 0,
+        "requirements_skipped_reviewed": 0,
+        "llm_calls": 5,
+        "retries": 1,
+        "raw_tests": 21,
+        "accepted_tests": 21,
+        "rejected_tests": 0,
+        "invalid_test_rate": 0.0,
+        "tests_with_assumed_values": 9,
+        "rejections_by_reason": {},
+        "latency_s_total": 41.953,
+        "latency_s_mean": 8.391,
+        "latency_s_p95": 12.5921,
+        "input_tokens": 16574,
+        "output_tokens": 5990
+      }
+    },
+    "door": {
+      "detection": {
+        "requirements_total": 16,
+        "requirements_checked": 16,
+        "requirements_skipped_empty": 0,
+        "requirements_skipped_heading": 0,
+        "requirements_invalid": 0,
+        "requirements_error": 0,
+        "pairs_total": 7,
+        "pairs_checked": 7,
+        "pairs_skipped": 0,
+        "pairs_error": 0,
+        "llm_calls": 4,
+        "retries": 0,
+        "raw_findings": 3,
+        "accepted_findings": 3,
+        "rejected_findings": 0,
+        "ungrounded_rejections": 0,
+        "ungrounded_evidence_rate": 0.0,
+        "low_confidence_dropped": 0,
+        "rejections_by_reason": {},
+        "latency_s_total": 10.763,
+        "latency_s_mean": 2.691,
+        "latency_s_p95": 3.6351,
+        "input_tokens": 17886,
+        "output_tokens": 1398,
+        "model": "claude-sonnet-5-5",
+        "is_mock": false
+      },
+      "testgen": {
+        "requirements_total": 16,
+        "requirements_generated": 16,
+        "requirements_partial": 0,
+        "requirements_error": 0,
+        "requirements_skipped_reviewed": 0,
+        "llm_calls": 4,
+        "retries": 0,
+        "raw_tests": 16,
+        "accepted_tests": 16,
+        "rejected_tests": 0,
+        "invalid_test_rate": 0.0,
+        "tests_with_assumed_values": 1,
+        "rejections_by_reason": {},
+        "latency_s_total": 25.122,
+        "latency_s_mean": 6.281,
+        "latency_s_p95": 7.6844,
+        "input_tokens": 12585,
+        "output_tokens": 3649
+      }
+    },
+    "srs": {
+      "detection": {
+        "requirements_total": 12,
+        "requirements_checked": 12,
+        "requirements_skipped_empty": 0,
+        "requirements_skipped_heading": 0,
+        "requirements_invalid": 0,
+        "requirements_error": 0,
+        "pairs_total": 0,
+        "pairs_checked": 0,
+        "pairs_skipped": 0,
+        "pairs_error": 0,
+        "llm_calls": 2,
+        "retries": 0,
+        "raw_findings": 1,
+        "accepted_findings": 1,
+        "rejected_findings": 0,
+        "ungrounded_rejections": 0,
+        "ungrounded_evidence_rate": 0.0,
+        "low_confidence_dropped": 0,
+        "rejections_by_reason": {},
+        "latency_s_total": 6.203,
+        "latency_s_mean": 3.101,
+        "latency_s_p95": 3.5956,
+        "input_tokens": 8572,
+        "output_tokens": 631,
+        "model": "claude-sonnet-5-5",
+        "is_mock": false
+      },
+      "testgen": {
+        "requirements_total": 12,
+        "requirements_generated": 12,
+        "requirements_partial": 0,
+        "requirements_error": 0,
+        "requirements_skipped_reviewed": 0,
+        "llm_calls": 3,
+        "retries": 0,
+        "raw_tests": 12,
+        "accepted_tests": 12,
+        "rejected_tests": 0,
+        "invalid_test_rate": 0.0,
+        "tests_with_assumed_values": 1,
+        "rejections_by_reason": {},
+        "latency_s_total": 21.071,
+        "latency_s_mean": 7.024,
+        "latency_s_p95": 8.0199,
+        "input_tokens": 9312,
+        "output_tokens": 2877
+      }
+    }
+  },
+  "samples": [
+    {
+      "run": "gold",
+      "requirement": "The system shall notify the appropriate staff within 30 seconds of an alarm being raised.",
+      "related": null,
+      "finding": {
+        "finding_id": "F-T05-ambiguous",
+        "requirement_id": "T05",
+        "issue_type": "ambiguous",
+        "evidence_quote": "the appropriate staff",
+        "evidence_char_start": 24,
+        "evidence_char_end": 45,
+        "confidence": 0.8,
+        "explanation": "It is not stated which staff role or person is to be notified.",
+        "related_requirement_id": null,
+        "status": "pending",
+        "prompt_version": "detect_v1",
+        "model": "claude-sonnet-5-5",
+        "created_at": "2026-10-19T19:15:00Z"
+      },
+      "test_case": {
+        "test_case_id": "TC-T05-1",
+        "requirement_id": "T05",
+        "finding_id": "F-T05-ambiguous",
+        "title": "Alarm notification reaches the designated staff in 30 s",
+        "preconditions": [
+          "Interpretation: 'appropriate staff' means the staff members assigned to the alarmed zone in the notification roster (on-duty zone responder and security supervisor)",
+          "Roster configured with a zone-A responder, a security supervisor and an unrelated staff member in zone B, each with a test phone/pager",
+          "Notification service running"
+        ],
+        "steps": [
+          "Raise a test alarm in zone A and record the time of raising",
+          "Record the time each test device receives a notification",
+          "Check the zone-B staff member's device for any notification"
+        ],
+        "expected_result": "The zone-A responder and the security supervisor each receive the notification within 30 s of the alarm being raised; the zone-B staff member receives 0 notifications.",
+        "status": "pending",
+        "prompt_version": "testgen_v1",
+        "model": "claude-sonnet-5-5",
+        "created_at": "2026-10-19T19:15:27Z"
+      }
+    },
+    {
+      "run": "gold",
+      "requirement": "The access controller shall accept standard card formats, PIN codes, and so on.",
+      "related": null,
+      "finding": {
+        "finding_id": "F-T06-ambiguous",
+        "requirement_id": "T06",
+        "issue_type": "ambiguous",
+        "evidence_quote": "and so on",
+        "evidence_char_start": 69,
+        "evidence_char_end": 78,
+        "confidence": 0.9,
+        "explanation": "Open-ended list; the full set of accepted credential types cannot be determined. 'Standard card formats' is also undefined.",
+        "related_requirement_id": null,
+        "status": "pending",
+        "prompt_version": "detect_v1",
+        "model": "claude-sonnet-5-5",
+        "created_at": "2026-10-19T19:15:00Z"
+      },
+      "test_case": {
+        "test_case_id": "TC-T06-1",
+        "requirement_id": "T06",
+        "finding_id": "F-T06-ambiguous",
+        "title": "Accepted credential types: cards and PIN codes",
+        "preconditions": [
+          "Interpretation: the accepted set is ISO/IEC 14443 proximity cards, 125 kHz EM4100 cards, magnetic stripe cards (ISO/IEC 7811) and numeric PIN codes of 4 to 8 digits",
+          "Access controller enrolled with one valid credential of each type linked to an authorized user",
+          "One unenrolled card of each type and one unenrolled PIN available"
+        ],
+        "steps": [
+          "Present each enrolled card type to the reader one at a time and record the controller decision",
+          "Enter the enrolled PIN on the keypad and record the decision",
+          "Present each unenrolled card type and the unenrolled PIN and record the decisions",
+          "Present a card of a format outside the listed set (e.g. a barcode card) and record the decision"
+        ],
+        "expected_result": "All 4 enrolled credential types (3 card formats and PIN) produce an ACCESS GRANTED event; all unenrolled credentials and the out-of-set format produce ACCESS DENIED; the tester records the exact list of accepted formats for the reviewer to confirm against the requirement owner's list.",
+        "status": "pending",
+        "prompt_version": "testgen_v1",
+        "model": "claude-sonnet-5-5",
+        "created_at": "2026-10-19T19:15:37Z"
+      }
+    },
+    {
+      "run": "gold",
+      "requirement": "The gateway shall forward events to the server, and it shall acknowledge them within 2 seconds.",
+      "related": null,
+      "finding": {
+        "finding_id": "F-T07-ambiguous",
+        "requirement_id": "T07",
+        "issue_type": "ambiguous",
+        "evidence_quote": "it shall acknowledge them",
+        "evidence_char_start": 52,
+        "evidence_char_end": 77,
+        "confidence": 0.6,
+        "explanation": "Unclear whether 'it' is the gateway or the server, so the acknowledging actor is ambiguous.",
+        "related_requirement_id": null,
+        "status": "pending",
+        "prompt_version": "detect_v1",
+        "model": "claude-sonnet-5-5",
+        "created_at": "2026-10-19T19:15:00Z"
+      },
+      "test_case": {
+        "test_case_id": "TC-T07-1",
+        "requirement_id": "T07",
+        "finding_id": "F-T07-ambiguous",
+        "title": "Event acknowledgement actor and timing",
+        "preconditions": [
+          "Interpretation: the gateway acknowledges each event to the originating device within 2 seconds, and also forwards it to the server",
+          "Gateway connected to a test server and a simulated event source, with packet capture on both links"
+        ],
+        "steps": [
+          "Send 100 events from the simulated source to the gateway",
+          "Record in the capture the time each event is received by the gateway and the time an acknowledgement is sent by the gateway to the source",
+          "Confirm in the capture that each event is forwarded to the server",
+          "Repeat 20 events with the server disconnected and record whether the gateway still acknowledges"
+        ],
+        "expected_result": "For 100 of 100 events the gateway's acknowledgement is sent within 2 s of receipt and each event arrives at the server; with the server disconnected the result shows whether acknowledgement comes from the gateway or depends on the server, and this is recorded for the reviewer.",
+        "status": "pending",
+        "prompt_version": "testgen_v1",
+        "model": "claude-sonnet-5-5",
+        "created_at": "2026-10-19T19:15:37Z"
+      }
+    },
+    {
+      "run": "door",
+      "requirement": "The controller shall keep audit logs for an appropriate period.",
+      "related": null,
+      "finding": {
+        "finding_id": "F-REQ-1AF516EC69-missing_measure",
+        "requirement_id": "REQ-1AF516EC69",
+        "issue_type": "missing_measure",
+        "evidence_quote": "an appropriate period",
+        "evidence_char_start": 41,
+        "evidence_char_end": 62,
+        "confidence": 0.9,
+        "explanation": "No retention duration is given; a single value such as '12 months' would make this verifiable.",
+        "related_requirement_id": null,
+        "status": "pending",
+        "prompt_version": "detect_v1",
+        "model": "claude-sonnet-5-5",
+        "created_at": "2026-10-19T19:16:46Z"
+      },
+      "test_case": {
+        "test_case_id": "TC-REQ-1AF516EC69-1",
+        "requirement_id": "REQ-1AF516EC69",
+        "finding_id": "F-REQ-1AF516EC69-missing_measure",
+        "title": "Audit log retention period check",
+        "preconditions": [
+          "Controller running with audit logging enabled",
+          "Audit log entries exist with timestamps at 11 months and at 13 months before the test date (seeded or via adjustable system clock)",
+          "Log retention/purge job is configured with its default settings"
+        ],
+        "steps": [
+          "Record the count of audit log entries dated 11 months old and 13 months old",
+          "Advance the system clock past the next scheduled purge job run, or trigger the purge job manually",
+          "Query the audit log for entries dated 11 months old",
+          "Query the audit log for entries dated 13 months old"
+        ],
+        "expected_result": "All entries aged 11 months are still retrievable (count unchanged), and entries older than 12 months are removed or archived only after the 12-month retention period (assumed threshold - confirm with requirement owner).",
+        "status": "pending",
+        "prompt_version": "testgen_v1",
+        "model": "claude-sonnet-5-5",
+        "created_at": "2026-10-19T19:16:53Z"
+      }
+    },
+    {
+      "run": "door",
+      "requirement": "The server must acknowledge them within 2 seconds.",
+      "related": null,
+      "finding": {
+        "finding_id": "F-REQ-B2254FBE6E-ambiguous",
+        "requirement_id": "REQ-B2254FBE6E",
+        "issue_type": "ambiguous",
+        "evidence_quote": "acknowledge them",
+        "evidence_char_start": 16,
+        "evidence_char_end": 32,
+        "confidence": 0.7,
+        "explanation": "The pronoun 'them' has no referent within the requirement, so it is unclear which events or messages must be acknowledged.",
+        "related_requirement_id": null,
+        "status": "pending",
+        "prompt_version": "detect_v1",
+        "model": "claude-sonnet-5-5",
+        "created_at": "2026-10-19T19:16:06Z"
+      },
+      "test_case": {
+        "test_case_id": "TC-REQ-B2254FBE6E-1",
+        "requirement_id": "REQ-B2254FBE6E",
+        "finding_id": "F-REQ-B2254FBE6E-ambiguous",
+        "title": "Server acknowledges forwarded events within 2 s",
+        "preconditions": [
+          "Interpretation: 'them' refers to the events forwarded by the gateway to the server (see REQ-D24B79BF41)",
+          "Gateway and server connected; packet capture running on the gateway-server link"
+        ],
+        "steps": [
+          "Send 100 events through the gateway to the server",
+          "From the packet capture, record the time each event reaches the server and the time the server's acknowledgement is sent",
+          "Compute the elapsed time per event"
+        ],
+        "expected_result": "An acknowledgement is observed for all 100 events, and the maximum elapsed time between event receipt and acknowledgement is at most 2.0 s.",
+        "status": "pending",
+        "prompt_version": "testgen_v1",
+        "model": "claude-sonnet-5-5",
+        "created_at": "2026-10-19T19:16:26Z"
+      }
+    },
+    {
+      "run": "door",
+      "requirement": "It should keep the last 1000 events in non-volatile memory.",
+      "related": null,
+      "finding": {
+        "finding_id": "F-REQ-E8E4B72630-ambiguous",
+        "requirement_id": "REQ-E8E4B72630",
+        "issue_type": "ambiguous",
+        "evidence_quote": "It should keep",
+        "evidence_char_start": 0,
+        "evidence_char_end": 14,
+        "confidence": 0.6,
+        "explanation": "The pronoun 'It' has no antecedent, so the component that must keep the events cannot be identified.",
+        "related_requirement_id": null,
+        "status": "pending",
+        "prompt_version": "detect_v1",
+        "model": "claude-sonnet-5-5",
+        "created_at": "2026-10-19T19:16:09Z"
+      },
+      "test_case": {
+        "test_case_id": "TC-REQ-E8E4B72630-1",
+        "requirement_id": "REQ-E8E4B72630",
+        "finding_id": "F-REQ-E8E4B72630-ambiguous",
+        "title": "Last 1000 events retained across power cycle",
+        "preconditions": [
+          "Interpretation: 'It' refers to the system's event logging component of the device under test, and 'last 1000 events' means the 1000 most recent events by occurrence time",
+          "Event log is empty (cleared to factory state)",
+          "A means exists to generate numbered events and to read the stored event log after reboot"
+        ],
+        "steps": [
+          "Generate 1100 sequential events numbered 1 to 1100",
+          "Power off the device and remove power for 30 s",
+          "Power on the device and read the event log from non-volatile memory",
+          "Count the stored events and record the lowest and highest event numbers"
+        ],
+        "expected_result": "Exactly 1000 events are present, the lowest is event 101 and the highest is event 1100, in order, with no gaps; events 1 to 100 are absent.",
+        "status": "pending",
+        "prompt_version": "testgen_v1",
+        "model": "claude-sonnet-5-5",
+        "created_at": "2026-10-19T19:16:44Z"
+      }
+    },
+    {
+      "run": "srs",
+      "requirement": "The interface should be easy to use.",
+      "related": null,
+      "finding": {
+        "finding_id": "F-REQ-7C16DD4CF3-untestable",
+        "requirement_id": "REQ-7C16DD4CF3",
+        "issue_type": "untestable",
+        "evidence_quote": "easy to use",
+        "evidence_char_start": 24,
+        "evidence_char_end": 35,
+        "confidence": 0.9,
+        "explanation": "Subjective wording with no acceptance criterion; no single number fixes it.",
+        "related_requirement_id": null,
+        "status": "pending",
+        "prompt_version": "detect_v1",
+        "model": "claude-sonnet-5-5",
+        "created_at": "2026-10-19T19:16:58Z"
+      },
+      "test_case": {
+        "test_case_id": "TC-REQ-7C16DD4CF3-1",
+        "requirement_id": "REQ-7C16DD4CF3",
+        "finding_id": "F-REQ-7C16DD4CF3-untestable",
+        "title": "First-time user task completion rate",
+        "preconditions": [
+          "Interface build deployed in a test environment",
+          "10 participants who have never used the interface recruited",
+          "A list of 5 core tasks defined, each with a clear end state",
+          "No training or help given to participants"
+        ],
+        "steps": [
+          "Give each participant the 5 core tasks one at a time",
+          "Observe each participant and record whether each task is completed without outside assistance",
+          "Record the time taken for each task",
+          "Ask each participant to complete a 10-item System Usability Scale questionnaire after the tasks"
+        ],
+        "expected_result": "At least 90% of task attempts (45 of 50) are completed unaided, and the mean SUS score is at least 70 (assumed criterion - confirm with requirement owner).",
+        "status": "pending",
+        "prompt_version": "testgen_v1",
+        "model": "claude-sonnet-5-5",
+        "created_at": "2026-10-19T19:17:24Z"
+      }
+    }
+  ],
+  "call_log": {
+    "calls": 24,
+    "errors": 0,
+    "input_tokens": 89372,
+    "output_tokens": 17271,
+    "latency_mean_s": 5.22,
+    "latency_p95_s": 9.9842
+  },
+  "spotcheck_rows": 2,
+  "spotcheck_flagged": 0
+}

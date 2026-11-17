@@ -1,0 +1,55 @@
+{
+  "sheet": "/tmp/claude-0/-home-claude/a03af459-f258-5ec4-86c0-def34d4a5652/scratchpad/w9/out/groupsim_rubric.csv",
+  "tests": 45,
+  "suggested": {
+    "n": 45,
+    "scored": 45,
+    "verifies": {
+      "n": 45,
+      "mean": 4.78,
+      "min": 4,
+      "max": 5,
+      "distribution": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 10,
+        "5": 35
+      }
+    },
+    "concrete": {
+      "n": 45,
+      "mean": 4.69,
+      "min": 3,
+      "max": 5,
+      "distribution": {
+        "1": 0,
+        "2": 0,
+        "3": 3,
+        "4": 8,
+        "5": 34
+      }
+    },
+    "measurable": {
+      "n": 45,
+      "mean": 4.93,
+      "min": 3,
+      "max": 5,
+      "distribution": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 1,
+        "5": 43
+      }
+    },
+    "total": {
+      "mean": 14.4,
+      "min": 11,
+      "max": 15,
+      "max_possible": 15,
+      "at_or_above_12": 44,
+      "below_9": 0
+    }
+  }
+}
