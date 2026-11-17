@@ -7,9 +7,11 @@ import type { Finding, IssueType, ReviewStatus } from "@/types/specflow";
 type FindingCardProps = {
   finding: Finding;
   editingFinding: string | null;
+  onCancelEdit: () => void;
   onEditToggle: (findingId: string) => void;
   onStatusChange: (findingId: string, status: ReviewStatus) => void;
   disabled?: boolean;
+  onTestEditChange?: (open: boolean) => void;
   onTestSave?: (id: string, edits: TestEdits) => Promise<boolean>;
   onExplanationChange: (findingId: string, explanation: string) => void;
 };
@@ -58,10 +60,12 @@ export default function FindingCard({
   finding,
   editingFinding,
   onEditToggle,
+  onCancelEdit,
   onStatusChange,
   onExplanationChange,
   disabled = false,
   onTestSave,
+  onTestEditChange,
 }: FindingCardProps) {
   const isEditing = editingFinding === finding.finding_id;
 
@@ -174,6 +178,16 @@ export default function FindingCard({
               >
                 {isEditing ? "Done" : "Edit"}
               </button>
+              {isEditing && (
+                <button
+                  type="button"
+                  disabled={disabled}
+                  onClick={onCancelEdit}
+                  className="text-sm text-gray-700"
+                >
+                  Discard edit
+                </button>
+              )}
             </div>
 
             {isEditing ? (
@@ -217,6 +231,7 @@ export default function FindingCard({
               }
               disabled={disabled}
               onSave={onTestSave}
+              onEditChange={onTestEditChange}
             />
           ))}
           {(

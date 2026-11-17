@@ -239,3 +239,50 @@ def test_invalid_upstream_contract_keeps_workspace(client, payload):
     response = client.post("/api/analyze/json", json=payload)
     assert response.status_code == 422
     assert client.get("/api/workspace").json() == before
+
+
+def test_workspace_reads_and_review_writes_are_rejected_during_active_run(client, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+
+    started, release = Event(), Event()
+    original = api.run_full_pipeline
+
+    def slow_pipeline(*args, **kwargs):
+        started.set()
+        assert release.wait(timeout=5)
+        return original(*args, **kwargs)
+
+    initial = client.post("/api/analyze/sample").json()["workspace"]
+    fid = initial["findings"][0]["finding_id"]
+    tid = initial["test_cases"][0]["test_case_id"]
+    monkeypatch.setattr(api, "run_full_pipeline", slow_pipeline)
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        upload = executor.submit(client.post, "/api/analyze", files={
+            "file": ("new.txt", b"The system shall retain audit logs for 30 days.", "text/plain"),
+        })
+        try:
+            assert started.wait(timeout=3)
+            assert client.get("/api/workspace").status_code == 409
+            assert client.patch(f"/api/findings/{fid}", json={"status": "accepted"}).status_code == 409
+            assert client.patch(f"/api/test-cases/{tid}", json={"status": "approved"}).status_code == 409
+        finally:
+            release.set()
+        assert upload.result(timeout=5).status_code == 200
+    assert client.get("/api/workspace").json()["requirements"][0]["source_doc"] == "new.txt"
+
+
+@pytest.mark.parametrize("approve", [False, True])
+def test_rerun_keeps_trace_links_when_a_pending_finding_disappears(client, approve):
+    reqs = [{"requirement_id": "R", "text": "The system shall respond quickly."}]
+    first = client.post("/api/analyze/json", json={"requirements": reqs}).json()["workspace"]
+    finding = first["findings"][0]["finding_id"]
+    test = first["test_cases"][0]["test_case_id"]
+    if approve:
+        assert client.patch(f"/api/test-cases/{test}", json={"status": "approved"}).status_code == 200
+    api.set_client_for_tests(ScriptedClient([
+        LLMResponse({"results": [{"requirement_id": "R", "related_requirement_id": None, "findings": []}]}, "scripted"),
+    ]))
+    second = client.post("/api/analyze/json", json={"requirements": reqs, "generate_tests": False}).json()["workspace"]
+    assert {f["finding_id"] for f in second["findings"]} == ({finding} if approve else set())
+    assert {t["test_case_id"] for t in second["test_cases"]} == ({test} if approve else set())

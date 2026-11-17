@@ -7,13 +7,16 @@ import type { Finding, ReviewStatus, TestCase } from "@/types/specflow";
 type FindingsReviewProps = {
   findings: Finding[];
   editingFinding: string | null;
+  onCancelEdit: () => void;
   onEditToggle: (findingId: string) => void;
   onStatusChange: (findingId: string, status: ReviewStatus) => void;
   onExplanationChange: (findingId: string, explanation: string) => void;
   onViewTraceability: () => void;
   onRegenerateTests?: () => void;
   isBusy?: boolean;
+  navigationLocked?: boolean;
   tests?: TestCase[];
+  onTestEditChange?: (open: boolean) => void;
   onTestSave?: (id: string, edits: TestEdits) => Promise<boolean>;
 };
 
@@ -21,13 +24,16 @@ export default function FindingsReview({
   findings,
   editingFinding,
   onEditToggle,
+  onCancelEdit,
   onStatusChange,
   onExplanationChange,
   onViewTraceability,
   onRegenerateTests,
   isBusy = false,
+  navigationLocked,
   tests = [],
   onTestSave,
+  onTestEditChange,
 }: FindingsReviewProps) {
   const pendingCount = findings.filter(
     (finding) => finding.review_status === "pending",
@@ -108,10 +114,12 @@ export default function FindingsReview({
               finding={finding}
               editingFinding={editingFinding}
               onEditToggle={onEditToggle}
+              onCancelEdit={onCancelEdit}
               onStatusChange={onStatusChange}
               onExplanationChange={onExplanationChange}
               disabled={isBusy}
               onTestSave={onTestSave}
+              onTestEditChange={onTestEditChange}
             />
           ))}
         </div>
@@ -127,6 +135,7 @@ export default function FindingsReview({
                   test={test}
                   disabled={isBusy}
                   onSave={onTestSave}
+                  onEditChange={onTestEditChange}
                 />
               ))}
           </div>
@@ -135,7 +144,7 @@ export default function FindingsReview({
           {onRegenerateTests && (
             <button
               onClick={onRegenerateTests}
-              disabled={isBusy}
+              disabled={isBusy || navigationLocked}
               title="Re-run test generation from the current findings. Rejected findings lose their tests; reviewed tests are kept."
               className="rounded-lg border border-blue-300 px-5 py-2.5 text-sm font-medium text-blue-700 transition-all hover:bg-blue-50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
             >
@@ -144,6 +153,7 @@ export default function FindingsReview({
           )}
 
           <button
+            disabled={navigationLocked}
             onClick={onViewTraceability}
             className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
           >

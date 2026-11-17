@@ -20,6 +20,14 @@ export type ContractRequirement = {
   doc_id?: string;
   source_text?: string;
   page?: number | null;
+  highlight?: {
+    page: number | null;
+    char_start: number;
+    char_end: number;
+    page_char_start: number | null;
+    page_char_end: number | null;
+    boxes: [number, number, number, number][] | null;
+  }[];
   section?: string | null;
   section_title?: string | null;
   split?: {

@@ -4,6 +4,7 @@ import type { Tab } from "@/types/specflow";
 
 type NavigationTabsProps = {
   activeTab: Tab;
+  navigationLocked?: boolean;
   onTabChange: (tab: Tab) => void;
 };
 
@@ -28,6 +29,7 @@ const tabs: { id: Tab; label: string }[] = [
 
 export default function NavigationTabs({
   activeTab,
+  navigationLocked,
   onTabChange,
 }: NavigationTabsProps) {
   return (
@@ -35,8 +37,10 @@ export default function NavigationTabs({
       {tabs.map((tab) => (
         <button
           key={tab.id}
+          disabled={navigationLocked && tab.id !== activeTab}
+          aria-current={activeTab === tab.id ? "page" : undefined}
           onClick={() => onTabChange(tab.id)}
-          className={`rounded-lg px-4 py-2 text-sm font-medium ${
+          className={`rounded-lg px-4 py-2 text-sm font-medium disabled:opacity-50 ${
             activeTab === tab.id
               ? "bg-blue-600 text-white"
               : "text-gray-600 hover:bg-gray-100"
