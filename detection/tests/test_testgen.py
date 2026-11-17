@@ -58,15 +58,19 @@ def test_good_tests_are_accepted_and_schema_valid():
         assert t["status"] == "pending" and t["prompt_version"] == "testgen_v1"
 
 
-@pytest.mark.parametrize("expected", [
+OBSERVABLE_STATES = [
     "Account status is LOCKED after the 5th failed attempt.",
     "HTTP 403 is returned.",
     "No reset email is sent to the address.",
     "The audit log contains an entry 'badge_denied' for the read.",
-])
-def test_observable_states_count_as_measurable(expected):
-    vr = validate_test_output(out(direct(expected_result=expected)), UNITS, "v", "m")
-    assert vr.rejections == [], vr.rejections
+]
+
+
+def test_observable_states_count_as_measurable():
+    """A state you can look at is as measurable as a number; none of these may be rejected."""
+    wrongly_rejected = [(e, [r.reason for r in validate_test_output(out(direct(expected_result=e)), UNITS, "v", "m").rejections])
+                        for e in OBSERVABLE_STATES]
+    assert [x for x in wrongly_rejected if x[1]] == []
 
 
 # ---- deliberately bad tests: each must be rejected -----------------------------------------
@@ -88,10 +92,16 @@ BAD = [
 ]
 
 
-@pytest.mark.parametrize("bad,reason", BAD)
-def test_bad_tests_are_rejected(bad, reason):
-    vr = validate_test_output(out(bad), UNITS, "v", "m")
-    assert vr.tests == [] and [r.reason for r in vr.rejections] == [reason]
+def test_bad_tests_are_rejected():
+    """Every row of BAD must be rejected, and for the stated reason - a test rejected for the wrong
+    reason is still a bug. Reported as one list so a failure names every input that misbehaved."""
+    wrong = []
+    for bad, reason in BAD:
+        vr = validate_test_output(out(bad), UNITS, "v", "m")
+        got = [r.reason for r in vr.rejections]
+        if vr.tests != [] or got != [reason]:
+            wrong.append({"expected": reason, "got": got, "stored": len(vr.tests), "test": bad})
+    assert wrong == []
 
 
 def test_second_test_for_same_finding_is_rejected_first_kept():

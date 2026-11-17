@@ -16,22 +16,98 @@
     "status"
   ],
   "properties": {
-    "test_case_id": { "type": "string", "minLength": 1, "description": "Convention: TC-<requirement_id>-<n>." },
-    "requirement_id": { "type": "string", "minLength": 1 },
+    "test_case_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Convention: TC-<requirement_id>-<n>."
+    },
+    "requirement_id": {
+      "type": "string",
+      "minLength": 1
+    },
     "finding_id": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "description": "Finding this test probes, or null when the test verifies the requirement directly."
     },
-    "title": { "type": "string", "minLength": 1 },
-    "preconditions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
-    "steps": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
-    "expected_result": { "type": "string", "minLength": 1 },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "expected_result": {
+      "type": "string",
+      "minLength": 1
+    },
     "status": {
       "type": "string",
-      "enum": ["pending", "accepted", "not_accepted", "changed", "approved"]
+      "enum": [
+        "pending",
+        "accepted",
+        "not_accepted",
+        "changed",
+        "approved"
+      ]
     },
-    "prompt_version": { "type": "string" },
-    "model": { "type": "string" },
-    "created_at": { "type": "string" }
+    "prompt_version": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "assumptions": {
+      "type": "array",
+      "description": "Derived, read-only. Values or readings the test chose for itself because the requirement did not supply them; each needs reviewer confirmation. Computed from the test text on read.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "field",
+          "text"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "threshold",
+              "interpretation"
+            ]
+          },
+          "field": {
+            "enum": [
+              "preconditions",
+              "expected_result"
+            ]
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
   }
 }

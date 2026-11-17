@@ -1,0 +1,69 @@
+{
+  "model": "claude-sonnet-5-5",
+  "is_mock": false,
+  "prompt_version": "detect_v1",
+  "run_id": "run-20261019T191500Z-4881db",
+  "n_requirements": 19,
+  "n_gold_rows": 15,
+  "n_pred_rows": 15,
+  "overall": {
+    "tp": 15,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "per_issue_type": {
+    "ambiguous": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "missing_measure": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "untestable": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "duplicate_meaning": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "potential_conflict": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "clean_requirements": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "clean_requirements_flagged": [],
+  "ungrounded_evidence_rate": 0.0,
+  "rejected_findings": 0,
+  "caveat": "Rough baseline on a small personal set (noisy: 3-5 rows per issue type). Re-measure on the group dataset in Week 6."
+}

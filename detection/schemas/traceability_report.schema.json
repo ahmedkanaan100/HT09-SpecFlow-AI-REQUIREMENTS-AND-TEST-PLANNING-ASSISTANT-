@@ -139,6 +139,55 @@
           }
         }
       }
+    },
+    "archived": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "findings",
+        "test_cases",
+        "trace_flags"
+      ],
+      "description": "Optional (Week 7 revisions). Reviewed findings and tests whose requirement was removed by a later revision of the document. Kept for the audit trail and flagged for re-review; excluded from requirements, findings, test_cases and traceability so the live matrix only links current requirements.",
+      "properties": {
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "finding.schema.json"
+          }
+        },
+        "test_cases": {
+          "type": "array",
+          "items": {
+            "$ref": "test_case.schema.json"
+          }
+        },
+        "trace_flags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "item_type",
+              "item_id",
+              "reason"
+            ],
+            "properties": {
+              "item_type": {
+                "enum": [
+                  "finding",
+                  "test_case"
+                ]
+              },
+              "item_id": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

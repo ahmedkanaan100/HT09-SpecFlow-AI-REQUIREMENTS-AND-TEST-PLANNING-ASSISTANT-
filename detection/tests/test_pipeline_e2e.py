@@ -75,19 +75,20 @@ def test_model_omits_a_requirement_then_the_missing_one_is_retried():
     assert set(statuses(res).values()) == {C.CHECK_CHECKED} and len(res.findings) == 2
 
 
-def test_api_error_is_logged_and_retried():
-    scripted = ScriptedClient([
+def test_api_errors_are_retried_and_a_persistent_one_is_recorded_not_crashed_on():
+    """A transient error is retried and disappears; one that never clears leaves every requirement
+    marked as an error carrying the reason, which is what the reviewer has to be able to see."""
+    transient = ScriptedClient([
         LLMResponse(None, "scripted", 0.1, error="RateLimitError: slow down"),
         tool_out(ok_entry("R1"), ok_entry("R2"), ok_entry("R3")),
     ])
-    res = Detector(scripted, DetectConfig()).run(REQS)
+    res = Detector(transient, DetectConfig()).run(REQS)
     assert res.calls[0]["error"].startswith("RateLimitError") and res.stats["retries"] == 1
     assert set(statuses(res).values()) == {C.CHECK_CHECKED}
 
-
-def test_persistent_failure_marks_requirements_as_error_instead_of_crashing():
-    scripted = ScriptedClient([LLMResponse(None, "scripted", error="boom"), LLMResponse(None, "scripted", error="boom")])
-    res = Detector(scripted, DetectConfig(max_attempts=2)).run(REQS)
+    persistent = ScriptedClient([LLMResponse(None, "scripted", error="boom"),
+                                 LLMResponse(None, "scripted", error="boom")])
+    res = Detector(persistent, DetectConfig(max_attempts=2)).run(REQS)
     assert set(statuses(res).values()) == {C.CHECK_ERROR} and res.stats["requirements_error"] == 3
     assert all("boom" in c["detail"] for c in res.checks)
 

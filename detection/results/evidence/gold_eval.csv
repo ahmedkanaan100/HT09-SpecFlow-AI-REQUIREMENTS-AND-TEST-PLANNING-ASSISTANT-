@@ -1,0 +1,16 @@
+model,prompt_version,requirement_id,related_requirement_id,issue_type,outcome,in_gold,in_pred,confidence,pred_evidence_quote,gold_evidence_quote,note
+claude-sonnet-5-5,detect_v1,T16,T17,potential_conflict,TP,1,1,0.93,retain access-event logs for 365 days,retain access-event logs for 365 days,
+claude-sonnet-5-5,detect_v1,T18,T19,duplicate_meaning,TP,1,1,0.93,send an email to the facilities manager when a server-room temperature exceeds 30 °C,send an email to the facilities manager,
+claude-sonnet-5-5,detect_v1,T05,,ambiguous,TP,1,1,0.8,the appropriate staff,the appropriate staff,
+claude-sonnet-5-5,detect_v1,T06,,ambiguous,TP,1,1,0.9,and so on,and so on,
+claude-sonnet-5-5,detect_v1,T07,,ambiguous,TP,1,1,0.6,it shall acknowledge them,it shall acknowledge them,
+claude-sonnet-5-5,detect_v1,T08,,missing_measure,TP,1,1,0.93,load quickly,quickly,
+claude-sonnet-5-5,detect_v1,T09,,missing_measure,TP,1,1,0.9,a large number of concurrent operator sessions,a large number of,
+claude-sonnet-5-5,detect_v1,T10,,missing_measure,TP,1,1,0.9,within a reasonable amount of time,a reasonable amount of time,gold note: borderline call
+claude-sonnet-5-5,detect_v1,T11,,untestable,TP,1,1,0.9,user-friendly and intuitive,user-friendly and intuitive,
+claude-sonnet-5-5,detect_v1,T12,,untestable,TP,1,1,0.93,robust against all possible failures,robust against all possible failures,
+claude-sonnet-5-5,detect_v1,T13,,untestable,TP,1,1,0.92,the best possible security,the best possible security,
+claude-sonnet-5-5,detect_v1,T14,,missing_measure,TP,1,1,0.9,respond quickly,quickly,gold note: borderline call
+claude-sonnet-5-5,detect_v1,T14,,untestable,TP,1,1,0.85,easy-to-use interface,easy-to-use,gold note: borderline call
+claude-sonnet-5-5,detect_v1,T15,,ambiguous,TP,1,1,0.8,the appropriate server,the appropriate server,
+claude-sonnet-5-5,detect_v1,T15,,missing_measure,TP,1,1,0.9,in a timely manner,a timely manner,

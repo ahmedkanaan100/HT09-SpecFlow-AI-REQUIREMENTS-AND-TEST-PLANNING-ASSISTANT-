@@ -7,9 +7,11 @@ import {
   useState,
   type ChangeEvent,
 } from "react";
+import AssistantPanel from "@/components/AssistantPanel";
 import FindingsReview from "@/components/FindingsReview";
 import NavigationTabs from "@/components/NavigationTabs";
 import RequirementsList from "@/components/RequirementsList";
+import RunsPanel from "@/components/RunsPanel";
 import TraceabilityTable from "@/components/TraceabilityTable";
 import UploadPanel, { type AnalysisNotice } from "@/components/UploadPanel";
 import type { TestEdits } from "@/components/TestCaseCard";
@@ -22,9 +24,11 @@ import {
   analyzeSample,
   ApiError,
   API_BASE_URL,
+  fetchVersions,
   fetchWorkspace,
   patchFinding,
   patchTestCase,
+  postClientTiming,
   regenerateTests,
   type AnalyzeResponse,
 } from "@/lib/specflowApi";
@@ -37,7 +41,10 @@ import {
 } from "@/lib/specflowAdapter";
 import { analysisGaps } from "@/lib/analysisFeedback";
 import { buildTraceabilityReport } from "@/lib/traceability";
-import type { ContractWorkspace } from "@/types/contract";
+import type {
+  ContractArchivedVersion,
+  ContractWorkspace,
+} from "@/types/contract";
 import type { Tab, ReviewStatus } from "@/types/specflow";
 
 function errorText(error: unknown) {
@@ -46,6 +53,19 @@ function errorText(error: unknown) {
       ? "The request timed out."
       : error.message
     : "Unexpected error.";
+}
+
+// Week 7: a revision upload re-analyses only changed requirements, so detection may be null.
+function summarize(result: AnalyzeResponse) {
+  const workspace = result.workspace;
+  const mock = result.summary.detection?.is_mock
+    ? " (offline mock detection, not LLM results)"
+    : "";
+  const revision = result.summary.revision?.counts;
+  if (result.mode === "revision" && revision) {
+    return `Revision applied: ${revision.modified} modified, ${revision.added} added, ${revision.removed} removed, ${revision.unchanged} unchanged. Only changed requirements were re-analysed${mock}.`;
+  }
+  return `Analysed ${workspace.requirements.length} requirements: ${workspace.findings.length} findings and ${workspace.test_cases.length} test cases${mock}.`;
 }
 
 export default function Home() {
@@ -65,6 +85,10 @@ export default function Home() {
     setOpenTestEditors((count) => Math.max(0, count + (open ? 1 : -1)));
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState<AnalysisNotice | null>(null);
+  const [asRevision, setAsRevision] = useState(false);
+  const [archivedVersions, setArchivedVersions] = useState<
+    ContractArchivedVersion[]
+  >([]);
   const requirements = workspace
     ? toRequirements(workspace)
     : offline
@@ -96,11 +120,21 @@ export default function Home() {
 
   const gaps = workspace ? analysisGaps(workspace).text : "";
 
-  const applyWorkspace = useCallback((data: ContractWorkspace) => {
-    setWorkspace(data);
-    setOffline(false);
-    setWorkspaceBusy(false);
+  const refreshVersions = useCallback(() => {
+    // Best effort: the archived-version list is extra context, never a reason to fail the page.
+    fetchVersions()
+      .then(setArchivedVersions)
+      .catch(() => setArchivedVersions([]));
   }, []);
+  const applyWorkspace = useCallback(
+    (data: ContractWorkspace) => {
+      setWorkspace(data);
+      setOffline(false);
+      setWorkspaceBusy(false);
+      refreshVersions();
+    },
+    [refreshVersions],
+  );
   useEffect(() => {
     let cancelled = false;
     fetchWorkspace()
@@ -148,14 +182,36 @@ export default function Home() {
     setNotice({ type: "info", text: `Analysing ${label}…` });
     const started = performance.now();
     try {
+      // Week 12: the same timing is also reported into the run's end-to-end record (Live Runs).
       const result = await run();
-      const elapsed = Math.round(performance.now() - started);
+      const received = performance.now();
+      const elapsed = Math.round(received - started);
       applyWorkspace(result.workspace);
+      const historyId = result.history_id;
+      if (typeof historyId === "number") {
+        // Two frames later the new workspace has been committed and painted.
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            postClientTiming(
+              historyId,
+              received - started,
+              performance.now() - received,
+            ).catch(() => {
+              // Best effort: a missing timing never affects the review itself.
+            });
+          }),
+        );
+      }
       setDrafts({});
       setNotice({
         type: analysisGaps(result.workspace).text ? "warning" : "success",
-        text: `Analysed ${result.workspace.requirements.length} requirements: ${result.workspace.findings.length} findings and ${result.workspace.test_cases.length} test cases${result.summary.detection.is_mock ? " (offline mock detection, not LLM results)" : ""}.`,
-        detail: `Response time: ${elapsed.toLocaleString()} ms (request through received results).`,
+        text: summarize(result),
+        detail: [
+          result.input_note,
+          `Response time: ${elapsed.toLocaleString()} ms (request through received results).`,
+        ]
+          .filter(Boolean)
+          .join(" · "),
       });
     } catch (error) {
       setNotice({
@@ -169,7 +225,7 @@ export default function Home() {
   }
   function analyzeSelectedFile(file: File) {
     setSelectedFile(file.name);
-    void runAnalysis(() => analyzeFile(file), file.name);
+    void runAnalysis(() => analyzeFile(file, asRevision), file.name);
   }
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -459,6 +515,8 @@ export default function Home() {
             isAnalyzing={isBusy || loading}
             notice={notice}
             dataSource={dataSource}
+            asRevision={asRevision}
+            onAsRevisionChange={workspace ? setAsRevision : undefined}
           />
         )}
         {activeTab === "requirements" && (
@@ -488,6 +546,32 @@ export default function Home() {
             onTestEditChange={trackTestEdit}
           />
         )}
+        {activeTab === "traceability" && archivedVersions.length > 0 && (
+          <div className="mt-6 rounded-lg border border-slate-300 bg-slate-50 p-4">
+            <p className="text-sm font-semibold text-slate-800">
+              {archivedVersions.length === 1
+                ? "1 earlier version of this document is archived"
+                : `${archivedVersions.length} earlier versions of this document are archived`}
+            </p>
+            <ul className="mt-2 space-y-1 text-sm text-slate-600">
+              {archivedVersions.map((version) => (
+                <li key={version.version_id}>
+                  Version {version.version_id} &middot;{" "}
+                  {version.requirements.length} requirements &middot; archived{" "}
+                  {version.archived_at}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs text-slate-500">
+              Decisions made against an archived version are kept for the audit
+              trail. Any that no longer apply are marked &ldquo;Needs
+              re-review&rdquo; on the finding itself, and are never changed
+              automatically.
+            </p>
+          </div>
+        )}
+        {activeTab === "runs" && <RunsPanel isAnalyzing={isBusy} />}
+        {activeTab === "assistant" && <AssistantPanel isBusy={isBusy} />}
         {activeTab === "traceability" && (
           <TraceabilityTable
             requirements={requirements}

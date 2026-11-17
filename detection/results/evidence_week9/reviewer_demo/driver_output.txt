@@ -1,0 +1,7 @@
+1. loaded, live API connected: True
+1b. opened Findings & Review tab
+2. assumption panels on screen: 3
+3. 'Needs re-review' banners: 1
+4. Accept buttons available: 3
+5. page changed after Accept: True
+6. console/page errors: none

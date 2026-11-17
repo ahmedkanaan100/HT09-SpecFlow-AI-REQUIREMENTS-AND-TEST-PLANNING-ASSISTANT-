@@ -1,0 +1,55 @@
+{
+  "sheet": "/tmp/claude-0/-home-claude/a03af459-f258-5ec4-86c0-def34d4a5652/scratchpad/w9/out/adversarial_rubric.csv",
+  "tests": 30,
+  "suggested": {
+    "n": 30,
+    "scored": 30,
+    "verifies": {
+      "n": 30,
+      "mean": 4.33,
+      "min": 2,
+      "max": 5,
+      "distribution": {
+        "1": 0,
+        "2": 2,
+        "3": 4,
+        "4": 6,
+        "5": 18
+      }
+    },
+    "concrete": {
+      "n": 30,
+      "mean": 4.6,
+      "min": 3,
+      "max": 5,
+      "distribution": {
+        "1": 0,
+        "2": 0,
+        "3": 4,
+        "4": 4,
+        "5": 22
+      }
+    },
+    "measurable": {
+      "n": 30,
+      "mean": 4.93,
+      "min": 3,
+      "max": 5,
+      "distribution": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 29
+      }
+    },
+    "total": {
+      "mean": 13.87,
+      "min": 10,
+      "max": 15,
+      "max_possible": 15,
+      "at_or_above_12": 27,
+      "below_9": 0
+    }
+  }
+}

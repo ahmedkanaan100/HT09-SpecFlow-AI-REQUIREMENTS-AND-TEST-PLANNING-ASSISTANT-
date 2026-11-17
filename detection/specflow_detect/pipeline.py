@@ -6,11 +6,14 @@
 
 Two passes (see docs/batching_note.md):
   1. single: ambiguous / missing_measure / untestable, batches of requirements
+     1b. second look (only when the prompt's front matter names one, detect_v3): requirements that got at least one
+         single-mode finding are asked once more for issues of the types NOT yet reported (docs/week12_detect_v3.md)
   2. pair:   duplicate_meaning / potential_conflict, ONLY for Khalid Kanaan's candidate pairs
 """
 from __future__ import annotations
 import json
 import math
+import time
 import uuid
 from collections import Counter
 from dataclasses import dataclass
@@ -22,12 +25,14 @@ from .batching import chunk_pairs, chunk_requirements
 from .candidate_detection import detect_candidates
 from .llm_client import LLMClient, LLMResponse
 from .preprocess import check_requirement_record
-from .prompt import PromptTemplate, build_pair_message, build_single_message, load_prompt
+from .prompt import PromptTemplate, build_pair_message, build_second_look_message, build_single_message, load_prompt
 from .schemas import tool_definition
 from .storage import FindingStore
 from .util import utc_now_iso
 from .validator import (
+    R_DUPLICATE_FINDING,
     UNGROUNDED_REASONS,
+    Rejection,
     ValidationContext,
     ValidationResult,
     pair_key,
@@ -50,7 +55,8 @@ class DetectConfig:
     long_requirement_chars: int = 4000  # at/above this, a requirement (or pair) is sent alone, untruncated
     max_attempts: int = 2           # first call + retries for results the model failed to return
     min_confidence: float = 0.0     # findings below this are dropped (counted in stats); 0 = keep all
-    prompt_file: str = "detect_v1.md"
+    prompt_file: str = C.DEFAULT_DETECT_PROMPT
+    second_look_min_confidence: float = 0.70  # second-look findings below this are dropped (detect_v3 only)
 
 
 @dataclass
@@ -135,6 +141,8 @@ class Detector:
         self.store = store
         self.call_log_path = Path(call_log_path) if call_log_path else None
         self.prompt: PromptTemplate = load_prompt(self.config.prompt_file)
+        second = self.prompt.meta.get("second_look")
+        self.second_look: PromptTemplate | None = load_prompt(second) if second else None
         self.tool = tool_definition("report_findings")
 
     # ---- public
@@ -144,7 +152,10 @@ class Detector:
         candidate_pairs: list[dict] | None = None,
         run_id: str | None = None,
         input_label: str = "",
+        pair_context: list[dict] | None = None,
     ) -> RunResult:
+        """`pair_context`: extra requirement records whose text may be used to judge candidate pairs but which
+        are NOT re-checked on their own (Week 7 revisions: unchanged requirements paired with changed ones)."""
         self.run_id = run_id or "run-" + utc_now_iso().replace(":", "").replace("-", "") + "-" + uuid.uuid4().hex[:6]
         started = utc_now_iso()
         self._findings: list[dict] = []
@@ -157,6 +168,7 @@ class Detector:
         self._retries = 0
         self._low_confidence_dropped = 0
         self._batch_counter = Counter()
+        self._sl = Counter()  # second-look stats
 
         texts: dict[str, str] = {}
         eligible: list[dict] = []
@@ -178,10 +190,26 @@ class Detector:
         cfg = self.config
         for batch in chunk_requirements(eligible, cfg.batch_size, cfg.max_batch_chars, cfg.long_requirement_chars):
             self._process(batch, C.MODE_SINGLE, attempt=1)
+        if self.second_look is not None:
+            self._second_look_pass(eligible)
 
-        if candidate_pairs is None: 
-            candidate_pairs = detect_candidates(eligible)
-        pairs = self._prepare_pairs(candidate_pairs, texts)
+        pair_texts = dict(texts)
+        context_ok: list[dict] = []
+        for rec in pair_context or []:
+            rid, text, pre = check_requirement_record(rec)
+            if rid is not None and pre.status == "ok" and rid not in pair_texts:
+                pair_texts[rid] = text
+                context_ok.append({**rec, "requirement_id": rid, "text": text})
+        self._pairs_source = "supplied" if candidate_pairs is not None else "automatic"
+        t_cand = time.perf_counter()
+        if candidate_pairs is None:
+            # Khalid Kanaan's automatic candidate detection. In a revision run (Week 7) the unchanged
+            # requirements are context only, so keep just the pairs that touch a re-checked requirement.
+            candidate_pairs = detect_candidates(eligible + context_ok)
+            if context_ok:
+                candidate_pairs = [p for p in candidate_pairs if p["id_a"] in texts or p["id_b"] in texts]
+        self._candidate_s = time.perf_counter() - t_cand
+        pairs = self._prepare_pairs(candidate_pairs, pair_texts)
         for batch in chunk_pairs(pairs, cfg.pair_batch_size, cfg.max_batch_chars, cfg.long_requirement_chars):
             self._process(batch, C.MODE_PAIR, attempt=1)
 
@@ -196,7 +224,8 @@ class Detector:
             prompt_version=self.prompt.version,
             prompt_sha256=self.prompt.sha256,
             input_label=input_label,
-            config=vars(cfg).copy(),
+            config={**vars(cfg), **({"second_look_prompt": self.second_look.version,
+                                      "second_look_sha256": self.second_look.sha256} if self.second_look else {})},
             findings=self._findings,
             rejected=[r.to_dict() for r in self._rejections],
             checks=list(self._checks.values()),
@@ -336,6 +365,98 @@ class Detector:
             for _, label in missing:
                 self._checks[label] = self._check(label, kind, C.CHECK_ERROR, detail=f"no valid result after {attempt} attempt(s): {why}")
 
+    # ---- detect_v3: second look at requirements that already have a single-mode finding
+    def _second_look_pass(self, eligible: list[dict]) -> None:
+        by_req: dict[str, list[dict]] = {}
+        for f in self._findings:
+            if f["related_requirement_id"] is None and f["issue_type"] in C.SINGLE_ISSUE_TYPES:
+                by_req.setdefault(f["requirement_id"], []).append(f)
+        units = []
+        for rec in eligible:
+            rid = rec["requirement_id"]
+            found = by_req.get(rid, [])
+            if not found or self._checks.get(rid, {}).get("status") != C.CHECK_CHECKED:
+                continue
+            types = {f["issue_type"] for f in found}
+            still = [t for t in C.SINGLE_ISSUE_TYPES if t not in types]
+            if still:
+                units.append({"requirement_id": rid, "text": rec["text"], "still": still, "existing": found,
+                              "already": [(f["issue_type"], f["evidence_quote"]) for f in found]})
+        self._sl["requirements"] = len(units)
+        cfg = self.config
+        for batch in chunk_requirements(units, cfg.batch_size, cfg.max_batch_chars, cfg.long_requirement_chars):
+            self._second_look_call(batch, attempt=1)
+
+    def _second_look_call(self, units: list[dict], attempt: int) -> None:
+        sl = self.second_look
+        user = build_second_look_message(units)
+        ctx = ValidationContext(mode=C.MODE_SINGLE, texts={u["requirement_id"]: u["text"] for u in units},
+                                batch_ids={u["requirement_id"] for u in units},
+                                prompt_version=f"{self.prompt.version}/{sl.version}", model=self.client.model)
+        resp: LLMResponse = self.client.complete(sl.system, user, self.tool)
+        truncated = resp.stop_reason == "max_tokens"
+        vr = ValidationResult(malformed=True) if (resp.error or resp.tool_input is None or truncated) \
+            else validate_tool_output(resp.tool_input, ctx)
+        self._sl["calls"] += 1
+        self._raw_findings += vr.raw_finding_count
+
+        by_id = {u["requirement_id"]: u for u in units}
+        added, rejected = Counter(), Counter()
+        new_types: dict[str, set] = {}
+        for f in vr.findings:
+            u = by_id[f["requirement_id"]]
+            clash = None
+            if f["issue_type"] not in u["still"]:
+                clash = f"{f['issue_type']} was already reported in the main pass"
+            elif f["issue_type"] in new_types.get(u["requirement_id"], set()):
+                clash = f"more than one new {f['issue_type']} finding in the second look"
+            elif any(f["evidence_char_start"] < e["evidence_char_end"] and f["evidence_char_end"] > e["evidence_char_start"]
+                     for e in u["existing"]):
+                clash = "evidence overlaps a finding already reported in the main pass"
+            if clash:
+                self._rejections.append(Rejection(R_DUPLICATE_FINDING, f"second look: {clash}", f["requirement_id"], None, 1,
+                                                  {k: f[k] for k in ("issue_type", "evidence_quote", "confidence")}))
+                rejected[f["requirement_id"]] += 1
+                continue
+            if f["confidence"] < self.config.second_look_min_confidence:
+                self._sl["low_confidence_dropped"] += 1
+                continue
+            new_types.setdefault(u["requirement_id"], set()).add(f["issue_type"])
+            self._findings.append(f)
+            added[f["requirement_id"]] += 1
+        for r in vr.rejections:
+            self._rejections.append(r)
+            if r.requirement_id:
+                rejected[r.requirement_id] += max(r.count, 0)
+        self._sl["added"] += sum(added.values())
+        self._sl["rejected"] += sum(rejected.values())
+
+        self._batch_counter["second_look"] += 1
+        record = {
+            "ts": utc_now_iso(), "run_id": self.run_id,
+            "batch_id": f"{self.run_id}-L{self._batch_counter['second_look']:03d}", "attempt": attempt,
+            "mode": "second_look", "model": resp.model, "prompt_version": sl.version, "system_sha256": sl.sha256,
+            "units": list(by_id), "input": user, "output": resp.tool_input, "stop_reason": resp.stop_reason,
+            "error": resp.error or ("output truncated (max_tokens)" if truncated else None),
+            "latency_s": round(resp.latency_s, 4), "input_tokens": resp.input_tokens,
+            "output_tokens": resp.output_tokens, "accepted": sum(added.values()), "rejected": sum(rejected.values()),
+        }
+        self._calls.append(record)
+        self._log_call(record)
+        for rid in by_id:
+            chk = self._checks.get(rid)
+            if chk and (added[rid] or rejected[rid]):
+                chk["findings_count"] += added[rid]
+                chk["rejected_count"] += rejected[rid]
+
+        missing = [u for u in units if u["requirement_id"] not in vr.returned_keys]
+        if missing and attempt < self.config.max_attempts:
+            self._retries += 1
+            self._second_look_call(missing, attempt + 1)
+        elif missing:
+            # The main-pass findings stand; the requirement is not marked as an error.
+            self._sl["errors"] += len(missing)
+
     @staticmethod
     def _unit_of(mode: str, rid: str, rel: str | None):
         return rid if mode == C.MODE_SINGLE else pair_key(rid, rel)
@@ -382,12 +503,19 @@ class Detector:
             "ungrounded_rejections": ungrounded,
             "ungrounded_evidence_rate": round(ungrounded / self._raw_findings, 4) if self._raw_findings else None,
             "low_confidence_dropped": self._low_confidence_dropped,
+            **({"second_look_requirements": self._sl["requirements"], "second_look_calls": self._sl["calls"],
+                "second_look_added": self._sl["added"], "second_look_rejected": self._sl["rejected"],
+                "second_look_low_confidence_dropped": self._sl["low_confidence_dropped"],
+                "second_look_errors": self._sl["errors"]} if self.second_look is not None else {}),
             "rejections_by_reason": dict(reasons),
             "latency_s_total": round(sum(latencies), 3),
             "latency_s_mean": round(sum(latencies) / len(latencies), 3) if latencies else None,
             "latency_s_p95": latencies[min(len(latencies) - 1, math.ceil(0.95 * len(latencies)) - 1)] if latencies else None,
             "input_tokens": sum(c["input_tokens"] or 0 for c in self._calls),
             "output_tokens": sum(c["output_tokens"] or 0 for c in self._calls),
+            # Week 12, E2E timing: Khalid Kanaan's candidate detection is timed apart from the LLM calls
+            "candidate_detection_s": round(getattr(self, "_candidate_s", 0.0), 4),
+            "candidate_pairs_source": getattr(self, "_pairs_source", "supplied"),
         }
 
     def _store(self, result: RunResult) -> None:

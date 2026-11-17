@@ -14,6 +14,8 @@ Khalid Kanaan pairs  ──┘   (empty/heading)   (report_findings) (grounding)
 
 Issue types (closed list): `ambiguous`, `missing_measure`, `untestable` (single requirement) and `duplicate_meaning`, `potential_conflict` (candidate pairs only). Definitions: `docs/defining_terms_student_c.md`.
 
+> **Document revisions:** both modes (full re-analysis and opt-in incremental) are described in one place: [docs/revision_behaviour.md](docs/revision_behaviour.md).
+
 ## Quick start
 
 ```bash
@@ -43,7 +45,14 @@ python scripts/run_pipeline.py --document ../extraction/samples/door_controller_
 python scripts/run_pipeline.py --requirements <A_output.json> --pairs <B_pairs.json> --client anthropic \
     --out results/week6_run.json --tests-out results/week6_testgen.json
 
-# 5. Serve results to Ahmed Kanaan's UI (then `npm run dev` in ../frontend)
+# 5. Week 7: revised document - incremental mode (only changed requirements are re-run, reviewed items flagged)
+python scripts/run_pipeline.py --requirements <A_output_v2.json> --client anthropic --revision
+
+# 6. Week 7: manual spot-check of duplicate/conflict relationships
+python scripts/spotcheck_pairs.py make --out results/week7_spotcheck.csv     # fill the verdict column, then:
+python scripts/spotcheck_pairs.py score --sheet results/week7_spotcheck.csv
+
+# 7. Serve results to Ahmed Kanaan's UI (then `npm run dev` in ../frontend)
 python scripts/serve_api.py --client mock        # or --client anthropic
 ```
 
@@ -72,6 +81,17 @@ The API and the UI integration are described in `docs/api.md`. From the repo roo
 | **Week 6:** definition of a "valid" test | `docs/test_validity.md` | written; rules enforced by the test validator |
 | **Week 6:** batch run + call logging (detection and testgen) | `results/week6_run.json`, `results/week6_testgen.json`, `results/call_log.jsonl` | step 4 above |
 | Integration with Ahmed Kanaan's UI | `specflow_detect/api.py`, `docs/api.md`, `tests/test_api.py` | `scripts/serve_api.py` |
+| **Week 7:** relationship checks + manual spot-check | `specflow_detect/spotcheck.py`, `tests/test_spotcheck.py` | `scripts/spotcheck_pairs.py` |
+| **Week 7:** incremental revisions (re-run only changed requirements, flag reviewed items) | `specflow_detect/versioning.py`, `service.run_revision`, `tests/test_versioning.py` | `scripts/run_pipeline.py --revision`, API `as_revision=true` |
+| **Week 7:** check Ali Aljasim / Khalid Kanaan input files before a run | `scripts/validate_inputs.py` | written |
+| **Week 10:** precision/recall with 95% intervals, kappa vs human labels, unsupported claims, latency, batch audit | `specflow_detect/metrics.py`, `docs/week10_11_evaluation.md` | `scripts/evaluate_week10.py` |
+| **Week 10:** rubric pass (stacked-requirement fix, blind sheets for two raters, rater kappa) | `specflow_detect/rubric_pass.py`, `results/evidence_week10/rubric_pass/` | `scripts/make_rubric_sheet.py --from-run / --compare` |
+| **Week 11:** targeted prompt change, measured against v1 | `prompts/detect_v2.md` | `scripts/run_week11_comparison.py --client anthropic` |
+| **Week 11:** freeze of prompts and schemas | `FREEZE.json`, `tests/test_week10_11.py` | `scripts/freeze.py --check` |
+| **Week 12:** end-to-end run records, Live Runs and Assistant tabs, product guide, browser E2E check (FLC feedback on MCR III) | `specflow_detect/run_history.py`, `specflow_detect/guide.py`, `assistant_guide/`, `frontend/src/components/RunsPanel.tsx`, `AssistantPanel.tsx`, `docs/e2e_and_assistant.md` | `scripts/run_e2e_browser.py --client anthropic` |
+| **Week 12:** detect_v3 second look + blind stacked-issue probe set, measured against v2 | `prompts/detect_v3.md`, `prompts/second_look_v1.md`, `data/week12_stacked_probe_set.json`, `docs/week12_detect_v3.md` | `scripts/run_week12_comparison.py --client anthropic` |
+| **Week 11:** default prompt switched to detect_v2, detect_v1 archived | `specflow_detect/constants.py`, `docs/prompt_versions.md` | `results/evidence_week11/anthropic/comparison.json` |
+| How to do a real (non-mock) run, step by step | `docs/real_llm_run_guide.md` | written |
 | Week 3: definitions, set, schema sign-off | `docs/defining_terms_student_c.md`, `data/week3_hand_tagged_set.json/.csv`, `docs/schema_contract.md` | written; review the labels yourself |
 
 Other folders: `specflow_detect/` (code), `data/`, `samples/` (a small `.txt` document for UI demos), `results/` (`_mock_demo/` shows file formats only), `output/` (runtime store, git-ignored).
@@ -100,6 +120,20 @@ Document uploads (`.pdf`, `.docx`, `.txt`, `.md`) go through Ali Aljasim's real 
 
 - The Week 3 set has 19 requirements, so precision/recall are noisy; treat them as a baseline.
 - `detect_v1` has not been tuned; expect over-flagging of "should" statements and `missing_measure`/`untestable` confusion.
-- The default model id is in `constants.py` / `SPECFLOW_MODEL`; if your account uses another id, set the variable. If a model rejects the `temperature` parameter, set `SPECFLOW_TEMPERATURE=none`.
+- The default model id is in `constants.py` / `SPECFLOW_MODEL`; if your account uses another id, set the variable. If a model rejects the `temperature` parameter, set `SPECFLOW_TEMPERATURE=none`. Models that reject a forced `tool_choice` (e.g. claude-sonnet-5-5) are handled automatically: the client retries with `tool_choice: auto` plus an explicit instruction, and the validators still reject anything that is not a proper tool call.
 - `testgen_v1` has not been tuned on real runs yet. The "measurable expected result" check is lexical (see the limits in `docs/test_validity.md`). Review `rejections_by_reason` after the first real run.
 - `--client mock` test cases are templates, not LLM proposals. Each one says so in its first precondition.
+## Optional: reviewer assistant (Week 10)
+
+A read-only assistant that answers questions about the current workspace ("which of my decisions went
+stale?", "which tests rest on a value the requirement never gave?"). It is **off by default** and has no
+tool that writes: accepting, rejecting and editing remain the reviewer's decisions alone.
+
+```bash
+pip install -r requirements-assistant.txt
+export SPECFLOW_ASSISTANT=on          # and ANTHROPIC_API_KEY
+```
+
+`GET /api/assistant` reports whether it is available; `POST /api/assistant/ask` takes `{"question": "..."}`
+and returns 503 with a reason when it is switched off. See `specflow_detect/assistant.py` for why it is
+confined the way it is.

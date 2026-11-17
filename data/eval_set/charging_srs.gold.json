@@ -1,0 +1,131 @@
+{
+  "source_document": "charging_srs.txt",
+  "annotator": "DRAFT by Student C (Amyn Jiwani) for Student B (Khalid Kanaan); spans written before the extractor was run",
+  "expected_count": 14,
+  "requirements": [
+    {
+      "gold_id": "CHA01",
+      "text": "The station controller shall start a charging session within 3 seconds of a valid RFID card being presented.",
+      "char_start": 398,
+      "char_end": 506,
+      "note": "Clean on its own. Duplicate of OPE01 (paraphrased: low character similarity)."
+    },
+    {
+      "gold_id": "CHA02",
+      "text": "The station shall display the energy delivered in kWh during a session.",
+      "char_start": 507,
+      "char_end": 578,
+      "note": "Clean."
+    },
+    {
+      "gold_id": "CHA03",
+      "text": "On a power failure, the station shall release the charging cable.",
+      "char_start": 579,
+      "char_end": 644,
+      "note": "Conflicts with OPE04: on a power failure the cable cannot be both released and kept locked. Near-identical wording, so the detector proposes it as a 'duplicate'."
+    },
+    {
+      "gold_id": "CHA04",
+      "text": "The back office shall calculate the session price from the tariff in force when the session started.",
+      "char_start": 669,
+      "char_end": 769,
+      "note": "Conflicts with OPE02 whenever the tariff changes during a session (start tariff vs end tariff)."
+    },
+    {
+      "gold_id": "CHA05",
+      "text": "Receipts shall be sent to the driver promptly after the session ends.",
+      "char_start": 770,
+      "char_end": 839,
+      "note": "'promptly' names a time and bounds nothing; one number fixes it."
+    },
+    {
+      "gold_id": "CHA06",
+      "text": "Idle fees shall be charged to the driver when the vehicle remains connected for 15 minutes after charging has finished.",
+      "char_start": 840,
+      "char_end": 959,
+      "note": "Conflicts with OPE03: at minute 20 this requires a fee that OPE03 forbids. Reworded, so low similarity. Also the decoy partner of CHA07."
+    },
+    {
+      "gold_id": "CHA07",
+      "text": "Overstay alerts shall be sent to the driver when the vehicle remains connected for 15 minutes after charging has finished.",
+      "char_start": 960,
+      "char_end": 1082,
+      "note": "DECOY with CHA06: same template and threshold, different action (alert vs fee). Not a duplicate, not a conflict."
+    },
+    {
+      "gold_id": "CHA08",
+      "text": "When idle, each station shall send a status report to the back office every 60 seconds.",
+      "char_start": 1169,
+      "char_end": 1256,
+      "note": "Duplicate of OPE05 (paraphrased). Also the decoy partner of CHA09."
+    },
+    {
+      "gold_id": "CHA09",
+      "text": "While charging, each station shall send a status report to the back office every 10 seconds.",
+      "char_start": 1257,
+      "char_end": 1349,
+      "note": "DECOY with CHA08: different condition (charging vs idle), so the different interval is not a conflict. Defining Terms, potential_conflict non-example 2."
+    },
+    {
+      "gold_id": "CHA10",
+      "text": "The station display shall be easy to read in all lighting conditions.",
+      "char_start": 1441,
+      "char_end": 1510,
+      "note": "Subjective ('easy to read') and absolute ('all lighting conditions'): needs rewriting, not one number. BORDERLINE vs missing_measure (a luminance figure would help but would not settle 'easy')."
+    },
+    {
+      "gold_id": "CHA11",
+      "text": "Faults shall be reported to the appropriate maintenance contractor.",
+      "char_start": 1511,
+      "char_end": 1578,
+      "note": "Referent cannot be identified. LURE: it also has no deadline, but under the AD17 two-part test that is NOT missing_measure (no quality is named and left unbounded)."
+    },
+    {
+      "gold_id": "CHA12",
+      "text": "The back office shall store driver payment tokens only in encrypted form.",
+      "char_start": 1676,
+      "char_end": 1749,
+      "note": "Duplicate of OPE08 (near-identical wording: the easy positive)."
+    },
+    {
+      "gold_id": "CHA13",
+      "text": "The system shall lock out an RFID card after 5 failed authorisation attempts within 10 minutes.",
+      "char_start": 1750,
+      "char_end": 1845,
+      "note": "Clean. DECOY with CHA14: same rule, different subject (card vs operator account)."
+    },
+    {
+      "gold_id": "CHA14",
+      "text": "The system shall lock out an operator account after 5 failed login attempts within 10 minutes.",
+      "char_start": 1846,
+      "char_end": 1940,
+      "note": "Clean. DECOY partner of CHA13."
+    }
+  ],
+  "non_requirements": [
+    {
+      "text": "In this document, \"shall\" marks a mandatory requirement and \"should\" a recommended one; \"will\" describes intent only.",
+      "char_start": 267,
+      "char_end": 384,
+      "note": "Conventions sentence that quotes the modal verbs: NOT a requirement"
+    },
+    {
+      "text": "The back office will support pre-paid credit in a later release.",
+      "char_start": 1083,
+      "char_end": 1147,
+      "note": "'will': NOT a requirement"
+    },
+    {
+      "text": "Rationale: a 60-second idle interval keeps mobile data costs within the operator's budget.",
+      "char_start": 1350,
+      "char_end": 1440,
+      "note": "Rationale: informative, NOT a requirement"
+    },
+    {
+      "text": "Should drivers be able to start a session from the mobile app without an RFID card?",
+      "char_start": 1579,
+      "char_end": 1662,
+      "note": "Question starting with 'Should': NOT a requirement"
+    }
+  ]
+}

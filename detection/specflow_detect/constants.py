@@ -35,3 +35,9 @@ CHECK_INVALID = "invalid_input"
 CHECK_ERROR = "error"
 
 DEFAULT_MODEL = "claude-sonnet-5-5"  # override with SPECFLOW_MODEL or --model
+
+# The detection prompt used when none is named. Recorded in FREEZE.json; scripts/freeze.py --check keeps them equal.
+# detect_v2 became the default on 2026-11-15 after the Week 11 live comparison (docs/prompt_versions.md).
+DEFAULT_DETECT_PROMPT = "detect_v2.md"
+# Superseded prompts: still frozen and loadable by name (to reproduce earlier results), never the default.
+ARCHIVED_DETECT_PROMPTS = ("detect_v1.md",)

@@ -39,7 +39,37 @@ export function buildTraceabilityReport(
   workspace: ContractWorkspace,
   exportedAt = new Date().toISOString(),
 ) {
+  // Week 7 revisions: a reviewed finding (and its tests) is kept when its requirement is
+  // removed, flagged for re-review, so the decision stays in the audit trail. Those records
+  // no longer belong to any current requirement, so they go in `archived`, not the live matrix.
+  const current = new Set(workspace.requirements.map((r) => r.requirement_id));
+  const isCurrentFinding = (f: ContractWorkspace["findings"][number]) =>
+    current.has(f.requirement_id) &&
+    (!f.related_requirement_id || current.has(f.related_requirement_id));
+  const liveFindings = workspace.findings.filter(isCurrentFinding);
+  const liveFindingIds = new Set(liveFindings.map((f) => f.finding_id));
+  const isCurrentTest = (t: ContractWorkspace["test_cases"][number]) =>
+    current.has(t.requirement_id) &&
+    (!t.finding_id || liveFindingIds.has(t.finding_id));
+  const archivedFindings = workspace.findings.filter((f) => !isCurrentFinding(f));
+  const archivedTests = workspace.test_cases.filter((t) => !isCurrentTest(t));
+  workspace = {
+    ...workspace,
+    findings: liveFindings,
+    test_cases: workspace.test_cases.filter(isCurrentTest),
+  };
+  const archived =
+    archivedFindings.length || archivedTests.length
+      ? {
+          archived: {
+            findings: archivedFindings,
+            test_cases: archivedTests,
+            trace_flags: workspace.trace_flags ?? [],
+          },
+        }
+      : {};
   return {
+    ...archived,
     report_schema_version: "1.0.0",
     schema_version: workspace.schema_version,
     exported_at: exportedAt,

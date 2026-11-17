@@ -154,6 +154,49 @@ test("incorrect offsets use an exact quote fallback and never invent a source ma
   expect(evidenceParts("source fragment", "", 0, 0).matched).toBe(false);
 });
 
+test("revision: findings and tests on a removed requirement move to the archived section", () => {
+  const ws = workspace();
+  // R2 removed by a revision; F1 (pair R1~R2) and its tests T1/T2 are kept and flagged for re-review.
+  ws.requirements = ws.requirements.filter((r) => r.requirement_id !== "R2");
+  ws.trace_flags = [
+    {
+      item_type: "finding",
+      item_id: "F1",
+      requirement_id: "R2",
+      reason: "related_requirement_removed",
+      detail: "R2 removed",
+    },
+  ];
+  const report = buildTraceabilityReport(ws, "2026-11-04T15:00:00Z");
+  expect(report.findings).toEqual([]);
+  expect(report.test_cases.map((t) => t.test_case_id)).toEqual(["T3"]);
+  expect(report.archived?.findings.map((f) => f.finding_id)).toEqual(["F1"]);
+  expect(report.archived?.test_cases.map((t) => t.test_case_id)).toEqual([
+    "T1",
+    "T2",
+  ]);
+  expect(report.archived?.trace_flags).toHaveLength(1);
+  expect(report.traceability.every((row) => row.finding_ids.length === 0)).toBe(
+    true,
+  );
+  // No revision, no archived section: the report shape is unchanged.
+  expect("archived" in buildTraceabilityReport(workspace())).toBe(false);
+});
+
+test("test assumptions survive the adapter so the reviewer sees them", () => {
+  const ws = workspace();
+  ws.test_cases[0] = {
+    ...ws.test_cases[0],
+    assumptions: [
+      { kind: "threshold", field: "expected_result", text: "1 log" },
+    ],
+  };
+  expect(toTestCase(ws.test_cases[0]).assumptions).toEqual([
+    { kind: "threshold", field: "expected_result", text: "1 log" },
+  ]);
+  expect(toFindings(ws)[0].test_cases?.[0].assumptions).toHaveLength(1);
+});
+
 test("partial or failed pipeline outcomes remain distinct from successful completion", () => {
   const ws = workspace();
   ws.checks = [

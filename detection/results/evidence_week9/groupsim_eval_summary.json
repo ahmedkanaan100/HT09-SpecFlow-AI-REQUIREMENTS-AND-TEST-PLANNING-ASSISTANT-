@@ -1,0 +1,141 @@
+{
+  "model": "claude-sonnet-5-5",
+  "is_mock": false,
+  "prompt_version": "detect_v1",
+  "run_id": "run-20261029T172411Z-f9b428",
+  "n_requirements": 44,
+  "n_gold_rows": 18,
+  "n_pred_rows": 19,
+  "overall": {
+    "tp": 17,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.8947,
+    "recall": 0.9444,
+    "f1": 0.9189
+  },
+  "per_issue_type": {
+    "ambiguous": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8
+    },
+    "missing_measure": {
+      "tp": 6,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.8571,
+      "recall": 1.0,
+      "f1": 0.9231
+    },
+    "untestable": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "duplicate_meaning": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "potential_conflict": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "clean_requirements": [
+    "G01",
+    "G02",
+    "G04",
+    "G06",
+    "G08",
+    "G09",
+    "G12",
+    "G13",
+    "G15",
+    "G17",
+    "G19",
+    "G22",
+    "G24",
+    "G26",
+    "G28",
+    "G30",
+    "G32",
+    "G34",
+    "G35",
+    "G37",
+    "G38",
+    "G40",
+    "G41",
+    "G43",
+    "G44"
+  ],
+  "clean_requirements_flagged": [],
+  "ungrounded_evidence_rate": 0.0,
+  "rejected_findings": 1,
+  "caveat": "Adversarial set: built to be hard, so these numbers are a stress test and are NOT comparable with scores on an ordinary requirements document.",
+  "adversarial": {
+    "by_family": {},
+    "over_flagging": {
+      "clean_requirements": 25,
+      "clean_requirements_flagged": [],
+      "false_positive_rate_requirements": 0.0,
+      "decoy_pairs": [
+        "G40~G43",
+        "G35~G44"
+      ],
+      "decoy_pairs_flagged": [],
+      "false_positive_rate_pairs": 0.0
+    },
+    "stacked_drop_merge_check": [
+      {
+        "requirement_id": "G27",
+        "expected": [
+          "ambiguous",
+          "missing_measure"
+        ],
+        "reported": [
+          "missing_measure"
+        ],
+        "all_reported": false,
+        "extra": []
+      }
+    ],
+    "stacked_all_issues_reported": false
+  },
+  "testgen": {
+    "requirements_total": 44,
+    "requirements_generated": 43,
+    "requirements_partial": 0,
+    "requirements_error": 1,
+    "requirements_skipped_reviewed": 0,
+    "llm_calls": 10,
+    "retries": 1,
+    "raw_tests": 47,
+    "accepted_tests": 45,
+    "rejected_tests": 2,
+    "invalid_test_rate": 0.0426,
+    "tests_with_assumed_values": 11,
+    "rejections_by_reason": {
+      "vague_expected_result": 2
+    },
+    "latency_s_total": 81.352,
+    "latency_s_mean": 8.135,
+    "latency_s_p95": 10.027,
+    "input_tokens": 32591,
+    "output_tokens": 11292
+  }
+}

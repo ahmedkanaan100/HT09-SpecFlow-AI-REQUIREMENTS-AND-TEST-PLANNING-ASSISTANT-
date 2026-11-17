@@ -1,0 +1,52 @@
+{
+  "simulated": true,
+  "note": "Stand-in scores: rater_A_SIMULATED.csv (for Amyn) and rater_B_SIMULATED.csv (for Ali), both written by Claude on 15 Nov 2026 because Ali was unavailable. They exercise the comparison and adjudication steps; they are not human agreement. Replace with rater_A.csv / rater_B.csv and re-run --compare into rater_comparison.json.",
+  "items_scored_by_both": 30,
+  "dimensions": {
+    "verifies": {
+      "weighted_kappa": 0.542,
+      "exact": 0.8,
+      "within_one": 0.9333
+    },
+    "concrete": {
+      "weighted_kappa": 0.6154,
+      "exact": 0.9,
+      "within_one": 1.0
+    },
+    "measurable": {
+      "weighted_kappa": 0.3662,
+      "exact": 0.9,
+      "within_one": 1.0
+    }
+  },
+  "to_adjudicate": [
+    {
+      "test_case_id": "TC-AD11-2",
+      "verifies": [
+        4,
+        2
+      ]
+    },
+    {
+      "test_case_id": "TC-G16-2",
+      "verifies": [
+        3,
+        5
+      ]
+    }
+  ],
+  "human_vs_suggested": {
+    "verifies": {
+      "mean_human": 4.63,
+      "mean_suggested": 4.7
+    },
+    "concrete": {
+      "mean_human": 4.85,
+      "mean_suggested": 4.63
+    },
+    "measurable": {
+      "mean_human": 4.92,
+      "mean_suggested": 4.93
+    }
+  }
+}

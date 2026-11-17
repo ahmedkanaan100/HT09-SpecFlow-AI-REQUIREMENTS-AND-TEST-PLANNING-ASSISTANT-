@@ -1,0 +1,2362 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "tg-20261029T172435Z-31e7f9",
+  "started_at": "2026-10-29T17:24:35Z",
+  "finished_at": "2026-10-29T17:25:57Z",
+  "model": "claude-sonnet-5-5",
+  "is_mock": false,
+  "prompt_version": "testgen_v1",
+  "prompt_sha256": "875108f0c03c",
+  "config": {
+    "batch_size": 5,
+    "max_batch_chars": 12000,
+    "long_requirement_chars": 4000,
+    "max_attempts": 2,
+    "skip_reviewed": true,
+    "prompt_file": "testgen_v1.md"
+  },
+  "stats": {
+    "requirements_total": 44,
+    "requirements_generated": 43,
+    "requirements_partial": 0,
+    "requirements_error": 1,
+    "requirements_skipped_reviewed": 0,
+    "llm_calls": 10,
+    "retries": 1,
+    "raw_tests": 47,
+    "accepted_tests": 45,
+    "rejected_tests": 2,
+    "invalid_test_rate": 0.0426,
+    "tests_with_assumed_values": 11,
+    "rejections_by_reason": {
+      "vague_expected_result": 2
+    },
+    "latency_s_total": 81.352,
+    "latency_s_mean": 8.135,
+    "latency_s_p95": 10.027,
+    "input_tokens": 32591,
+    "output_tokens": 11292
+  },
+  "test_cases": [
+    {
+      "test_case_id": "TC-G01-1",
+      "requirement_id": "G01",
+      "finding_id": null,
+      "title": "Relay energizes within 400 ms of valid badge read",
+      "preconditions": [
+        "Controller powered and connected to a badge reader",
+        "A badge enrolled as valid in the controller",
+        "Oscilloscope or logic analyzer connected to the reader data line and the door-release relay coil drive"
+      ],
+      "steps": [
+        "Present the valid badge to the reader 100 times, spacing reads at least 5 s apart",
+        "For each read, measure the time from the end of the badge data frame to the relay coil energizing"
+      ],
+      "expected_result": "In all 100 reads the relay energizes and the measured delay is at most 400 ms.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:24:44Z"
+    },
+    {
+      "test_case_id": "TC-G02-1",
+      "requirement_id": "G02",
+      "finding_id": null,
+      "title": "Badge read log timestamp accuracy of 1 second",
+      "preconditions": [
+        "Controller clock synchronized to a reference time source",
+        "Event log cleared",
+        "Both valid and invalid badges available"
+      ],
+      "steps": [
+        "Present 20 badge reads (10 valid, 10 invalid) at known reference times recorded by an external clock",
+        "Retrieve the controller event log",
+        "Compare each log entry timestamp with the reference time of the corresponding read"
+      ],
+      "expected_result": "The log contains exactly 20 entries, one per read, and each timestamp differs from the reference time by no more than 1 s.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:24:44Z"
+    },
+    {
+      "test_case_id": "TC-G03-1",
+      "requirement_id": "G03",
+      "finding_id": "F-G03-missing_measure",
+      "title": "Server reconnection time after network outage",
+      "preconditions": [
+        "Controller connected to the server with status ONLINE",
+        "Network link can be disconnected and restored on a switch",
+        "Server connection log accessible"
+      ],
+      "steps": [
+        "Disconnect the controller network link for 60 s",
+        "Restore the network link and start a timer",
+        "Stop the timer when the server log shows the controller session re-established",
+        "Repeat the cycle 10 times"
+      ],
+      "expected_result": "In all 10 cycles the controller reconnects within 10 s of link restoration (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:24:44Z"
+    },
+    {
+      "test_case_id": "TC-G04-1",
+      "requirement_id": "G04",
+      "finding_id": null,
+      "title": "Last 1,000 access events retained across power loss",
+      "preconditions": [
+        "Controller with event store cleared",
+        "Ability to generate access events and to read the stored events"
+      ],
+      "steps": [
+        "Generate 1,200 numbered access events",
+        "Power-cycle the controller",
+        "Read the stored access events after restart"
+      ],
+      "expected_result": "Exactly 1,000 events are stored, being events 201 through 1,200, in order, with none missing.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:24:44Z"
+    },
+    {
+      "test_case_id": "TC-G05-1",
+      "requirement_id": "G05",
+      "finding_id": "F-G05-untestable",
+      "title": "Behaviour under a defined set of network faults",
+      "preconditions": [
+        "Controller connected to the server through a network fault emulator",
+        "Controller running in normal operation with a valid badge enrolled",
+        "Interpretation: robust means no crash, no reboot and continued local access decisions under the listed faults (assumed criterion - confirm with requirement owner)"
+      ],
+      "steps": [
+        "Apply each fault in turn for 5 minutes: 100% packet loss, 30% packet loss, 2 s added latency, packet duplication of 10%, corrupted packets of 5%, server TCP reset",
+        "During each fault present a valid badge 10 times",
+        "After each fault is removed, observe the controller status and the server connection"
+      ],
+      "expected_result": "For every fault: 0 controller crashes or watchdog resets, 10 of 10 valid badge reads grant access, and the controller reconnects to the server within 60 s of fault removal (assumed criterion - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:24:44Z"
+    },
+    {
+      "test_case_id": "TC-G06-1",
+      "requirement_id": "G06",
+      "finding_id": null,
+      "title": "Unknown badge rejected with DENY_UNKNOWN",
+      "preconditions": [
+        "Controller running with a known allow-list",
+        "Badge ID 0xDEADBEEF is not in the allow-list",
+        "Controller log and response interface accessible"
+      ],
+      "steps": [
+        "Present badge 0xDEADBEEF to the reader",
+        "Observe the access decision returned by the controller",
+        "Read the reason code in the response and the controller log"
+      ],
+      "expected_result": "Access is rejected (door remains locked) and reason code DENY_UNKNOWN is returned exactly once for the presented badge.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:24:53Z"
+    },
+    {
+      "test_case_id": "TC-G07-1",
+      "requirement_id": "G07",
+      "finding_id": "F-G07-ambiguous",
+      "title": "Server acknowledgement of forwarded event within 2 s",
+      "preconditions": [
+        "Interpretation: the server acknowledges receipt of the forwarded event to the controller within 2 seconds",
+        "Controller connected to a test server that logs receive and ack timestamps",
+        "Controller and server clocks synchronised within 10 ms"
+      ],
+      "steps": [
+        "Trigger a badge event on the controller",
+        "Record the time the controller forwards the event to the server",
+        "Record the time the server's acknowledgement is received by the controller",
+        "Repeat for 20 events"
+      ],
+      "expected_result": "For all 20 events the event is received by the server and the acknowledgement arrives at the controller within 2 s of forwarding (ack time minus forward time <= 2.0 s).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:24:53Z"
+    },
+    {
+      "test_case_id": "TC-G08-1",
+      "requirement_id": "G08",
+      "finding_id": null,
+      "title": "Recovery within 60 s after power restoration",
+      "preconditions": [
+        "Controller in normal operation with a valid badge enrolled",
+        "Switchable power supply and stopwatch available"
+      ],
+      "steps": [
+        "Cut power to the controller for 30 s",
+        "Restore power and start the stopwatch",
+        "Present the valid badge every 5 s until access is granted",
+        "Record the elapsed time at the first granted access"
+      ],
+      "expected_result": "The first normal access grant occurs no later than 60 s after power restoration, with the controller reporting normal operating status.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:24:53Z"
+    },
+    {
+      "test_case_id": "TC-G09-1",
+      "requirement_id": "G09",
+      "finding_id": null,
+      "title": "Firmware update accepted only over TLS 1.3",
+      "preconditions": [
+        "Controller reachable on its update interface",
+        "Test server able to negotiate TLS 1.3, TLS 1.2 and plain HTTP",
+        "Valid signed firmware image available"
+      ],
+      "steps": [
+        "Attempt a firmware update over TLS 1.3",
+        "Attempt the same update over TLS 1.2",
+        "Attempt the same update over unencrypted HTTP",
+        "Read the firmware version after each attempt"
+      ],
+      "expected_result": "Only the TLS 1.3 attempt is accepted and the firmware version changes to the new version; the TLS 1.2 and plain HTTP attempts are refused and the version remains unchanged (0 updates applied).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:24:53Z"
+    },
+    {
+      "test_case_id": "TC-G10-1",
+      "requirement_id": "G10",
+      "finding_id": "F-G10-missing_measure",
+      "title": "Diagnostic log retention period",
+      "preconditions": [
+        "Controller generating diagnostic logs with a marker entry written at day 0",
+        "Ability to advance the system clock or run for the test period",
+        "Log storage not full"
+      ],
+      "steps": [
+        "Write a marker diagnostic log entry dated day 0",
+        "Advance the controller time by 30 days, keeping it powered normally",
+        "Retrieve the diagnostic logs and search for the marker entry"
+      ],
+      "expected_result": "The marker entry is still present and retrievable after 30 days (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:24:53Z"
+    },
+    {
+      "test_case_id": "TC-G11-1",
+      "requirement_id": "G11",
+      "finding_id": "F-G11-duplicate_meaning-G23",
+      "title": "Buzzer duration on forced door event",
+      "preconditions": [
+        "Controller powered with a door sensor and local buzzer connected",
+        "Door is closed and locked, with no active alarm",
+        "Buzzer activation can be measured with a logic analyzer or audio level meter"
+      ],
+      "steps": [
+        "Force the door open without a valid credential",
+        "Start a timer when the buzzer starts sounding",
+        "Stop the timer when the buzzer goes silent",
+        "Repeat 3 times, resetting the door between runs"
+      ],
+      "expected_result": "In each of the 3 runs the local buzzer sounds once for 10 s ±0.5 s and then stops. This shows the shared behaviour of G11 and G23, so the reviewer can merge them.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:01Z"
+    },
+    {
+      "test_case_id": "TC-G12-1",
+      "requirement_id": "G12",
+      "finding_id": null,
+      "title": "Health report interval of 30 seconds",
+      "preconditions": [
+        "Controller connected to the server and operating normally",
+        "Server log records a timestamp for each health report"
+      ],
+      "steps": [
+        "Start capturing health status messages from the controller on the server",
+        "Collect messages for 10 minutes",
+        "Compute the interval between each pair of consecutive messages"
+      ],
+      "expected_result": "About 20 health messages are received in 10 minutes. Every interval between consecutive messages is 30 s ±1 s, and no interval is missing.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:01Z"
+    },
+    {
+      "test_case_id": "TC-G13-1",
+      "requirement_id": "G13",
+      "finding_id": null,
+      "title": "Zone temperature held within 1.5 °C",
+      "preconditions": [
+        "HVAC controller commissioning a test zone with a calibrated reference temperature sensor",
+        "Setpoint set to 22.0 °C",
+        "Zone has reached steady state"
+      ],
+      "steps": [
+        "Log the reference sensor temperature every 10 s for 2 hours",
+        "Apply a normal load disturbance, for example by opening a zone damper or door for 5 minutes, during the period",
+        "Compute the minimum and maximum logged temperature"
+      ],
+      "expected_result": "All logged temperatures are between 20.5 °C and 23.5 °C, which is within 1.5 °C of the 22.0 °C setpoint.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:01Z"
+    },
+    {
+      "test_case_id": "TC-G14-1",
+      "requirement_id": "G14",
+      "finding_id": "F-G14-untestable",
+      "title": "Scheduling screen task completion by facilities staff",
+      "preconditions": [
+        "5 or more facilities staff who have not used the screen before",
+        "Scheduling screen is available on the test system",
+        "Task: create a weekly recurring schedule for one zone, with no help given"
+      ],
+      "steps": [
+        "Ask each participant to complete the task without assistance",
+        "Record whether each participant completes it and the time taken",
+        "Ask each participant to rate ease of use on a 1-5 scale (5 = very easy)"
+      ],
+      "expected_result": "At least 80% of participants complete the task, each within 3 minutes, and the mean rating is 4.0 or higher (assumed criterion - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:01Z"
+    },
+    {
+      "test_case_id": "TC-G15-1",
+      "requirement_id": "G15",
+      "finding_id": null,
+      "title": "Setpoint change log entry with operator and time",
+      "preconditions": [
+        "Operator account with ID 'op01' that is allowed to change setpoints",
+        "Zone setpoint currently 21.0 °C",
+        "Log is accessible and empty of earlier test entries"
+      ],
+      "steps": [
+        "Log in as op01 and change the setpoint to 23.0 °C",
+        "Make a second setpoint change to 20.0 °C, noting the time of each change",
+        "Open the system log and filter for setpoint changes"
+      ],
+      "expected_result": "Exactly 2 log entries exist, one per change. Each contains operator ID 'op01' and a timestamp within 2 s of the actual change time.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:01Z"
+    },
+    {
+      "test_case_id": "TC-G16-1",
+      "requirement_id": "G16",
+      "finding_id": "F-G16-ambiguous",
+      "title": "Alert recipient on 3 °C setpoint exceedance",
+      "preconditions": [
+        "Interpretation: the appropriate team is the facilities/HVAC maintenance on-call team configured as the alert recipient for the zone",
+        "Zone Z1 has setpoint 22 °C",
+        "Alert routing is configured with the HVAC maintenance team and at least one other team (e.g. security) as distinct recipients"
+      ],
+      "steps": [
+        "Drive the Z1 simulated temperature sensor to 25.1 °C",
+        "Wait until the alert is issued",
+        "Inspect the alert notification logs for every team's recipients"
+      ],
+      "expected_result": "Exactly 1 alert for Z1 is delivered to the HVAC maintenance on-call team and 0 alerts are delivered to the other configured teams.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:11Z"
+    },
+    {
+      "test_case_id": "TC-G16-2",
+      "requirement_id": "G16",
+      "finding_id": "F-G16-missing_measure",
+      "title": "Alert latency after 3 °C exceedance",
+      "preconditions": [
+        "Zone Z1 has setpoint 22 °C",
+        "Alert recipient configured and notification channel working",
+        "Zone temperature at 22 °C"
+      ],
+      "steps": [
+        "Record time T0 when the Z1 simulated sensor reading is set to 25.1 °C",
+        "Record time T1 when the alert is received by the recipient",
+        "Repeat 10 times, returning to 22 °C between runs"
+      ],
+      "expected_result": "In all 10 runs T1 - T0 is at most 120 s (assumed threshold - confirm with requirement owner), and no alert is issued at 24.9 °C.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:11Z"
+    },
+    {
+      "test_case_id": "TC-G17-1",
+      "requirement_id": "G17",
+      "finding_id": null,
+      "title": "Zone sensor sampling interval at most 60 s",
+      "preconditions": [
+        "System running with at least 3 zone sensors online",
+        "Sample timestamp logging enabled"
+      ],
+      "steps": [
+        "Collect sample timestamps for every zone sensor over 30 minutes",
+        "Compute the interval between consecutive samples per sensor"
+      ],
+      "expected_result": "Every zone sensor has at least 30 samples in the 30 minutes and the maximum interval between consecutive samples is 60 s or less.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:11Z"
+    },
+    {
+      "test_case_id": "TC-G18-1",
+      "requirement_id": "G18",
+      "finding_id": "F-G18-missing_measure",
+      "title": "Fan speed ramp rate on demand increase",
+      "preconditions": [
+        "Fan running at 20% speed with fan speed logged at 1 Hz",
+        "Interpretation: smooth means speed change of at most 5 percentage points per second with no step jumps"
+      ],
+      "steps": [
+        "Increase zone demand step-wise so the target fan speed becomes 100%",
+        "Record the fan speed every second until it reaches 100%",
+        "Compute the largest change between consecutive 1 s samples"
+      ],
+      "expected_result": "Largest change between consecutive samples is at most 5 percentage points per second (assumed threshold - confirm with requirement owner) and speed never decreases during the ramp.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:11Z"
+    },
+    {
+      "test_case_id": "TC-G19-1",
+      "requirement_id": "G19",
+      "finding_id": null,
+      "title": "Economy mode after 2 hours unoccupied",
+      "preconditions": [
+        "Building in normal mode and occupied",
+        "Occupancy sensor input simulated and system clock controllable"
+      ],
+      "steps": [
+        "Set occupancy to unoccupied at time T0",
+        "Check operating mode at T0 + 1 h 59 min",
+        "Check operating mode at T0 + 2 h 01 min"
+      ],
+      "expected_result": "Mode is NORMAL at T0 + 1 h 59 min and ECONOMY at T0 + 2 h 01 min.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:11Z"
+    },
+    {
+      "test_case_id": "TC-G20-1",
+      "requirement_id": "G20",
+      "finding_id": "F-G20-potential_conflict-G31",
+      "title": "Zone telemetry availability at 18 months",
+      "preconditions": [
+        "Zone telemetry record recorded 18 months ago exists (or clock advanced 18 months after recording)",
+        "No manual deletion has been performed"
+      ],
+      "steps": [
+        "Set system date to 18 months after the record's timestamp and let retention jobs run",
+        "Query the telemetry for that zone and record timestamp"
+      ],
+      "expected_result": "Record is returned (G20 satisfied, G31 violated) or record is absent (G31 satisfied, G20 violated); either outcome confirms the G20/G31 conflict for the reviewer.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:11Z"
+    },
+    {
+      "test_case_id": "TC-G21-1",
+      "requirement_id": "G21",
+      "finding_id": "F-G21-ambiguous",
+      "title": "Dashboard zone content against defined information set",
+      "preconditions": [
+        "Interpretation: 'relevant information' means zone name, current alarm state, sensor status (OK/fault) and door state (open/closed/forced)",
+        "Dashboard connected to a system configured with 3 zones with known states"
+      ],
+      "steps": [
+        "Open the dashboard",
+        "For each of the 3 zones, locate the zone name, alarm state, sensor status and door state",
+        "Compare each displayed value with the known configured state of that zone"
+      ],
+      "expected_result": "All 4 information items are displayed for each of the 3 zones (12 of 12 items present) and each value matches the known zone state; any missing item shows that the term 'relevant' needs a definition from the requirement owner.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:21Z"
+    },
+    {
+      "test_case_id": "TC-G21-2",
+      "requirement_id": "G21",
+      "finding_id": "F-G21-untestable",
+      "title": "Dashboard coverage of all configured zones",
+      "preconditions": [
+        "Dashboard connected to a system configured with the maximum supported number of zones, N, read from the configuration (assumed criterion - confirm with requirement owner)",
+        "Zone list in configuration is known"
+      ],
+      "steps": [
+        "Open the dashboard",
+        "Count the zones displayed, scrolling or paging if needed",
+        "Compare displayed zone names with the configured zone list"
+      ],
+      "expected_result": "Number of displayed zones equals N and every configured zone name appears exactly once, with 0 zones missing (assumed criterion - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:21Z"
+    },
+    {
+      "test_case_id": "TC-G22-1",
+      "requirement_id": "G22",
+      "finding_id": null,
+      "title": "Fault raised after 5 consecutive missing readings",
+      "preconditions": [
+        "A sensor connected and reporting normally",
+        "Test harness able to suppress sensor readings",
+        "No active faults"
+      ],
+      "steps": [
+        "Suppress the sensor's readings for 4 consecutive samples",
+        "Check the fault list",
+        "Suppress the 5th consecutive sample",
+        "Check the fault list again"
+      ],
+      "expected_result": "After 4 missing samples no fault exists for the sensor; after the 5th missing sample exactly 1 fault for that sensor is raised.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:21Z"
+    },
+    {
+      "test_case_id": "TC-G23-1",
+      "requirement_id": "G23",
+      "finding_id": null,
+      "title": "Buzzer duration after forced door",
+      "preconditions": [
+        "Door sensor armed and local buzzer connected",
+        "Buzzer is silent",
+        "Timing tool with 0.1 s resolution available"
+      ],
+      "steps": [
+        "Force the door open",
+        "Start timing when the buzzer begins to sound",
+        "Stop timing when the buzzer stops, without any manual silencing"
+      ],
+      "expected_result": "Buzzer sounds once for 10 s, tolerance ±0.5 s, and then stops.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:21Z"
+    },
+    {
+      "test_case_id": "TC-G24-1",
+      "requirement_id": "G24",
+      "finding_id": null,
+      "title": "Alarm display latency on dashboard",
+      "preconditions": [
+        "Dashboard open and showing no active alarms",
+        "Test tool can inject alarm events with a timestamp log of receipt",
+        "Clocks synchronised"
+      ],
+      "steps": [
+        "Inject an alarm event 20 times",
+        "Record the time of event receipt and the time the alarm appears on the dashboard for each",
+        "Compute the delay for each event"
+      ],
+      "expected_result": "All 20 alarms appear on the dashboard with a delay of 2.0 s or less from receipt.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:21Z"
+    },
+    {
+      "test_case_id": "TC-G25-1",
+      "requirement_id": "G25",
+      "finding_id": "F-G25-missing_measure",
+      "title": "Alarm list refresh interval",
+      "preconditions": [
+        "Dashboard open with alarm list visible",
+        "Network trace or log of refresh requests available"
+      ],
+      "steps": [
+        "Leave the dashboard idle for 60 s while recording each alarm list refresh",
+        "Calculate the interval between consecutive refreshes",
+        "Add a new alarm at the backend and note when it appears in the list"
+      ],
+      "expected_result": "Each interval between refreshes is 5 s or less, and the new alarm appears within 5 s (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:21Z"
+    },
+    {
+      "test_case_id": "TC-G26-1",
+      "requirement_id": "G26",
+      "finding_id": null,
+      "title": "Alarm zone, type and raised time displayed",
+      "preconditions": [
+        "Dashboard running with an operator signed in",
+        "Test alarm injected with zone 'Zone-3', type 'Fire', raised at a known timestamp"
+      ],
+      "steps": [
+        "Open the dashboard alarm list",
+        "Locate the injected alarm entry",
+        "Read the zone, type and time raised fields of the entry"
+      ],
+      "expected_result": "The entry shows zone 'Zone-3', type 'Fire' and a time raised equal to the injected timestamp (tolerance 1 s); all 3 fields are visible for the alarm without opening another screen.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:30Z"
+    },
+    {
+      "test_case_id": "TC-G27-1",
+      "requirement_id": "G27",
+      "finding_id": "F-G27-missing_measure",
+      "title": "Escalation delay of unacknowledged alarm",
+      "preconditions": [
+        "Dashboard and escalation service running on the reference system",
+        "Escalation levels configured with at least level 1 and level 2",
+        "An alarm raised at level 1 and left unacknowledged"
+      ],
+      "steps": [
+        "Record the time the alarm is raised",
+        "Do not acknowledge the alarm",
+        "Monitor the alarm's escalation level and record the time it changes to level 2",
+        "Repeat 5 times and compute the delay for each run"
+      ],
+      "expected_result": "In all 5 runs the alarm escalates to level 2 within 60 s ± 2 s of being raised (assumed threshold - confirm with requirement owner), and no escalation occurs before 58 s.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:30Z"
+    },
+    {
+      "test_case_id": "TC-G28-1",
+      "requirement_id": "G28",
+      "finding_id": null,
+      "title": "Re-authentication after 15 minutes inactivity",
+      "preconditions": [
+        "Operator signed in to the dashboard",
+        "Test clock or timer available"
+      ],
+      "steps": [
+        "Perform a last action on the dashboard and start a timer",
+        "At 14 min 30 s, click an element and confirm the session is still active",
+        "Stop all interaction for 15 min 5 s after that click",
+        "Attempt to interact with the dashboard"
+      ],
+      "expected_result": "At 14 min 30 s of inactivity the session is still active; after 15 min of inactivity the dashboard shows the login prompt and no dashboard action is accepted until credentials are entered.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:30Z"
+    },
+    {
+      "test_case_id": "TC-G30-1",
+      "requirement_id": "G30",
+      "finding_id": null,
+      "title": "Alarm acknowledged within 2 clicks",
+      "preconditions": [
+        "Operator signed in to the dashboard home screen",
+        "One active unacknowledged alarm is listed"
+      ],
+      "steps": [
+        "Start from the dashboard home screen with the pointer idle",
+        "Click the alarm entry or its acknowledge control, counting each click",
+        "Complete the acknowledgement using at most 2 clicks",
+        "Check the alarm status"
+      ],
+      "expected_result": "Alarm status is ACKNOWLEDGED after no more than 2 clicks (click count <= 2).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:30Z"
+    },
+    {
+      "test_case_id": "TC-G31-1",
+      "requirement_id": "G31",
+      "finding_id": null,
+      "title": "Zone telemetry deleted after 12 months",
+      "preconditions": [
+        "Test environment with a telemetry store",
+        "Two zone telemetry records: record A recorded 12 months and 1 day ago, record B recorded 11 months and 29 days ago",
+        "Retention/deletion job enabled"
+      ],
+      "steps": [
+        "Run the retention deletion job (or wait for its scheduled run)",
+        "Query the telemetry store for record A",
+        "Query the telemetry store for record B"
+      ],
+      "expected_result": "Record A is not found (0 rows returned); record B is still present (1 row returned) with unchanged content.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:41Z"
+    },
+    {
+      "test_case_id": "TC-G32-1",
+      "requirement_id": "G32",
+      "finding_id": null,
+      "title": "Dashboard shows 50 most recent alarms per page",
+      "preconditions": [
+        "120 alarms exist with distinct, known timestamps",
+        "Operator signed in to the dashboard"
+      ],
+      "steps": [
+        "Open the alarm list page 1",
+        "Count the rows and note the newest and oldest timestamps",
+        "Open page 2 and count the rows",
+        "Open page 3 and count the rows"
+      ],
+      "expected_result": "Page 1 shows 50 rows, being the 50 newest alarms in descending time order; page 2 shows the next 50 rows; page 3 shows 20 rows; no alarm appears on more than one page.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:41Z"
+    },
+    {
+      "test_case_id": "TC-G33-1",
+      "requirement_id": "G33",
+      "finding_id": "F-G33-ambiguous",
+      "title": "Alarm notification and audit log recording",
+      "preconditions": [
+        "Interpretation: 'they' refers to the alarms, so each alarm shall both be notified to operators and have an audit log entry",
+        "At least one operator signed in with notifications enabled",
+        "Audit log empty or its entry count known"
+      ],
+      "steps": [
+        "Trigger one alarm with a known ID",
+        "Observe the operator notification channel for that alarm",
+        "Query the audit log for the alarm ID"
+      ],
+      "expected_result": "Exactly 1 notification for the alarm ID is received by the operator and exactly 1 audit log entry referencing the alarm ID exists.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:41Z"
+    },
+    {
+      "test_case_id": "TC-G34-1",
+      "requirement_id": "G34",
+      "finding_id": null,
+      "title": "CSV export of current alarm list",
+      "preconditions": [
+        "Operator signed in to the dashboard",
+        "Dashboard shows a known alarm list of 30 alarms with a filter applied"
+      ],
+      "steps": [
+        "Click the export CSV control",
+        "Open the downloaded file in a text editor",
+        "Compare its rows with the alarms displayed on the dashboard"
+      ],
+      "expected_result": "A file with .csv extension is downloaded containing a header row plus 30 data rows that match the displayed alarms in count and field values.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:41Z"
+    },
+    {
+      "test_case_id": "TC-G35-1",
+      "requirement_id": "G35",
+      "finding_id": null,
+      "title": "Gateway forwards event within 1 second",
+      "preconditions": [
+        "Gateway connected to the server with clocks synchronized within 10 ms",
+        "Event generator able to send 100 events with timestamped receipt logging"
+      ],
+      "steps": [
+        "Send 100 events to the gateway at 1 event per second",
+        "Record the gateway receipt time of each event",
+        "Record the time each event arrives at the server",
+        "Compute the forwarding delay for each event"
+      ],
+      "expected_result": "All 100 events arrive at the server, each with a delay of at most 1.0 s from gateway receipt.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:41Z"
+    },
+    {
+      "test_case_id": "TC-G36-1",
+      "requirement_id": "G36",
+      "finding_id": "F-G36-missing_measure",
+      "title": "Event buffering duration during outage",
+      "preconditions": [
+        "Gateway running with empty event buffer",
+        "Gateway can emit a known event at 1 event per minute",
+        "Server connection can be blocked at the network level"
+      ],
+      "steps": [
+        "Block the connection between gateway and server",
+        "Generate 1 uniquely numbered event per minute for 4 hours and 5 minutes",
+        "Restore the server connection",
+        "Record the sequence numbers of events received by the server"
+      ],
+      "expected_result": "All events generated in the first 4 hours of the outage are received by the server in order, with 0 losses (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:50Z"
+    },
+    {
+      "test_case_id": "TC-G37-1",
+      "requirement_id": "G37",
+      "finding_id": null,
+      "title": "Failed upload retried 3 times at 10 s",
+      "preconditions": [
+        "Gateway has one payload queued for upload",
+        "Server endpoint is configured to reject every upload with an error and log request timestamps"
+      ],
+      "steps": [
+        "Trigger the upload of the payload",
+        "Record the timestamp of each upload attempt at the server",
+        "Wait 60 seconds and count total attempts"
+      ],
+      "expected_result": "Exactly 3 retry attempts follow the initial attempt, each 10 s ±1 s after the previous attempt, and no further attempts occur within 60 s.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:50Z"
+    },
+    {
+      "test_case_id": "TC-G38-1",
+      "requirement_id": "G38",
+      "finding_id": null,
+      "title": "Client certificate authentication to server",
+      "preconditions": [
+        "Gateway provisioned with a valid client certificate",
+        "Test server requires mutual TLS and logs the presented client certificate"
+      ],
+      "steps": [
+        "Trigger an upload from the gateway to the server",
+        "Inspect the server TLS handshake log",
+        "Remove the client certificate from the gateway and trigger the upload again"
+      ],
+      "expected_result": "With the certificate, the handshake succeeds and the server logs the gateway certificate subject, with the upload accepted (HTTP 200). Without it, the handshake is rejected and 0 uploads are accepted.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:50Z"
+    },
+    {
+      "test_case_id": "TC-G39-1",
+      "requirement_id": "G39",
+      "finding_id": "F-G39-ambiguous",
+      "title": "Compression and buffering of oversized payloads",
+      "preconditions": [
+        "Interpretation: the requirement means two behaviours only: payloads larger than the configured limit are compressed, and the compressed payloads are buffered until upload.",
+        "Compression limit configured to 100 KB",
+        "Server connection initially blocked"
+      ],
+      "steps": [
+        "Send a 500 KB compressible payload and a 50 KB payload to the gateway",
+        "Inspect the gateway buffer contents and entry sizes",
+        "Restore the server connection and inspect the data received by the server"
+      ],
+      "expected_result": "The 500 KB payload is stored in the buffer in compressed form with a size under 500 KB, the 50 KB payload is stored uncompressed at 50 KB, and both are delivered to the server after reconnection.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:50Z"
+    },
+    {
+      "test_case_id": "TC-G40-1",
+      "requirement_id": "G40",
+      "finding_id": null,
+      "title": "Outbound log archived after 30 days",
+      "preconditions": [
+        "Gateway has outbound message log entries created at a known time T",
+        "Archive location is empty and the system clock can be advanced"
+      ],
+      "steps": [
+        "Advance the system clock to T plus 29 days 23 hours and check the archive",
+        "Advance the system clock to T plus 30 days 1 hour",
+        "Check the archive and the active log store for the entries"
+      ],
+      "expected_result": "At T+29d23h the entries are not archived. By T+30d1h the entries are present in the archive (count equal to the original count) and are absent from the active log.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:50Z"
+    },
+    {
+      "test_case_id": "TC-G41-1",
+      "requirement_id": "G41",
+      "finding_id": null,
+      "title": "Health endpoint returns 200 with all links up",
+      "preconditions": [
+        "Gateway running with all configured links reported as up",
+        "HTTP client able to reach the gateway management address"
+      ],
+      "steps": [
+        "Confirm in the gateway link status table that every link is UP",
+        "Send an HTTP GET request to the health endpoint",
+        "Record the HTTP status code of the response"
+      ],
+      "expected_result": "HTTP status code 200 is returned for the health endpoint request while all links are up.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:57Z"
+    },
+    {
+      "test_case_id": "TC-G42-1",
+      "requirement_id": "G42",
+      "finding_id": "F-G42-untestable",
+      "title": "Throughput against numeric target on site network",
+      "preconditions": [
+        "Gateway deployed on the site network with production configuration",
+        "Traffic generator connected on the ingress side and a sink on the egress side",
+        "Link capacity of the site network is known (assumed 1 Gbit/s)"
+      ],
+      "steps": [
+        "Send bidirectional traffic with 1500-byte frames at the maximum offered rate for 300 s",
+        "Record the sustained average throughput through the gateway in Mbit/s",
+        "Repeat the run 3 times and compute the mean throughput"
+      ],
+      "expected_result": "Mean sustained throughput is at least 900 Mbit/s, i.e. 90% of link capacity, with frame loss at or below 0.1% (assumed criterion - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:57Z"
+    },
+    {
+      "test_case_id": "TC-G43-1",
+      "requirement_id": "G43",
+      "finding_id": null,
+      "title": "Inbound message logs archived after 30 days",
+      "preconditions": [
+        "Gateway running with archiving enabled",
+        "An inbound message log created at 2026-01-01 00:00 by the system clock",
+        "Archive location is empty"
+      ],
+      "steps": [
+        "Set the system clock to 2026-01-30 23:59 and check the archive location",
+        "Advance the system clock to 2026-01-31 00:05",
+        "Check the archive location and the active log store for that log"
+      ],
+      "expected_result": "At 2026-01-30 23:59 the log is not archived; by 2026-01-31 00:05 the log is present in the archive and absent from the active log store (count 1 in the archive).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:57Z"
+    },
+    {
+      "test_case_id": "TC-G44-1",
+      "requirement_id": "G44",
+      "finding_id": null,
+      "title": "Alarm forwarded to paging within 1 second",
+      "preconditions": [
+        "Gateway connected to a test paging service that timestamps received messages",
+        "Gateway and paging stub clocks synchronized within 10 ms"
+      ],
+      "steps": [
+        "Send 100 alarms to the gateway at 1 alarm per second, recording the receipt time of each",
+        "Record the arrival time of each alarm at the paging service",
+        "Compute the forwarding delay for each alarm"
+      ],
+      "expected_result": "All 100 alarms arrive at the paging service, each with a delay of at most 1.0 s from gateway receipt.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:25:57Z"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "G01",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G02",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G03",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G04",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G05",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G06",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G07",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G08",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G09",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G10",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G11",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G12",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G13",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G14",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G15",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G16",
+      "status": "generated",
+      "tests_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G17",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G18",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G19",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G20",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G21",
+      "status": "generated",
+      "tests_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G22",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G23",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G24",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G25",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G26",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G27",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G28",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G30",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G29",
+      "status": "error",
+      "tests_count": 0,
+      "rejected_count": 1,
+      "detail": "no valid test after 2 attempt(s) for: F-G29-untestable (expected test(s) missing or rejected)"
+    },
+    {
+      "requirement_id": "G31",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G32",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G33",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G34",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G35",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G36",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G37",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G38",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G39",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G40",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G41",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G42",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G43",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "G44",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ],
+  "rejected": [
+    {
+      "reason": "vague_expected_result",
+      "detail": "expected result uses vague wording 'correctly'",
+      "requirement_id": "G29",
+      "finding_id": "F-G29-untestable",
+      "raw": {
+        "requirement_id": "G29",
+        "finding_id": "F-G29-untestable",
+        "title": "New operators identify alarm colours correctly",
+        "preconditions": [
+          "Test group of 10 operators with no prior experience of the dashboard",
+          "Dashboard displaying one alarm of each severity level",
+          "Colour legend not shown to participants"
+        ],
+        "steps": [
+          "Give each participant 1 minute of general briefing without colour explanation",
+          "Show each participant the alarms and ask them to rank them by severity",
+          "Record the number of participants ranking all severities correctly"
+        ],
+        "expected_result": "At least 9 of 10 new operators (90%) rank all severity levels correctly without help (assumed criterion - confirm with requirement owner)."
+      }
+    },
+    {
+      "reason": "vague_expected_result",
+      "detail": "expected result uses vague wording 'correctly'",
+      "requirement_id": "G29",
+      "finding_id": "F-G29-untestable",
+      "raw": {
+        "requirement_id": "G29",
+        "finding_id": "F-G29-untestable",
+        "title": "New-operator alarm colour identification accuracy",
+        "preconditions": [
+          "Interpretation: 'intuitive for new operators' means operators with no prior exposure to this display can identify alarm severity from colour alone without training",
+          "Alarm display running in test mode, able to show alarms of each severity level (e.g. critical, warning, advisory) in the configured colours",
+          "10 participants with no prior experience of this display or its colour scheme",
+          "No legend or help text visible on screen"
+        ],
+        "steps": [
+          "Show each participant 12 randomly ordered alarm indications (4 per severity level) one at a time for 10 s each",
+          "Ask the participant to state the severity level of each indication and record the answer",
+          "Ask the participant to name which alarm they would handle first when 3 alarms of different severities are displayed together",
+          "Calculate the percentage of correct severity identifications per participant and the number of participants who choose the correct first alarm"
+        ],
+        "expected_result": "Each participant identifies at least 90% of severity levels correctly (at least 11 of 12), and at least 9 of 10 participants choose the highest-severity alarm as first priority (assumed criterion - confirm with requirement owner)."
+      }
+    }
+  ],
+  "calls": [
+    {
+      "ts": "2026-10-29T17:24:44Z",
+      "run_id": "tg-20261029T172435Z-31e7f9",
+      "batch_id": "tg-20261029T172435Z-31e7f9-T001",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"G01\">\n<text>\nThe controller shall energize the door-release relay within 400 ms of a valid badge read.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G02\">\n<text>\nThe controller shall log every badge read with a timestamp accurate to 1 second.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G03\">\n<text>\nThe controller shall reconnect to the server quickly after a network outage.\n</text>\n<findings>\n<finding id=\"F-G03-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"quickly\">No reconnection time limit is given; a single bound such as 'within 10 seconds' would make it verifiable.</finding>\n</findings>\n</requirement>\n<requirement id=\"G04\">\n<text>\nThe controller shall store the last 1,000 access events in non-volatile memory.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G05\">\n<text>\nThe controller firmware shall be robust against all possible network faults.\n</text>\n<findings>\n<finding id=\"F-G05-untestable\" issue_type=\"untestable\" evidence_quote=\"robust against all possible network faults\">Absolute, unbounded wording ('robust', 'all possible faults'); no single number fixes it and it cannot be verified.</finding>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "G01",
+            "finding_id": null,
+            "title": "Relay energizes within 400 ms of valid badge read",
+            "preconditions": [
+              "Controller powered and connected to a badge reader",
+              "A badge enrolled as valid in the controller",
+              "Oscilloscope or logic analyzer connected to the reader data line and the door-release relay coil drive"
+            ],
+            "steps": [
+              "Present the valid badge to the reader 100 times, spacing reads at least 5 s apart",
+              "For each read, measure the time from the end of the badge data frame to the relay coil energizing"
+            ],
+            "expected_result": "In all 100 reads the relay energizes and the measured delay is at most 400 ms."
+          },
+          {
+            "requirement_id": "G02",
+            "finding_id": null,
+            "title": "Badge read log timestamp accuracy of 1 second",
+            "preconditions": [
+              "Controller clock synchronized to a reference time source",
+              "Event log cleared",
+              "Both valid and invalid badges available"
+            ],
+            "steps": [
+              "Present 20 badge reads (10 valid, 10 invalid) at known reference times recorded by an external clock",
+              "Retrieve the controller event log",
+              "Compare each log entry timestamp with the reference time of the corresponding read"
+            ],
+            "expected_result": "The log contains exactly 20 entries, one per read, and each timestamp differs from the reference time by no more than 1 s."
+          },
+          {
+            "requirement_id": "G03",
+            "finding_id": "F-G03-missing_measure",
+            "title": "Server reconnection time after network outage",
+            "preconditions": [
+              "Controller connected to the server with status ONLINE",
+              "Network link can be disconnected and restored on a switch",
+              "Server connection log accessible"
+            ],
+            "steps": [
+              "Disconnect the controller network link for 60 s",
+              "Restore the network link and start a timer",
+              "Stop the timer when the server log shows the controller session re-established",
+              "Repeat the cycle 10 times"
+            ],
+            "expected_result": "In all 10 cycles the controller reconnects within 10 s of link restoration (assumed threshold - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "G04",
+            "finding_id": null,
+            "title": "Last 1,000 access events retained across power loss",
+            "preconditions": [
+              "Controller with event store cleared",
+              "Ability to generate access events and to read the stored events"
+            ],
+            "steps": [
+              "Generate 1,200 numbered access events",
+              "Power-cycle the controller",
+              "Read the stored access events after restart"
+            ],
+            "expected_result": "Exactly 1,000 events are stored, being events 201 through 1,200, in order, with none missing."
+          },
+          {
+            "requirement_id": "G05",
+            "finding_id": "F-G05-untestable",
+            "title": "Behaviour under a defined set of network faults",
+            "preconditions": [
+              "Controller connected to the server through a network fault emulator",
+              "Controller running in normal operation with a valid badge enrolled",
+              "Interpretation: robust means no crash, no reboot and continued local access decisions under the listed faults (assumed criterion - confirm with requirement owner)"
+            ],
+            "steps": [
+              "Apply each fault in turn for 5 minutes: 100% packet loss, 30% packet loss, 2 s added latency, packet duplication of 10%, corrupted packets of 5%, server TCP reset",
+              "During each fault present a valid badge 10 times",
+              "After each fault is removed, observe the controller status and the server connection"
+            ],
+            "expected_result": "For every fault: 0 controller crashes or watchdog resets, 10 of 10 valid badge reads grant access, and the controller reconnects to the server within 60 s of fault removal (assumed criterion - confirm with requirement owner)."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 8.7176,
+      "input_tokens": 3280,
+      "output_tokens": 1203,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-29T17:24:53Z",
+      "run_id": "tg-20261029T172435Z-31e7f9",
+      "batch_id": "tg-20261029T172435Z-31e7f9-T002",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"G06\">\n<text>\nThe controller shall reject a badge that is absent from the allow-list and return reason code DENY_UNKNOWN.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G07\">\n<text>\nThe controller shall forward the event to the server, and it shall acknowledge receipt within 2 seconds.\n</text>\n<findings>\n<finding id=\"F-G07-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"it shall acknowledge receipt\">The pronoun 'it' could refer to the controller or the server, so it is unclear who acknowledges receipt.</finding>\n</findings>\n</requirement>\n<requirement id=\"G08\">\n<text>\nThe controller shall resume normal operation within 60 seconds of power being restored.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G09\">\n<text>\nThe controller shall accept a firmware update only over TLS 1.3.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G10\">\n<text>\nThe controller shall retain diagnostic logs for a sufficient period.\n</text>\n<findings>\n<finding id=\"F-G10-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"a sufficient period\">No retention duration is given; a single value such as '30 days' would make it verifiable.</finding>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "G06",
+            "finding_id": null,
+            "title": "Unknown badge rejected with DENY_UNKNOWN",
+            "preconditions": [
+              "Controller running with a known allow-list",
+              "Badge ID 0xDEADBEEF is not in the allow-list",
+              "Controller log and response interface accessible"
+            ],
+            "steps": [
+              "Present badge 0xDEADBEEF to the reader",
+              "Observe the access decision returned by the controller",
+              "Read the reason code in the response and the controller log"
+            ],
+            "expected_result": "Access is rejected (door remains locked) and reason code DENY_UNKNOWN is returned exactly once for the presented badge."
+          },
+          {
+            "requirement_id": "G07",
+            "finding_id": "F-G07-ambiguous",
+            "title": "Server acknowledgement of forwarded event within 2 s",
+            "preconditions": [
+              "Interpretation: the server acknowledges receipt of the forwarded event to the controller within 2 seconds",
+              "Controller connected to a test server that logs receive and ack timestamps",
+              "Controller and server clocks synchronised within 10 ms"
+            ],
+            "steps": [
+              "Trigger a badge event on the controller",
+              "Record the time the controller forwards the event to the server",
+              "Record the time the server's acknowledgement is received by the controller",
+              "Repeat for 20 events"
+            ],
+            "expected_result": "For all 20 events the event is received by the server and the acknowledgement arrives at the controller within 2 s of forwarding (ack time minus forward time <= 2.0 s)."
+          },
+          {
+            "requirement_id": "G08",
+            "finding_id": null,
+            "title": "Recovery within 60 s after power restoration",
+            "preconditions": [
+              "Controller in normal operation with a valid badge enrolled",
+              "Switchable power supply and stopwatch available"
+            ],
+            "steps": [
+              "Cut power to the controller for 30 s",
+              "Restore power and start the stopwatch",
+              "Present the valid badge every 5 s until access is granted",
+              "Record the elapsed time at the first granted access"
+            ],
+            "expected_result": "The first normal access grant occurs no later than 60 s after power restoration, with the controller reporting normal operating status."
+          },
+          {
+            "requirement_id": "G09",
+            "finding_id": null,
+            "title": "Firmware update accepted only over TLS 1.3",
+            "preconditions": [
+              "Controller reachable on its update interface",
+              "Test server able to negotiate TLS 1.3, TLS 1.2 and plain HTTP",
+              "Valid signed firmware image available"
+            ],
+            "steps": [
+              "Attempt a firmware update over TLS 1.3",
+              "Attempt the same update over TLS 1.2",
+              "Attempt the same update over unencrypted HTTP",
+              "Read the firmware version after each attempt"
+            ],
+            "expected_result": "Only the TLS 1.3 attempt is accepted and the firmware version changes to the new version; the TLS 1.2 and plain HTTP attempts are refused and the version remains unchanged (0 updates applied)."
+          },
+          {
+            "requirement_id": "G10",
+            "finding_id": "F-G10-missing_measure",
+            "title": "Diagnostic log retention period",
+            "preconditions": [
+              "Controller generating diagnostic logs with a marker entry written at day 0",
+              "Ability to advance the system clock or run for the test period",
+              "Log storage not full"
+            ],
+            "steps": [
+              "Write a marker diagnostic log entry dated day 0",
+              "Advance the controller time by 30 days, keeping it powered normally",
+              "Retrieve the diagnostic logs and search for the marker entry"
+            ],
+            "expected_result": "The marker entry is still present and retrievable after 30 days (assumed threshold - confirm with requirement owner)."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 8.3859,
+      "input_tokens": 3297,
+      "output_tokens": 1205,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-29T17:25:01Z",
+      "run_id": "tg-20261029T172435Z-31e7f9",
+      "batch_id": "tg-20261029T172435Z-31e7f9-T003",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"G11\">\n<text>\nThe controller shall sound the local buzzer for 10 seconds when a door is forced open.\n</text>\n<findings>\n<finding id=\"F-G11-duplicate_meaning-G23\" issue_type=\"duplicate_meaning\" related_requirement_id=\"G23\" evidence_quote=\"The controller shall sound the local buzzer for 10 seconds when a door is forced open.\">G23 demands the same behaviour (local buzzer sounds ten seconds on forced door) under the same condition and threshold, only reworded.</finding>\n</findings>\n<related_requirement id=\"G23\">\nWhen a door is forced open, the local buzzer shall sound for ten seconds.\n</related_requirement>\n</requirement>\n<requirement id=\"G12\">\n<text>\nThe controller shall report its health status to the server every 30 seconds.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G13\">\n<text>\nThe HVAC controller shall maintain zone temperature within 1.5 °C of the setpoint.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G14\">\n<text>\nThe scheduling screen shall be easy for facilities staff to use.\n</text>\n<findings>\n<finding id=\"F-G14-untestable\" issue_type=\"untestable\" evidence_quote=\"easy for facilities staff to use\">Subjective usability wording with no acceptance criterion; no single number fixes it.</finding>\n</findings>\n</requirement>\n<requirement id=\"G15\">\n<text>\nThe system shall log every setpoint change with the operator ID and a timestamp.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "G11",
+            "finding_id": "F-G11-duplicate_meaning-G23",
+            "title": "Buzzer duration on forced door event",
+            "preconditions": [
+              "Controller powered with a door sensor and local buzzer connected",
+              "Door is closed and locked, with no active alarm",
+              "Buzzer activation can be measured with a logic analyzer or audio level meter"
+            ],
+            "steps": [
+              "Force the door open without a valid credential",
+              "Start a timer when the buzzer starts sounding",
+              "Stop the timer when the buzzer goes silent",
+              "Repeat 3 times, resetting the door between runs"
+            ],
+            "expected_result": "In each of the 3 runs the local buzzer sounds once for 10 s ±0.5 s and then stops. This shows the shared behaviour of G11 and G23, so the reviewer can merge them."
+          },
+          {
+            "requirement_id": "G12",
+            "finding_id": null,
+            "title": "Health report interval of 30 seconds",
+            "preconditions": [
+              "Controller connected to the server and operating normally",
+              "Server log records a timestamp for each health report"
+            ],
+            "steps": [
+              "Start capturing health status messages from the controller on the server",
+              "Collect messages for 10 minutes",
+              "Compute the interval between each pair of consecutive messages"
+            ],
+            "expected_result": "About 20 health messages are received in 10 minutes. Every interval between consecutive messages is 30 s ±1 s, and no interval is missing."
+          },
+          {
+            "requirement_id": "G13",
+            "finding_id": null,
+            "title": "Zone temperature held within 1.5 °C",
+            "preconditions": [
+              "HVAC controller commissioning a test zone with a calibrated reference temperature sensor",
+              "Setpoint set to 22.0 °C",
+              "Zone has reached steady state"
+            ],
+            "steps": [
+              "Log the reference sensor temperature every 10 s for 2 hours",
+              "Apply a normal load disturbance, for example by opening a zone damper or door for 5 minutes, during the period",
+              "Compute the minimum and maximum logged temperature"
+            ],
+            "expected_result": "All logged temperatures are between 20.5 °C and 23.5 °C, which is within 1.5 °C of the 22.0 °C setpoint."
+          },
+          {
+            "requirement_id": "G14",
+            "finding_id": "F-G14-untestable",
+            "title": "Scheduling screen task completion by facilities staff",
+            "preconditions": [
+              "5 or more facilities staff who have not used the screen before",
+              "Scheduling screen is available on the test system",
+              "Task: create a weekly recurring schedule for one zone, with no help given"
+            ],
+            "steps": [
+              "Ask each participant to complete the task without assistance",
+              "Record whether each participant completes it and the time taken",
+              "Ask each participant to rate ease of use on a 1-5 scale (5 = very easy)"
+            ],
+            "expected_result": "At least 80% of participants complete the task, each within 3 minutes, and the mean rating is 4.0 or higher (assumed criterion - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "G15",
+            "finding_id": null,
+            "title": "Setpoint change log entry with operator and time",
+            "preconditions": [
+              "Operator account with ID 'op01' that is allowed to change setpoints",
+              "Zone setpoint currently 21.0 °C",
+              "Log is accessible and empty of earlier test entries"
+            ],
+            "steps": [
+              "Log in as op01 and change the setpoint to 23.0 °C",
+              "Make a second setpoint change to 20.0 °C, noting the time of each change",
+              "Open the system log and filter for setpoint changes"
+            ],
+            "expected_result": "Exactly 2 log entries exist, one per change. Each contains operator ID 'op01' and a timestamp within 2 s of the actual change time."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 8.6469,
+      "input_tokens": 3376,
+      "output_tokens": 1216,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-29T17:25:11Z",
+      "run_id": "tg-20261029T172435Z-31e7f9",
+      "batch_id": "tg-20261029T172435Z-31e7f9-T004",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "G16",
+        "G17",
+        "G18",
+        "G19",
+        "G20"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"G16\">\n<text>\nThe system shall alert the appropriate team when a zone exceeds its setpoint by 3 °C.\n</text>\n<findings>\n<finding id=\"F-G16-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"the appropriate team\">It is not stated which team or role receives the alert.</finding>\n<finding id=\"F-G16-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"alert the appropriate team\">No time limit is given for issuing the alert after the threshold is exceeded.</finding>\n</findings>\n</requirement>\n<requirement id=\"G17\">\n<text>\nThe system shall sample each zone sensor at least once every 60 seconds.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G18\">\n<text>\nThe system shall ramp fan speed up smoothly when demand increases.\n</text>\n<findings>\n<finding id=\"F-G18-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"smoothly\">No ramp rate or limit is given; a bound such as a maximum speed change per second would make this verifiable.</finding>\n</findings>\n</requirement>\n<requirement id=\"G19\">\n<text>\nThe system shall switch to economy mode when the building is unoccupied for more than 2 hours.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G20\">\n<text>\nThe system shall retain zone telemetry for 24 months.\n</text>\n<findings>\n<finding id=\"F-G20-potential_conflict-G31\" issue_type=\"potential_conflict\" related_requirement_id=\"G31\" evidence_quote=\"The system shall retain zone telemetry for 24 months.\">G20 requires retention for 24 months while G31 requires deletion at 12 months for the same zone telemetry; both cannot hold.</finding>\n</findings>\n<related_requirement id=\"G31\">\nThe system shall delete zone telemetry 12 months after it is recorded.\n</related_requirement>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "G16",
+            "finding_id": "F-G16-ambiguous",
+            "title": "Alert recipient on 3 °C setpoint exceedance",
+            "preconditions": [
+              "Interpretation: the appropriate team is the facilities/HVAC maintenance on-call team configured as the alert recipient for the zone",
+              "Zone Z1 has setpoint 22 °C",
+              "Alert routing is configured with the HVAC maintenance team and at least one other team (e.g. security) as distinct recipients"
+            ],
+            "steps": [
+              "Drive the Z1 simulated temperature sensor to 25.1 °C",
+              "Wait until the alert is issued",
+              "Inspect the alert notification logs for every team's recipients"
+            ],
+            "expected_result": "Exactly 1 alert for Z1 is delivered to the HVAC maintenance on-call team and 0 alerts are delivered to the other configured teams."
+          },
+          {
+            "requirement_id": "G16",
+            "finding_id": "F-G16-missing_measure",
+            "title": "Alert latency after 3 °C exceedance",
+            "preconditions": [
+              "Zone Z1 has setpoint 22 °C",
+              "Alert recipient configured and notification channel working",
+              "Zone temperature at 22 °C"
+            ],
+            "steps": [
+              "Record time T0 when the Z1 simulated sensor reading is set to 25.1 °C",
+              "Record time T1 when the alert is received by the recipient",
+              "Repeat 10 times, returning to 22 °C between runs"
+            ],
+            "expected_result": "In all 10 runs T1 - T0 is at most 120 s (assumed threshold - confirm with requirement owner), and no alert is issued at 24.9 °C."
+          },
+          {
+            "requirement_id": "G17",
+            "finding_id": null,
+            "title": "Zone sensor sampling interval at most 60 s",
+            "preconditions": [
+              "System running with at least 3 zone sensors online",
+              "Sample timestamp logging enabled"
+            ],
+            "steps": [
+              "Collect sample timestamps for every zone sensor over 30 minutes",
+              "Compute the interval between consecutive samples per sensor"
+            ],
+            "expected_result": "Every zone sensor has at least 30 samples in the 30 minutes and the maximum interval between consecutive samples is 60 s or less."
+          },
+          {
+            "requirement_id": "G18",
+            "finding_id": "F-G18-missing_measure",
+            "title": "Fan speed ramp rate on demand increase",
+            "preconditions": [
+              "Fan running at 20% speed with fan speed logged at 1 Hz",
+              "Interpretation: smooth means speed change of at most 5 percentage points per second with no step jumps"
+            ],
+            "steps": [
+              "Increase zone demand step-wise so the target fan speed becomes 100%",
+              "Record the fan speed every second until it reaches 100%",
+              "Compute the largest change between consecutive 1 s samples"
+            ],
+            "expected_result": "Largest change between consecutive samples is at most 5 percentage points per second (assumed threshold - confirm with requirement owner) and speed never decreases during the ramp."
+          },
+          {
+            "requirement_id": "G19",
+            "finding_id": null,
+            "title": "Economy mode after 2 hours unoccupied",
+            "preconditions": [
+              "Building in normal mode and occupied",
+              "Occupancy sensor input simulated and system clock controllable"
+            ],
+            "steps": [
+              "Set occupancy to unoccupied at time T0",
+              "Check operating mode at T0 + 1 h 59 min",
+              "Check operating mode at T0 + 2 h 01 min"
+            ],
+            "expected_result": "Mode is NORMAL at T0 + 1 h 59 min and ECONOMY at T0 + 2 h 01 min."
+          },
+          {
+            "requirement_id": "G20",
+            "finding_id": "F-G20-potential_conflict-G31",
+            "title": "Zone telemetry availability at 18 months",
+            "preconditions": [
+              "Zone telemetry record recorded 18 months ago exists (or clock advanced 18 months after recording)",
+              "No manual deletion has been performed"
+            ],
+            "steps": [
+              "Set system date to 18 months after the record's timestamp and let retention jobs run",
+              "Query the telemetry for that zone and record timestamp"
+            ],
+            "expected_result": "Record is returned (G20 satisfied, G31 violated) or record is absent (G31 satisfied, G20 violated); either outcome confirms the G20/G31 conflict for the reviewer."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 9.8096,
+      "input_tokens": 3496,
+      "output_tokens": 1447,
+      "accepted": 6,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-29T17:25:21Z",
+      "run_id": "tg-20261029T172435Z-31e7f9",
+      "batch_id": "tg-20261029T172435Z-31e7f9-T005",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "G21",
+        "G22",
+        "G23",
+        "G24",
+        "G25"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"G21\">\n<text>\nThe dashboard shall present all relevant information for every zone.\n</text>\n<findings>\n<finding id=\"F-G21-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"all relevant information\">It is not defined which information counts as relevant, so the content cannot be identified.</finding>\n<finding id=\"F-G21-untestable\" issue_type=\"untestable\" evidence_quote=\"every zone\">Unbounded scope.</finding>\n</findings>\n</requirement>\n<requirement id=\"G22\">\n<text>\nThe system shall raise a fault when a sensor reports no reading for 5 consecutive samples.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G23\">\n<text>\nWhen a door is forced open, the local buzzer shall sound for ten seconds.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G24\">\n<text>\nThe dashboard shall display an active alarm within 2 seconds of receiving the alarm event.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G25\">\n<text>\nThe dashboard shall refresh the alarm list frequently.\n</text>\n<findings>\n<finding id=\"F-G25-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"frequently\">No refresh interval is given; a single bound such as 'every 5 seconds' would make it verifiable.</finding>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "G21",
+            "finding_id": "F-G21-ambiguous",
+            "title": "Dashboard zone content against defined information set",
+            "preconditions": [
+              "Interpretation: 'relevant information' means zone name, current alarm state, sensor status (OK/fault) and door state (open/closed/forced)",
+              "Dashboard connected to a system configured with 3 zones with known states"
+            ],
+            "steps": [
+              "Open the dashboard",
+              "For each of the 3 zones, locate the zone name, alarm state, sensor status and door state",
+              "Compare each displayed value with the known configured state of that zone"
+            ],
+            "expected_result": "All 4 information items are displayed for each of the 3 zones (12 of 12 items present) and each value matches the known zone state; any missing item shows that the term 'relevant' needs a definition from the requirement owner."
+          },
+          {
+            "requirement_id": "G21",
+            "finding_id": "F-G21-untestable",
+            "title": "Dashboard coverage of all configured zones",
+            "preconditions": [
+              "Dashboard connected to a system configured with the maximum supported number of zones, N, read from the configuration (assumed criterion - confirm with requirement owner)",
+              "Zone list in configuration is known"
+            ],
+            "steps": [
+              "Open the dashboard",
+              "Count the zones displayed, scrolling or paging if needed",
+              "Compare displayed zone names with the configured zone list"
+            ],
+            "expected_result": "Number of displayed zones equals N and every configured zone name appears exactly once, with 0 zones missing (assumed criterion - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "G22",
+            "finding_id": null,
+            "title": "Fault raised after 5 consecutive missing readings",
+            "preconditions": [
+              "A sensor connected and reporting normally",
+              "Test harness able to suppress sensor readings",
+              "No active faults"
+            ],
+            "steps": [
+              "Suppress the sensor's readings for 4 consecutive samples",
+              "Check the fault list",
+              "Suppress the 5th consecutive sample",
+              "Check the fault list again"
+            ],
+            "expected_result": "After 4 missing samples no fault exists for the sensor; after the 5th missing sample exactly 1 fault for that sensor is raised."
+          },
+          {
+            "requirement_id": "G23",
+            "finding_id": null,
+            "title": "Buzzer duration after forced door",
+            "preconditions": [
+              "Door sensor armed and local buzzer connected",
+              "Buzzer is silent",
+              "Timing tool with 0.1 s resolution available"
+            ],
+            "steps": [
+              "Force the door open",
+              "Start timing when the buzzer begins to sound",
+              "Stop timing when the buzzer stops, without any manual silencing"
+            ],
+            "expected_result": "Buzzer sounds once for 10 s, tolerance ±0.5 s, and then stops."
+          },
+          {
+            "requirement_id": "G24",
+            "finding_id": null,
+            "title": "Alarm display latency on dashboard",
+            "preconditions": [
+              "Dashboard open and showing no active alarms",
+              "Test tool can inject alarm events with a timestamp log of receipt",
+              "Clocks synchronised"
+            ],
+            "steps": [
+              "Inject an alarm event 20 times",
+              "Record the time of event receipt and the time the alarm appears on the dashboard for each",
+              "Compute the delay for each event"
+            ],
+            "expected_result": "All 20 alarms appear on the dashboard with a delay of 2.0 s or less from receipt."
+          },
+          {
+            "requirement_id": "G25",
+            "finding_id": "F-G25-missing_measure",
+            "title": "Alarm list refresh interval",
+            "preconditions": [
+              "Dashboard open with alarm list visible",
+              "Network trace or log of refresh requests available"
+            ],
+            "steps": [
+              "Leave the dashboard idle for 60 s while recording each alarm list refresh",
+              "Calculate the interval between consecutive refreshes",
+              "Add a new alarm at the backend and note when it appears in the list"
+            ],
+            "expected_result": "Each interval between refreshes is 5 s or less, and the new alarm appears within 5 s (assumed threshold - confirm with requirement owner)."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 10.027,
+      "input_tokens": 3314,
+      "output_tokens": 1332,
+      "accepted": 6,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-29T17:25:30Z",
+      "run_id": "tg-20261029T172435Z-31e7f9",
+      "batch_id": "tg-20261029T172435Z-31e7f9-T006",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "G26",
+        "G27",
+        "G28",
+        "G29",
+        "G30"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"G26\">\n<text>\nThe dashboard shall show each alarm's zone, type and time raised.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G27\">\n<text>\nThe system shall escalate an unacknowledged alarm to the next level after a short delay.\n</text>\n<findings>\n<finding id=\"F-G27-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"a short delay\">No escalation delay is specified; a time value would make this verifiable.</finding>\n</findings>\n</requirement>\n<requirement id=\"G28\">\n<text>\nThe dashboard shall require re-authentication after 15 minutes of inactivity.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G29\">\n<text>\nAlarm colours shall be chosen so that the display is intuitive for new operators.\n</text>\n<findings>\n<finding id=\"F-G29-untestable\" issue_type=\"untestable\" evidence_quote=\"intuitive for new operators\">Subjective wording with no acceptance criterion; no single number fixes it.</finding>\n</findings>\n</requirement>\n<requirement id=\"G30\">\n<text>\nThe dashboard shall allow an operator to acknowledge an alarm in no more than 2 clicks.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "G26",
+            "finding_id": null,
+            "title": "Alarm zone, type and raised time displayed",
+            "preconditions": [
+              "Dashboard running with an operator signed in",
+              "Test alarm injected with zone 'Zone-3', type 'Fire', raised at a known timestamp"
+            ],
+            "steps": [
+              "Open the dashboard alarm list",
+              "Locate the injected alarm entry",
+              "Read the zone, type and time raised fields of the entry"
+            ],
+            "expected_result": "The entry shows zone 'Zone-3', type 'Fire' and a time raised equal to the injected timestamp (tolerance 1 s); all 3 fields are visible for the alarm without opening another screen."
+          },
+          {
+            "requirement_id": "G27",
+            "finding_id": "F-G27-missing_measure",
+            "title": "Escalation delay of unacknowledged alarm",
+            "preconditions": [
+              "Dashboard and escalation service running on the reference system",
+              "Escalation levels configured with at least level 1 and level 2",
+              "An alarm raised at level 1 and left unacknowledged"
+            ],
+            "steps": [
+              "Record the time the alarm is raised",
+              "Do not acknowledge the alarm",
+              "Monitor the alarm's escalation level and record the time it changes to level 2",
+              "Repeat 5 times and compute the delay for each run"
+            ],
+            "expected_result": "In all 5 runs the alarm escalates to level 2 within 60 s ± 2 s of being raised (assumed threshold - confirm with requirement owner), and no escalation occurs before 58 s."
+          },
+          {
+            "requirement_id": "G28",
+            "finding_id": null,
+            "title": "Re-authentication after 15 minutes inactivity",
+            "preconditions": [
+              "Operator signed in to the dashboard",
+              "Test clock or timer available"
+            ],
+            "steps": [
+              "Perform a last action on the dashboard and start a timer",
+              "At 14 min 30 s, click an element and confirm the session is still active",
+              "Stop all interaction for 15 min 5 s after that click",
+              "Attempt to interact with the dashboard"
+            ],
+            "expected_result": "At 14 min 30 s of inactivity the session is still active; after 15 min of inactivity the dashboard shows the login prompt and no dashboard action is accepted until credentials are entered."
+          },
+          {
+            "requirement_id": "G29",
+            "finding_id": "F-G29-untestable",
+            "title": "New operators identify alarm colours correctly",
+            "preconditions": [
+              "Test group of 10 operators with no prior experience of the dashboard",
+              "Dashboard displaying one alarm of each severity level",
+              "Colour legend not shown to participants"
+            ],
+            "steps": [
+              "Give each participant 1 minute of general briefing without colour explanation",
+              "Show each participant the alarms and ask them to rank them by severity",
+              "Record the number of participants ranking all severities correctly"
+            ],
+            "expected_result": "At least 9 of 10 new operators (90%) rank all severity levels correctly without help (assumed criterion - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "G30",
+            "finding_id": null,
+            "title": "Alarm acknowledged within 2 clicks",
+            "preconditions": [
+              "Operator signed in to the dashboard home screen",
+              "One active unacknowledged alarm is listed"
+            ],
+            "steps": [
+              "Start from the dashboard home screen with the pointer idle",
+              "Click the alarm entry or its acknowledge control, counting each click",
+              "Complete the acknowledgement using at most 2 clicks",
+              "Check the alarm status"
+            ],
+            "expected_result": "Alarm status is ACKNOWLEDGED after no more than 2 clicks (click count <= 2)."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 8.7647,
+      "input_tokens": 3267,
+      "output_tokens": 1192,
+      "accepted": 4,
+      "rejected": 1
+    },
+    {
+      "ts": "2026-10-29T17:25:34Z",
+      "run_id": "tg-20261029T172435Z-31e7f9",
+      "batch_id": "tg-20261029T172435Z-31e7f9-T007",
+      "attempt": 2,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "G29"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"G29\">\n<text>\nAlarm colours shall be chosen so that the display is intuitive for new operators.\n</text>\n<findings>\n<finding id=\"F-G29-untestable\" issue_type=\"untestable\" evidence_quote=\"intuitive for new operators\">Subjective wording with no acceptance criterion; no single number fixes it.</finding>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "G29",
+            "finding_id": "F-G29-untestable",
+            "title": "New-operator alarm colour identification accuracy",
+            "preconditions": [
+              "Interpretation: 'intuitive for new operators' means operators with no prior exposure to this display can identify alarm severity from colour alone without training",
+              "Alarm display running in test mode, able to show alarms of each severity level (e.g. critical, warning, advisory) in the configured colours",
+              "10 participants with no prior experience of this display or its colour scheme",
+              "No legend or help text visible on screen"
+            ],
+            "steps": [
+              "Show each participant 12 randomly ordered alarm indications (4 per severity level) one at a time for 10 s each",
+              "Ask the participant to state the severity level of each indication and record the answer",
+              "Ask the participant to name which alarm they would handle first when 3 alarms of different severities are displayed together",
+              "Calculate the percentage of correct severity identifications per participant and the number of participants who choose the correct first alarm"
+            ],
+            "expected_result": "Each participant identifies at least 90% of severity levels correctly (at least 11 of 12), and at least 9 of 10 participants choose the highest-severity alarm as first priority (assumed criterion - confirm with requirement owner)."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 3.9668,
+      "input_tokens": 2954,
+      "output_tokens": 451,
+      "accepted": 0,
+      "rejected": 1
+    },
+    {
+      "ts": "2026-10-29T17:25:41Z",
+      "run_id": "tg-20261029T172435Z-31e7f9",
+      "batch_id": "tg-20261029T172435Z-31e7f9-T008",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "G31",
+        "G32",
+        "G33",
+        "G34",
+        "G35"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"G31\">\n<text>\nThe system shall delete zone telemetry 12 months after it is recorded.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G32\">\n<text>\nThe dashboard shall list the 50 most recent alarms per page.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G33\">\n<text>\nThe system shall notify operators of alarms, and they shall be recorded in the audit log.\n</text>\n<findings>\n<finding id=\"F-G33-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"they shall be recorded\">The pronoun 'they' could refer to operators or alarms; the referent is unresolved.</finding>\n</findings>\n</requirement>\n<requirement id=\"G34\">\n<text>\nThe dashboard shall export the current alarm list as a CSV file.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G35\">\n<text>\nThe gateway shall forward each event to the server within 1 second of receipt.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "G31",
+            "finding_id": null,
+            "title": "Zone telemetry deleted after 12 months",
+            "preconditions": [
+              "Test environment with a telemetry store",
+              "Two zone telemetry records: record A recorded 12 months and 1 day ago, record B recorded 11 months and 29 days ago",
+              "Retention/deletion job enabled"
+            ],
+            "steps": [
+              "Run the retention deletion job (or wait for its scheduled run)",
+              "Query the telemetry store for record A",
+              "Query the telemetry store for record B"
+            ],
+            "expected_result": "Record A is not found (0 rows returned); record B is still present (1 row returned) with unchanged content."
+          },
+          {
+            "requirement_id": "G32",
+            "finding_id": null,
+            "title": "Dashboard shows 50 most recent alarms per page",
+            "preconditions": [
+              "120 alarms exist with distinct, known timestamps",
+              "Operator signed in to the dashboard"
+            ],
+            "steps": [
+              "Open the alarm list page 1",
+              "Count the rows and note the newest and oldest timestamps",
+              "Open page 2 and count the rows",
+              "Open page 3 and count the rows"
+            ],
+            "expected_result": "Page 1 shows 50 rows, being the 50 newest alarms in descending time order; page 2 shows the next 50 rows; page 3 shows 20 rows; no alarm appears on more than one page."
+          },
+          {
+            "requirement_id": "G33",
+            "finding_id": "F-G33-ambiguous",
+            "title": "Alarm notification and audit log recording",
+            "preconditions": [
+              "Interpretation: 'they' refers to the alarms, so each alarm shall both be notified to operators and have an audit log entry",
+              "At least one operator signed in with notifications enabled",
+              "Audit log empty or its entry count known"
+            ],
+            "steps": [
+              "Trigger one alarm with a known ID",
+              "Observe the operator notification channel for that alarm",
+              "Query the audit log for the alarm ID"
+            ],
+            "expected_result": "Exactly 1 notification for the alarm ID is received by the operator and exactly 1 audit log entry referencing the alarm ID exists."
+          },
+          {
+            "requirement_id": "G34",
+            "finding_id": null,
+            "title": "CSV export of current alarm list",
+            "preconditions": [
+              "Operator signed in to the dashboard",
+              "Dashboard shows a known alarm list of 30 alarms with a filter applied"
+            ],
+            "steps": [
+              "Click the export CSV control",
+              "Open the downloaded file in a text editor",
+              "Compare its rows with the alarms displayed on the dashboard"
+            ],
+            "expected_result": "A file with .csv extension is downloaded containing a header row plus 30 data rows that match the displayed alarms in count and field values."
+          },
+          {
+            "requirement_id": "G35",
+            "finding_id": null,
+            "title": "Gateway forwards event within 1 second",
+            "preconditions": [
+              "Gateway connected to the server with clocks synchronized within 10 ms",
+              "Event generator able to send 100 events with timestamped receipt logging"
+            ],
+            "steps": [
+              "Send 100 events to the gateway at 1 event per second",
+              "Record the gateway receipt time of each event",
+              "Record the time each event arrives at the server",
+              "Compute the forwarding delay for each event"
+            ],
+            "expected_result": "All 100 events arrive at the server, each with a delay of at most 1.0 s from gateway receipt."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 7.2783,
+      "input_tokens": 3191,
+      "output_tokens": 1107,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-29T17:25:50Z",
+      "run_id": "tg-20261029T172435Z-31e7f9",
+      "batch_id": "tg-20261029T172435Z-31e7f9-T009",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "G36",
+        "G37",
+        "G38",
+        "G39",
+        "G40"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"G36\">\n<text>\nThe gateway shall buffer events during an outage for a reasonable amount of time.\n</text>\n<findings>\n<finding id=\"F-G36-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"a reasonable amount of time\">No buffering duration is given; a specific time (e.g., 4 hours) would make it verifiable.</finding>\n</findings>\n</requirement>\n<requirement id=\"G37\">\n<text>\nThe gateway shall retry a failed upload 3 times at 10-second intervals.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G38\">\n<text>\nThe gateway shall authenticate to the server using a client certificate.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G39\">\n<text>\nThe gateway shall compress payloads larger than the configured limit, buffer them, etc.\n</text>\n<findings>\n<finding id=\"F-G39-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"etc.\">Open-ended list; the further required behaviours are not identified.</finding>\n</findings>\n</requirement>\n<requirement id=\"G40\">\n<text>\nThe gateway shall archive outbound message logs 30 days after they are created.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "G36",
+            "finding_id": "F-G36-missing_measure",
+            "title": "Event buffering duration during outage",
+            "preconditions": [
+              "Gateway running with empty event buffer",
+              "Gateway can emit a known event at 1 event per minute",
+              "Server connection can be blocked at the network level"
+            ],
+            "steps": [
+              "Block the connection between gateway and server",
+              "Generate 1 uniquely numbered event per minute for 4 hours and 5 minutes",
+              "Restore the server connection",
+              "Record the sequence numbers of events received by the server"
+            ],
+            "expected_result": "All events generated in the first 4 hours of the outage are received by the server in order, with 0 losses (assumed threshold - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "G37",
+            "finding_id": null,
+            "title": "Failed upload retried 3 times at 10 s",
+            "preconditions": [
+              "Gateway has one payload queued for upload",
+              "Server endpoint is configured to reject every upload with an error and log request timestamps"
+            ],
+            "steps": [
+              "Trigger the upload of the payload",
+              "Record the timestamp of each upload attempt at the server",
+              "Wait 60 seconds and count total attempts"
+            ],
+            "expected_result": "Exactly 3 retry attempts follow the initial attempt, each 10 s ±1 s after the previous attempt, and no further attempts occur within 60 s."
+          },
+          {
+            "requirement_id": "G38",
+            "finding_id": null,
+            "title": "Client certificate authentication to server",
+            "preconditions": [
+              "Gateway provisioned with a valid client certificate",
+              "Test server requires mutual TLS and logs the presented client certificate"
+            ],
+            "steps": [
+              "Trigger an upload from the gateway to the server",
+              "Inspect the server TLS handshake log",
+              "Remove the client certificate from the gateway and trigger the upload again"
+            ],
+            "expected_result": "With the certificate, the handshake succeeds and the server logs the gateway certificate subject, with the upload accepted (HTTP 200). Without it, the handshake is rejected and 0 uploads are accepted."
+          },
+          {
+            "requirement_id": "G39",
+            "finding_id": "F-G39-ambiguous",
+            "title": "Compression and buffering of oversized payloads",
+            "preconditions": [
+              "Interpretation: the requirement means two behaviours only: payloads larger than the configured limit are compressed, and the compressed payloads are buffered until upload.",
+              "Compression limit configured to 100 KB",
+              "Server connection initially blocked"
+            ],
+            "steps": [
+              "Send a 500 KB compressible payload and a 50 KB payload to the gateway",
+              "Inspect the gateway buffer contents and entry sizes",
+              "Restore the server connection and inspect the data received by the server"
+            ],
+            "expected_result": "The 500 KB payload is stored in the buffer in compressed form with a size under 500 KB, the 50 KB payload is stored uncompressed at 50 KB, and both are delivered to the server after reconnection."
+          },
+          {
+            "requirement_id": "G40",
+            "finding_id": null,
+            "title": "Outbound log archived after 30 days",
+            "preconditions": [
+              "Gateway has outbound message log entries created at a known time T",
+              "Archive location is empty and the system clock can be advanced"
+            ],
+            "steps": [
+              "Advance the system clock to T plus 29 days 23 hours and check the archive",
+              "Advance the system clock to T plus 30 days 1 hour",
+              "Check the archive and the active log store for the entries"
+            ],
+            "expected_result": "At T+29d23h the entries are not archived. By T+30d1h the entries are present in the archive (count equal to the original count) and are absent from the active log."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 8.9272,
+      "input_tokens": 3265,
+      "output_tokens": 1184,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-29T17:25:57Z",
+      "run_id": "tg-20261029T172435Z-31e7f9",
+      "batch_id": "tg-20261029T172435Z-31e7f9-T010",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "G41",
+        "G42",
+        "G43",
+        "G44"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"G41\">\n<text>\nThe gateway shall expose a health endpoint that returns HTTP 200 when all links are up.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G42\">\n<text>\nThe gateway shall deliver the best possible throughput on the site network.\n</text>\n<findings>\n<finding id=\"F-G42-untestable\" issue_type=\"untestable\" evidence_quote=\"best possible throughput\">Absolute, unbounded wording; no acceptance criterion can verify 'best possible', and no single number fixes it without rewriting.</finding>\n</findings>\n</requirement>\n<requirement id=\"G43\">\n<text>\nThe gateway shall archive inbound message logs 30 days after they are created.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"G44\">\n<text>\nThe gateway shall forward each alarm to the paging service within 1 second of receipt.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "G41",
+            "finding_id": null,
+            "title": "Health endpoint returns 200 with all links up",
+            "preconditions": [
+              "Gateway running with all configured links reported as up",
+              "HTTP client able to reach the gateway management address"
+            ],
+            "steps": [
+              "Confirm in the gateway link status table that every link is UP",
+              "Send an HTTP GET request to the health endpoint",
+              "Record the HTTP status code of the response"
+            ],
+            "expected_result": "HTTP status code 200 is returned for the health endpoint request while all links are up."
+          },
+          {
+            "requirement_id": "G42",
+            "finding_id": "F-G42-untestable",
+            "title": "Throughput against numeric target on site network",
+            "preconditions": [
+              "Gateway deployed on the site network with production configuration",
+              "Traffic generator connected on the ingress side and a sink on the egress side",
+              "Link capacity of the site network is known (assumed 1 Gbit/s)"
+            ],
+            "steps": [
+              "Send bidirectional traffic with 1500-byte frames at the maximum offered rate for 300 s",
+              "Record the sustained average throughput through the gateway in Mbit/s",
+              "Repeat the run 3 times and compute the mean throughput"
+            ],
+            "expected_result": "Mean sustained throughput is at least 900 Mbit/s, i.e. 90% of link capacity, with frame loss at or below 0.1% (assumed criterion - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "G43",
+            "finding_id": null,
+            "title": "Inbound message logs archived after 30 days",
+            "preconditions": [
+              "Gateway running with archiving enabled",
+              "An inbound message log created at 2026-01-01 00:00 by the system clock",
+              "Archive location is empty"
+            ],
+            "steps": [
+              "Set the system clock to 2026-01-30 23:59 and check the archive location",
+              "Advance the system clock to 2026-01-31 00:05",
+              "Check the archive location and the active log store for that log"
+            ],
+            "expected_result": "At 2026-01-30 23:59 the log is not archived; by 2026-01-31 00:05 the log is present in the archive and absent from the active log store (count 1 in the archive)."
+          },
+          {
+            "requirement_id": "G44",
+            "finding_id": null,
+            "title": "Alarm forwarded to paging within 1 second",
+            "preconditions": [
+              "Gateway connected to a test paging service that timestamps received messages",
+              "Gateway and paging stub clocks synchronized within 10 ms"
+            ],
+            "steps": [
+              "Send 100 alarms to the gateway at 1 alarm per second, recording the receipt time of each",
+              "Record the arrival time of each alarm at the paging service",
+              "Compute the forwarding delay for each alarm"
+            ],
+            "expected_result": "All 100 alarms arrive at the paging service, each with a delay of at most 1.0 s from gateway receipt."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 6.8278,
+      "input_tokens": 3151,
+      "output_tokens": 955,
+      "accepted": 4,
+      "rejected": 0
+    }
+  ]
+}

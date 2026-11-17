@@ -1,0 +1,436 @@
+{
+  "schema_version": "1.0.0",
+  "exported_at": "2026-11-16T01:48:00Z",
+  "findings": [
+    {
+      "finding_id": "F-CHA01-duplicate_meaning-OPE01",
+      "requirement_id": "CHA01",
+      "issue_type": "duplicate_meaning",
+      "evidence_quote": "start a charging session within 3 seconds of a valid RFID card being presented",
+      "evidence_char_start": 29,
+      "evidence_char_end": 107,
+      "confidence": 0.85,
+      "explanation": "OPE01 requires charging to begin within 3 s of an authorised card being tapped; same behaviour, trigger and threshold.",
+      "related_requirement_id": "OPE01",
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:53Z"
+    },
+    {
+      "finding_id": "F-CHA03-potential_conflict-OPE04",
+      "requirement_id": "CHA03",
+      "issue_type": "potential_conflict",
+      "evidence_quote": "the station shall release the charging cable",
+      "evidence_char_start": 20,
+      "evidence_char_end": 64,
+      "confidence": 0.95,
+      "explanation": "On power failure CHA03 requires the cable released while OPE04 requires it kept locked; both cannot be satisfied.",
+      "related_requirement_id": "OPE04",
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:53Z"
+    },
+    {
+      "finding_id": "F-CHA04-potential_conflict-OPE02",
+      "requirement_id": "CHA04",
+      "issue_type": "potential_conflict",
+      "evidence_quote": "the tariff in force when the session started",
+      "evidence_char_start": 55,
+      "evidence_char_end": 99,
+      "confidence": 0.9,
+      "explanation": "CHA04 prices by the tariff at session start while OPE02 uses the tariff at session end; these differ when the tariff changes mid-session.",
+      "related_requirement_id": "OPE02",
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:53Z"
+    },
+    {
+      "finding_id": "F-CHA05-missing_measure",
+      "requirement_id": "CHA05",
+      "issue_type": "missing_measure",
+      "evidence_quote": "promptly",
+      "evidence_char_start": 37,
+      "evidence_char_end": 45,
+      "confidence": 0.9,
+      "explanation": "No time limit is given for sending the receipt; a bound such as 'within 60 seconds' would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:43Z"
+    },
+    {
+      "finding_id": "F-CHA06-potential_conflict-OPE03",
+      "requirement_id": "CHA06",
+      "issue_type": "potential_conflict",
+      "evidence_quote": "when the vehicle remains connected for 15 minutes after charging has finished",
+      "evidence_char_start": 41,
+      "evidence_char_end": 118,
+      "confidence": 0.85,
+      "explanation": "CHA06 charges idle fees after 15 minutes while OPE03 forbids billing until 30 minutes have passed; the 15–30 minute period contradicts.",
+      "related_requirement_id": "OPE03",
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:53Z"
+    },
+    {
+      "finding_id": "F-CHA08-duplicate_meaning-OPE05",
+      "requirement_id": "CHA08",
+      "issue_type": "duplicate_meaning",
+      "evidence_quote": "send a status report to the back office every 60 seconds",
+      "evidence_char_start": 30,
+      "evidence_char_end": 86,
+      "confidence": 0.85,
+      "explanation": "OPE05 requires an idle charger to report state to the back office once a minute, which is the same as every 60 seconds.",
+      "related_requirement_id": "OPE05",
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:53Z"
+    },
+    {
+      "finding_id": "F-CHA10-untestable",
+      "requirement_id": "CHA10",
+      "issue_type": "untestable",
+      "evidence_quote": "easy to read in all lighting conditions",
+      "evidence_char_start": 29,
+      "evidence_char_end": 68,
+      "confidence": 0.88,
+      "explanation": "Subjective ('easy to read') and absolute ('all lighting conditions'); no single number would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:46Z"
+    },
+    {
+      "finding_id": "F-CHA11-ambiguous",
+      "requirement_id": "CHA11",
+      "issue_type": "ambiguous",
+      "evidence_quote": "the appropriate maintenance contractor",
+      "evidence_char_start": 28,
+      "evidence_char_end": 66,
+      "confidence": 0.8,
+      "explanation": "It is not stated how the appropriate contractor is determined or which one is meant.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:46Z"
+    },
+    {
+      "finding_id": "F-CHA12-duplicate_meaning-OPE08",
+      "requirement_id": "CHA12",
+      "issue_type": "duplicate_meaning",
+      "evidence_quote": "store driver payment tokens only in encrypted form",
+      "evidence_char_start": 22,
+      "evidence_char_end": 72,
+      "confidence": 0.95,
+      "explanation": "OPE08 demands the same behaviour for the same actor and data (drivers' payment tokens stored only encrypted) in different words.",
+      "related_requirement_id": "OPE08",
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:53Z"
+    },
+    {
+      "finding_id": "F-OPE06-missing_measure",
+      "requirement_id": "OPE06",
+      "issue_type": "missing_measure",
+      "evidence_quote": "Station availability shall be high",
+      "evidence_char_start": 0,
+      "evidence_char_end": 34,
+      "confidence": 0.9,
+      "explanation": "No availability percentage or measurement period is given; a figure such as '99% per month' would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:49Z"
+    },
+    {
+      "finding_id": "F-OPE07-missing_measure",
+      "requirement_id": "OPE07",
+      "issue_type": "missing_measure",
+      "evidence_quote": "load quickly",
+      "evidence_char_start": 32,
+      "evidence_char_end": 44,
+      "confidence": 0.9,
+      "explanation": "No load-time limit is given; a bound such as 'within 3 seconds' would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:49Z"
+    },
+    {
+      "finding_id": "F-OPE07-untestable",
+      "requirement_id": "OPE07",
+      "issue_type": "untestable",
+      "evidence_quote": "be intuitive for new technicians",
+      "evidence_char_start": 49,
+      "evidence_char_end": 81,
+      "confidence": 0.85,
+      "explanation": "Subjective wording with no acceptance criterion; no single number fixes it.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:49Z"
+    }
+  ],
+  "checks": [
+    {
+      "check_key": "CHA01",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA01~OPE01",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA02",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA03",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA03~OPE04",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA04",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA04~OPE02",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA05",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA06",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA06~CHA07",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA06~OPE03",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA07",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA08",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA08~CHA09",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA08~OPE05",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA09",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA10",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA11",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA12",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA12~OPE08",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA13",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA13~CHA14",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "CHA14",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "OPE01",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "OPE02",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "OPE03",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "OPE04",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "OPE05",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "OPE06",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "OPE07",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "OPE08",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ]
+}

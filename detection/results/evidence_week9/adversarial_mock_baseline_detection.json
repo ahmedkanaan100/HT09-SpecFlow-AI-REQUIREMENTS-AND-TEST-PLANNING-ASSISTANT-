@@ -1,0 +1,899 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "run-20261029T172813Z-9ee3e6",
+  "started_at": "2026-10-29T17:28:13Z",
+  "finished_at": "2026-10-29T17:28:13Z",
+  "model": "mock-heuristic",
+  "is_mock": true,
+  "prompt_version": "detect_v1",
+  "prompt_sha256": "2df2d5c50dd0",
+  "input": "week8_adversarial_set.json",
+  "config": {
+    "batch_size": 8,
+    "pair_batch_size": 6,
+    "max_batch_chars": 12000,
+    "long_requirement_chars": 4000,
+    "max_attempts": 2,
+    "min_confidence": 0.0,
+    "prompt_file": "detect_v1.md"
+  },
+  "stats": {
+    "requirements_total": 25,
+    "requirements_checked": 25,
+    "requirements_skipped_empty": 0,
+    "requirements_skipped_heading": 0,
+    "requirements_invalid": 0,
+    "requirements_error": 0,
+    "pairs_total": 5,
+    "pairs_checked": 5,
+    "pairs_skipped": 0,
+    "pairs_error": 0,
+    "llm_calls": 5,
+    "retries": 0,
+    "raw_findings": 14,
+    "accepted_findings": 14,
+    "rejected_findings": 0,
+    "ungrounded_rejections": 0,
+    "ungrounded_evidence_rate": 0.0,
+    "low_confidence_dropped": 0,
+    "rejections_by_reason": {},
+    "latency_s_total": 0.001,
+    "latency_s_mean": 0.0,
+    "latency_s_p95": 0.0004,
+    "input_tokens": 1640,
+    "output_tokens": 1200
+  },
+  "findings": [
+    {
+      "finding_id": "F-AD11-missing_measure",
+      "requirement_id": "AD11",
+      "issue_type": "missing_measure",
+      "evidence_quote": "quickly",
+      "evidence_char_start": 45,
+      "evidence_char_end": 52,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'quickly' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "finding_id": "F-AD11-untestable",
+      "requirement_id": "AD11",
+      "issue_type": "untestable",
+      "evidence_quote": "user-friendly",
+      "evidence_char_start": 67,
+      "evidence_char_end": 80,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'user-friendly' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "finding_id": "F-AD12-ambiguous",
+      "requirement_id": "AD12",
+      "issue_type": "ambiguous",
+      "evidence_quote": "and it shall",
+      "evidence_char_start": 60,
+      "evidence_char_end": 72,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'and it shall' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "finding_id": "F-AD13-ambiguous",
+      "requirement_id": "AD13",
+      "issue_type": "ambiguous",
+      "evidence_quote": "appropriate",
+      "evidence_char_start": 40,
+      "evidence_char_end": 51,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'appropriate' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "finding_id": "F-AD13-untestable",
+      "requirement_id": "AD13",
+      "issue_type": "untestable",
+      "evidence_quote": "intuitive",
+      "evidence_char_start": 98,
+      "evidence_char_end": 107,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'intuitive' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "finding_id": "F-AD14-ambiguous",
+      "requirement_id": "AD14",
+      "issue_type": "ambiguous",
+      "evidence_quote": "etc.",
+      "evidence_char_start": 132,
+      "evidence_char_end": 136,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'etc.' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "finding_id": "F-AD14-missing_measure",
+      "requirement_id": "AD14",
+      "issue_type": "missing_measure",
+      "evidence_quote": "timely manner",
+      "evidence_char_start": 51,
+      "evidence_char_end": 64,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'timely manner' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "finding_id": "F-AD14-untestable",
+      "requirement_id": "AD14",
+      "issue_type": "untestable",
+      "evidence_quote": "all possible",
+      "evidence_char_start": 76,
+      "evidence_char_end": 88,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'all possible' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "finding_id": "F-AD15-missing_measure",
+      "requirement_id": "AD15",
+      "issue_type": "missing_measure",
+      "evidence_quote": "fast",
+      "evidence_char_start": 28,
+      "evidence_char_end": 32,
+      "confidence": 0.7,
+      "explanation": "Mock heuristic matched the phrase 'fast' (keyword rule, not an LLM judgement).",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "finding_id": "F-AD16-duplicate_meaning-AD17",
+      "requirement_id": "AD16",
+      "issue_type": "duplicate_meaning",
+      "evidence_quote": "The system shall send an SMS to the",
+      "evidence_char_start": 0,
+      "evidence_char_end": 35,
+      "confidence": 0.6,
+      "explanation": "Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.88); not an LLM judgement.",
+      "related_requirement_id": "AD17",
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "finding_id": "F-AD18-duplicate_meaning-AD19",
+      "requirement_id": "AD18",
+      "issue_type": "duplicate_meaning",
+      "evidence_quote": "The system shall lock an account after 5",
+      "evidence_char_start": 0,
+      "evidence_char_end": 40,
+      "confidence": 0.6,
+      "explanation": "Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.96); not an LLM judgement.",
+      "related_requirement_id": "AD19",
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "finding_id": "F-AD20-duplicate_meaning-AD21",
+      "requirement_id": "AD20",
+      "issue_type": "duplicate_meaning",
+      "evidence_quote": "The system shall archive access-event logs 90 days",
+      "evidence_char_start": 0,
+      "evidence_char_end": 50,
+      "confidence": 0.6,
+      "explanation": "Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.93); not an LLM judgement.",
+      "related_requirement_id": "AD21",
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "finding_id": "F-AD22-duplicate_meaning-AD23",
+      "requirement_id": "AD22",
+      "issue_type": "duplicate_meaning",
+      "evidence_quote": "The reader shall unlock the door within 500",
+      "evidence_char_start": 0,
+      "evidence_char_end": 43,
+      "confidence": 0.6,
+      "explanation": "Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.84); not an LLM judgement.",
+      "related_requirement_id": "AD23",
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "finding_id": "F-AD24-duplicate_meaning-AD25",
+      "requirement_id": "AD24",
+      "issue_type": "duplicate_meaning",
+      "evidence_quote": "The system shall notify the site supervisor within",
+      "evidence_char_start": 0,
+      "evidence_char_end": 50,
+      "confidence": 0.6,
+      "explanation": "Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.97); not an LLM judgement.",
+      "related_requirement_id": "AD25",
+      "status": "pending",
+      "prompt_version": "detect_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    }
+  ],
+  "checks": [
+    {
+      "check_key": "AD01",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD02",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD03",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD04",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD05",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD06",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD07",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD08",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD09",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD10",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD11",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD12",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD13",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD14",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 3,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD15",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD16",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD17",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD18",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD19",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD20",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD21",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD22",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD23",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD24",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD25",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD16~AD17",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD18~AD19",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD20~AD21",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD22~AD23",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "AD24~AD25",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ],
+  "rejected": [],
+  "skipped_pairs": [],
+  "rejected_inputs": [],
+  "calls": [
+    {
+      "ts": "2026-10-29T17:28:13Z",
+      "run_id": "run-20261029T172813Z-9ee3e6",
+      "batch_id": "run-20261029T172813Z-9ee3e6-S001",
+      "attempt": 1,
+      "mode": "single",
+      "model": "mock-heuristic",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "AD01",
+        "AD02",
+        "AD03",
+        "AD04",
+        "AD05",
+        "AD06",
+        "AD07",
+        "AD08"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"AD01\">\nThe gateway should retry a failed upload up to 3 times at 5-second intervals before raising an alert.\n</requirement>\n<requirement id=\"AD02\">\nOn detecting a tamper event, the reader shall sound its buzzer for 10 seconds and send a tamper alert to the server within 2 seconds.\n</requirement>\n<requirement id=\"AD03\">\nIf the primary server is unreachable for more than 30 seconds, the controller shall switch to local decision mode and write one log entry recording the switch.\n</requirement>\n<requirement id=\"AD04\">\nThe system shall support at least 2,000 concurrent badge readers.\n</requirement>\n<requirement id=\"AD05\">\nThe system shall encrypt badge data in transit using TLS 1.3.\n</requirement>\n<requirement id=\"AD06\">\nThe controller shall apply the lock-release timings listed in Table 4 of the commissioning guide.\n</requirement>\n<requirement id=\"AD07\">\nThe dashboard shall refresh the alarm list every 5 seconds while an operator session is active.\n</requirement>\n<requirement id=\"AD08\">\nAn expired credential shall be rejected by the controller, and reason code CRED_EXPIRED shall be returned to the reader.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "AD01",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "AD02",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "AD03",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "AD04",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "AD05",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "AD06",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "AD07",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "AD08",
+            "related_requirement_id": null,
+            "findings": []
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 0.0004,
+      "input_tokens": 357,
+      "output_tokens": 320,
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-29T17:28:13Z",
+      "run_id": "run-20261029T172813Z-9ee3e6",
+      "batch_id": "run-20261029T172813Z-9ee3e6-S002",
+      "attempt": 1,
+      "mode": "single",
+      "model": "mock-heuristic",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "AD09",
+        "AD10",
+        "AD11",
+        "AD12",
+        "AD13",
+        "AD14",
+        "AD15",
+        "AD16"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"AD09\">\nOn an alarm the system shall: (a) sound the local buzzer for 10 seconds; (b) send a notification to the security desk within 2 seconds; and (c) write the event with a timestamp to the audit log.\n</requirement>\n<requirement id=\"AD10\">\nThe system shall not grant access to a credential that appears in the revocation list.\n</requirement>\n<requirement id=\"AD11\">\nThe system shall load the operator dashboard quickly and present a user-friendly layout.\n</requirement>\n<requirement id=\"AD12\">\nThe gateway shall forward alerts to the monitoring service, and it shall retry promptly after a failure.\n</requirement>\n<requirement id=\"AD13\">\nThe system shall keep audit logs for an appropriate period and ensure the configuration screen is intuitive.\n</requirement>\n<requirement id=\"AD14\">\nThe controller shall respond to door requests in a timely manner and handle all possible error conditions, logging faults, retries, etc.\n</requirement>\n<requirement id=\"AD15\">\nThe report screen should be fast and show the data the user needs.\n</requirement>\n<requirement id=\"AD16\">\nThe system shall send an SMS to the on-call technician when a fire alarm is triggered.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "AD09",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "AD10",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "AD11",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "quickly",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'quickly' (keyword rule, not an LLM judgement)."
+              },
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "user-friendly",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'user-friendly' (keyword rule, not an LLM judgement)."
+              }
+            ]
+          },
+          {
+            "requirement_id": "AD12",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "and it shall",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'and it shall' (keyword rule, not an LLM judgement)."
+              }
+            ]
+          },
+          {
+            "requirement_id": "AD13",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "appropriate",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'appropriate' (keyword rule, not an LLM judgement)."
+              },
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "intuitive",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'intuitive' (keyword rule, not an LLM judgement)."
+              }
+            ]
+          },
+          {
+            "requirement_id": "AD14",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "ambiguous",
+                "evidence_quote": "etc.",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'etc.' (keyword rule, not an LLM judgement)."
+              },
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "timely manner",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'timely manner' (keyword rule, not an LLM judgement)."
+              },
+              {
+                "issue_type": "untestable",
+                "evidence_quote": "all possible",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'all possible' (keyword rule, not an LLM judgement)."
+              }
+            ]
+          },
+          {
+            "requirement_id": "AD15",
+            "related_requirement_id": null,
+            "findings": [
+              {
+                "issue_type": "missing_measure",
+                "evidence_quote": "fast",
+                "confidence": 0.7,
+                "explanation": "Mock heuristic matched the phrase 'fast' (keyword rule, not an LLM judgement)."
+              }
+            ]
+          },
+          {
+            "requirement_id": "AD16",
+            "related_requirement_id": null,
+            "findings": []
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 0.0003,
+      "input_tokens": 366,
+      "output_tokens": 320,
+      "accepted": 9,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-29T17:28:13Z",
+      "run_id": "run-20261029T172813Z-9ee3e6",
+      "batch_id": "run-20261029T172813Z-9ee3e6-S003",
+      "attempt": 1,
+      "mode": "single",
+      "model": "mock-heuristic",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "AD17",
+        "AD18",
+        "AD19",
+        "AD20",
+        "AD21",
+        "AD22",
+        "AD23",
+        "AD24"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"AD17\">\nWhen a fire alarm activates, an SMS shall be sent to the technician who is on call.\n</requirement>\n<requirement id=\"AD18\">\nThe system shall lock an account after 5 consecutive failed login attempts.\n</requirement>\n<requirement id=\"AD19\">\nThe system shall lock an account after 3 consecutive failed login attempts.\n</requirement>\n<requirement id=\"AD20\">\nThe system shall archive access-event logs 90 days after they are created.\n</requirement>\n<requirement id=\"AD21\">\nThe system shall archive system-health logs 90 days after they are created.\n</requirement>\n<requirement id=\"AD22\">\nThe reader shall unlock the door within 500 ms of a valid badge read.\n</requirement>\n<requirement id=\"AD23\">\nThe reader shall relock the door within 500 ms of the door closing.\n</requirement>\n<requirement id=\"AD24\">\nThe system shall notify the site supervisor within 60 seconds of a tamper alarm being raised.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "AD17",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "AD18",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "AD19",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "AD20",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "AD21",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "AD22",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "AD23",
+            "related_requirement_id": null,
+            "findings": []
+          },
+          {
+            "requirement_id": "AD24",
+            "related_requirement_id": null,
+            "findings": []
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 0.0003,
+      "input_tokens": 302,
+      "output_tokens": 320,
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-29T17:28:13Z",
+      "run_id": "run-20261029T172813Z-9ee3e6",
+      "batch_id": "run-20261029T172813Z-9ee3e6-S004",
+      "attempt": 1,
+      "mode": "single",
+      "model": "mock-heuristic",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "AD25"
+      ],
+      "input": "<task mode=\"single\">\nAssess each requirement below for ambiguous, missing_measure and untestable issues only. Call report_findings once with exactly one entry per requirement id (use an empty findings array when there is nothing to report).\n</task>\n<requirements>\n<requirement id=\"AD25\">\nThe system shall notify the site supervisor within 60 seconds of a tamper alarm being cleared.\n</requirement>\n</requirements>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "AD25",
+            "related_requirement_id": null,
+            "findings": []
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 0.0,
+      "input_tokens": 103,
+      "output_tokens": 40,
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-29T17:28:13Z",
+      "run_id": "run-20261029T172813Z-9ee3e6",
+      "batch_id": "run-20261029T172813Z-9ee3e6-P001",
+      "attempt": 1,
+      "mode": "pair",
+      "model": "mock-heuristic",
+      "prompt_version": "detect_v1",
+      "system_sha256": "2df2d5c50dd0",
+      "units": [
+        "AD16~AD17",
+        "AD18~AD19",
+        "AD20~AD21",
+        "AD22~AD23",
+        "AD24~AD25"
+      ],
+      "input": "<task mode=\"pair\">\nFor each candidate pair below decide whether it is a duplicate_meaning or a potential_conflict. Call report_findings once with exactly one entry per pair: requirement_id = id of requirement_a, related_requirement_id = id of requirement_b, evidence_quote copied from requirement_a. Use an empty findings array when the pair is neither.\n</task>\n<pairs>\n<pair>\n<similarity>0.88</similarity>\n<suspected_type>duplicate</suspected_type>\n<requirement_a id=\"AD16\">\nThe system shall send an SMS to the on-call technician when a fire alarm is triggered.\n</requirement_a>\n<requirement_b id=\"AD17\">\nWhen a fire alarm activates, an SMS shall be sent to the technician who is on call.\n</requirement_b>\n</pair>\n<pair>\n<similarity>0.96</similarity>\n<suspected_type>duplicate</suspected_type>\n<requirement_a id=\"AD18\">\nThe system shall lock an account after 5 consecutive failed login attempts.\n</requirement_a>\n<requirement_b id=\"AD19\">\nThe system shall lock an account after 3 consecutive failed login attempts.\n</requirement_b>\n</pair>\n<pair>\n<similarity>0.93</similarity>\n<suspected_type>duplicate</suspected_type>\n<requirement_a id=\"AD20\">\nThe system shall archive access-event logs 90 days after they are created.\n</requirement_a>\n<requirement_b id=\"AD21\">\nThe system shall archive system-health logs 90 days after they are created.\n</requirement_b>\n</pair>\n<pair>\n<similarity>0.84</similarity>\n<suspected_type>duplicate</suspected_type>\n<requirement_a id=\"AD22\">\nThe reader shall unlock the door within 500 ms of a valid badge read.\n</requirement_a>\n<requirement_b id=\"AD23\">\nThe reader shall relock the door within 500 ms of the door closing.\n</requirement_b>\n</pair>\n<pair>\n<similarity>0.97</similarity>\n<suspected_type>duplicate</suspected_type>\n<requirement_a id=\"AD24\">\nThe system shall notify the site supervisor within 60 seconds of a tamper alarm being raised.\n</requirement_a>\n<requirement_b id=\"AD25\">\nThe system shall notify the site supervisor within 60 seconds of a tamper alarm being cleared.\n</requirement_b>\n</pair>\n</pairs>",
+      "output": {
+        "results": [
+          {
+            "requirement_id": "AD16",
+            "related_requirement_id": "AD17",
+            "findings": [
+              {
+                "issue_type": "duplicate_meaning",
+                "evidence_quote": "The system shall send an SMS to the",
+                "confidence": 0.6,
+                "explanation": "Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.88); not an LLM judgement."
+              }
+            ]
+          },
+          {
+            "requirement_id": "AD18",
+            "related_requirement_id": "AD19",
+            "findings": [
+              {
+                "issue_type": "duplicate_meaning",
+                "evidence_quote": "The system shall lock an account after 5",
+                "confidence": 0.6,
+                "explanation": "Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.96); not an LLM judgement."
+              }
+            ]
+          },
+          {
+            "requirement_id": "AD20",
+            "related_requirement_id": "AD21",
+            "findings": [
+              {
+                "issue_type": "duplicate_meaning",
+                "evidence_quote": "The system shall archive access-event logs 90 days",
+                "confidence": 0.6,
+                "explanation": "Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.93); not an LLM judgement."
+              }
+            ]
+          },
+          {
+            "requirement_id": "AD22",
+            "related_requirement_id": "AD23",
+            "findings": [
+              {
+                "issue_type": "duplicate_meaning",
+                "evidence_quote": "The reader shall unlock the door within 500",
+                "confidence": 0.6,
+                "explanation": "Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.84); not an LLM judgement."
+              }
+            ]
+          },
+          {
+            "requirement_id": "AD24",
+            "related_requirement_id": "AD25",
+            "findings": [
+              {
+                "issue_type": "duplicate_meaning",
+                "evidence_quote": "The system shall notify the site supervisor within",
+                "confidence": 0.6,
+                "explanation": "Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.97); not an LLM judgement."
+              }
+            ]
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 0.0002,
+      "input_tokens": 512,
+      "output_tokens": 200,
+      "accepted": 5,
+      "rejected": 0
+    }
+  ]
+}

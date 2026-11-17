@@ -22,6 +22,7 @@ from __future__ import annotations
 import json
 import os
 import threading
+import time
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Literal, Optional
@@ -36,7 +37,8 @@ from . import constants as C
 from .evaluation import load_gold, requirement_records
 from .llm_client import LLMClient, make_client
 from .pipeline import load_pairs_file
-from .service import run_full_pipeline
+from .run_history import STAGES, TRACKER, build_record, with_client_timing
+from .service import run_full_pipeline, run_revision
 from .storage import FindingStore
 from .schemas import errors_for_requirement, errors_for_pair
 from .testgen import TestCaseGenerator
@@ -90,7 +92,7 @@ def _store():
 # --------------------------------------------------------------------------- app
 app = FastAPI(title="SpecFlow detection API (Amyn Jiwani)", version=C.SCHEMA_VERSION)
 app.add_middleware(
-    CORSMiddleware, allow_origins=_settings()["cors"], allow_methods=["GET", "POST", "PATCH", "OPTIONS"], allow_headers=["*"],
+    CORSMiddleware, allow_origins=_settings()["cors"], allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"], allow_headers=["*"],
 )
 
 
@@ -102,6 +104,8 @@ def _workspace(st: FindingStore) -> dict:
     tg_checks = st.get_testgen_checks()
     req_checks = {c["check_key"]: c for c in checks if c["kind"] == "requirement"}
     tg_by_req = {c["requirement_id"]: c for c in tg_checks}
+    changes = st.get_requirement_changes()
+    change_by_req = {c["requirement_id"]: c["change_type"] for c in changes}
     return {
         "schema_version": C.SCHEMA_VERSION,
         "requirements": reqs,
@@ -113,8 +117,11 @@ def _workspace(st: FindingStore) -> dict:
             r["requirement_id"]: {
                 "detection": req_checks.get(r["requirement_id"]),
                 "testgen": tg_by_req.get(r["requirement_id"]),
+                "version": change_by_req.get(r["requirement_id"]),
             } for r in reqs
         },
+        "version_changes": changes,
+        "trace_flags": st.get_trace_flags(),
         "runs": {"detection": st.latest_run("detection"), "testgen": st.latest_run("testgen")},
     }
 
@@ -222,7 +229,9 @@ def patch_test_case(test_case_id: str, body: TestCasePatch) -> dict:
 
 
 # --------------------------------------------------------------------------- running the pipeline
-def _run(requirements: list[dict], pairs: list[dict] | None, label: str, generate_tests: bool = True) -> dict:
+def _run(requirements: list[dict], pairs: list[dict] | None, label: str, generate_tests: bool = True,
+         as_revision: Optional[bool] = None, extract_s: float | None = None,
+         extract_detail: Optional[dict] = None) -> dict:
     if not requirements:
         raise HTTPException(422, "no requirements found in the input")
     for input_group, records, validate in (("requirements", requirements, errors_for_requirement),
@@ -240,21 +249,66 @@ def _run(requirements: list[dict], pairs: list[dict] | None, label: str, generat
         raise HTTPException(422, "duplicate requirement_id in requirements")
     if not _run_lock.acquire(blocking=False):
         raise HTTPException(409, "an analysis is already running")
+    extract_detail = {"requirements": len(requirements), **(extract_detail or {})}
+    s = _settings()
+    started_at, t0 = None, time.perf_counter()
+    summary = timings = counts = None
+    mode, error, client = ("revision" if as_revision else "full"), None, None
     try:
         # The lock prevents concurrent runs from interleaving writes to the
         # shared SQLite database and producing mixed reviewer state.
-        s = _settings()
         client = _client()
+        client_kind = "mock" if getattr(client, "is_mock", False) else s["client"]
+        TRACKER.start(label, mode, client_kind, getattr(client, "model", None), extract_s, extract_detail)
+        started_at = TRACKER.snapshot()["started_at"]
         with _store() as st:
             out_dir = Path(s["output_dir"])
-            res = run_full_pipeline(
-                requirements, pairs, client, st, call_log_path=s["call_log"], input_label=label,
-                generate_tests=generate_tests, findings_json=out_dir / "findings.json",
-                test_cases_json=out_dir / "test_cases.json",
-            )
-            return {"summary": res.summary(), "workspace": _workspace(st)}
+            common = dict(call_log_path=s["call_log"], input_label=label, generate_tests=generate_tests,
+                          findings_json=out_dir / "findings.json", test_cases_json=out_dir / "test_cases.json",
+                          progress=TRACKER.progress)
+            if as_revision and st.get_requirements():
+                # Week 7 (Amyn): incremental revision. Only added/modified requirements (and candidate pairs
+                # touching them) go to the LLM; reviewed decisions on changed requirements are kept and flagged
+                # for re-review. The previous state is archived in `versions` first, as in the default path.
+                res = run_revision(requirements, pairs, client, st, **common)
+                mode = "revision"
+            else:
+                # Default (Ahmed, Week 7): full run; replace_requirements archives the previous version and keeps
+                # reviews only for requirements whose identity and text are unchanged.
+                res = run_full_pipeline(requirements, pairs, client, st, **common)
+                mode = "full"
+            summary, timings = res.summary(), res.timings
+            ws = _workspace(st)
+            counts = {"requirements": len(ws["requirements"]), "findings": len(ws["findings"]),
+                      "test_cases": len(ws["test_cases"])}
+            history_id = _save_history(st, label, mode, client_kind, started_at, t0, extract_s, extract_detail,
+                                       summary, timings, counts, None)
+            return {"mode": mode, "summary": summary, "workspace": ws, "history_id": history_id}
+    except HTTPException:
+        raise
+    except Exception as exc:
+        error = f"{type(exc).__name__}: {exc}"
+        with _store() as st:
+            _save_history(st, label, mode, s["client"], started_at, t0, extract_s, extract_detail,
+                          summary, timings, counts, error)
+        raise
     finally:
+        TRACKER.finish()
         _run_lock.release()
+
+
+def _save_history(st: FindingStore, label: str, mode: str, client: str, started_at: str | None, t0: float,
+                  extract_s: float | None, extract_detail: dict, summary: dict | None, timings: dict | None,
+                  counts: dict | None, error: str | None) -> int | None:
+    """Append one record to run_history. Never lets a bookkeeping failure fail the analysis itself."""
+    try:
+        record = build_record(label=label, mode=mode, client=client, model=_settings()["model"],
+                              started_at=started_at or "", backend_s=time.perf_counter() - t0 + (extract_s or 0.0),
+                              extract_s=extract_s, extract_detail=extract_detail, summary=summary,
+                              timings=timings, workspace_counts=counts, error=error)
+        return st.add_history(record)
+    except Exception:
+        return None
 
 
 def _parse_upload(filename: str, raw: bytes) -> tuple[list[dict], list[dict] | None, str]:
@@ -283,14 +337,32 @@ def _parse_upload(filename: str, raw: bytes) -> tuple[list[dict], list[dict] | N
              "or Ali Aljasim's extraction output as .json (legacy .doc: save as .docx first).")
 
 
+def _form_bool(value: Optional[str], default: bool) -> bool:
+    if value is None or not value.strip():
+        return default
+    v = value.strip().lower()
+    if v in ("1", "true", "yes", "on"):
+        return True
+    if v in ("0", "false", "no", "off"):
+        return False
+    raise HTTPException(422, f"expected true/false, got {value!r}")
+
+
 @app.post("/api/analyze")
 async def analyze(
     file: UploadFile = File(...),
     pairs_file: Optional[UploadFile] = File(None),
-    generate_tests: bool = Form(True),
+    # Strings, parsed by _form_bool: newer FastAPI versions treat an omitted bool form field as False
+    # (checkbox semantics), which silently disabled test generation for uploads that did not send it.
+    generate_tests: Optional[str] = Form(None),
+    as_revision: Optional[str] = Form(None),
 ) -> dict:
     raw = await file.read()
+    t_extract = time.perf_counter()
+    # main: parse in a worker thread too, so a large PDF does not block the event loop
     reqs, pairs, note = await run_in_threadpool(_parse_upload, file.filename or "upload.txt", raw)
+    extract_s = time.perf_counter() - t_extract
+    extract_detail = {"file": file.filename, "bytes": len(raw), "format": Path(file.filename or "").suffix.lower()}
     if pairs_file is not None:
         try:
             pairs = json.loads((await pairs_file.read()).decode("utf-8-sig"))
@@ -298,7 +370,9 @@ async def analyze(
                 pairs = pairs.get("pairs", pairs.get("candidate_pairs", []))
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise HTTPException(422, f"invalid pairs JSON: {exc}") from exc
-    out = await run_in_threadpool(_run, reqs, pairs, f"upload:{file.filename}", generate_tests)
+    # In a worker thread, so the event loop keeps answering GET /api/runs while the run is in progress.
+    out = await run_in_threadpool(_run, reqs, pairs, f"upload:{file.filename}", _form_bool(generate_tests, True),
+                                  _form_bool(as_revision, False), extract_s, extract_detail)
     out["input_note"] = note
     return out
 
@@ -308,20 +382,25 @@ class AnalyzeJson(BaseModel):
     candidate_pairs: list[dict[str, Any]] | None = None
     label: str = "api:json"
     generate_tests: bool = True
+    as_revision: Optional[bool] = None
 
 
 @app.post("/api/analyze/json")
 def analyze_json(body: AnalyzeJson) -> dict:
     """For Ali Aljasim's / B's modules to push their outputs directly (no file upload)."""
-    return _run(body.requirements, body.candidate_pairs, body.label, body.generate_tests)
+    return _run(body.requirements, body.candidate_pairs, body.label, body.generate_tests, body.as_revision,
+                0.0, {"format": "json (no extraction)"})
 
 
 @app.post("/api/analyze/sample")
 def analyze_sample() -> dict:
     """Week 3 hand-tagged set in Ali Aljasim's format + stub candidate pairs (Khalid Kanaan's format)."""
+    t_load = time.perf_counter()
     gold = load_gold(ROOT / "data/week3_hand_tagged_set.json")
     pairs = load_pairs_file(ROOT / "stubs/candidate_pairs_stub.json")
-    out = _run(requirement_records(gold), pairs, "sample:week3_hand_tagged_set")
+    load_s = time.perf_counter() - t_load
+    out = _run(requirement_records(gold), pairs, "sample:week3_hand_tagged_set", True, None, load_s,
+               {"format": "sample set (pre-extracted)"})
     out["input_note"] = "Week 3 hand-tagged set (stub inputs)"
     return out
 
@@ -345,3 +424,112 @@ def regenerate_tests() -> dict:
             return {"stats": tg.stats, "workspace": _workspace(st)}
     finally:
         _run_lock.release()
+
+
+# --------------------------------------------------------------------------- run history (Week 12, E2E)
+@app.get("/api/runs")
+def runs(limit: int = Query(20, ge=1, le=200)) -> dict:
+    """The analysis running now (stages finished so far) and the most recent finished ones, newest first.
+    The UI's Live Runs tab polls this while an analysis is in progress."""
+    with _store() as st:
+        return {"active": TRACKER.snapshot(), "history": st.get_history(limit),
+                "stages": [{"key": k, "label": label, "owner": owner} for k, label, owner in STAGES]}
+
+
+@app.get("/api/runs/{history_id}")
+def run_detail(history_id: int) -> dict:
+    with _store() as st:
+        item = st.get_history_item(history_id)
+    if item is None:
+        raise HTTPException(404, f"run {history_id} not found")
+    return item
+
+
+class ClientTiming(BaseModel):
+    round_trip_ms: float = Field(ge=0, le=3_600_000)
+    render_ms: float = Field(ge=0, le=600_000)
+
+
+@app.post("/api/runs/{history_id}/client-timing")
+def run_client_timing(history_id: int, body: ClientTiming) -> dict:
+    """The reviewer UI reports what the person waited for: the request round trip and the render. This is the
+    only number in the record measured in the browser, so frontend and backend appear in one timeline."""
+    with _store() as st:
+        item = st.get_history_item(history_id)
+        if item is None:
+            raise HTTPException(404, f"run {history_id} not found")
+        updated = with_client_timing(item, body.round_trip_ms, body.render_ms)
+        updated.pop("history_id", None)
+        st.update_history(history_id, updated)
+        return {**updated, "history_id": history_id}
+
+
+# --------------------------------------------------------------------------- reviewer assistant
+# Read-only: it cannot change a finding, a test or a decision. Two modes (Week 12):
+#   model    the LangChain agent; only when SPECFLOW_ASSISTANT=on, langchain is installed and a key is set
+#   offline  no model call: answers from the product guide and the stored records (assistant.answer_offline)
+# Every answer says which mode produced it.
+class AssistantQuestion(BaseModel):
+    question: str = Field(min_length=1, max_length=2000)
+    mode: Literal["auto", "offline"] = "auto"
+
+
+@app.get("/api/assistant")
+def assistant_status() -> dict:
+    from .assistant import status
+    from .guide import load_guide
+    with _store() as st:
+        return {**status(), "guide": load_guide(st).meta()}
+
+
+@app.post("/api/assistant/ask")
+def assistant_ask(body: AssistantQuestion) -> dict:
+    from .assistant import Assistant, WorkspaceReader, answer_offline, status
+    state = status()
+    with _store() as st:
+        if body.mode == "auto" and state["ready"]:
+            try:
+                return Assistant(st).ask(body.question)
+            except Exception as exc:  # the assistant must never take the API down: fall back, and say so
+                out = answer_offline(body.question, WorkspaceReader(st))
+                out["note"] = f"The model call failed ({type(exc).__name__}); this answer is from offline mode."
+                return out
+        out = answer_offline(body.question, WorkspaceReader(st))
+        if body.mode == "auto":
+            out["note"] = f"Model not available ({state['detail']}); answered offline from the guide and stored records."
+        return out
+
+
+@app.get("/api/assistant/guide")
+def assistant_guide(include_text: bool = False) -> dict:
+    """The guide the assistant answers "how do I..." questions from: the built-in user guide, or an upload."""
+    from .guide import load_guide
+    with _store() as st:
+        g = load_guide(st)
+        meta = g.meta()
+        if include_text:
+            meta["text"] = "\n\n".join(f"## {sec.path}\n\n{sec.text}" for sec in g.sections)
+        return meta
+
+
+@app.post("/api/assistant/guide")
+async def upload_assistant_guide(file: UploadFile = File(...)) -> dict:
+    """Replace the built-in guide with the user's own (.md, .markdown or .txt). Stored with the workspace
+    database; a new document upload does not remove it. DELETE resets to the built-in guide."""
+    from .guide import check_upload, load_guide
+    raw = await file.read()
+    try:
+        text = check_upload(file.filename or "guide.md", raw)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    with _store() as st:
+        st.set_guide(file.filename or "guide.md", text)
+        return load_guide(st).meta()
+
+
+@app.delete("/api/assistant/guide")
+def reset_assistant_guide() -> dict:
+    from .guide import load_guide
+    with _store() as st:
+        st.clear_guide()
+        return load_guide(st).meta()

@@ -31,11 +31,9 @@ def test_prune_removes_only_stale_pending_findings(store):
     ids = {x["finding_id"] for x in store.get_findings()}
     assert deleted == 1 and ids == {"F-R2-missing_measure", "F-R3-missing_measure"}
 
-
-def test_prune_leaves_requirements_that_were_not_checked_this_run(store):
-    store.upsert_findings([f("R1")], "run-1")
-    assert store.prune_stale("run-2", {"R9"}, set()) == 0
-    assert len(store.get_findings()) == 1
+    # a requirement that was not checked this run is out of scope: nothing of its own is pruned
+    assert store.prune_stale("run-3", {"R9"}, set()) == 0
+    assert {x["finding_id"] for x in store.get_findings()} == ids
 
 
 def test_pair_findings_are_pruned_by_unordered_pair_and_found_from_either_side(store):

@@ -1,0 +1,19 @@
+model,prompt_version,requirement_id,related_requirement_id,issue_type,outcome,in_gold,in_pred,confidence,pred_evidence_quote,gold_evidence_quote,note
+mock-heuristic,detect_v1,AD16,AD17,duplicate_meaning,TP,1,1,0.6,The system shall send an SMS to the,send an SMS to the on-call technician when a fire alarm is triggered,
+mock-heuristic,detect_v1,AD18,AD19,duplicate_meaning,FP,0,1,0.6,The system shall lock an account after 5,,possible type confusion: gold says ['potential_conflict']
+mock-heuristic,detect_v1,AD18,AD19,potential_conflict,FN,1,0,,,lock an account after 5 consecutive failed login attempts,possible type confusion: model said ['duplicate_meaning']
+mock-heuristic,detect_v1,AD20,AD21,duplicate_meaning,FP,0,1,0.6,The system shall archive access-event logs 90 days,,
+mock-heuristic,detect_v1,AD22,AD23,duplicate_meaning,FP,0,1,0.6,The reader shall unlock the door within 500,,
+mock-heuristic,detect_v1,AD24,AD25,duplicate_meaning,FP,0,1,0.6,The system shall notify the site supervisor within,,
+mock-heuristic,detect_v1,AD11,,missing_measure,TP,1,1,0.7,quickly,quickly,
+mock-heuristic,detect_v1,AD11,,untestable,TP,1,1,0.7,user-friendly,user-friendly,
+mock-heuristic,detect_v1,AD12,,ambiguous,TP,1,1,0.7,and it shall,it shall retry,
+mock-heuristic,detect_v1,AD12,,missing_measure,FN,1,0,,,promptly,
+mock-heuristic,detect_v1,AD13,,ambiguous,FP,0,1,0.7,appropriate,,possible type confusion: gold says ['missing_measure']
+mock-heuristic,detect_v1,AD13,,missing_measure,FN,1,0,,,an appropriate period,possible type confusion: model said ['ambiguous']
+mock-heuristic,detect_v1,AD13,,untestable,TP,1,1,0.7,intuitive,intuitive,
+mock-heuristic,detect_v1,AD14,,ambiguous,TP,1,1,0.7,etc.,etc.,
+mock-heuristic,detect_v1,AD14,,missing_measure,TP,1,1,0.7,timely manner,in a timely manner,
+mock-heuristic,detect_v1,AD14,,untestable,TP,1,1,0.7,all possible,all possible error conditions,
+mock-heuristic,detect_v1,AD15,,ambiguous,FN,1,0,,,the data the user needs,gold note: borderline call
+mock-heuristic,detect_v1,AD15,,missing_measure,TP,1,1,0.7,fast,fast,gold note: borderline call

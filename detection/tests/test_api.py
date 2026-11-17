@@ -90,15 +90,17 @@ def test_json_upload_in_student_a_format(client):
     assert len(out["workspace"]["requirements"]) == 5
 
 
-@pytest.mark.parametrize("name,body,code", [
-    ("spec.pdf", b"%PDF-1.7", 422),
-    ("spec.doc", b"\xd0\xcf\x11\xe0", 415),
-    ("bad.json", b"{not json", 422),
-    ("empty.txt", b"Just a heading\n", 422),
-])
-def test_upload_errors_are_clear(client, name, body, code):
-    r = client.post("/api/analyze", files={"file": (name, body, "application/octet-stream")})
-    assert r.status_code == code and r.json()["detail"]
+def test_upload_errors_are_clear(client):
+    """A rejected upload must say why, with the right status: 415 unsupported, 422 unusable."""
+    wrong = []
+    for name, body, code in (("spec.pdf", b"%PDF-1.7", 422),
+                             ("spec.doc", b"\xd0\xcf\x11\xe0", 415),
+                             ("bad.json", b"{not json", 422),
+                             ("empty.txt", b"Just a heading\n", 422)):
+        r = client.post("/api/analyze", files={"file": (name, body, "application/octet-stream")})
+        if r.status_code != code or not r.json().get("detail"):
+            wrong.append({"file": name, "expected": code, "got": r.status_code, "body": r.json()})
+    assert wrong == []
 
 
 def test_patch_validation(client):
@@ -118,8 +120,11 @@ def test_llm_failure_is_visible_not_silent(client):
     assert ws["findings"] == [] and ws["test_cases"] == []
 
 
-@pytest.mark.parametrize("same_filename", [False, True])
+@pytest.mark.parametrize("same_filename", [False, True],
+                         ids=["new filename", "same filename"])
 def test_revised_documents_preserve_only_unchanged_reviews(client, same_filename):
+    """Kept parametrized deliberately: the two filename cases exercise different version-detection
+    paths and each runs a full two-upload reviewer journey, so a failure must name which one broke."""
     def upload(version):
         name = f"week7_spec_{version}.txt"
         response = client.post("/api/analyze", files={"file": (
@@ -188,6 +193,16 @@ def test_automatic_pairs_and_explicit_empty_override(client):
     assert automatic["summary"]["detection"]["stats"]["pairs_checked"] == 1
     explicit = client.post("/api/analyze/json", json={"requirements": reqs, "candidate_pairs": []}).json()
     assert explicit["summary"]["detection"]["stats"]["pairs_checked"] == 0
+
+
+def test_upload_generates_tests_when_the_form_field_is_omitted(client):
+    """Regression: newer FastAPI turned an omitted bool form field into False (no tests generated)."""
+    with open(ROOT / "samples/week7_spec_v1.txt", "rb") as fh:
+        ws = client.post("/api/analyze", files={"file": ("week7_spec_v1.txt", fh)}).json()["workspace"]
+    assert ws["test_cases"] and len(ws["testgen_checks"]) == len(ws["requirements"])
+    with open(ROOT / "samples/week7_spec_v1.txt", "rb") as fh:
+        ws = client.post("/api/analyze", files={"file": ("week7_spec_v1.txt", fh)}, data={"generate_tests": "false"}).json()
+    assert ws["summary"]["testgen"] is None
 
 
 @pytest.mark.parametrize("status", ["accepted", "not_accepted", "pending"])

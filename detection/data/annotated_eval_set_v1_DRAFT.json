@@ -1,0 +1,492 @@
+{
+  "meta": {
+    "title": "Student B annotated evaluation set v1 (DRAFT)",
+    "status": "DRAFT - labels by Student C, pending Student B review and two independent labelling passes",
+    "warning": "Drafted by Student C on 2026-11-15 because Student B was unavailable. Student C owns the detection module, so until Khalid Kanaan and a second annotator have labelled the blind sheet independently and disagreements are adjudicated, scores on this file are a rehearsal, not the group's official precision/recall.",
+    "owner": "Student B (Khalid Kanaan); drafted by Student C (Amyn Jiwani)",
+    "source_doc": "annotated_eval_set_v1_DRAFT.txt",
+    "version": "v1-draft",
+    "created": "2026-11-15",
+    "documents": [
+      "charging_srs.txt",
+      "operator_addendum.md"
+    ],
+    "segmentation_gold": "data/eval_set/*.gold.json (Ali Aljasim's format, same requirement ids)",
+    "design": {
+      "requirements": 22,
+      "labels": 12,
+      "requirements_with_an_issue": 11,
+      "real_pairs": 6,
+      "decoy_pairs": 3,
+      "detector_threshold": 0.65,
+      "detector_finds_real_pairs": 2,
+      "why": "Pair-heavy on purpose: Student B's module is candidate-pair detection, and the other held-out documents (Ali's self_annotated_v1) are expected to supply most single-requirement labels. Real pairs are spread across similarity so the threshold is tested both ways: paraphrased duplicates and conflicts below it, decoys and a one-word conflict above it."
+    },
+    "pair_design": [
+      {
+        "pair": "CHA12~OPE08",
+        "relation": "duplicate",
+        "similarity": 0.8784,
+        "detector_proposes_at_0_65": true,
+        "why": "easy positive: near-identical wording"
+      },
+      {
+        "pair": "CHA01~OPE01",
+        "relation": "duplicate",
+        "similarity": 0.4062,
+        "detector_proposes_at_0_65": false,
+        "why": "hard positive: same meaning, paraphrased (card 'presented' vs 'tapped', '3 seconds' vs '3 s')"
+      },
+      {
+        "pair": "CHA08~OPE05",
+        "relation": "duplicate",
+        "similarity": 0.5031,
+        "detector_proposes_at_0_65": false,
+        "why": "hard positive: same meaning, paraphrased ('every 60 seconds' vs 'once a minute')"
+      },
+      {
+        "pair": "CHA03~OPE04",
+        "relation": "conflict",
+        "similarity": 0.8923,
+        "detector_proposes_at_0_65": true,
+        "why": "high-similarity conflict: one word flips the behaviour, so the detector calls it a 'duplicate'"
+      },
+      {
+        "pair": "CHA04~OPE02",
+        "relation": "conflict",
+        "similarity": 0.5426,
+        "detector_proposes_at_0_65": false,
+        "why": "mid-similarity conflict: start tariff vs end tariff"
+      },
+      {
+        "pair": "CHA06~OPE03",
+        "relation": "conflict",
+        "similarity": 0.3777,
+        "detector_proposes_at_0_65": false,
+        "why": "low-similarity conflict: 15 minutes vs half an hour, no shared wording"
+      },
+      {
+        "pair": "CHA06~CHA07",
+        "relation": "none",
+        "similarity": 0.887,
+        "detector_proposes_at_0_65": true,
+        "why": "decoy: same template, different action (fee vs alert)"
+      },
+      {
+        "pair": "CHA08~CHA09",
+        "relation": "none",
+        "similarity": 0.9143,
+        "detector_proposes_at_0_65": true,
+        "why": "decoy: same template, different condition (idle vs charging)"
+      },
+      {
+        "pair": "CHA13~CHA14",
+        "relation": "none",
+        "similarity": 0.8342,
+        "detector_proposes_at_0_65": true,
+        "why": "decoy: same template, different subject (RFID card vs operator account)"
+      }
+    ],
+    "labelling_rules": [
+      "Definitions: detection/docs/defining_terms_student_c.md; missing_measure uses the two-part test from the AD17 adjudication (detection/docs/disagreements.md)",
+      "One label per (requirement, issue type); evidence_quote is verbatim",
+      "duplicate_meaning / potential_conflict: pair labels only, stored once on the first ID of the pair",
+      "A decoy pair carries no label: the correct answer is silence"
+    ],
+    "label_status": "Single-pass DRAFT by Student C. Replace labelled_by/adjudicated with the real passes."
+  },
+  "requirements": [
+    {
+      "requirement_id": "CHA01",
+      "source_doc": "charging_srs.txt",
+      "text": "The station controller shall start a charging session within 3 seconds of a valid RFID card being presented.",
+      "category": "issue",
+      "labels": [
+        {
+          "issue_type": "duplicate_meaning",
+          "evidence_quote": "start a charging session within 3 seconds of a valid RFID card being presented",
+          "related_requirement_id": "OPE01"
+        }
+      ],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "Clean on its own. Duplicate of OPE01 (paraphrased: low character similarity)."
+    },
+    {
+      "requirement_id": "CHA02",
+      "source_doc": "charging_srs.txt",
+      "text": "The station shall display the energy delivered in kWh during a session.",
+      "category": "clean",
+      "labels": [],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "Clean."
+    },
+    {
+      "requirement_id": "CHA03",
+      "source_doc": "charging_srs.txt",
+      "text": "On a power failure, the station shall release the charging cable.",
+      "category": "issue",
+      "labels": [
+        {
+          "issue_type": "potential_conflict",
+          "evidence_quote": "release the charging cable",
+          "related_requirement_id": "OPE04"
+        }
+      ],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "Conflicts with OPE04: on a power failure the cable cannot be both released and kept locked. Near-identical wording, so the detector proposes it as a 'duplicate'."
+    },
+    {
+      "requirement_id": "CHA04",
+      "source_doc": "charging_srs.txt",
+      "text": "The back office shall calculate the session price from the tariff in force when the session started.",
+      "category": "issue",
+      "labels": [
+        {
+          "issue_type": "potential_conflict",
+          "evidence_quote": "from the tariff in force when the session started",
+          "related_requirement_id": "OPE02"
+        }
+      ],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "Conflicts with OPE02 whenever the tariff changes during a session (start tariff vs end tariff)."
+    },
+    {
+      "requirement_id": "CHA05",
+      "source_doc": "charging_srs.txt",
+      "text": "Receipts shall be sent to the driver promptly after the session ends.",
+      "category": "issue",
+      "labels": [
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "promptly",
+          "related_requirement_id": null
+        }
+      ],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "'promptly' names a time and bounds nothing; one number fixes it."
+    },
+    {
+      "requirement_id": "CHA06",
+      "source_doc": "charging_srs.txt",
+      "text": "Idle fees shall be charged to the driver when the vehicle remains connected for 15 minutes after charging has finished.",
+      "category": "issue",
+      "labels": [
+        {
+          "issue_type": "potential_conflict",
+          "evidence_quote": "Idle fees shall be charged to the driver when the vehicle remains connected for 15 minutes",
+          "related_requirement_id": "OPE03"
+        }
+      ],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "Conflicts with OPE03: at minute 20 this requires a fee that OPE03 forbids. Reworded, so low similarity. Also the decoy partner of CHA07."
+    },
+    {
+      "requirement_id": "CHA07",
+      "source_doc": "charging_srs.txt",
+      "text": "Overstay alerts shall be sent to the driver when the vehicle remains connected for 15 minutes after charging has finished.",
+      "category": "clean",
+      "labels": [],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "DECOY with CHA06: same template and threshold, different action (alert vs fee). Not a duplicate, not a conflict."
+    },
+    {
+      "requirement_id": "CHA08",
+      "source_doc": "charging_srs.txt",
+      "text": "When idle, each station shall send a status report to the back office every 60 seconds.",
+      "category": "issue",
+      "labels": [
+        {
+          "issue_type": "duplicate_meaning",
+          "evidence_quote": "send a status report to the back office every 60 seconds",
+          "related_requirement_id": "OPE05"
+        }
+      ],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "Duplicate of OPE05 (paraphrased). Also the decoy partner of CHA09."
+    },
+    {
+      "requirement_id": "CHA09",
+      "source_doc": "charging_srs.txt",
+      "text": "While charging, each station shall send a status report to the back office every 10 seconds.",
+      "category": "clean",
+      "labels": [],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "DECOY with CHA08: different condition (charging vs idle), so the different interval is not a conflict. Defining Terms, potential_conflict non-example 2."
+    },
+    {
+      "requirement_id": "CHA10",
+      "source_doc": "charging_srs.txt",
+      "text": "The station display shall be easy to read in all lighting conditions.",
+      "category": "issue",
+      "labels": [
+        {
+          "issue_type": "untestable",
+          "evidence_quote": "easy to read in all lighting conditions",
+          "related_requirement_id": null
+        }
+      ],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "Subjective ('easy to read') and absolute ('all lighting conditions'): needs rewriting, not one number. BORDERLINE vs missing_measure (a luminance figure would help but would not settle 'easy')."
+    },
+    {
+      "requirement_id": "CHA11",
+      "source_doc": "charging_srs.txt",
+      "text": "Faults shall be reported to the appropriate maintenance contractor.",
+      "category": "issue",
+      "labels": [
+        {
+          "issue_type": "ambiguous",
+          "evidence_quote": "the appropriate maintenance contractor",
+          "related_requirement_id": null
+        }
+      ],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "Referent cannot be identified. LURE: it also has no deadline, but under the AD17 two-part test that is NOT missing_measure (no quality is named and left unbounded)."
+    },
+    {
+      "requirement_id": "CHA12",
+      "source_doc": "charging_srs.txt",
+      "text": "The back office shall store driver payment tokens only in encrypted form.",
+      "category": "issue",
+      "labels": [
+        {
+          "issue_type": "duplicate_meaning",
+          "evidence_quote": "store driver payment tokens only in encrypted form",
+          "related_requirement_id": "OPE08"
+        }
+      ],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "Duplicate of OPE08 (near-identical wording: the easy positive)."
+    },
+    {
+      "requirement_id": "CHA13",
+      "source_doc": "charging_srs.txt",
+      "text": "The system shall lock out an RFID card after 5 failed authorisation attempts within 10 minutes.",
+      "category": "clean",
+      "labels": [],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "Clean. DECOY with CHA14: same rule, different subject (card vs operator account)."
+    },
+    {
+      "requirement_id": "CHA14",
+      "source_doc": "charging_srs.txt",
+      "text": "The system shall lock out an operator account after 5 failed login attempts within 10 minutes.",
+      "category": "clean",
+      "labels": [],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "Clean. DECOY partner of CHA13."
+    },
+    {
+      "requirement_id": "OPE01",
+      "source_doc": "operator_addendum.md",
+      "text": "Charging must begin no more than 3 s after an authorised card is tapped on the reader.",
+      "category": "clean",
+      "labels": [],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "'-' bullet excluded. Paraphrase of CHA01 (same 3 s threshold): the label is stored on CHA01."
+    },
+    {
+      "requirement_id": "OPE02",
+      "source_doc": "operator_addendum.md",
+      "text": "The session price shall be calculated using the tariff that applies when the session ends.",
+      "category": "clean",
+      "labels": [],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "Conflict partner of CHA04: the label is stored on CHA04."
+    },
+    {
+      "requirement_id": "OPE03",
+      "source_doc": "operator_addendum.md",
+      "text": "Drivers shall not be billed for overstaying until half an hour has passed since their vehicle stopped drawing power.",
+      "category": "clean",
+      "labels": [],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "Conflict partner of CHA06, worded with no shared numbers ('half an hour' vs '15 minutes'). The label is stored on CHA06."
+    },
+    {
+      "requirement_id": "OPE04",
+      "source_doc": "operator_addendum.md",
+      "text": "On a power failure, the station shall keep the charging cable locked.",
+      "category": "clean",
+      "labels": [],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "Conflict partner of CHA03: the label is stored on CHA03."
+    },
+    {
+      "requirement_id": "OPE05",
+      "source_doc": "operator_addendum.md",
+      "text": "An idle charger must report its current state to the back office once a minute.",
+      "category": "clean",
+      "labels": [],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "Paraphrase of CHA08 ('once a minute' = 60 seconds): the label is stored on CHA08."
+    },
+    {
+      "requirement_id": "OPE06",
+      "source_doc": "operator_addendum.md",
+      "text": "Station availability shall be high.",
+      "category": "issue",
+      "labels": [
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "shall be high",
+          "related_requirement_id": null
+        }
+      ],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "Names a quality (availability) and leaves it unbounded; one percentage fixes it. BORDERLINE vs untestable."
+    },
+    {
+      "requirement_id": "OPE07",
+      "source_doc": "operator_addendum.md",
+      "text": "The maintenance dashboard shall load quickly and be intuitive for new technicians.",
+      "category": "issue",
+      "labels": [
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "load quickly",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "untestable",
+          "evidence_quote": "intuitive for new technicians",
+          "related_requirement_id": null
+        }
+      ],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "Stacked: two issues from two phrases, both must be reported."
+    },
+    {
+      "requirement_id": "OPE08",
+      "source_doc": "operator_addendum.md",
+      "text": "The back office shall store payment tokens of drivers only in encrypted form.",
+      "category": "clean",
+      "labels": [],
+      "labelled_by": [
+        "Student C (draft for Student B review)"
+      ],
+      "adjudicated": false,
+      "notes": "Duplicate partner of CHA12: the label is stored on CHA12."
+    }
+  ],
+  "candidate_pairs": [
+    {
+      "id_a": "CHA12",
+      "id_b": "OPE08",
+      "similarity": 0.8784,
+      "suspected_type": "duplicate"
+    },
+    {
+      "id_a": "CHA01",
+      "id_b": "OPE01",
+      "similarity": 0.4062,
+      "suspected_type": "unknown"
+    },
+    {
+      "id_a": "CHA08",
+      "id_b": "OPE05",
+      "similarity": 0.5031,
+      "suspected_type": "unknown"
+    },
+    {
+      "id_a": "CHA03",
+      "id_b": "OPE04",
+      "similarity": 0.8923,
+      "suspected_type": "duplicate"
+    },
+    {
+      "id_a": "CHA04",
+      "id_b": "OPE02",
+      "similarity": 0.5426,
+      "suspected_type": "unknown"
+    },
+    {
+      "id_a": "CHA06",
+      "id_b": "OPE03",
+      "similarity": 0.3777,
+      "suspected_type": "unknown"
+    },
+    {
+      "id_a": "CHA06",
+      "id_b": "CHA07",
+      "similarity": 0.887,
+      "suspected_type": "duplicate"
+    },
+    {
+      "id_a": "CHA08",
+      "id_b": "CHA09",
+      "similarity": 0.9143,
+      "suspected_type": "duplicate"
+    },
+    {
+      "id_a": "CHA13",
+      "id_b": "CHA14",
+      "similarity": 0.8342,
+      "suspected_type": "duplicate"
+    }
+  ],
+  "candidate_pairs_note": "Detector output at threshold 0.65 plus the designed real pairs it misses (suspected_type 'unknown'). Similarities computed with similarity_score."
+}

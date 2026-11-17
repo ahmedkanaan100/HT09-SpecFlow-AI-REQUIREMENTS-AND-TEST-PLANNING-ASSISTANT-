@@ -1,0 +1,1380 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "tg-20261029T172813Z-0307b1",
+  "started_at": "2026-10-29T17:28:13Z",
+  "finished_at": "2026-10-29T17:28:13Z",
+  "model": "mock-heuristic",
+  "is_mock": true,
+  "prompt_version": "testgen_v1",
+  "prompt_sha256": "875108f0c03c",
+  "config": {
+    "batch_size": 5,
+    "max_batch_chars": 12000,
+    "long_requirement_chars": 4000,
+    "max_attempts": 2,
+    "skip_reviewed": true,
+    "prompt_file": "testgen_v1.md"
+  },
+  "stats": {
+    "requirements_total": 25,
+    "requirements_generated": 25,
+    "requirements_partial": 0,
+    "requirements_error": 0,
+    "requirements_skipped_reviewed": 0,
+    "llm_calls": 5,
+    "retries": 0,
+    "raw_tests": 29,
+    "accepted_tests": 29,
+    "rejected_tests": 0,
+    "invalid_test_rate": 0.0,
+    "tests_with_assumed_values": 6,
+    "rejections_by_reason": {},
+    "latency_s_total": 0.0,
+    "latency_s_mean": 0.0,
+    "latency_s_p95": 0.0001,
+    "input_tokens": 2360,
+    "output_tokens": 1160
+  },
+  "test_cases": [
+    {
+      "test_case_id": "TC-AD01-1",
+      "requirement_id": "AD01",
+      "finding_id": null,
+      "title": "Verify AD01 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in AD01 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in AD01 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD02-1",
+      "requirement_id": "AD02",
+      "finding_id": null,
+      "title": "Verify AD02 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in AD02 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in AD02 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD03-1",
+      "requirement_id": "AD03",
+      "finding_id": null,
+      "title": "Verify AD03 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in AD03 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in AD03 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD04-1",
+      "requirement_id": "AD04",
+      "finding_id": null,
+      "title": "Verify AD04 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in AD04 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in AD04 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD05-1",
+      "requirement_id": "AD05",
+      "finding_id": null,
+      "title": "Verify AD05 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in AD05 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in AD05 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD06-1",
+      "requirement_id": "AD06",
+      "finding_id": null,
+      "title": "Verify AD06 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in AD06 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in AD06 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD07-1",
+      "requirement_id": "AD07",
+      "finding_id": null,
+      "title": "Verify AD07 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in AD07 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in AD07 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD08-1",
+      "requirement_id": "AD08",
+      "finding_id": null,
+      "title": "Verify AD08 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in AD08 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in AD08 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD09-1",
+      "requirement_id": "AD09",
+      "finding_id": null,
+      "title": "Verify AD09 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in AD09 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in AD09 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD10-1",
+      "requirement_id": "AD10",
+      "finding_id": null,
+      "title": "Verify AD10 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in AD10 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in AD10 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD11-1",
+      "requirement_id": "AD11",
+      "finding_id": "F-AD11-missing_measure",
+      "title": "Measure 'quickly' in AD11",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Exercise the behaviour described by 'quickly' 20 times",
+        "Record the measured value for each attempt"
+      ],
+      "expected_result": "At least 19 of 20 measurements are within 2 s (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD11-2",
+      "requirement_id": "AD11",
+      "finding_id": "F-AD11-untestable",
+      "title": "Measurable proxy for 'user-friendly' in AD11",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Recruit 5 representative users for the session",
+        "Ask each user to complete the core task covered by AD11",
+        "Record task completion and error counts per user"
+      ],
+      "expected_result": "At least 4 of 5 users complete the task with 0 errors (assumed criterion - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD12-1",
+      "requirement_id": "AD12",
+      "finding_id": "F-AD12-ambiguous",
+      "title": "Pin down the reading of 'and it shall' in AD12",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Write down the chosen interpretation of 'and it shall' for the test log",
+        "Perform the behaviour stated in AD12 under that interpretation",
+        "Record the observed outcome"
+      ],
+      "expected_result": "The outcome matches the stated interpretation in 5 of 5 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD13-1",
+      "requirement_id": "AD13",
+      "finding_id": "F-AD13-ambiguous",
+      "title": "Pin down the reading of 'appropriate' in AD13",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Write down the chosen interpretation of 'appropriate' for the test log",
+        "Perform the behaviour stated in AD13 under that interpretation",
+        "Record the observed outcome"
+      ],
+      "expected_result": "The outcome matches the stated interpretation in 5 of 5 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD13-2",
+      "requirement_id": "AD13",
+      "finding_id": "F-AD13-untestable",
+      "title": "Measurable proxy for 'intuitive' in AD13",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Recruit 5 representative users for the session",
+        "Ask each user to complete the core task covered by AD13",
+        "Record task completion and error counts per user"
+      ],
+      "expected_result": "At least 4 of 5 users complete the task with 0 errors (assumed criterion - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD14-1",
+      "requirement_id": "AD14",
+      "finding_id": "F-AD14-ambiguous",
+      "title": "Pin down the reading of 'etc.' in AD14",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Write down the chosen interpretation of 'etc.' for the test log",
+        "Perform the behaviour stated in AD14 under that interpretation",
+        "Record the observed outcome"
+      ],
+      "expected_result": "The outcome matches the stated interpretation in 5 of 5 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD14-2",
+      "requirement_id": "AD14",
+      "finding_id": "F-AD14-missing_measure",
+      "title": "Measure 'timely manner' in AD14",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Exercise the behaviour described by 'timely manner' 20 times",
+        "Record the measured value for each attempt"
+      ],
+      "expected_result": "At least 19 of 20 measurements are within 2 s (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD14-3",
+      "requirement_id": "AD14",
+      "finding_id": "F-AD14-untestable",
+      "title": "Measurable proxy for 'all possible' in AD14",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Recruit 5 representative users for the session",
+        "Ask each user to complete the core task covered by AD14",
+        "Record task completion and error counts per user"
+      ],
+      "expected_result": "At least 4 of 5 users complete the task with 0 errors (assumed criterion - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD15-1",
+      "requirement_id": "AD15",
+      "finding_id": "F-AD15-missing_measure",
+      "title": "Measure 'fast' in AD15",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Exercise the behaviour described by 'fast' 20 times",
+        "Record the measured value for each attempt"
+      ],
+      "expected_result": "At least 19 of 20 measurements are within 2 s (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD16-1",
+      "requirement_id": "AD16",
+      "finding_id": "F-AD16-duplicate_meaning-AD17",
+      "title": "Shared behaviour of AD16 and AD17",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour described in both AD16 and AD17",
+        "Record the observed outcome"
+      ],
+      "expected_result": "The behaviour is observed in 10 of 10 attempts and is recorded against both AD16 and AD17.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD17-1",
+      "requirement_id": "AD17",
+      "finding_id": null,
+      "title": "Verify AD17 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in AD17 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in AD17 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD18-1",
+      "requirement_id": "AD18",
+      "finding_id": "F-AD18-duplicate_meaning-AD19",
+      "title": "Shared behaviour of AD18 and AD19",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour described in both AD18 and AD19",
+        "Record the observed outcome"
+      ],
+      "expected_result": "The behaviour is observed in 10 of 10 attempts and is recorded against both AD18 and AD19.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD19-1",
+      "requirement_id": "AD19",
+      "finding_id": null,
+      "title": "Verify AD19 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in AD19 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in AD19 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD20-1",
+      "requirement_id": "AD20",
+      "finding_id": "F-AD20-duplicate_meaning-AD21",
+      "title": "Shared behaviour of AD20 and AD21",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour described in both AD20 and AD21",
+        "Record the observed outcome"
+      ],
+      "expected_result": "The behaviour is observed in 10 of 10 attempts and is recorded against both AD20 and AD21.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD21-1",
+      "requirement_id": "AD21",
+      "finding_id": null,
+      "title": "Verify AD21 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in AD21 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in AD21 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD22-1",
+      "requirement_id": "AD22",
+      "finding_id": "F-AD22-duplicate_meaning-AD23",
+      "title": "Shared behaviour of AD22 and AD23",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour described in both AD22 and AD23",
+        "Record the observed outcome"
+      ],
+      "expected_result": "The behaviour is observed in 10 of 10 attempts and is recorded against both AD22 and AD23.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD23-1",
+      "requirement_id": "AD23",
+      "finding_id": null,
+      "title": "Verify AD23 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in AD23 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in AD23 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD24-1",
+      "requirement_id": "AD24",
+      "finding_id": "F-AD24-duplicate_meaning-AD25",
+      "title": "Shared behaviour of AD24 and AD25",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour described in both AD24 and AD25",
+        "Record the observed outcome"
+      ],
+      "expected_result": "The behaviour is observed in 10 of 10 attempts and is recorded against both AD24 and AD25.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    },
+    {
+      "test_case_id": "TC-AD25-1",
+      "requirement_id": "AD25",
+      "finding_id": null,
+      "title": "Verify AD25 as written",
+      "preconditions": [
+        "MOCK test case (template, not an LLM proposal)",
+        "System under test deployed in the reference environment"
+      ],
+      "steps": [
+        "Set up the system in the reference test configuration",
+        "Perform the behaviour stated in AD25 10 times",
+        "Record the observed outcome of each attempt"
+      ],
+      "expected_result": "The behaviour stated in AD25 is observed in 10 of 10 attempts.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "mock-heuristic",
+      "created_at": "2026-10-29T17:28:13Z"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "AD01",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD02",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD03",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD04",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD05",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD06",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD07",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD08",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD09",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD10",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD11",
+      "status": "generated",
+      "tests_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD12",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD13",
+      "status": "generated",
+      "tests_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD14",
+      "status": "generated",
+      "tests_count": 3,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD15",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD16",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD17",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD18",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD19",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD20",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD21",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD22",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD23",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD24",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD25",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ],
+  "rejected": [],
+  "calls": [
+    {
+      "ts": "2026-10-29T17:28:13Z",
+      "run_id": "tg-20261029T172813Z-0307b1",
+      "batch_id": "tg-20261029T172813Z-0307b1-T001",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "mock-heuristic",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "AD01",
+        "AD02",
+        "AD03",
+        "AD04",
+        "AD05"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"AD01\">\n<text>\nThe gateway should retry a failed upload up to 3 times at 5-second intervals before raising an alert.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD02\">\n<text>\nOn detecting a tamper event, the reader shall sound its buzzer for 10 seconds and send a tamper alert to the server within 2 seconds.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD03\">\n<text>\nIf the primary server is unreachable for more than 30 seconds, the controller shall switch to local decision mode and write one log entry recording the switch.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD04\">\n<text>\nThe system shall support at least 2,000 concurrent badge readers.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD05\">\n<text>\nThe system shall encrypt badge data in transit using TLS 1.3.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "AD01",
+            "finding_id": null,
+            "title": "Verify AD01 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in AD01 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in AD01 is observed in 10 of 10 attempts."
+          },
+          {
+            "requirement_id": "AD02",
+            "finding_id": null,
+            "title": "Verify AD02 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in AD02 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in AD02 is observed in 10 of 10 attempts."
+          },
+          {
+            "requirement_id": "AD03",
+            "finding_id": null,
+            "title": "Verify AD03 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in AD03 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in AD03 is observed in 10 of 10 attempts."
+          },
+          {
+            "requirement_id": "AD04",
+            "finding_id": null,
+            "title": "Verify AD04 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in AD04 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in AD04 is observed in 10 of 10 attempts."
+          },
+          {
+            "requirement_id": "AD05",
+            "finding_id": null,
+            "title": "Verify AD05 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in AD05 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in AD05 is observed in 10 of 10 attempts."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 0.0001,
+      "input_tokens": 297,
+      "output_tokens": 200,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-29T17:28:13Z",
+      "run_id": "tg-20261029T172813Z-0307b1",
+      "batch_id": "tg-20261029T172813Z-0307b1-T002",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "mock-heuristic",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "AD06",
+        "AD07",
+        "AD08",
+        "AD09",
+        "AD10"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"AD06\">\n<text>\nThe controller shall apply the lock-release timings listed in Table 4 of the commissioning guide.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD07\">\n<text>\nThe dashboard shall refresh the alarm list every 5 seconds while an operator session is active.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD08\">\n<text>\nAn expired credential shall be rejected by the controller, and reason code CRED_EXPIRED shall be returned to the reader.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD09\">\n<text>\nOn an alarm the system shall: (a) sound the local buzzer for 10 seconds; (b) send a notification to the security desk within 2 seconds; and (c) write the event with a timestamp to the audit log.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD10\">\n<text>\nThe system shall not grant access to a credential that appears in the revocation list.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "AD06",
+            "finding_id": null,
+            "title": "Verify AD06 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in AD06 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in AD06 is observed in 10 of 10 attempts."
+          },
+          {
+            "requirement_id": "AD07",
+            "finding_id": null,
+            "title": "Verify AD07 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in AD07 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in AD07 is observed in 10 of 10 attempts."
+          },
+          {
+            "requirement_id": "AD08",
+            "finding_id": null,
+            "title": "Verify AD08 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in AD08 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in AD08 is observed in 10 of 10 attempts."
+          },
+          {
+            "requirement_id": "AD09",
+            "finding_id": null,
+            "title": "Verify AD09 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in AD09 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in AD09 is observed in 10 of 10 attempts."
+          },
+          {
+            "requirement_id": "AD10",
+            "finding_id": null,
+            "title": "Verify AD10 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in AD10 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in AD10 is observed in 10 of 10 attempts."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 0.0,
+      "input_tokens": 315,
+      "output_tokens": 200,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-29T17:28:13Z",
+      "run_id": "tg-20261029T172813Z-0307b1",
+      "batch_id": "tg-20261029T172813Z-0307b1-T003",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "mock-heuristic",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "AD11",
+        "AD12",
+        "AD13",
+        "AD14",
+        "AD15"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"AD11\">\n<text>\nThe system shall load the operator dashboard quickly and present a user-friendly layout.\n</text>\n<findings>\n<finding id=\"F-AD11-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"quickly\">Mock heuristic matched the phrase 'quickly' (keyword rule, not an LLM judgement).</finding>\n<finding id=\"F-AD11-untestable\" issue_type=\"untestable\" evidence_quote=\"user-friendly\">Mock heuristic matched the phrase 'user-friendly' (keyword rule, not an LLM judgement).</finding>\n</findings>\n</requirement>\n<requirement id=\"AD12\">\n<text>\nThe gateway shall forward alerts to the monitoring service, and it shall retry promptly after a failure.\n</text>\n<findings>\n<finding id=\"F-AD12-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"and it shall\">Mock heuristic matched the phrase 'and it shall' (keyword rule, not an LLM judgement).</finding>\n</findings>\n</requirement>\n<requirement id=\"AD13\">\n<text>\nThe system shall keep audit logs for an appropriate period and ensure the configuration screen is intuitive.\n</text>\n<findings>\n<finding id=\"F-AD13-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"appropriate\">Mock heuristic matched the phrase 'appropriate' (keyword rule, not an LLM judgement).</finding>\n<finding id=\"F-AD13-untestable\" issue_type=\"untestable\" evidence_quote=\"intuitive\">Mock heuristic matched the phrase 'intuitive' (keyword rule, not an LLM judgement).</finding>\n</findings>\n</requirement>\n<requirement id=\"AD14\">\n<text>\nThe controller shall respond to door requests in a timely manner and handle all possible error conditions, logging faults, retries, etc.\n</text>\n<findings>\n<finding id=\"F-AD14-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"etc.\">Mock heuristic matched the phrase 'etc.' (keyword rule, not an LLM judgement).</finding>\n<finding id=\"F-AD14-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"timely manner\">Mock heuristic matched the phrase 'timely manner' (keyword rule, not an LLM judgement).</finding>\n<finding id=\"F-AD14-untestable\" issue_type=\"untestable\" evidence_quote=\"all possible\">Mock heuristic matched the phrase 'all possible' (keyword rule, not an LLM judgement).</finding>\n</findings>\n</requirement>\n<requirement id=\"AD15\">\n<text>\nThe report screen should be fast and show the data the user needs.\n</text>\n<findings>\n<finding id=\"F-AD15-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"fast\">Mock heuristic matched the phrase 'fast' (keyword rule, not an LLM judgement).</finding>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "AD11",
+            "finding_id": "F-AD11-missing_measure",
+            "title": "Measure 'quickly' in AD11",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Exercise the behaviour described by 'quickly' 20 times",
+              "Record the measured value for each attempt"
+            ],
+            "expected_result": "At least 19 of 20 measurements are within 2 s (assumed threshold - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "AD11",
+            "finding_id": "F-AD11-untestable",
+            "title": "Measurable proxy for 'user-friendly' in AD11",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Recruit 5 representative users for the session",
+              "Ask each user to complete the core task covered by AD11",
+              "Record task completion and error counts per user"
+            ],
+            "expected_result": "At least 4 of 5 users complete the task with 0 errors (assumed criterion - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "AD12",
+            "finding_id": "F-AD12-ambiguous",
+            "title": "Pin down the reading of 'and it shall' in AD12",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Write down the chosen interpretation of 'and it shall' for the test log",
+              "Perform the behaviour stated in AD12 under that interpretation",
+              "Record the observed outcome"
+            ],
+            "expected_result": "The outcome matches the stated interpretation in 5 of 5 attempts."
+          },
+          {
+            "requirement_id": "AD13",
+            "finding_id": "F-AD13-ambiguous",
+            "title": "Pin down the reading of 'appropriate' in AD13",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Write down the chosen interpretation of 'appropriate' for the test log",
+              "Perform the behaviour stated in AD13 under that interpretation",
+              "Record the observed outcome"
+            ],
+            "expected_result": "The outcome matches the stated interpretation in 5 of 5 attempts."
+          },
+          {
+            "requirement_id": "AD13",
+            "finding_id": "F-AD13-untestable",
+            "title": "Measurable proxy for 'intuitive' in AD13",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Recruit 5 representative users for the session",
+              "Ask each user to complete the core task covered by AD13",
+              "Record task completion and error counts per user"
+            ],
+            "expected_result": "At least 4 of 5 users complete the task with 0 errors (assumed criterion - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "AD14",
+            "finding_id": "F-AD14-ambiguous",
+            "title": "Pin down the reading of 'etc.' in AD14",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Write down the chosen interpretation of 'etc.' for the test log",
+              "Perform the behaviour stated in AD14 under that interpretation",
+              "Record the observed outcome"
+            ],
+            "expected_result": "The outcome matches the stated interpretation in 5 of 5 attempts."
+          },
+          {
+            "requirement_id": "AD14",
+            "finding_id": "F-AD14-missing_measure",
+            "title": "Measure 'timely manner' in AD14",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Exercise the behaviour described by 'timely manner' 20 times",
+              "Record the measured value for each attempt"
+            ],
+            "expected_result": "At least 19 of 20 measurements are within 2 s (assumed threshold - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "AD14",
+            "finding_id": "F-AD14-untestable",
+            "title": "Measurable proxy for 'all possible' in AD14",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Recruit 5 representative users for the session",
+              "Ask each user to complete the core task covered by AD14",
+              "Record task completion and error counts per user"
+            ],
+            "expected_result": "At least 4 of 5 users complete the task with 0 errors (assumed criterion - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "AD15",
+            "finding_id": "F-AD15-missing_measure",
+            "title": "Measure 'fast' in AD15",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Exercise the behaviour described by 'fast' 20 times",
+              "Record the measured value for each attempt"
+            ],
+            "expected_result": "At least 19 of 20 measurements are within 2 s (assumed threshold - confirm with requirement owner)."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 0.0001,
+      "input_tokens": 699,
+      "output_tokens": 360,
+      "accepted": 9,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-29T17:28:13Z",
+      "run_id": "tg-20261029T172813Z-0307b1",
+      "batch_id": "tg-20261029T172813Z-0307b1-T004",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "mock-heuristic",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "AD16",
+        "AD17",
+        "AD18",
+        "AD19",
+        "AD20"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"AD16\">\n<text>\nThe system shall send an SMS to the on-call technician when a fire alarm is triggered.\n</text>\n<findings>\n<finding id=\"F-AD16-duplicate_meaning-AD17\" issue_type=\"duplicate_meaning\" related_requirement_id=\"AD17\" evidence_quote=\"The system shall send an SMS to the\">Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.88); not an LLM judgement.</finding>\n</findings>\n<related_requirement id=\"AD17\">\nWhen a fire alarm activates, an SMS shall be sent to the technician who is on call.\n</related_requirement>\n</requirement>\n<requirement id=\"AD17\">\n<text>\nWhen a fire alarm activates, an SMS shall be sent to the technician who is on call.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD18\">\n<text>\nThe system shall lock an account after 5 consecutive failed login attempts.\n</text>\n<findings>\n<finding id=\"F-AD18-duplicate_meaning-AD19\" issue_type=\"duplicate_meaning\" related_requirement_id=\"AD19\" evidence_quote=\"The system shall lock an account after 5\">Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.96); not an LLM judgement.</finding>\n</findings>\n<related_requirement id=\"AD19\">\nThe system shall lock an account after 3 consecutive failed login attempts.\n</related_requirement>\n</requirement>\n<requirement id=\"AD19\">\n<text>\nThe system shall lock an account after 3 consecutive failed login attempts.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD20\">\n<text>\nThe system shall archive access-event logs 90 days after they are created.\n</text>\n<findings>\n<finding id=\"F-AD20-duplicate_meaning-AD21\" issue_type=\"duplicate_meaning\" related_requirement_id=\"AD21\" evidence_quote=\"The system shall archive access-event logs 90 days\">Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.93); not an LLM judgement.</finding>\n</findings>\n<related_requirement id=\"AD21\">\nThe system shall archive system-health logs 90 days after they are created.\n</related_requirement>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "AD16",
+            "finding_id": "F-AD16-duplicate_meaning-AD17",
+            "title": "Shared behaviour of AD16 and AD17",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour described in both AD16 and AD17",
+              "Record the observed outcome"
+            ],
+            "expected_result": "The behaviour is observed in 10 of 10 attempts and is recorded against both AD16 and AD17."
+          },
+          {
+            "requirement_id": "AD17",
+            "finding_id": null,
+            "title": "Verify AD17 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in AD17 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in AD17 is observed in 10 of 10 attempts."
+          },
+          {
+            "requirement_id": "AD18",
+            "finding_id": "F-AD18-duplicate_meaning-AD19",
+            "title": "Shared behaviour of AD18 and AD19",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour described in both AD18 and AD19",
+              "Record the observed outcome"
+            ],
+            "expected_result": "The behaviour is observed in 10 of 10 attempts and is recorded against both AD18 and AD19."
+          },
+          {
+            "requirement_id": "AD19",
+            "finding_id": null,
+            "title": "Verify AD19 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in AD19 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in AD19 is observed in 10 of 10 attempts."
+          },
+          {
+            "requirement_id": "AD20",
+            "finding_id": "F-AD20-duplicate_meaning-AD21",
+            "title": "Shared behaviour of AD20 and AD21",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour described in both AD20 and AD21",
+              "Record the observed outcome"
+            ],
+            "expected_result": "The behaviour is observed in 10 of 10 attempts and is recorded against both AD20 and AD21."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 0.0001,
+      "input_tokens": 573,
+      "output_tokens": 200,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-29T17:28:13Z",
+      "run_id": "tg-20261029T172813Z-0307b1",
+      "batch_id": "tg-20261029T172813Z-0307b1-T005",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "mock-heuristic",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "AD21",
+        "AD22",
+        "AD23",
+        "AD24",
+        "AD25"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"AD21\">\n<text>\nThe system shall archive system-health logs 90 days after they are created.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD22\">\n<text>\nThe reader shall unlock the door within 500 ms of a valid badge read.\n</text>\n<findings>\n<finding id=\"F-AD22-duplicate_meaning-AD23\" issue_type=\"duplicate_meaning\" related_requirement_id=\"AD23\" evidence_quote=\"The reader shall unlock the door within 500\">Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.84); not an LLM judgement.</finding>\n</findings>\n<related_requirement id=\"AD23\">\nThe reader shall relock the door within 500 ms of the door closing.\n</related_requirement>\n</requirement>\n<requirement id=\"AD23\">\n<text>\nThe reader shall relock the door within 500 ms of the door closing.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD24\">\n<text>\nThe system shall notify the site supervisor within 60 seconds of a tamper alarm being raised.\n</text>\n<findings>\n<finding id=\"F-AD24-duplicate_meaning-AD25\" issue_type=\"duplicate_meaning\" related_requirement_id=\"AD25\" evidence_quote=\"The system shall notify the site supervisor within\">Mock heuristic trusted the upstream suspected_type=duplicate (similarity 0.97); not an LLM judgement.</finding>\n</findings>\n<related_requirement id=\"AD25\">\nThe system shall notify the site supervisor within 60 seconds of a tamper alarm being cleared.\n</related_requirement>\n</requirement>\n<requirement id=\"AD25\">\n<text>\nThe system shall notify the site supervisor within 60 seconds of a tamper alarm being cleared.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "AD21",
+            "finding_id": null,
+            "title": "Verify AD21 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in AD21 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in AD21 is observed in 10 of 10 attempts."
+          },
+          {
+            "requirement_id": "AD22",
+            "finding_id": "F-AD22-duplicate_meaning-AD23",
+            "title": "Shared behaviour of AD22 and AD23",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour described in both AD22 and AD23",
+              "Record the observed outcome"
+            ],
+            "expected_result": "The behaviour is observed in 10 of 10 attempts and is recorded against both AD22 and AD23."
+          },
+          {
+            "requirement_id": "AD23",
+            "finding_id": null,
+            "title": "Verify AD23 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in AD23 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in AD23 is observed in 10 of 10 attempts."
+          },
+          {
+            "requirement_id": "AD24",
+            "finding_id": "F-AD24-duplicate_meaning-AD25",
+            "title": "Shared behaviour of AD24 and AD25",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour described in both AD24 and AD25",
+              "Record the observed outcome"
+            ],
+            "expected_result": "The behaviour is observed in 10 of 10 attempts and is recorded against both AD24 and AD25."
+          },
+          {
+            "requirement_id": "AD25",
+            "finding_id": null,
+            "title": "Verify AD25 as written",
+            "preconditions": [
+              "MOCK test case (template, not an LLM proposal)",
+              "System under test deployed in the reference environment"
+            ],
+            "steps": [
+              "Set up the system in the reference test configuration",
+              "Perform the behaviour stated in AD25 10 times",
+              "Record the observed outcome of each attempt"
+            ],
+            "expected_result": "The behaviour stated in AD25 is observed in 10 of 10 attempts."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 0.0001,
+      "input_tokens": 476,
+      "output_tokens": 200,
+      "accepted": 5,
+      "rejected": 0
+    }
+  ]
+}

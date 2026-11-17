@@ -1,0 +1,1113 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "tg-20261019T191516Z-a2622d",
+  "started_at": "2026-10-19T19:15:16Z",
+  "finished_at": "2026-10-19T19:15:58Z",
+  "model": "claude-sonnet-5-5",
+  "is_mock": false,
+  "prompt_version": "testgen_v1",
+  "prompt_sha256": "875108f0c03c",
+  "config": {
+    "batch_size": 5,
+    "max_batch_chars": 12000,
+    "long_requirement_chars": 4000,
+    "max_attempts": 2,
+    "skip_reviewed": true,
+    "prompt_file": "testgen_v1.md"
+  },
+  "stats": {
+    "requirements_total": 19,
+    "requirements_generated": 19,
+    "requirements_partial": 0,
+    "requirements_error": 0,
+    "requirements_skipped_reviewed": 0,
+    "llm_calls": 5,
+    "retries": 1,
+    "raw_tests": 21,
+    "accepted_tests": 21,
+    "rejected_tests": 0,
+    "invalid_test_rate": 0.0,
+    "tests_with_assumed_values": 9,
+    "rejections_by_reason": {},
+    "latency_s_total": 41.953,
+    "latency_s_mean": 8.391,
+    "latency_s_p95": 12.5921,
+    "input_tokens": 16574,
+    "output_tokens": 5990
+  },
+  "test_cases": [
+    {
+      "test_case_id": "TC-T01-1",
+      "requirement_id": "T01",
+      "finding_id": null,
+      "title": "Door-release relay energizes within 500 ms of badge read",
+      "preconditions": [
+        "Access controller powered and connected to a door-release relay",
+        "A badge registered as valid with access to the test door",
+        "Oscilloscope or logic analyzer connected to the badge-read event line and the relay coil output"
+      ],
+      "steps": [
+        "Present the valid badge to the reader 20 times, at least 5 s apart",
+        "For each presentation, record the timestamp of the valid badge read event and the timestamp of relay coil energizing",
+        "Compute the elapsed time for each presentation"
+      ],
+      "expected_result": "In all 20 presentations the relay energizes 500 ms or less after the valid badge read event; maximum measured latency is at most 500 ms.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:27Z"
+    },
+    {
+      "test_case_id": "TC-T02-1",
+      "requirement_id": "T02",
+      "finding_id": null,
+      "title": "Zone temperature held within ±1.0 °C of setpoint",
+      "preconditions": [
+        "HVAC controller running in a test zone with a calibrated reference zone sensor",
+        "Zone setpoint set to 22.0 °C",
+        "Zone has reached steady state and normal occupancy load is simulated"
+      ],
+      "steps": [
+        "Log zone sensor temperature every 10 s for 4 hours",
+        "Change the setpoint to 24.0 °C and continue logging for 2 hours after the transition settles",
+        "Compare every logged sample with the active setpoint"
+      ],
+      "expected_result": "100% of logged samples after settling are within ±1.0 °C of the active setpoint (21.0 to 23.0 °C for 22.0 °C; 23.0 to 25.0 °C for 24.0 °C).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:27Z"
+    },
+    {
+      "test_case_id": "TC-T03-1",
+      "requirement_id": "T03",
+      "finding_id": null,
+      "title": "Badge data in transit uses TLS 1.2 or later",
+      "preconditions": [
+        "System deployed in test environment with a packet capture point between the badge reader and the server",
+        "TLS scanning tool (e.g. nmap ssl-enum-ciphers or testssl.sh) available"
+      ],
+      "steps": [
+        "Start packet capture and present a valid badge so badge data is transmitted",
+        "Inspect the capture for the negotiated TLS version and for any plaintext badge ID",
+        "Attempt connections to the badge-data endpoint forcing TLS 1.0, TLS 1.1 and SSL 3.0",
+        "Attempt a connection forcing TLS 1.2 and another forcing TLS 1.3"
+      ],
+      "expected_result": "Captured traffic contains 0 plaintext occurrences of the badge ID; TLS 1.0, TLS 1.1 and SSL 3.0 handshakes are rejected; TLS 1.2 and TLS 1.3 handshakes succeed.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:27Z"
+    },
+    {
+      "test_case_id": "TC-T04-1",
+      "requirement_id": "T04",
+      "finding_id": null,
+      "title": "Fire-alarm zone status display and 5 s refresh",
+      "preconditions": [
+        "Dashboard connected to a fire-alarm panel simulator with at least 3 zones",
+        "All zones in NORMAL state",
+        "Browser developer tools or network log recording refresh timing"
+      ],
+      "steps": [
+        "Open the dashboard and confirm each zone shows its current status",
+        "Observe the status refresh requests for 5 minutes and record the interval between consecutive updates",
+        "Set one zone to ALARM on the simulator and record the time until the dashboard shows ALARM for that zone"
+      ],
+      "expected_result": "Every zone shows its current status; the interval between consecutive refreshes is 5 s or less for all intervals in 5 minutes; the changed zone shows ALARM within 5 s of the simulator change.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:27Z"
+    },
+    {
+      "test_case_id": "TC-T05-1",
+      "requirement_id": "T05",
+      "finding_id": "F-T05-ambiguous",
+      "title": "Alarm notification reaches the designated staff in 30 s",
+      "preconditions": [
+        "Interpretation: 'appropriate staff' means the staff members assigned to the alarmed zone in the notification roster (on-duty zone responder and security supervisor)",
+        "Roster configured with a zone-A responder, a security supervisor and an unrelated staff member in zone B, each with a test phone/pager",
+        "Notification service running"
+      ],
+      "steps": [
+        "Raise a test alarm in zone A and record the time of raising",
+        "Record the time each test device receives a notification",
+        "Check the zone-B staff member's device for any notification"
+      ],
+      "expected_result": "The zone-A responder and the security supervisor each receive the notification within 30 s of the alarm being raised; the zone-B staff member receives 0 notifications.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:27Z"
+    },
+    {
+      "test_case_id": "TC-T06-1",
+      "requirement_id": "T06",
+      "finding_id": "F-T06-ambiguous",
+      "title": "Accepted credential types: cards and PIN codes",
+      "preconditions": [
+        "Interpretation: the accepted set is ISO/IEC 14443 proximity cards, 125 kHz EM4100 cards, magnetic stripe cards (ISO/IEC 7811) and numeric PIN codes of 4 to 8 digits",
+        "Access controller enrolled with one valid credential of each type linked to an authorized user",
+        "One unenrolled card of each type and one unenrolled PIN available"
+      ],
+      "steps": [
+        "Present each enrolled card type to the reader one at a time and record the controller decision",
+        "Enter the enrolled PIN on the keypad and record the decision",
+        "Present each unenrolled card type and the unenrolled PIN and record the decisions",
+        "Present a card of a format outside the listed set (e.g. a barcode card) and record the decision"
+      ],
+      "expected_result": "All 4 enrolled credential types (3 card formats and PIN) produce an ACCESS GRANTED event; all unenrolled credentials and the out-of-set format produce ACCESS DENIED; the tester records the exact list of accepted formats for the reviewer to confirm against the requirement owner's list.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:37Z"
+    },
+    {
+      "test_case_id": "TC-T07-1",
+      "requirement_id": "T07",
+      "finding_id": "F-T07-ambiguous",
+      "title": "Event acknowledgement actor and timing",
+      "preconditions": [
+        "Interpretation: the gateway acknowledges each event to the originating device within 2 seconds, and also forwards it to the server",
+        "Gateway connected to a test server and a simulated event source, with packet capture on both links"
+      ],
+      "steps": [
+        "Send 100 events from the simulated source to the gateway",
+        "Record in the capture the time each event is received by the gateway and the time an acknowledgement is sent by the gateway to the source",
+        "Confirm in the capture that each event is forwarded to the server",
+        "Repeat 20 events with the server disconnected and record whether the gateway still acknowledges"
+      ],
+      "expected_result": "For 100 of 100 events the gateway's acknowledgement is sent within 2 s of receipt and each event arrives at the server; with the server disconnected the result shows whether acknowledgement comes from the gateway or depends on the server, and this is recorded for the reviewer.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:37Z"
+    },
+    {
+      "test_case_id": "TC-T08-1",
+      "requirement_id": "T08",
+      "finding_id": "F-T08-missing_measure",
+      "title": "Dashboard load time",
+      "preconditions": [
+        "Dashboard deployed on the reference environment with typical production data volume",
+        "Signed-in operator, browser cache cleared before each load"
+      ],
+      "steps": [
+        "Open the dashboard URL 50 times",
+        "Record the time from navigation start to fully rendered dashboard for each load",
+        "Compute the 95th percentile"
+      ],
+      "expected_result": "At least 48 of 50 loads complete within 3 s (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:37Z"
+    },
+    {
+      "test_case_id": "TC-T09-1",
+      "requirement_id": "T09",
+      "finding_id": "F-T09-missing_measure",
+      "title": "Concurrent operator session capacity",
+      "preconditions": [
+        "System deployed on the reference environment",
+        "Load tool able to simulate operator logins and typical actions",
+        "Pass limit assumed: 500 concurrent sessions"
+      ],
+      "steps": [
+        "Ramp up to 500 concurrent authenticated operator sessions over 5 minutes",
+        "Each session performs one typical action every 10 s for 30 minutes",
+        "Record error rate and response time of the actions"
+      ],
+      "expected_result": "All 500 sessions remain active for 30 minutes with an error rate below 1% and 95th percentile response time under 3 s (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:37Z"
+    },
+    {
+      "test_case_id": "TC-T10-1",
+      "requirement_id": "T10",
+      "finding_id": "F-T10-missing_measure",
+      "title": "HVAC controller recovery time after power loss",
+      "preconditions": [
+        "HVAC controller running in normal operation with an active setpoint",
+        "Switchable power supply and a means of observing the controller's operating state"
+      ],
+      "steps": [
+        "Cut power to the controller for 60 s",
+        "Restore power and start a timer",
+        "Stop the timer when the controller reports normal operation and drives outputs to the setpoint",
+        "Repeat 5 times"
+      ],
+      "expected_result": "In all 5 runs the controller resumes normal operation within 120 s of power restoration (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:37Z"
+    },
+    {
+      "test_case_id": "TC-T11-1",
+      "requirement_id": "T11",
+      "finding_id": "F-T11-untestable",
+      "title": "Operator task completion on dashboard usability",
+      "preconditions": [
+        "Dashboard deployed in test environment with representative data",
+        "10 participants who are trained operators but have not used this dashboard",
+        "Written task list: acknowledge an alarm, filter events by site, export a daily report"
+      ],
+      "steps": [
+        "Give each participant the 3 tasks without coaching",
+        "Record for each task whether it was completed unaided and the time taken",
+        "Have each participant complete a 10-item System Usability Scale questionnaire",
+        "Calculate the task completion rate and the mean SUS score"
+      ],
+      "expected_result": "At least 90% of the 30 task attempts are completed without assistance, and the mean SUS score is at least 70 (assumed criterion - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:49Z"
+    },
+    {
+      "test_case_id": "TC-T12-1",
+      "requirement_id": "T12",
+      "finding_id": "F-T12-untestable",
+      "title": "Recovery from a defined set of injected faults",
+      "preconditions": [
+        "System running in a test environment with fault-injection tooling",
+        "Agreed fault list: process crash, network loss for 60 s, disk full, power cycle, invalid input message",
+        "Normal operating load applied"
+      ],
+      "steps": [
+        "Inject one fault from the list",
+        "Observe system behaviour and record the time until normal service resumes",
+        "Check logs for data loss and for an error entry describing the fault",
+        "Restore the environment and repeat for each remaining fault in the list"
+      ],
+      "expected_result": "For each of the 5 listed faults, service resumes within 60 s with 0 lost committed records and 1 logged error entry (assumed criterion - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:49Z"
+    },
+    {
+      "test_case_id": "TC-T13-1",
+      "requirement_id": "T13",
+      "finding_id": "F-T13-untestable",
+      "title": "Occupant data security checklist verification",
+      "preconditions": [
+        "System deployed in a test environment with synthetic occupant records",
+        "Security baseline chosen as OWASP ASVS Level 2 (assumed)",
+        "Penetration-test tooling available"
+      ],
+      "steps": [
+        "Run an automated vulnerability scan against all external interfaces",
+        "Attempt to read occupant data without authentication and with a low-privilege account",
+        "Capture network traffic and inspect for plaintext occupant data",
+        "Inspect the data store for encryption at rest"
+      ],
+      "expected_result": "0 critical or high vulnerabilities are reported, unauthorised reads return HTTP 401 or 403, 0 plaintext occupant fields are seen in captured traffic, and stored data is encrypted (assumed criterion - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:49Z"
+    },
+    {
+      "test_case_id": "TC-T14-1",
+      "requirement_id": "T14",
+      "finding_id": "F-T14-missing_measure",
+      "title": "Operator command response time",
+      "preconditions": [
+        "System running at nominal load on the reference hardware",
+        "Operator signed in to the interface",
+        "Timing instrumentation recording command send and acknowledgement"
+      ],
+      "steps": [
+        "Issue an operator command (for example, acknowledge an alarm) 100 times",
+        "Record the time from command submission to visible confirmation for each",
+        "Calculate the 95th percentile and the maximum"
+      ],
+      "expected_result": "The 95th percentile response time is at most 1 s and the maximum is at most 3 s (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:49Z"
+    },
+    {
+      "test_case_id": "TC-T14-2",
+      "requirement_id": "T14",
+      "finding_id": "F-T14-untestable",
+      "title": "Interface ease-of-use task success rate",
+      "preconditions": [
+        "Interface deployed in test environment",
+        "8 representative operators with no prior use of this interface",
+        "Task list: issue a command, change a setting, view event history"
+      ],
+      "steps": [
+        "Ask each operator to perform the 3 tasks without help",
+        "Record completion, number of errors and time per task",
+        "Administer a 10-item System Usability Scale questionnaire"
+      ],
+      "expected_result": "At least 90% of task attempts are completed unaided with at most 1 error each, and the mean SUS score is at least 70 (assumed criterion - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:49Z"
+    },
+    {
+      "test_case_id": "TC-T15-1",
+      "requirement_id": "T15",
+      "finding_id": "F-T15-ambiguous",
+      "title": "Alarm routing to the selected server",
+      "preconditions": [
+        "Interpretation: the appropriate server is the server assigned to the alarm's source site in the gateway routing table",
+        "Gateway configured with 2 servers, A for site 1 and B for site 2",
+        "Alarm events can be generated from both sites"
+      ],
+      "steps": [
+        "Generate 10 alarm events from site 1",
+        "Generate 10 alarm events from site 2",
+        "Inspect the received event logs on server A and server B"
+      ],
+      "expected_result": "Server A receives exactly the 10 site 1 events and server B receives exactly the 10 site 2 events, with 0 events delivered to the wrong server.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:49Z"
+    },
+    {
+      "test_case_id": "TC-T15-2",
+      "requirement_id": "T15",
+      "finding_id": "F-T15-missing_measure",
+      "title": "Alarm forwarding latency at gateway",
+      "preconditions": [
+        "Gateway and target server clocks synchronised within 10 ms",
+        "Gateway at nominal load",
+        "Routing configured to a reachable server"
+      ],
+      "steps": [
+        "Inject 200 alarm events at the gateway input, each with a timestamp",
+        "Record the arrival time of each event at the server",
+        "Calculate the forwarding delay for each event and the 99th percentile"
+      ],
+      "expected_result": "All 200 events are delivered, and the 99th percentile delay is at most 500 ms (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:49Z"
+    },
+    {
+      "test_case_id": "TC-T16-1",
+      "requirement_id": "T16",
+      "finding_id": "F-T16-potential_conflict-T17",
+      "title": "Access-event log existence at 91 days of age",
+      "preconditions": [
+        "Access-event log entry created with a known timestamp",
+        "Log retention/deletion jobs are enabled with default configuration",
+        "System clock can be advanced in a test environment"
+      ],
+      "steps": [
+        "Create an access-event log entry and record its ID and creation time",
+        "Advance the system clock to creation time + 91 days",
+        "Run or wait for the scheduled retention/deletion job to complete",
+        "Query the log store for the recorded entry ID"
+      ],
+      "expected_result": "Entry is found (T16 satisfied, T17 violated) or entry is not found (T17 satisfied, T16 violated); either outcome confirms the T16/T17 conflict for the reviewer.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:55Z"
+    },
+    {
+      "test_case_id": "TC-T17-1",
+      "requirement_id": "T17",
+      "finding_id": null,
+      "title": "Access-event log deleted after 90 days",
+      "preconditions": [
+        "Access-event log entry created with a known timestamp",
+        "Retention/deletion job enabled",
+        "System clock can be advanced in a test environment"
+      ],
+      "steps": [
+        "Create an access-event log entry and record its ID",
+        "Advance the system clock to creation time + 89 days and run the deletion job",
+        "Query the log store for the entry ID",
+        "Advance the system clock to creation time + 90 days plus 1 hour and run the deletion job",
+        "Query the log store for the entry ID again"
+      ],
+      "expected_result": "At 89 days the entry is present (1 match); after 90 days plus 1 hour the entry is absent (0 matches).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:55Z"
+    },
+    {
+      "test_case_id": "TC-T18-1",
+      "requirement_id": "T18",
+      "finding_id": "F-T18-duplicate_meaning-T19",
+      "title": "Email to facilities manager above 30 °C",
+      "preconditions": [
+        "A server room with a simulated temperature sensor",
+        "A facilities manager account with a verified email address",
+        "Current temperature set to 25 °C"
+      ],
+      "steps": [
+        "Set the simulated sensor reading to 30.0 °C and wait 5 minutes",
+        "Check the facilities manager's mailbox and the outgoing mail log",
+        "Set the simulated sensor reading to 30.5 °C",
+        "Check the mailbox and the outgoing mail log within 5 minutes"
+      ],
+      "expected_result": "No email is sent at 30.0 °C; exactly 1 email identifying the server room and temperature is sent to the facilities manager within 5 minutes of the 30.5 °C reading (shared behaviour of T18 and T19, which can be merged).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:55Z"
+    },
+    {
+      "test_case_id": "TC-T19-1",
+      "requirement_id": "T19",
+      "finding_id": null,
+      "title": "Email sent when server room exceeds 30 °C",
+      "preconditions": [
+        "Monitoring system running with a temperature sensor assigned to a server room",
+        "At least one facilities manager account with a verified email address is configured to receive alerts",
+        "Server room temperature reading is 25 °C and no alert emails have been sent",
+        "Outgoing mail log is accessible"
+      ],
+      "steps": [
+        "Set the sensor input (or simulator) to 29.9 °C and wait 2 minutes",
+        "Check the outgoing mail log and the facilities manager's inbox",
+        "Set the sensor input to 30.5 °C",
+        "Wait up to 5 minutes, then check the outgoing mail log and the facilities manager's inbox"
+      ],
+      "expected_result": "No email is sent at 29.9 °C. After the reading is set to 30.5 °C, at least 1 email addressed to each configured facilities manager is logged and received within 5 minutes, and it states the server room identity and a temperature value above 30 °C.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-19T19:15:58Z"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "T01",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T02",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T03",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T04",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T05",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T06",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T07",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T08",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T09",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T10",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T11",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T12",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T13",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T14",
+      "status": "generated",
+      "tests_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T15",
+      "status": "generated",
+      "tests_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T16",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T17",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T18",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "T19",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ],
+  "rejected": [],
+  "calls": [
+    {
+      "ts": "2026-10-19T19:15:27Z",
+      "run_id": "tg-20261019T191516Z-a2622d",
+      "batch_id": "tg-20261019T191516Z-a2622d-T001",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"T01\">\n<text>\nThe access controller shall energize the door-release relay within 500 ms of receiving a valid badge read event.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"T02\">\n<text>\nThe HVAC controller shall hold each zone's air temperature within ±1.0 °C of the zone setpoint, as measured by the zone sensor.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"T03\">\n<text>\nThe system shall encrypt all badge data in transit using TLS 1.2 or later.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"T04\">\n<text>\nThe dashboard shall display the current status of each fire-alarm zone and refresh that status at least once every 5 seconds.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"T05\">\n<text>\nThe system shall notify the appropriate staff within 30 seconds of an alarm being raised.\n</text>\n<findings>\n<finding id=\"F-T05-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"the appropriate staff\">It is not stated which staff role or person is to be notified.</finding>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "T01",
+            "finding_id": null,
+            "title": "Door-release relay energizes within 500 ms of badge read",
+            "preconditions": [
+              "Access controller powered and connected to a door-release relay",
+              "A badge registered as valid with access to the test door",
+              "Oscilloscope or logic analyzer connected to the badge-read event line and the relay coil output"
+            ],
+            "steps": [
+              "Present the valid badge to the reader 20 times, at least 5 s apart",
+              "For each presentation, record the timestamp of the valid badge read event and the timestamp of relay coil energizing",
+              "Compute the elapsed time for each presentation"
+            ],
+            "expected_result": "In all 20 presentations the relay energizes 500 ms or less after the valid badge read event; maximum measured latency is at most 500 ms."
+          },
+          {
+            "requirement_id": "T02",
+            "finding_id": null,
+            "title": "Zone temperature held within ±1.0 °C of setpoint",
+            "preconditions": [
+              "HVAC controller running in a test zone with a calibrated reference zone sensor",
+              "Zone setpoint set to 22.0 °C",
+              "Zone has reached steady state and normal occupancy load is simulated"
+            ],
+            "steps": [
+              "Log zone sensor temperature every 10 s for 4 hours",
+              "Change the setpoint to 24.0 °C and continue logging for 2 hours after the transition settles",
+              "Compare every logged sample with the active setpoint"
+            ],
+            "expected_result": "100% of logged samples after settling are within ±1.0 °C of the active setpoint (21.0 to 23.0 °C for 22.0 °C; 23.0 to 25.0 °C for 24.0 °C)."
+          },
+          {
+            "requirement_id": "T03",
+            "finding_id": null,
+            "title": "Badge data in transit uses TLS 1.2 or later",
+            "preconditions": [
+              "System deployed in test environment with a packet capture point between the badge reader and the server",
+              "TLS scanning tool (e.g. nmap ssl-enum-ciphers or testssl.sh) available"
+            ],
+            "steps": [
+              "Start packet capture and present a valid badge so badge data is transmitted",
+              "Inspect the capture for the negotiated TLS version and for any plaintext badge ID",
+              "Attempt connections to the badge-data endpoint forcing TLS 1.0, TLS 1.1 and SSL 3.0",
+              "Attempt a connection forcing TLS 1.2 and another forcing TLS 1.3"
+            ],
+            "expected_result": "Captured traffic contains 0 plaintext occurrences of the badge ID; TLS 1.0, TLS 1.1 and SSL 3.0 handshakes are rejected; TLS 1.2 and TLS 1.3 handshakes succeed."
+          },
+          {
+            "requirement_id": "T04",
+            "finding_id": null,
+            "title": "Fire-alarm zone status display and 5 s refresh",
+            "preconditions": [
+              "Dashboard connected to a fire-alarm panel simulator with at least 3 zones",
+              "All zones in NORMAL state",
+              "Browser developer tools or network log recording refresh timing"
+            ],
+            "steps": [
+              "Open the dashboard and confirm each zone shows its current status",
+              "Observe the status refresh requests for 5 minutes and record the interval between consecutive updates",
+              "Set one zone to ALARM on the simulator and record the time until the dashboard shows ALARM for that zone"
+            ],
+            "expected_result": "Every zone shows its current status; the interval between consecutive refreshes is 5 s or less for all intervals in 5 minutes; the changed zone shows ALARM within 5 s of the simulator change."
+          },
+          {
+            "requirement_id": "T05",
+            "finding_id": "F-T05-ambiguous",
+            "title": "Alarm notification reaches the designated staff in 30 s",
+            "preconditions": [
+              "Interpretation: 'appropriate staff' means the staff members assigned to the alarmed zone in the notification roster (on-duty zone responder and security supervisor)",
+              "Roster configured with a zone-A responder, a security supervisor and an unrelated staff member in zone B, each with a test phone/pager",
+              "Notification service running"
+            ],
+            "steps": [
+              "Raise a test alarm in zone A and record the time of raising",
+              "Record the time each test device receives a notification",
+              "Check the zone-B staff member's device for any notification"
+            ],
+            "expected_result": "The zone-A responder and the security supervisor each receive the notification within 30 s of the alarm being raised; the zone-B staff member receives 0 notifications."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 10.566,
+      "input_tokens": 3238,
+      "output_tokens": 1493,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-19T19:15:37Z",
+      "run_id": "tg-20261019T191516Z-a2622d",
+      "batch_id": "tg-20261019T191516Z-a2622d-T002",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"T06\">\n<text>\nThe access controller shall accept standard card formats, PIN codes, and so on.\n</text>\n<findings>\n<finding id=\"F-T06-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"and so on\">Open-ended list; the full set of accepted credential types cannot be determined. 'Standard card formats' is also undefined.</finding>\n</findings>\n</requirement>\n<requirement id=\"T07\">\n<text>\nThe gateway shall forward events to the server, and it shall acknowledge them within 2 seconds.\n</text>\n<findings>\n<finding id=\"F-T07-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"it shall acknowledge them\">Unclear whether 'it' is the gateway or the server, so the acknowledging actor is ambiguous.</finding>\n</findings>\n</requirement>\n<requirement id=\"T08\">\n<text>\nThe dashboard shall load quickly.\n</text>\n<findings>\n<finding id=\"F-T08-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"load quickly\">No load-time limit is given; a bound such as 'within 3 seconds' would make this verifiable.</finding>\n</findings>\n</requirement>\n<requirement id=\"T09\">\n<text>\nThe system shall support a large number of concurrent operator sessions.\n</text>\n<findings>\n<finding id=\"F-T09-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"a large number of concurrent operator sessions\">No number of concurrent sessions is given; a specific count would make this verifiable.</finding>\n</findings>\n</requirement>\n<requirement id=\"T10\">\n<text>\nThe HVAC controller shall resume normal operation after a power loss within a reasonable amount of time.\n</text>\n<findings>\n<finding id=\"F-T10-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"within a reasonable amount of time\">No time limit is given for resuming operation; a specific duration would make it verifiable.</finding>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "T06",
+            "finding_id": "F-T06-ambiguous",
+            "title": "Accepted credential types: cards and PIN codes",
+            "preconditions": [
+              "Interpretation: the accepted set is ISO/IEC 14443 proximity cards, 125 kHz EM4100 cards, magnetic stripe cards (ISO/IEC 7811) and numeric PIN codes of 4 to 8 digits",
+              "Access controller enrolled with one valid credential of each type linked to an authorized user",
+              "One unenrolled card of each type and one unenrolled PIN available"
+            ],
+            "steps": [
+              "Present each enrolled card type to the reader one at a time and record the controller decision",
+              "Enter the enrolled PIN on the keypad and record the decision",
+              "Present each unenrolled card type and the unenrolled PIN and record the decisions",
+              "Present a card of a format outside the listed set (e.g. a barcode card) and record the decision"
+            ],
+            "expected_result": "All 4 enrolled credential types (3 card formats and PIN) produce an ACCESS GRANTED event; all unenrolled credentials and the out-of-set format produce ACCESS DENIED; the tester records the exact list of accepted formats for the reviewer to confirm against the requirement owner's list."
+          },
+          {
+            "requirement_id": "T07",
+            "finding_id": "F-T07-ambiguous",
+            "title": "Event acknowledgement actor and timing",
+            "preconditions": [
+              "Interpretation: the gateway acknowledges each event to the originating device within 2 seconds, and also forwards it to the server",
+              "Gateway connected to a test server and a simulated event source, with packet capture on both links"
+            ],
+            "steps": [
+              "Send 100 events from the simulated source to the gateway",
+              "Record in the capture the time each event is received by the gateway and the time an acknowledgement is sent by the gateway to the source",
+              "Confirm in the capture that each event is forwarded to the server",
+              "Repeat 20 events with the server disconnected and record whether the gateway still acknowledges"
+            ],
+            "expected_result": "For 100 of 100 events the gateway's acknowledgement is sent within 2 s of receipt and each event arrives at the server; with the server disconnected the result shows whether acknowledgement comes from the gateway or depends on the server, and this is recorded for the reviewer."
+          },
+          {
+            "requirement_id": "T08",
+            "finding_id": "F-T08-missing_measure",
+            "title": "Dashboard load time",
+            "preconditions": [
+              "Dashboard deployed on the reference environment with typical production data volume",
+              "Signed-in operator, browser cache cleared before each load"
+            ],
+            "steps": [
+              "Open the dashboard URL 50 times",
+              "Record the time from navigation start to fully rendered dashboard for each load",
+              "Compute the 95th percentile"
+            ],
+            "expected_result": "At least 48 of 50 loads complete within 3 s (assumed threshold - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "T09",
+            "finding_id": "F-T09-missing_measure",
+            "title": "Concurrent operator session capacity",
+            "preconditions": [
+              "System deployed on the reference environment",
+              "Load tool able to simulate operator logins and typical actions",
+              "Pass limit assumed: 500 concurrent sessions"
+            ],
+            "steps": [
+              "Ramp up to 500 concurrent authenticated operator sessions over 5 minutes",
+              "Each session performs one typical action every 10 s for 30 minutes",
+              "Record error rate and response time of the actions"
+            ],
+            "expected_result": "All 500 sessions remain active for 30 minutes with an error rate below 1% and 95th percentile response time under 3 s (assumed threshold - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "T10",
+            "finding_id": "F-T10-missing_measure",
+            "title": "HVAC controller recovery time after power loss",
+            "preconditions": [
+              "HVAC controller running in normal operation with an active setpoint",
+              "Switchable power supply and a means of observing the controller's operating state"
+            ],
+            "steps": [
+              "Cut power to the controller for 60 s",
+              "Restore power and start a timer",
+              "Stop the timer when the controller reports normal operation and drives outputs to the setpoint",
+              "Repeat 5 times"
+            ],
+            "expected_result": "In all 5 runs the controller resumes normal operation within 120 s of power restoration (assumed threshold - confirm with requirement owner)."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 9.9842,
+      "input_tokens": 3513,
+      "output_tokens": 1459,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-19T19:15:49Z",
+      "run_id": "tg-20261019T191516Z-a2622d",
+      "batch_id": "tg-20261019T191516Z-a2622d-T003",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"T11\">\n<text>\nThe operator dashboard shall be user-friendly and intuitive.\n</text>\n<findings>\n<finding id=\"F-T11-untestable\" issue_type=\"untestable\" evidence_quote=\"user-friendly and intuitive\">Subjective wording with no acceptance criterion; no single number fixes it.</finding>\n</findings>\n</requirement>\n<requirement id=\"T12\">\n<text>\nThe system shall be robust against all possible failures.\n</text>\n<findings>\n<finding id=\"F-T12-untestable\" issue_type=\"untestable\" evidence_quote=\"robust against all possible failures\">Absolute and unbounded; all possible failures cannot be enumerated or verified.</finding>\n</findings>\n</requirement>\n<requirement id=\"T13\">\n<text>\nThe system shall provide the best possible security for occupant data.\n</text>\n<findings>\n<finding id=\"F-T13-untestable\" issue_type=\"untestable\" evidence_quote=\"the best possible security\">Absolute, unbounded wording with no verifiable criterion for security.</finding>\n</findings>\n</requirement>\n<requirement id=\"T14\">\n<text>\nThe system shall provide an easy-to-use interface and respond quickly to operator commands.\n</text>\n<findings>\n<finding id=\"F-T14-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"respond quickly\">No response-time limit is given for operator commands.</finding>\n<finding id=\"F-T14-untestable\" issue_type=\"untestable\" evidence_quote=\"easy-to-use interface\">Subjective wording with no acceptance criterion.</finding>\n</findings>\n</requirement>\n<requirement id=\"T15\">\n<text>\nThe gateway shall forward alarm events to the appropriate server in a timely manner.\n</text>\n<findings>\n<finding id=\"F-T15-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"the appropriate server\">It is not stated which server, or by what rule it is selected.</finding>\n<finding id=\"F-T15-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"in a timely manner\">No time limit is given for forwarding alarm events.</finding>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "T11",
+            "finding_id": "F-T11-untestable",
+            "title": "Operator task completion on dashboard usability",
+            "preconditions": [
+              "Dashboard deployed in test environment with representative data",
+              "10 participants who are trained operators but have not used this dashboard",
+              "Written task list: acknowledge an alarm, filter events by site, export a daily report"
+            ],
+            "steps": [
+              "Give each participant the 3 tasks without coaching",
+              "Record for each task whether it was completed unaided and the time taken",
+              "Have each participant complete a 10-item System Usability Scale questionnaire",
+              "Calculate the task completion rate and the mean SUS score"
+            ],
+            "expected_result": "At least 90% of the 30 task attempts are completed without assistance, and the mean SUS score is at least 70 (assumed criterion - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "T12",
+            "finding_id": "F-T12-untestable",
+            "title": "Recovery from a defined set of injected faults",
+            "preconditions": [
+              "System running in a test environment with fault-injection tooling",
+              "Agreed fault list: process crash, network loss for 60 s, disk full, power cycle, invalid input message",
+              "Normal operating load applied"
+            ],
+            "steps": [
+              "Inject one fault from the list",
+              "Observe system behaviour and record the time until normal service resumes",
+              "Check logs for data loss and for an error entry describing the fault",
+              "Restore the environment and repeat for each remaining fault in the list"
+            ],
+            "expected_result": "For each of the 5 listed faults, service resumes within 60 s with 0 lost committed records and 1 logged error entry (assumed criterion - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "T13",
+            "finding_id": "F-T13-untestable",
+            "title": "Occupant data security checklist verification",
+            "preconditions": [
+              "System deployed in a test environment with synthetic occupant records",
+              "Security baseline chosen as OWASP ASVS Level 2 (assumed)",
+              "Penetration-test tooling available"
+            ],
+            "steps": [
+              "Run an automated vulnerability scan against all external interfaces",
+              "Attempt to read occupant data without authentication and with a low-privilege account",
+              "Capture network traffic and inspect for plaintext occupant data",
+              "Inspect the data store for encryption at rest"
+            ],
+            "expected_result": "0 critical or high vulnerabilities are reported, unauthorised reads return HTTP 401 or 403, 0 plaintext occupant fields are seen in captured traffic, and stored data is encrypted (assumed criterion - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "T14",
+            "finding_id": "F-T14-missing_measure",
+            "title": "Operator command response time",
+            "preconditions": [
+              "System running at nominal load on the reference hardware",
+              "Operator signed in to the interface",
+              "Timing instrumentation recording command send and acknowledgement"
+            ],
+            "steps": [
+              "Issue an operator command (for example, acknowledge an alarm) 100 times",
+              "Record the time from command submission to visible confirmation for each",
+              "Calculate the 95th percentile and the maximum"
+            ],
+            "expected_result": "The 95th percentile response time is at most 1 s and the maximum is at most 3 s (assumed threshold - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "T14",
+            "finding_id": "F-T14-untestable",
+            "title": "Interface ease-of-use task success rate",
+            "preconditions": [
+              "Interface deployed in test environment",
+              "8 representative operators with no prior use of this interface",
+              "Task list: issue a command, change a setting, view event history"
+            ],
+            "steps": [
+              "Ask each operator to perform the 3 tasks without help",
+              "Record completion, number of errors and time per task",
+              "Administer a 10-item System Usability Scale questionnaire"
+            ],
+            "expected_result": "At least 90% of task attempts are completed unaided with at most 1 error each, and the mean SUS score is at least 70 (assumed criterion - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "T15",
+            "finding_id": "F-T15-ambiguous",
+            "title": "Alarm routing to the selected server",
+            "preconditions": [
+              "Interpretation: the appropriate server is the server assigned to the alarm's source site in the gateway routing table",
+              "Gateway configured with 2 servers, A for site 1 and B for site 2",
+              "Alarm events can be generated from both sites"
+            ],
+            "steps": [
+              "Generate 10 alarm events from site 1",
+              "Generate 10 alarm events from site 2",
+              "Inspect the received event logs on server A and server B"
+            ],
+            "expected_result": "Server A receives exactly the 10 site 1 events and server B receives exactly the 10 site 2 events, with 0 events delivered to the wrong server."
+          },
+          {
+            "requirement_id": "T15",
+            "finding_id": "F-T15-missing_measure",
+            "title": "Alarm forwarding latency at gateway",
+            "preconditions": [
+              "Gateway and target server clocks synchronised within 10 ms",
+              "Gateway at nominal load",
+              "Routing configured to a reachable server"
+            ],
+            "steps": [
+              "Inject 200 alarm events at the gateway input, each with a timestamp",
+              "Record the arrival time of each event at the server",
+              "Calculate the forwarding delay for each event and the 99th percentile"
+            ],
+            "expected_result": "All 200 events are delivered, and the 99th percentile delay is at most 500 ms (assumed threshold - confirm with requirement owner)."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 12.5921,
+      "input_tokens": 3555,
+      "output_tokens": 1792,
+      "accepted": 7,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-19T19:15:55Z",
+      "run_id": "tg-20261019T191516Z-a2622d",
+      "batch_id": "tg-20261019T191516Z-a2622d-T004",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "T16",
+        "T17",
+        "T18",
+        "T19"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"T16\">\n<text>\nThe system shall retain access-event logs for 365 days.\n</text>\n<findings>\n<finding id=\"F-T16-potential_conflict-T17\" issue_type=\"potential_conflict\" related_requirement_id=\"T17\" evidence_quote=\"retain access-event logs for 365 days\">T17 deletes the same access-event logs after 90 days, so they cannot also be retained for 365 days.</finding>\n</findings>\n<related_requirement id=\"T17\">\nThe system shall delete access-event logs 90 days after they are created.\n</related_requirement>\n</requirement>\n<requirement id=\"T17\">\n<text>\nThe system shall delete access-event logs 90 days after they are created.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"T18\">\n<text>\nThe system shall send an email to the facilities manager when a server-room temperature exceeds 30 °C.\n</text>\n<findings>\n<finding id=\"F-T18-duplicate_meaning-T19\" issue_type=\"duplicate_meaning\" related_requirement_id=\"T19\" evidence_quote=\"send an email to the facilities manager when a server-room temperature exceeds 30 °C\">T19 demands the same email notification to facilities managers at the same 30 °C threshold, worded differently.</finding>\n</findings>\n<related_requirement id=\"T19\">\nFacilities managers must be notified by email if the temperature in a server room goes above 30 °C.\n</related_requirement>\n</requirement>\n<requirement id=\"T19\">\n<text>\nFacilities managers must be notified by email if the temperature in a server room goes above 30 °C.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "T16",
+            "finding_id": "F-T16-potential_conflict-T17",
+            "title": "Access-event log existence at 91 days of age",
+            "preconditions": [
+              "Access-event log entry created with a known timestamp",
+              "Log retention/deletion jobs are enabled with default configuration",
+              "System clock can be advanced in a test environment"
+            ],
+            "steps": [
+              "Create an access-event log entry and record its ID and creation time",
+              "Advance the system clock to creation time + 91 days",
+              "Run or wait for the scheduled retention/deletion job to complete",
+              "Query the log store for the recorded entry ID"
+            ],
+            "expected_result": "Entry is found (T16 satisfied, T17 violated) or entry is not found (T17 satisfied, T16 violated); either outcome confirms the T16/T17 conflict for the reviewer."
+          },
+          {
+            "requirement_id": "T17",
+            "finding_id": null,
+            "title": "Access-event log deleted after 90 days",
+            "preconditions": [
+              "Access-event log entry created with a known timestamp",
+              "Retention/deletion job enabled",
+              "System clock can be advanced in a test environment"
+            ],
+            "steps": [
+              "Create an access-event log entry and record its ID",
+              "Advance the system clock to creation time + 89 days and run the deletion job",
+              "Query the log store for the entry ID",
+              "Advance the system clock to creation time + 90 days plus 1 hour and run the deletion job",
+              "Query the log store for the entry ID again"
+            ],
+            "expected_result": "At 89 days the entry is present (1 match); after 90 days plus 1 hour the entry is absent (0 matches)."
+          },
+          {
+            "requirement_id": "T18",
+            "finding_id": "F-T18-duplicate_meaning-T19",
+            "title": "Email to facilities manager above 30 °C",
+            "preconditions": [
+              "A server room with a simulated temperature sensor",
+              "A facilities manager account with a verified email address",
+              "Current temperature set to 25 °C"
+            ],
+            "steps": [
+              "Set the simulated sensor reading to 30.0 °C and wait 5 minutes",
+              "Check the facilities manager's mailbox and the outgoing mail log",
+              "Set the simulated sensor reading to 30.5 °C",
+              "Check the mailbox and the outgoing mail log within 5 minutes"
+            ],
+            "expected_result": "No email is sent at 30.0 °C; exactly 1 email identifying the server room and temperature is sent to the facilities manager within 5 minutes of the 30.5 °C reading (shared behaviour of T18 and T19, which can be merged)."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 5.552,
+      "input_tokens": 3378,
+      "output_tokens": 860,
+      "accepted": 3,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-19T19:15:58Z",
+      "run_id": "tg-20261019T191516Z-a2622d",
+      "batch_id": "tg-20261019T191516Z-a2622d-T005",
+      "attempt": 2,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "T19"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"T19\">\n<text>\nFacilities managers must be notified by email if the temperature in a server room goes above 30 °C.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "T19",
+            "finding_id": null,
+            "title": "Email sent when server room exceeds 30 °C",
+            "preconditions": [
+              "Monitoring system running with a temperature sensor assigned to a server room",
+              "At least one facilities manager account with a verified email address is configured to receive alerts",
+              "Server room temperature reading is 25 °C and no alert emails have been sent",
+              "Outgoing mail log is accessible"
+            ],
+            "steps": [
+              "Set the sensor input (or simulator) to 29.9 °C and wait 2 minutes",
+              "Check the outgoing mail log and the facilities manager's inbox",
+              "Set the sensor input to 30.5 °C",
+              "Wait up to 5 minutes, then check the outgoing mail log and the facilities manager's inbox"
+            ],
+            "expected_result": "No email is sent at 29.9 °C. After the reading is set to 30.5 °C, at least 1 email addressed to each configured facilities manager is logged and received within 5 minutes, and it states the server room identity and a temperature value above 30 °C."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 3.259,
+      "input_tokens": 2890,
+      "output_tokens": 386,
+      "accepted": 1,
+      "rejected": 0
+    }
+  ]
+}

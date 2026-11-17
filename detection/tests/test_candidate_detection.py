@@ -1,23 +1,26 @@
+"""The stand-in candidate-pair detector used until Student B's module lands.
 
+It only has to be good enough to offer plausible pairs: near-identical wording becomes a pair,
+unrelated requirements do not, and an empty document does not raise.
+"""
 from specflow_detect.candidate_detection import detect_candidates
-def test_detects_similar_requirements():
-    requirements = [
+
+
+def test_near_identical_requirements_become_a_pair_and_unrelated_ones_do_not():
+    near_identical = [
         {"requirement_id": "T1", "text": "The system shall allow users to reset their passwords."},
         {"requirement_id": "T2", "text": "The system shall allow users to reset their password."},
     ]
-    pairs = detect_candidates(requirements)
+    pairs = detect_candidates(near_identical)
     assert len(pairs) == 1
-    assert pairs[0]["id_a"] == "T1"
-    assert pairs[0]["id_b"] == "T2"
+    assert (pairs[0]["id_a"], pairs[0]["id_b"]) == ("T1", "T2")
     assert pairs[0]["suspected_type"] == "duplicate"
-def test_ignores_unrelated_requirements():
-    requirements = [
+
+    unrelated = [
         {"requirement_id": "T1", "text": "The system shall encrypt stored passwords."},
         {"requirement_id": "T2", "text": "The dashboard shall display monthly sales charts."},
     ]
-    pairs = detect_candidates(requirements)
-    assert len(pairs) == 0
-def test_handles_empty_requirements():
+    assert detect_candidates(unrelated) == []
     assert detect_candidates([]) == []
 
 

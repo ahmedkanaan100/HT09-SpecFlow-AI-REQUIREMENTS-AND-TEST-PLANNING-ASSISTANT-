@@ -1,0 +1,692 @@
+{
+  "schema_version": "1.0.0",
+  "exported_at": "2026-11-16T01:47:35Z",
+  "findings": [
+    {
+      "finding_id": "F-G03-missing_measure",
+      "requirement_id": "G03",
+      "issue_type": "missing_measure",
+      "evidence_quote": "quickly",
+      "evidence_char_start": 45,
+      "evidence_char_end": 52,
+      "confidence": 0.92,
+      "explanation": "No reconnection time limit is given; a bound such as 'within 10 seconds' would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:11Z"
+    },
+    {
+      "finding_id": "F-G05-untestable",
+      "requirement_id": "G05",
+      "issue_type": "untestable",
+      "evidence_quote": "robust against all possible network faults",
+      "evidence_char_start": 33,
+      "evidence_char_end": 75,
+      "confidence": 0.92,
+      "explanation": "Absolute, unbounded wording ('robust', 'all possible faults'); no single number fixes it and it cannot be verified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:11Z"
+    },
+    {
+      "finding_id": "F-G07-ambiguous",
+      "requirement_id": "G07",
+      "issue_type": "ambiguous",
+      "evidence_quote": "it shall acknowledge receipt",
+      "evidence_char_start": 58,
+      "evidence_char_end": 86,
+      "confidence": 0.8,
+      "explanation": "The pronoun 'it' could refer to the controller or the server (or the event); who acknowledges receipt is unclear.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:11Z"
+    },
+    {
+      "finding_id": "F-G08-ambiguous",
+      "requirement_id": "G08",
+      "issue_type": "ambiguous",
+      "evidence_quote": "normal operation",
+      "evidence_char_start": 28,
+      "evidence_char_end": 44,
+      "confidence": 0.5,
+      "explanation": "'Normal operation' is not defined, so the completion condition for resuming is unclear.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:11Z"
+    },
+    {
+      "finding_id": "F-G10-missing_measure",
+      "requirement_id": "G10",
+      "issue_type": "missing_measure",
+      "evidence_quote": "a sufficient period",
+      "evidence_char_start": 48,
+      "evidence_char_end": 67,
+      "confidence": 0.9,
+      "explanation": "No retention duration is given; a single bound such as '90 days' would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:16Z"
+    },
+    {
+      "finding_id": "F-G11-duplicate_meaning-G23",
+      "requirement_id": "G11",
+      "issue_type": "duplicate_meaning",
+      "evidence_quote": "The controller shall sound the local buzzer for 10 seconds when a door is forced open.",
+      "evidence_char_start": 0,
+      "evidence_char_end": 86,
+      "confidence": 0.93,
+      "explanation": "G23 demands the same behaviour (buzzer sounds 10 seconds when a door is forced open) with the same threshold, only reworded; one is redundant.",
+      "related_requirement_id": "G23",
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:32Z"
+    },
+    {
+      "finding_id": "F-G14-untestable",
+      "requirement_id": "G14",
+      "issue_type": "untestable",
+      "evidence_quote": "easy for facilities staff to use",
+      "evidence_char_start": 31,
+      "evidence_char_end": 63,
+      "confidence": 0.88,
+      "explanation": "Subjective usability wording with no acceptance criterion; no single number fixes it.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:16Z"
+    },
+    {
+      "finding_id": "F-G16-ambiguous",
+      "requirement_id": "G16",
+      "issue_type": "ambiguous",
+      "evidence_quote": "the appropriate team",
+      "evidence_char_start": 23,
+      "evidence_char_end": 43,
+      "confidence": 0.8,
+      "explanation": "It is not stated which team receives the alert, so the recipient cannot be identified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:16Z"
+    },
+    {
+      "finding_id": "F-G18-missing_measure",
+      "requirement_id": "G18",
+      "issue_type": "missing_measure",
+      "evidence_quote": "smoothly",
+      "evidence_char_start": 35,
+      "evidence_char_end": 43,
+      "confidence": 0.8,
+      "explanation": "No ramp-rate or step limit is given; a bound such as a maximum speed change per second would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:19Z"
+    },
+    {
+      "finding_id": "F-G20-potential_conflict-G31",
+      "requirement_id": "G20",
+      "issue_type": "potential_conflict",
+      "evidence_quote": "The system shall retain zone telemetry for 24 months.",
+      "evidence_char_start": 0,
+      "evidence_char_end": 53,
+      "confidence": 0.9,
+      "explanation": "G31 requires deleting zone telemetry 12 months after recording, while G20 requires retaining it 24 months; both cannot hold for the same data.",
+      "related_requirement_id": "G31",
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:32Z"
+    },
+    {
+      "finding_id": "F-G21-untestable",
+      "requirement_id": "G21",
+      "issue_type": "untestable",
+      "evidence_quote": "all relevant information",
+      "evidence_char_start": 28,
+      "evidence_char_end": 52,
+      "confidence": 0.88,
+      "explanation": "What counts as relevant is subjective and unbounded; no single number fixes it, so the information set must be enumerated.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:19Z"
+    },
+    {
+      "finding_id": "F-G25-missing_measure",
+      "requirement_id": "G25",
+      "issue_type": "missing_measure",
+      "evidence_quote": "frequently",
+      "evidence_char_start": 43,
+      "evidence_char_end": 53,
+      "confidence": 0.92,
+      "explanation": "No refresh interval is given; a bound such as 'every 5 seconds' would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:22Z"
+    },
+    {
+      "finding_id": "F-G27-ambiguous",
+      "requirement_id": "G27",
+      "issue_type": "ambiguous",
+      "evidence_quote": "the next level",
+      "evidence_char_start": 53,
+      "evidence_char_end": 67,
+      "confidence": 0.5,
+      "explanation": "Escalation levels are not defined in the text, so the target of escalation cannot be identified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:22Z"
+    },
+    {
+      "finding_id": "F-G27-missing_measure",
+      "requirement_id": "G27",
+      "issue_type": "missing_measure",
+      "evidence_quote": "a short delay",
+      "evidence_char_start": 74,
+      "evidence_char_end": 87,
+      "confidence": 0.9,
+      "explanation": "No escalation delay is specified; a single time limit would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:22Z"
+    },
+    {
+      "finding_id": "F-G29-untestable",
+      "requirement_id": "G29",
+      "issue_type": "untestable",
+      "evidence_quote": "intuitive for new operators",
+      "evidence_char_start": 53,
+      "evidence_char_end": 80,
+      "confidence": 0.88,
+      "explanation": "Subjective wording with no acceptance criterion; no single number fixes it.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:22Z"
+    },
+    {
+      "finding_id": "F-G33-ambiguous",
+      "requirement_id": "G33",
+      "issue_type": "ambiguous",
+      "evidence_quote": "they shall be recorded",
+      "evidence_char_start": 49,
+      "evidence_char_end": 71,
+      "confidence": 0.6,
+      "explanation": "The pronoun 'they' could refer to the operators or the alarms; the intended referent is unclear.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:26Z"
+    },
+    {
+      "finding_id": "F-G36-missing_measure",
+      "requirement_id": "G36",
+      "issue_type": "missing_measure",
+      "evidence_quote": "a reasonable amount of time",
+      "evidence_char_start": 53,
+      "evidence_char_end": 80,
+      "confidence": 0.92,
+      "explanation": "No buffering duration is given; a single bound such as 'at least 4 hours' would make it verifiable.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:26Z"
+    },
+    {
+      "finding_id": "F-G39-ambiguous",
+      "requirement_id": "G39",
+      "issue_type": "ambiguous",
+      "evidence_quote": "etc.",
+      "evidence_char_start": 83,
+      "evidence_char_end": 87,
+      "confidence": 0.88,
+      "explanation": "Open-ended list leaves the further required behaviours unidentified.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:26Z"
+    },
+    {
+      "finding_id": "F-G39-ambiguous-2",
+      "requirement_id": "G39",
+      "issue_type": "ambiguous",
+      "evidence_quote": "the configured limit",
+      "evidence_char_start": 48,
+      "evidence_char_end": 68,
+      "confidence": 0.55,
+      "explanation": "The limit is not identified or given a default or value, so the compression threshold cannot be determined from the text.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:26Z"
+    },
+    {
+      "finding_id": "F-G42-untestable",
+      "requirement_id": "G42",
+      "issue_type": "untestable",
+      "evidence_quote": "best possible throughput",
+      "evidence_char_start": 30,
+      "evidence_char_end": 54,
+      "confidence": 0.9,
+      "explanation": "Absolute, unbounded wording; 'best possible' cannot be verified and no single number fixes it without rewriting.",
+      "related_requirement_id": null,
+      "status": "pending",
+      "prompt_version": "detect_v2",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-11-16T01:47:30Z"
+    }
+  ],
+  "checks": [
+    {
+      "check_key": "G01",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G02",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G03",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G04",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G05",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G06",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G07",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G08",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G09",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G10",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G11",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G11~G23",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G12",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G13",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G14",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G15",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G16",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G17",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G18",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G19",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G20",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G20~G31",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G21",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G22",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G23",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G24",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G25",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G26",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G27",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G28",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G29",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G30",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G31",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G32",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G33",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G34",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G35",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G35~G44",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G36",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G37",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G38",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G39",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G40",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G40~G43",
+      "kind": "pair",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G41",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G42",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G43",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "check_key": "G44",
+      "kind": "requirement",
+      "status": "checked",
+      "findings_count": 0,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ]
+}

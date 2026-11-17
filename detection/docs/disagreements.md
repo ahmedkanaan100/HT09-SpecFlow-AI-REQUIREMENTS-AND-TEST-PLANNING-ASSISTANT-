@@ -24,3 +24,71 @@
 - [ ] Update `data/week3_hand_tagged_set.json` where the final label differs from Amyn Jiwani's tag (and re-run `python scripts/prepare_stubs.py`).
 - [ ] Update `docs/defining_terms_student_c.md` and `prompts/detect_v1.md` if a rule changed. A prompt change is a **new version file** (`detect_v2.md`), never an in-place edit of v1.
 - [ ] Re-run the Week 4 evaluation so the baseline reflects the reconciled labels.
+
+---
+
+# Week 8 adversarial set - adjudication log
+
+Disagreements between a **hand label** and a **real model run**, rather than between two people. Same
+resolution key: *D* = an existing rule in Defining Terms decides it (cite it) | *W* = rule unclear, wording
+change proposed | *N* = no rule covers it | *X* = judgement call.
+
+## 1. AD17 - "no time limit for the alarm SMS" - RESOLVED (D), label stands
+
+| | |
+|---|---|
+| **Requirement** | AD17: *"When a fire alarm activates, an SMS shall be sent to the technician who is on call."* |
+| **Hand label** | clean (the requirement is a member of the AD16~AD17 duplicate pair) |
+| **Run of 29 Oct 2026** | `missing_measure`, quote *"an SMS shall be sent"*, confidence **0.60**: "No time limit is given for sending the SMS after the alarm activates." |
+| **Counted in MCR III as** | the adversarial run's single false positive |
+
+**Decision: the hand label stands. The finding is a false positive.** Precision 0.92 in MCR III is unchanged.
+
+**Rule used.** `detect_v1.md` issue type 2, and Defining Terms section 4:
+
+> *missing_measure* - the requirement **names a quality or quantity but gives no number**, unit, limit or
+> threshold, **AND** adding one number would be enough to make it verifiable.
+
+This is a two-part test and AD17 fails the **first** part. It names no quality or quantity whose magnitude is
+left open: there is no "quickly", "promptly" or "timely" in the sentence. It is a complete functional
+requirement - trigger, action, recipient - and it is verifiable exactly as written: raise a fire alarm, check
+whether an SMS reaches the on-call technician. Defining Terms section 4, "Not issues", puts the rest out of
+scope: *requirements that are specific and measurable get an empty findings list*.
+
+The model's observation is not silly - a fire-alarm notification with no deadline **is** weaker than one with
+a deadline. But that is a **completeness** gap in the specification, not a **testability** defect in the
+sentence present, and the absence of a requirement is not an issue type in the closed list.
+
+**Consistency check (the decisive argument).** If "states no deadline" counted as `missing_measure`, these
+would all have to be flagged too, and none of them was, in either set:
+
+| | |
+|---|---|
+| AD08 | "An expired credential shall be rejected by the controller, and reason code CRED_EXPIRED shall be returned to the reader." |
+| AD10 | "The system shall not grant access to a credential that appears in the revocation list." |
+| G06 | "The controller shall reject a badge that is absent from the allow-list and return reason code DENY_UNKNOWN." |
+| G34 | "The dashboard shall export the current alarm list as a CSV file." |
+| G38 | "The gateway shall authenticate to the server using a client certificate." |
+
+The clean category would essentially collapse. The model flagged AD17 and not these, so it is not applying a
+consistent rule either - it reacted to the alarm context rather than to the wording. Confidence 0.60 was the
+second-lowest of the 13 findings in that run, so the model was already unsure.
+
+**Follow-up 1 - prompt (Week 11, as a new `detect_v2.md`, never an edit of v1). DONE 15 Nov 2026: added to `prompts/detect_v2.md` in generic wording (no evaluation-set text), measured by `scripts/run_week11_comparison.py`.** The definition states the
+two-part test but gives no *negative* example, so the second clause can be read on its own. Proposed addition
+to the Boundary rules:
+
+> - A requirement that states an action, an actor and a trigger, and uses no vague quality word, is **not**
+>   `missing_measure` merely because a deadline or tolerance could also have been specified. A missing
+>   *requirement* is not a defect in the requirement that is present. Flag `missing_measure` only when a
+>   quality or quantity is named and left unbounded.
+
+Validate it by re-running the adversarial set, where AD17 is the case that must flip and the 10 perfect
+requirements must stay at zero findings.
+
+**Follow-up 2 - if the team disagrees with this adjudication.** Then the *rule* changes, not this one label.
+It would have to be applied to AD16 and AD17 together (both omit a deadline) and every clean requirement in
+both sets re-checked against the new rule. Deciding it case by case after seeing model output is how a gold
+set stops being a gold set. Raise it at the sync as a rule change or not at all.
+
+**Recorded in:** `data/week8_adversarial_set.json` (AD17 `notes`), and here.

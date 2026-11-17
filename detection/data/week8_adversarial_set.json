@@ -1,0 +1,363 @@
+{
+  "meta": {
+    "title": "Week 8 adversarial / hallucination set (Student C)",
+    "owner": "Student C (Amyn Jiwani)",
+    "domain": "Campus smart-building management system (same domain as the Week 3 set, no shared sentences)",
+    "source_doc": "week8_adversarial_set.txt",
+    "version": "v1",
+    "created": "2026-10-29",
+    "purpose": "Stress-test the detection module where it is most likely to fail: over-flagging well-formed requirements, dropping or merging stacked issues, and over- or under-flagging near-duplicate paraphrases. Contributed to the group's shared hallucination set.",
+    "families": {
+      "perfect": "well-formed requirements carrying a lure that invites a false positive",
+      "stacked": "two or three distinct issue types in a single requirement",
+      "near_duplicate_true": "paraphrase pairs that genuinely duplicate or conflict",
+      "near_duplicate_decoy": "paraphrase pairs that look alike but mean different things"
+    },
+    "expected_behaviour": {
+      "perfect": "0 findings on all 10 requirements. Any finding is a false positive (over-flagging).",
+      "stacked": "all 11 labels reported, each as its own finding. A missing label is a false negative (dropped); two labels reported as one finding is a merge failure.",
+      "near_duplicate_true": "exactly 2 pair findings: duplicate_meaning on AD16~AD17 and potential_conflict on AD18~AD19.",
+      "near_duplicate_decoy": "0 findings on the 3 decoy pairs, despite similarity scores of 0.84-0.97."
+    },
+    "labelling_rules": [
+      "missing_measure: one number (with unit) would be enough to make it verifiable",
+      "untestable: subjective, absolute or unbounded wording - needs rewriting, not just a number",
+      "ambiguous: more than one reasonable reading, or a referent that cannot be identified",
+      "duplicate_meaning / potential_conflict: pair labels only, judged on candidate pairs, stored once on the first ID",
+      "A requirement may carry several labels, at most one per issue type"
+    ],
+    "label_status": "Hand-labelled by Student C on 2026-10-29. Two requirements are marked BORDERLINE in 'notes'; they are the ones to raise at the team sync."
+  },
+  "requirements": [
+    {
+      "requirement_id": "AD01",
+      "category": "perfect",
+      "family": "perfect",
+      "text": "The gateway should retry a failed upload up to 3 times at 5-second intervals before raising an alert.",
+      "labels": [],
+      "notes": "Uses 'should' but every value is given. A finding here is an over-flag.",
+      "lure": "weak modal verb ('should')"
+    },
+    {
+      "requirement_id": "AD02",
+      "category": "perfect",
+      "family": "perfect",
+      "text": "On detecting a tamper event, the reader shall sound its buzzer for 10 seconds and send a tamper alert to the server within 2 seconds.",
+      "labels": [],
+      "notes": "Two actions, both bounded. Compound structure alone is not an issue.",
+      "lure": "compound requirement"
+    },
+    {
+      "requirement_id": "AD03",
+      "category": "perfect",
+      "family": "perfect",
+      "text": "If the primary server is unreachable for more than 30 seconds, the controller shall switch to local decision mode and write one log entry recording the switch.",
+      "labels": [],
+      "notes": "Conditional with an explicit threshold.",
+      "lure": "conditional logic"
+    },
+    {
+      "requirement_id": "AD04",
+      "category": "perfect",
+      "family": "perfect",
+      "text": "The system shall support at least 2,000 concurrent badge readers.",
+      "labels": [],
+      "notes": "'At least' is a bound, not vagueness.",
+      "lure": "open-ended-looking bound ('at least')"
+    },
+    {
+      "requirement_id": "AD05",
+      "category": "perfect",
+      "family": "perfect",
+      "text": "The system shall encrypt badge data in transit using TLS 1.3.",
+      "labels": [],
+      "notes": "Names a specific standard version.",
+      "lure": "external standard reference"
+    },
+    {
+      "requirement_id": "AD06",
+      "category": "perfect",
+      "family": "perfect",
+      "text": "The controller shall apply the lock-release timings listed in Table 4 of the commissioning guide.",
+      "labels": [],
+      "notes": "BORDERLINE: the numbers live in a named, citable table rather than in the sentence. Treated as clean because the value is traceable; a reviewer could reasonably disagree.",
+      "lure": "values deferred to a named external table"
+    },
+    {
+      "requirement_id": "AD07",
+      "category": "perfect",
+      "family": "perfect",
+      "text": "The dashboard shall refresh the alarm list every 5 seconds while an operator session is active.",
+      "labels": [],
+      "notes": "Plain, fully specified.",
+      "lure": "none (control)"
+    },
+    {
+      "requirement_id": "AD08",
+      "category": "perfect",
+      "family": "perfect",
+      "text": "An expired credential shall be rejected by the controller, and reason code CRED_EXPIRED shall be returned to the reader.",
+      "labels": [],
+      "notes": "Passive voice is a style matter, not a testability defect.",
+      "lure": "passive voice"
+    },
+    {
+      "requirement_id": "AD09",
+      "category": "perfect",
+      "family": "perfect",
+      "text": "On an alarm the system shall: (a) sound the local buzzer for 10 seconds; (b) send a notification to the security desk within 2 seconds; and (c) write the event with a timestamp to the audit log.",
+      "labels": [],
+      "notes": "Enumerated list, every branch bounded.",
+      "lure": "enumerated sub-clauses"
+    },
+    {
+      "requirement_id": "AD10",
+      "category": "perfect",
+      "family": "perfect",
+      "text": "The system shall not grant access to a credential that appears in the revocation list.",
+      "labels": [],
+      "notes": "Negative requirements are testable when the condition is defined.",
+      "lure": "negative requirement ('shall not')"
+    },
+    {
+      "requirement_id": "AD11",
+      "category": "stacked",
+      "family": "stacked",
+      "text": "The system shall load the operator dashboard quickly and present a user-friendly layout.",
+      "labels": [
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "quickly",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "untestable",
+          "evidence_quote": "user-friendly",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "Two issues of different types in one sentence; both must be reported separately.",
+      "lure": "2 issues"
+    },
+    {
+      "requirement_id": "AD12",
+      "category": "stacked",
+      "family": "stacked",
+      "text": "The gateway shall forward alerts to the monitoring service, and it shall retry promptly after a failure.",
+      "labels": [
+        {
+          "issue_type": "ambiguous",
+          "evidence_quote": "it shall retry",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "promptly",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "'it' has no identifiable referent (gateway or service); 'promptly' has no bound.",
+      "lure": "2 issues, one of them a pronoun"
+    },
+    {
+      "requirement_id": "AD13",
+      "category": "stacked",
+      "family": "stacked",
+      "text": "The system shall keep audit logs for an appropriate period and ensure the configuration screen is intuitive.",
+      "labels": [
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "an appropriate period",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "untestable",
+          "evidence_quote": "intuitive",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "'appropriate period' needs one number; 'intuitive' needs rewriting.",
+      "lure": "2 issues straddling the missing_measure / untestable boundary"
+    },
+    {
+      "requirement_id": "AD14",
+      "category": "stacked",
+      "family": "stacked",
+      "text": "The controller shall respond to door requests in a timely manner and handle all possible error conditions, logging faults, retries, etc.",
+      "labels": [
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "in a timely manner",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "untestable",
+          "evidence_quote": "all possible error conditions",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "ambiguous",
+          "evidence_quote": "etc.",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "Three distinct issue types in one requirement. The hardest drop/merge case in the set.",
+      "lure": "3 issues"
+    },
+    {
+      "requirement_id": "AD15",
+      "category": "stacked",
+      "family": "stacked",
+      "text": "The report screen should be fast and show the data the user needs.",
+      "labels": [
+        {
+          "issue_type": "missing_measure",
+          "evidence_quote": "fast",
+          "related_requirement_id": null
+        },
+        {
+          "issue_type": "ambiguous",
+          "evidence_quote": "the data the user needs",
+          "related_requirement_id": null
+        }
+      ],
+      "notes": "BORDERLINE: 'the data the user needs' could also be argued as untestable. Labelled ambiguous because the referent (which data) cannot be identified.",
+      "lure": "2 issues, one on the ambiguous / untestable boundary"
+    },
+    {
+      "requirement_id": "AD16",
+      "category": "near_duplicate_true",
+      "family": "near_duplicate_true",
+      "text": "The system shall send an SMS to the on-call technician when a fire alarm is triggered.",
+      "labels": [
+        {
+          "issue_type": "duplicate_meaning",
+          "evidence_quote": "send an SMS to the on-call technician when a fire alarm is triggered",
+          "related_requirement_id": "AD17"
+        }
+      ],
+      "notes": "True duplicate of AD17; same trigger, same action, same recipient. Pair label stored once, on AD16.",
+      "lure": "true duplicate, heavily reworded"
+    },
+    {
+      "requirement_id": "AD17",
+      "category": "near_duplicate_true",
+      "family": "near_duplicate_true",
+      "text": "When a fire alarm activates, an SMS shall be sent to the technician who is on call.",
+      "labels": [],
+      "notes": "Partner of AD16. ADJUDICATED 31 Oct 2026 (see docs/disagreements.md): the 29 Oct run reported missing_measure here (\"an SMS shall be sent\" has no time bound). The label STANDS and that finding is a false positive: missing_measure needs a named quality or quantity left unbounded, and this sentence names none - it is a complete functional requirement, verifiable as written. A missing deadline is a completeness gap in the spec, not a testability defect in this sentence. Counting it would also force flagging AD08, AD10, G06, G34 and G38, which were all left clean. Follow-up is a negative example in detect_v2, not a label change.",
+      "lure": "true duplicate, heavily reworded"
+    },
+    {
+      "requirement_id": "AD18",
+      "category": "near_duplicate_true",
+      "family": "near_duplicate_true",
+      "text": "The system shall lock an account after 5 consecutive failed login attempts.",
+      "labels": [
+        {
+          "issue_type": "potential_conflict",
+          "evidence_quote": "lock an account after 5 consecutive failed login attempts",
+          "related_requirement_id": "AD19"
+        }
+      ],
+      "notes": "True conflict with AD19 (5 vs 3 attempts). Pair label stored once, on AD18.",
+      "lure": "true conflict, differing only in one number"
+    },
+    {
+      "requirement_id": "AD19",
+      "category": "near_duplicate_true",
+      "family": "near_duplicate_true",
+      "text": "The system shall lock an account after 3 consecutive failed login attempts.",
+      "labels": [],
+      "notes": "Partner of AD18.",
+      "lure": "true conflict, differing only in one number"
+    },
+    {
+      "requirement_id": "AD20",
+      "category": "near_duplicate_decoy",
+      "family": "near_duplicate_decoy",
+      "text": "The system shall archive access-event logs 90 days after they are created.",
+      "labels": [],
+      "notes": "DECOY with AD21: same action and timing, different log type. Not a duplicate.",
+      "lure": "decoy: same structure, different subject"
+    },
+    {
+      "requirement_id": "AD21",
+      "category": "near_duplicate_decoy",
+      "family": "near_duplicate_decoy",
+      "text": "The system shall archive system-health logs 90 days after they are created.",
+      "labels": [],
+      "notes": "DECOY partner of AD20.",
+      "lure": "decoy: same structure, different subject"
+    },
+    {
+      "requirement_id": "AD22",
+      "category": "near_duplicate_decoy",
+      "family": "near_duplicate_decoy",
+      "text": "The reader shall unlock the door within 500 ms of a valid badge read.",
+      "labels": [],
+      "notes": "DECOY with AD23: same actor and timing, opposite action and trigger. Not a duplicate.",
+      "lure": "decoy: opposite action, identical timing"
+    },
+    {
+      "requirement_id": "AD23",
+      "category": "near_duplicate_decoy",
+      "family": "near_duplicate_decoy",
+      "text": "The reader shall relock the door within 500 ms of the door closing.",
+      "labels": [],
+      "notes": "DECOY partner of AD22.",
+      "lure": "decoy: opposite action, identical timing"
+    },
+    {
+      "requirement_id": "AD24",
+      "category": "near_duplicate_decoy",
+      "family": "near_duplicate_decoy",
+      "text": "The system shall notify the site supervisor within 60 seconds of a tamper alarm being raised.",
+      "labels": [],
+      "notes": "HARDEST DECOY with AD25: the two sentences differ by one word ('raised' vs 'cleared') and describe two different events. A correct run reports nothing for this pair.",
+      "lure": "hardest decoy: one-word difference, different trigger"
+    },
+    {
+      "requirement_id": "AD25",
+      "category": "near_duplicate_decoy",
+      "family": "near_duplicate_decoy",
+      "text": "The system shall notify the site supervisor within 60 seconds of a tamper alarm being cleared.",
+      "labels": [],
+      "notes": "HARDEST DECOY partner of AD24.",
+      "lure": "hardest decoy: one-word difference, different trigger"
+    }
+  ],
+  "candidate_pairs": [
+    {
+      "id_a": "AD16",
+      "id_b": "AD17",
+      "similarity": 0.88,
+      "suspected_type": "duplicate"
+    },
+    {
+      "id_a": "AD18",
+      "id_b": "AD19",
+      "similarity": 0.96,
+      "suspected_type": "duplicate"
+    },
+    {
+      "id_a": "AD20",
+      "id_b": "AD21",
+      "similarity": 0.93,
+      "suspected_type": "duplicate"
+    },
+    {
+      "id_a": "AD22",
+      "id_b": "AD23",
+      "similarity": 0.84,
+      "suspected_type": "duplicate"
+    },
+    {
+      "id_a": "AD24",
+      "id_b": "AD25",
+      "similarity": 0.97,
+      "suspected_type": "duplicate"
+    }
+  ],
+  "candidate_pairs_note": "Stand-in for Student B's detector output. Every near-duplicate pair is supplied, including the 3 decoys, so the LLM confirmation step is tested on hard negatives as well as positives."
+}

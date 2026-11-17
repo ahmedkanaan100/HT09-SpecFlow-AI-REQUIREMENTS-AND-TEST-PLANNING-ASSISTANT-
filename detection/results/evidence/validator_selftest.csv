@@ -1,0 +1,22 @@
+validator,case,rule,expected,actual,pass
+finding,Grounded finding (control),accepted,accept,accepted (1),True
+finding,"Quote paraphrased, not verbatim",verbatim quote,quote_not_verbatim,quote_not_verbatim,True
+finding,Quote copied from another requirement,quote in own requirement,quote_from_other_requirement,quote_from_other_requirement,True
+finding,Issue type outside the closed list,closed enum,invalid_issue_type,invalid_issue_type,True
+finding,Pair-only type on a single requirement,type allowed in mode,issue_type_not_allowed_in_mode,issue_type_not_allowed_in_mode,True
+finding,Confidence 1.4,"confidence in [0, 1]",confidence_out_of_range,confidence_out_of_range,True
+finding,Empty explanation,explanation required,missing_explanation,missing_explanation,True
+finding,Requirement ID not in the batch,ID in batch,id_not_in_batch,id_not_in_batch,True
+finding,Same issue reported twice,no duplicates,duplicate_finding,duplicate_finding,True
+finding,Output is not the tool schema,schema,malformed_output,malformed_output,True
+finding,Conflict on a candidate pair (control),accepted,accept,accepted (1),True
+finding,Conflict on a pair Student B never proposed,pair in candidate list,pair_not_in_candidates,pair_not_in_candidates,True
+test,"Concrete, measurable test (control)",accepted,accept,accepted (1),True
+test,Vague expected result,concrete,vague_expected_result,vague_expected_result,True
+test,No value or observable state,measurable,unmeasurable_expected_result,unmeasurable_expected_result,True
+test,Expected result repeats the requirement,not a copy,expected_result_copies_requirement,expected_result_copies_requirement,True
+test,Placeholder left in a step,complete,placeholder_text,placeholder_text,True
+test,One-word step,concrete steps,step_too_short,step_too_short,True
+test,Finding ID that does not exist,traceable,unknown_finding,unknown_finding,True
+test,Requirement ID not in the batch,traceable,id_not_in_batch,id_not_in_batch,True
+test,Two tests for the same finding,unique,duplicate_test,duplicate_test,True

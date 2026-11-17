@@ -18,6 +18,11 @@ Week 6 additions (same file, same rules):
   * `requirements`: a pass-through snapshot of Ali Aljasim's records used for the last run, so the API can
     serve requirement text/source next to findings. Ali Aljasim remains the owner of this shape.
   * `runs`: one row per detection / test-generation run (model, prompt, stats) for the UI header and the MCR.
+
+Week 7 additions (document revisions, see specflow_detect/versioning.py):
+  * `requirement_changes`: unchanged / modified / added / removed per requirement for the latest revision.
+  * `trace_flags`: reviewed findings/tests whose requirement changed or was removed after the decision.
+    Flags never change a status; any reviewer action on the item clears its flag.
 """
 from __future__ import annotations
 
@@ -98,6 +103,40 @@ CREATE TABLE IF NOT EXISTS runs (
   prompt_version TEXT,
   input_label TEXT,
   stats TEXT
+);
+CREATE TABLE IF NOT EXISTS requirement_changes (
+  requirement_id TEXT PRIMARY KEY,
+  change_type TEXT NOT NULL,
+  from_version TEXT,
+  to_version TEXT,
+  old_text TEXT,
+  new_text TEXT,
+  run_id TEXT,
+  updated_at TEXT
+);
+CREATE TABLE IF NOT EXISTS trace_flags (
+  item_type TEXT NOT NULL,
+  item_id TEXT NOT NULL,
+  requirement_id TEXT,
+  reason TEXT NOT NULL,
+  detail TEXT,
+  run_id TEXT,
+  created_at TEXT,
+  PRIMARY KEY (item_type, item_id)
+);
+CREATE TABLE IF NOT EXISTS assistant_guide (
+  slot INTEGER PRIMARY KEY CHECK (slot = 1),
+  name TEXT NOT NULL,
+  text TEXT NOT NULL,
+  uploaded_at TEXT
+);
+CREATE TABLE IF NOT EXISTS run_history (
+  history_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  started_at TEXT,
+  finished_at TEXT,
+  label TEXT,
+  status TEXT,
+  record TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS checks (
   check_key TEXT PRIMARY KEY,
@@ -234,6 +273,7 @@ class FindingStore:
                 status = "changed"
         if status is not None:
             self.set_status(finding_id, status)
+        self.clear_flag("finding", finding_id)   # the reviewer has looked at it again
         self._conn.commit()
         return self.get_finding(finding_id)
 
@@ -302,6 +342,7 @@ class FindingStore:
         if status is not None:
             self._conn.execute("UPDATE test_cases SET status=?, updated_at=? WHERE test_case_id=?",
                                (status, utc_now_iso(), test_case_id))
+        self.clear_flag("test_case", test_case_id)
         self._conn.commit()
         return self.get_test_case(test_case_id)
 
@@ -310,6 +351,10 @@ class FindingStore:
         d = dict(r)
         for c in _TEST_JSON_COLUMNS:
             d[c] = json.loads(d[c]) if d[c] else []
+        # Derived, never stored: an assumption lives in the test's own text, so a reviewer who edits the
+        # marker away after confirming the value clears the flag without anything else having to happen.
+        from .testgen import assumptions
+        d["assumptions"] = assumptions(d)
         return d
 
     def get_test_cases(self, requirement_id: str | None = None, finding_id: str | None = None) -> list[dict]:
@@ -361,11 +406,7 @@ class FindingStore:
         old = self.get_requirements()
         if not old or old == records:
             return
-        snapshot = {"requirements": old, "findings": self.get_findings(),
-                    "test_cases": self.get_test_cases(), "checks": self.get_checks(),
-                    "testgen_checks": self.get_testgen_checks()}
-        self._conn.execute("INSERT INTO versions (archived_at, snapshot) VALUES (?, ?)",
-                           (utc_now_iso(), json.dumps(snapshot, ensure_ascii=False)))
+        snapshot = self.archive_current()
 
         def identity(r):
             return r.get("doc_id") or split_version(r.get("source_doc") or "")[0]
@@ -384,14 +425,31 @@ class FindingStore:
             if (t["requirement_id"] not in retained or
                     (t["finding_id"] and self.get_finding(t["finding_id"]) is None)):
                 self._conn.execute("DELETE FROM test_cases WHERE test_case_id=?", (t["test_case_id"],))
+        # Revision-mode records (Week 7, incremental path) do not apply to a full re-run.
+        self._conn.execute("DELETE FROM requirement_changes")
+        self._conn.execute("DELETE FROM trace_flags")
         # Checks describe a run, not an enduring review decision.
         self._conn.execute("DELETE FROM checks")
         self._conn.execute("DELETE FROM testgen_checks")
         self._conn.execute("DELETE FROM runs")
 
-    def replace_requirements(self, records: list[dict]) -> None:
-        """Snapshot of the requirement records used for the latest run (Ali Aljasim's shape, untouched)."""
-        self._reconcile_requirements(records)
+    def archive_current(self) -> dict:
+        """Store the current workspace in `versions` (audit trail) and return the snapshot."""
+        snapshot = {"requirements": self.get_requirements(), "findings": self.get_findings(),
+                    "test_cases": self.get_test_cases(), "checks": self.get_checks(),
+                    "testgen_checks": self.get_testgen_checks()}
+        self._conn.execute("INSERT INTO versions (archived_at, snapshot) VALUES (?, ?)",
+                           (utc_now_iso(), json.dumps(snapshot, ensure_ascii=False)))
+        return snapshot
+
+    def replace_requirements(self, records: list[dict], reconcile: bool = True) -> None:
+        """Snapshot of the requirement records used for the latest run (Ali Aljasim's shape, untouched).
+
+        reconcile=True (default, full runs): archive the previous version and drop reviews whose requirement
+        changed (see _reconcile_requirements). reconcile=False: the caller already reconciled, e.g. the
+        incremental revision path in service.run_revision, which keeps and flags reviewed items instead."""
+        if reconcile:
+            self._reconcile_requirements(records)
         now = utc_now_iso()
         self._conn.execute("DELETE FROM requirements")
         seen = set()
@@ -426,11 +484,115 @@ class FindingStore:
         d["stats"] = json.loads(d["stats"] or "{}")
         return d
 
+    # ------------------------------------------------------------------ run history (Week 12, E2E evidence)
+    # Append-only: one row per analysis through the API, with per-stage timings. Unlike `runs`, it is never
+    # wiped by a re-run or a new document, so the UI can show live and past runs and the report can cite them.
+    def add_history(self, record: dict) -> int:
+        cur = self._conn.execute(
+            "INSERT INTO run_history (started_at, finished_at, label, status, record) VALUES (?,?,?,?,?)",
+            (record.get("started_at"), record.get("finished_at"), record.get("label"), record.get("status"),
+             json.dumps(record, ensure_ascii=False)))
+        self._conn.commit()
+        return int(cur.lastrowid)
+
+    def update_history(self, history_id: int, record: dict) -> None:
+        self._conn.execute("UPDATE run_history SET record=?, status=?, finished_at=? WHERE history_id=?",
+                           (json.dumps(record, ensure_ascii=False), record.get("status"), record.get("finished_at"),
+                            history_id))
+        self._conn.commit()
+
+    def get_history(self, limit: int = 20) -> list[dict]:
+        rows = self._conn.execute("SELECT history_id, record FROM run_history ORDER BY history_id DESC LIMIT ?",
+                                  (int(limit),)).fetchall()
+        return [{**json.loads(r["record"]), "history_id": r["history_id"]} for r in rows]
+
+    def get_history_item(self, history_id: int) -> dict | None:
+        r = self._conn.execute("SELECT history_id, record FROM run_history WHERE history_id=?",
+                               (int(history_id),)).fetchone()
+        return {**json.loads(r["record"]), "history_id": r["history_id"]} if r else None
+
+    # ------------------------------------------------------------------ assistant guide (Week 12)
+    # One optional uploaded guide replaces the built-in user guide for the assistant. Not part of a workspace,
+    # so clear() leaves it alone.
+    def set_guide(self, name: str, text: str) -> None:
+        self._conn.execute("INSERT OR REPLACE INTO assistant_guide (slot, name, text, uploaded_at) VALUES (1,?,?,?)",
+                           (name, text, utc_now_iso()))
+        self._conn.commit()
+
+    def get_guide(self) -> dict | None:
+        r = self._conn.execute("SELECT name, text, uploaded_at FROM assistant_guide WHERE slot=1").fetchone()
+        return dict(r) if r else None
+
+    def clear_guide(self) -> None:
+        self._conn.execute("DELETE FROM assistant_guide")
+        self._conn.commit()
+
     def clear(self) -> None:
         """Wipe everything (used when a NEW document is analysed through the API)."""
-        for t in ("findings", "checks", "test_cases", "testgen_checks", "requirements", "runs"):
+        for t in ("findings", "checks", "test_cases", "testgen_checks", "requirements", "runs", "requirement_changes", "trace_flags", "versions"):
             self._conn.execute(f"DELETE FROM {t}")
         self._conn.commit()
+
+    # ------------------------------------------------------------------ revisions (Week 7)
+    def set_requirement_changes(self, changes: list[dict], run_id: str) -> None:
+        now = utc_now_iso()
+        self._conn.execute("DELETE FROM requirement_changes")
+        for c in changes:
+            self._conn.execute(
+                "INSERT OR REPLACE INTO requirement_changes (requirement_id, change_type, from_version, to_version, old_text, new_text, run_id, updated_at) "
+                "VALUES (?,?,?,?,?,?,?,?)",
+                (c["requirement_id"], c["change_type"], c.get("from_version"), c.get("to_version"), c.get("old_text"),
+                 c.get("new_text"), run_id, now),
+            )
+        self._conn.commit()
+
+    def get_requirement_changes(self) -> list[dict]:
+        rows = self._conn.execute(
+            "SELECT requirement_id, change_type, from_version, to_version, old_text, new_text FROM requirement_changes ORDER BY requirement_id"
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def flag_item(self, item_type: str, item_id: str, requirement_id: str, reason: str, detail: str, run_id: str) -> None:
+        self._conn.execute(
+            "INSERT OR REPLACE INTO trace_flags (item_type, item_id, requirement_id, reason, detail, run_id, created_at) VALUES (?,?,?,?,?,?,?)",
+            (item_type, item_id, requirement_id, reason, detail, run_id, utc_now_iso()),
+        )
+        self._conn.commit()
+
+    def clear_flag(self, item_type: str, item_id: str) -> None:
+        self._conn.execute("DELETE FROM trace_flags WHERE item_type=? AND item_id=?", (item_type, item_id))
+        self._conn.commit()
+
+    def delete_pending_finding(self, finding_id: str) -> bool:
+        cur = self._conn.execute("DELETE FROM findings WHERE finding_id=? AND status='pending'", (finding_id,))
+        self._conn.execute("DELETE FROM test_cases WHERE finding_id=? AND status='pending'", (finding_id,))
+        self._conn.commit()
+        return cur.rowcount > 0
+
+    def get_trace_flags(self) -> list[dict]:
+        rows = self._conn.execute(
+            "SELECT item_type, item_id, requirement_id, reason, detail FROM trace_flags ORDER BY requirement_id, item_type, item_id"
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def retire_requirements(self, requirement_ids: set) -> dict:
+        """A requirement was removed in a revision: delete its PENDING findings/tests and its check rows.
+        Reviewed items stay (audit trail); the caller flags them."""
+        cur = self._conn.cursor()
+        counts = {"findings_deleted": 0, "test_cases_deleted": 0}
+        for rid in requirement_ids:
+            cur.execute("DELETE FROM findings WHERE status='pending' AND (requirement_id=? OR related_requirement_id=?)", (rid, rid))
+            counts["findings_deleted"] += cur.rowcount
+            cur.execute("DELETE FROM test_cases WHERE status='pending' AND requirement_id=?", (rid,))
+            counts["test_cases_deleted"] += cur.rowcount
+            cur.execute("DELETE FROM checks WHERE check_key=? OR check_key LIKE ? OR check_key LIKE ?", (rid, f"{rid}~%", f"%~{rid}"))
+            cur.execute("DELETE FROM testgen_checks WHERE requirement_id=?", (rid,))
+        # tests whose finding was deleted no longer probe anything -> pending ones go too
+        cur.execute("DELETE FROM test_cases WHERE status='pending' AND finding_id IS NOT NULL "
+                    "AND finding_id NOT IN (SELECT finding_id FROM findings)")
+        counts["test_cases_deleted"] += cur.rowcount
+        self._conn.commit()
+        return counts
 
     # ------------------------------------------------------------------ reads
     def get_finding(self, finding_id: str) -> dict | None:

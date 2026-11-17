@@ -81,11 +81,14 @@ BAD_CASES = [
 ]
 
 
-@pytest.mark.parametrize("label,out,reason", BAD_CASES, ids=[c[0] for c in BAD_CASES])
-def test_other_bad_outputs_are_rejected(label, out, reason):
-    res = validate_tool_output(out, single_ctx(TEXTS))
-    assert res.findings == []
-    assert reason in reasons(res)
+def test_other_bad_outputs_are_rejected():
+    """Each row must yield zero accepted findings and the expected rejection reason."""
+    wrong = []
+    for label, out, reason in BAD_CASES:
+        res = validate_tool_output(out, single_ctx(TEXTS))
+        if res.findings != [] or reason not in reasons(res):
+            wrong.append({"case": label, "expected": reason, "got": reasons(res), "accepted": len(res.findings)})
+    assert wrong == []
 
 
 def test_duplicate_issue_type_for_one_requirement_keeps_only_the_first():
@@ -106,10 +109,10 @@ def test_pair_entry_with_self_pair_is_rejected():
     assert res.findings == [] and reasons(res) == [R_SELF_PAIR]
 
 
-@pytest.mark.parametrize("bad", [None, [], "text", {"results": "nope"}, {"findings": []}])
-def test_malformed_tool_output_is_rejected_wholesale(bad):
-    res = validate_tool_output(bad, single_ctx(TEXTS))
-    assert res.malformed and res.findings == [] and reasons(res) == [R_MALFORMED_OUTPUT]
+def test_malformed_tool_output_is_rejected_wholesale():
+    for bad in (None, [], "text", {"results": "nope"}, {"findings": []}):
+        res = validate_tool_output(bad, single_ctx(TEXTS))
+        assert res.malformed and res.findings == [] and reasons(res) == [R_MALFORMED_OUTPUT], bad
 
 
 # ---- good output must still pass (guards against an over-strict validator) --------------

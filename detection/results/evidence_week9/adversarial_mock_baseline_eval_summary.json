@@ -1,0 +1,234 @@
+{
+  "model": "mock-heuristic",
+  "is_mock": true,
+  "prompt_version": "detect_v1",
+  "run_id": "run-20261029T172813Z-9ee3e6",
+  "n_requirements": 25,
+  "n_gold_rows": 13,
+  "n_pred_rows": 14,
+  "overall": {
+    "tp": 9,
+    "fp": 5,
+    "fn": 4,
+    "precision": 0.6429,
+    "recall": 0.6923,
+    "f1": 0.6667
+  },
+  "per_issue_type": {
+    "ambiguous": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.6667,
+      "recall": 0.6667,
+      "f1": 0.6667
+    },
+    "missing_measure": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75
+    },
+    "untestable": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "duplicate_meaning": {
+      "tp": 1,
+      "fp": 4,
+      "fn": 0,
+      "precision": 0.2,
+      "recall": 1.0,
+      "f1": 0.3333
+    },
+    "potential_conflict": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+    }
+  },
+  "clean_requirements": [
+    "AD01",
+    "AD02",
+    "AD03",
+    "AD04",
+    "AD05",
+    "AD06",
+    "AD07",
+    "AD08",
+    "AD09",
+    "AD10",
+    "AD20",
+    "AD21",
+    "AD22",
+    "AD23",
+    "AD24",
+    "AD25"
+  ],
+  "clean_requirements_flagged": [
+    "AD20",
+    "AD22",
+    "AD24"
+  ],
+  "ungrounded_evidence_rate": 0.0,
+  "rejected_findings": 0,
+  "caveat": "Adversarial set: built to be hard, so these numbers are a stress test and are NOT comparable with scores on an ordinary requirements document.",
+  "adversarial": {
+    "by_family": {
+      "perfect": {
+        "requirements": 10,
+        "gold_labels": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "false_negative_rate": null
+      },
+      "stacked": {
+        "requirements": 5,
+        "gold_labels": 11,
+        "tp": 8,
+        "fp": 1,
+        "fn": 3,
+        "false_negative_rate": 0.2727
+      },
+      "near_duplicate_true": {
+        "requirements": 4,
+        "gold_labels": 2,
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "false_negative_rate": 0.5
+      },
+      "near_duplicate_decoy": {
+        "requirements": 6,
+        "gold_labels": 0,
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "false_negative_rate": null
+      }
+    },
+    "over_flagging": {
+      "clean_requirements": 16,
+      "clean_requirements_flagged": [
+        "AD20",
+        "AD21",
+        "AD22",
+        "AD23",
+        "AD24",
+        "AD25"
+      ],
+      "false_positive_rate_requirements": 0.375,
+      "decoy_pairs": [
+        "AD20~AD21",
+        "AD22~AD23",
+        "AD24~AD25"
+      ],
+      "decoy_pairs_flagged": [
+        "AD20~AD21",
+        "AD22~AD23",
+        "AD24~AD25"
+      ],
+      "false_positive_rate_pairs": 1.0
+    },
+    "stacked_drop_merge_check": [
+      {
+        "requirement_id": "AD11",
+        "expected": [
+          "missing_measure",
+          "untestable"
+        ],
+        "reported": [
+          "missing_measure",
+          "untestable"
+        ],
+        "all_reported": true,
+        "extra": []
+      },
+      {
+        "requirement_id": "AD12",
+        "expected": [
+          "ambiguous",
+          "missing_measure"
+        ],
+        "reported": [
+          "ambiguous"
+        ],
+        "all_reported": false,
+        "extra": []
+      },
+      {
+        "requirement_id": "AD13",
+        "expected": [
+          "missing_measure",
+          "untestable"
+        ],
+        "reported": [
+          "ambiguous",
+          "untestable"
+        ],
+        "all_reported": false,
+        "extra": [
+          "ambiguous"
+        ]
+      },
+      {
+        "requirement_id": "AD14",
+        "expected": [
+          "ambiguous",
+          "missing_measure",
+          "untestable"
+        ],
+        "reported": [
+          "ambiguous",
+          "missing_measure",
+          "untestable"
+        ],
+        "all_reported": true,
+        "extra": []
+      },
+      {
+        "requirement_id": "AD15",
+        "expected": [
+          "ambiguous",
+          "missing_measure"
+        ],
+        "reported": [
+          "missing_measure"
+        ],
+        "all_reported": false,
+        "extra": []
+      }
+    ],
+    "stacked_all_issues_reported": false
+  },
+  "testgen": {
+    "requirements_total": 25,
+    "requirements_generated": 25,
+    "requirements_partial": 0,
+    "requirements_error": 0,
+    "requirements_skipped_reviewed": 0,
+    "llm_calls": 5,
+    "retries": 0,
+    "raw_tests": 29,
+    "accepted_tests": 29,
+    "rejected_tests": 0,
+    "invalid_test_rate": 0.0,
+    "tests_with_assumed_values": 6,
+    "rejections_by_reason": {},
+    "latency_s_total": 0.0,
+    "latency_s_mean": 0.0,
+    "latency_s_p95": 0.0001,
+    "input_tokens": 2360,
+    "output_tokens": 1160
+  }
+}

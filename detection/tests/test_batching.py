@@ -9,14 +9,11 @@ def reqs(n, size=50):
 
 def test_batches_respect_size_keep_order_and_lose_nothing():
     items = reqs(19)
-    batches = chunk_requirements(items, batch_size=8)
-    assert [len(b) for b in batches] == [8, 8, 3]
-    assert [r["requirement_id"] for b in batches for r in b] == [r["requirement_id"] for r in items]
-
-
-@pytest.mark.parametrize("size,expected", [(5, [5, 5, 5, 4]), (10, [10, 9]), (1, [1] * 19)])
-def test_planned_batch_sizes(size, expected):
-    assert [len(b) for b in chunk_requirements(reqs(19), batch_size=size)] == expected
+    for size, expected in ((8, [8, 8, 3]), (5, [5, 5, 5, 4]), (10, [10, 9]), (1, [1] * 19)):
+        batches = chunk_requirements(items, batch_size=size)
+        assert [len(b) for b in batches] == expected, size
+        assert [r["requirement_id"] for b in batches for r in b] == \
+               [r["requirement_id"] for r in items], f"batch_size={size} reordered or dropped a requirement"
 
 
 def test_batch_closes_early_on_character_budget():

@@ -1,4 +1,10 @@
-export type Tab = "upload" | "requirements" | "findings" | "traceability";
+export type Tab =
+  | "upload"
+  | "requirements"
+  | "findings"
+  | "traceability"
+  | "runs"
+  | "assistant";
 
 // UI review states. "rejected" is shown to the reviewer and maps to the
 // contract value "not_accepted" (see lib/specflowAdapter.ts). "changed" is set
@@ -30,6 +36,8 @@ export type Requirement = {
   test_count?: number;
   source_record?: import("./contract").ContractRequirement;
   testgen_label?: string;
+  // Week 7: how this requirement changed in the latest revision (badge in the list).
+  version_change?: "unchanged" | "modified" | "added" | null;
 };
 
 export type TestCase = {
@@ -44,6 +52,14 @@ export type TestCase = {
   steps?: string[];
   status?: ReviewStatus;
   linked_finding_id?: string | null;
+  // Week 10: values or readings this test chose for itself, pending reviewer confirmation.
+  assumptions?: TestAssumption[];
+};
+
+export type TestAssumption = {
+  kind: "threshold" | "interpretation";
+  field: "preconditions" | "expected_result";
+  text: string;
 };
 
 export type Finding = {
@@ -66,6 +82,8 @@ export type Finding = {
   related_requirement_id?: string | null;
   related_requirement_text?: string;
   model?: string;
+  // Week 7: set when the requirement changed after this decision was made.
+  rereview_reason?: string;
 };
 
 // Where the data on screen came from.

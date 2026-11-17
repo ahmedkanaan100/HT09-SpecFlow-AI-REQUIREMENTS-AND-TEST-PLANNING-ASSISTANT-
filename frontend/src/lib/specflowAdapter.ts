@@ -94,7 +94,31 @@ export function toTestCase(test: ContractTestCase): TestCase {
     steps: test.steps,
     status: toReviewStatus(test.status),
     linked_finding_id: test.finding_id,
+    assumptions: (test.assumptions ?? []).map((a) => ({
+      kind: a.kind,
+      field: a.field,
+      text: a.text,
+    })),
   };
+}
+
+/** Tests whose expected result or setup rests on a value the requirement never gave. */
+export function assumptionCount(workspace: ContractWorkspace) {
+  let tests = 0;
+  let thresholds = 0;
+  let interpretations = 0;
+
+  for (const test of workspace.test_cases) {
+    const found = test.assumptions ?? [];
+    if (found.length === 0) continue;
+    tests += 1;
+    for (const a of found) {
+      if (a.kind === "threshold") thresholds += 1;
+      else interpretations += 1;
+    }
+  }
+
+  return { tests, thresholds, interpretations };
 }
 
 function detectionState(
@@ -187,6 +211,13 @@ export function toRequirements(workspace: ContractWorkspace): Requirement[] {
       test_count: workspace.test_cases.filter(
         (test) => test.requirement_id === requirement.requirement_id,
       ).length,
+      version_change:
+        (workspace.requirement_status[requirement.requirement_id]?.version as
+          | "unchanged"
+          | "modified"
+          | "added"
+          | null
+          | undefined) ?? null,
     };
   });
 }
@@ -200,6 +231,8 @@ export function toFindings(workspace: ContractWorkspace): Finding[] {
       requirement,
     ]),
   );
+
+  const reasons = rereviewReasons(workspace);
 
   return workspace.findings.map((finding: ContractFinding) => {
     const requirement = requirementsById.get(finding.requirement_id);
@@ -228,8 +261,30 @@ export function toFindings(workspace: ContractWorkspace): Finding[] {
       related_requirement_id: finding.related_requirement_id,
       related_requirement_text: related?.text,
       model: finding.model,
+      rereview_reason: reasons.get(`finding:${finding.finding_id}`),
     };
   });
+}
+
+const REREVIEW_LABELS: Record<string, string> = {
+  requirement_removed: "Requirement removed in the latest revision",
+  related_requirement_removed: "Related requirement removed in the latest revision",
+  evidence_no_longer_in_text: "Evidence no longer appears in the revised requirement",
+  not_reproduced_after_change: "Not re-detected after the requirement changed",
+  requirement_modified: "Requirement modified after this decision",
+};
+
+function rereviewReasons(workspace: ContractWorkspace) {
+  const reasons = new Map<string, string>();
+
+  for (const flag of workspace.trace_flags ?? []) {
+    reasons.set(
+      `${flag.item_type}:${flag.item_id}`,
+      REREVIEW_LABELS[flag.reason] ?? flag.reason,
+    );
+  }
+
+  return reasons;
 }
 
 function describeRun(run: ContractRun | null): string | undefined {

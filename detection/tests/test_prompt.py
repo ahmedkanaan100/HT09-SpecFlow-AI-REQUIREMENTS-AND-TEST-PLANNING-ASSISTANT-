@@ -22,16 +22,13 @@ def examples(prompt):
     return [s for s in re.split(r"\n## Example \d+[^\n]*\n", body)[1:]]
 
 
-def test_prompt_has_version_and_closed_issue_list(prompt):
+def test_prompt_states_its_version_the_closed_issue_list_and_four_examples(prompt):
     assert prompt.version == "detect_v1"
     for it in C.ISSUE_TYPES:
-        assert it in prompt.system
-
-
-def test_there_are_four_examples_including_a_clean_and_a_no_finding_pair(prompt):
+        assert it in prompt.system, it
     ex = examples(prompt)
     assert len(ex) == 4
-    assert any('"findings": []' in e for e in ex)
+    assert any('"findings": []' in e for e in ex), "one example must show the correct answer being silence"
 
 
 def test_every_few_shot_example_passes_the_validator(prompt):

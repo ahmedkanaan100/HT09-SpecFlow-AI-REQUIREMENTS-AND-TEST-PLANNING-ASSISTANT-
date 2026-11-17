@@ -14,6 +14,10 @@ Examples
   python scripts/run_pipeline.py --requirements path/to/A_output.json --pairs path/to/B_pairs.json \
       --client anthropic --out results/week6_run.json --tests-out results/week6_testgen.json
 
+  # Week 7: a REVISED version of the document already in --db (same stable IDs from Student A):
+  python scripts/run_pipeline.py --requirements path/to/A_output_v2.json --pairs path/to/B_pairs_v2.json \
+      --client anthropic --revision
+
   # regenerate tests only, from the findings already in the store (e.g. after reviewer decisions):
   python scripts/run_pipeline.py --requirements path/to/A_output.json --tests-only --client anthropic
 """
@@ -29,7 +33,7 @@ from specflow_detect import constants as C
 from specflow_detect.evaluation import load_gold, requirement_records
 from specflow_detect.llm_client import make_client
 from specflow_detect.pipeline import DetectConfig, load_pairs_file, load_requirements_file
-from specflow_detect.service import run_full_pipeline
+from specflow_detect.service import run_full_pipeline, run_revision
 from specflow_detect.storage import FindingStore
 from specflow_detect.testgen import TestCaseGenerator, TestgenConfig
 
@@ -48,6 +52,9 @@ def main() -> int:
     ap.add_argument("--testgen-batch-size", type=int, default=5)
     ap.add_argument("--no-tests", action="store_true", help="detection only")
     ap.add_argument("--tests-only", action="store_true", help="skip detection; generate tests from findings in --db")
+    ap.add_argument("--revision", action="store_true",
+                    help="treat the input as a revised version of the document in --db: only added/modified "
+                         "requirements are re-run, reviewed items of changed requirements are flagged")
     ap.add_argument("--db", default="output/specflow_findings.db")
     ap.add_argument("--findings-json", default="output/findings.json")
     ap.add_argument("--test-cases-json", default="output/test_cases.json")
@@ -84,6 +91,23 @@ def main() -> int:
         tg.write_json(args.tests_out)
         store.export_test_cases_json(args.test_cases_json)
         _print_tg(tg.stats)
+        store.close()
+        return 0
+
+    if args.revision:
+        rv = run_revision(
+            reqs, pairs, client, store, detect_config=DetectConfig(batch_size=args.batch_size), testgen_config=tg_cfg,
+            call_log_path=args.call_log, input_label=label, generate_tests=not args.no_tests,
+            findings_json=args.findings_json, test_cases_json=args.test_cases_json,
+        )
+        print(f"revision: {rv.diff.counts}  retired {rv.retired}  flagged for re-review {rv.flagged}")
+        if rv.detection:
+            rv.detection.write_json(args.out)
+            print(f"  detection re-ran on {rv.detection.stats['requirements_total']} changed requirement(s), "
+                  f"{rv.detection.stats['pairs_checked']} pair(s)")
+        if rv.testgen:
+            rv.testgen.write_json(args.tests_out)
+            _print_tg(rv.testgen.stats)
         store.close()
         return 0
 

@@ -1,0 +1,1453 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "tg-20261029T172259Z-d9a55a",
+  "started_at": "2026-10-29T17:22:59Z",
+  "finished_at": "2026-10-29T17:23:47Z",
+  "model": "claude-sonnet-5-5",
+  "is_mock": false,
+  "prompt_version": "testgen_v1",
+  "prompt_sha256": "875108f0c03c",
+  "config": {
+    "batch_size": 5,
+    "max_batch_chars": 12000,
+    "long_requirement_chars": 4000,
+    "max_attempts": 2,
+    "skip_reviewed": true,
+    "prompt_file": "testgen_v1.md"
+  },
+  "stats": {
+    "requirements_total": 25,
+    "requirements_generated": 25,
+    "requirements_partial": 0,
+    "requirements_error": 0,
+    "requirements_skipped_reviewed": 0,
+    "llm_calls": 5,
+    "retries": 0,
+    "raw_tests": 30,
+    "accepted_tests": 30,
+    "rejected_tests": 0,
+    "invalid_test_rate": 0.0,
+    "tests_with_assumed_values": 9,
+    "rejections_by_reason": {},
+    "latency_s_total": 47.595,
+    "latency_s_mean": 9.519,
+    "latency_s_p95": 14.2416,
+    "input_tokens": 16880,
+    "output_tokens": 6864
+  },
+  "test_cases": [
+    {
+      "test_case_id": "TC-AD01-1",
+      "requirement_id": "AD01",
+      "finding_id": null,
+      "title": "Upload retried 3 times at 5 s intervals",
+      "preconditions": [
+        "Gateway running with a pending upload",
+        "Upload endpoint configured to reject every request",
+        "Alert channel monitored and request log timestamped"
+      ],
+      "steps": [
+        "Trigger an upload from the gateway",
+        "Record the timestamp of the initial attempt and of each retry in the endpoint log",
+        "Record the time at which an alert is raised"
+      ],
+      "expected_result": "Exactly 3 retries occur after the initial failure, each 5 s (±0.5 s) after the previous attempt, and exactly 1 alert is raised after the 3rd retry fails and not before.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:07Z"
+    },
+    {
+      "test_case_id": "TC-AD02-1",
+      "requirement_id": "AD02",
+      "finding_id": null,
+      "title": "Tamper buzzer duration and alert latency",
+      "preconditions": [
+        "Reader connected to the server with synchronized clocks",
+        "Buzzer is off",
+        "Server alert log is available"
+      ],
+      "steps": [
+        "Trigger a tamper event on the reader (open the tamper switch)",
+        "Record the event time and the time the server receives the tamper alert",
+        "Measure the buzzer duration with a stopwatch or audio capture"
+      ],
+      "expected_result": "Server receives the tamper alert within 2 s of the event, and the buzzer sounds for 10 s (±0.5 s) and then stops.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:07Z"
+    },
+    {
+      "test_case_id": "TC-AD03-1",
+      "requirement_id": "AD03",
+      "finding_id": null,
+      "title": "Switch to local mode after 30 s outage",
+      "preconditions": [
+        "Controller in normal mode connected to the primary server",
+        "Controller log is empty of mode-switch entries"
+      ],
+      "steps": [
+        "Disconnect the primary server from the network and note the time",
+        "Wait 25 s and check the controller mode and log",
+        "Wait until 35 s after disconnection and check the controller mode and log"
+      ],
+      "expected_result": "At 25 s the controller is still in normal mode with 0 switch entries. By 35 s the controller is in local decision mode and exactly 1 log entry recording the switch exists.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:07Z"
+    },
+    {
+      "test_case_id": "TC-AD04-1",
+      "requirement_id": "AD04",
+      "finding_id": null,
+      "title": "2,000 concurrent badge readers supported",
+      "preconditions": [
+        "Test environment with the production-equivalent server configuration",
+        "Simulator able to emulate 2,000 readers"
+      ],
+      "steps": [
+        "Connect 2,000 simulated readers concurrently and keep the sessions open for 10 minutes",
+        "Send a badge event from each reader every 10 s",
+        "Count active connections and rejected events on the server"
+      ],
+      "expected_result": "2,000 reader connections are active simultaneously, with 0 connection refusals and 0 rejected or lost badge events during the 10 minutes.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:07Z"
+    },
+    {
+      "test_case_id": "TC-AD05-1",
+      "requirement_id": "AD05",
+      "finding_id": null,
+      "title": "Badge data transmitted over TLS 1.3 only",
+      "preconditions": [
+        "System deployed with a reachable server endpoint",
+        "Packet capture tool and TLS scanner available"
+      ],
+      "steps": [
+        "Capture traffic while a reader sends a badge read to the server",
+        "Inspect the handshake in the capture for the negotiated protocol version",
+        "Run a TLS scanner against the endpoint and attempt connections with TLS 1.2 and TLS 1.3 clients"
+      ],
+      "expected_result": "The negotiated version is TLS 1.3 (0x0304), no badge data is visible in plaintext in the capture, and the TLS 1.3 connection succeeds.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:07Z"
+    },
+    {
+      "test_case_id": "TC-AD06-1",
+      "requirement_id": "AD06",
+      "finding_id": null,
+      "title": "Lock-release timings match commissioning guide Table 4",
+      "preconditions": [
+        "Controller commissioned with the configuration from the commissioning guide",
+        "Table 4 of the commissioning guide available, with its lock-release timing values noted for each door type",
+        "Valid credential enrolled and an instrumented lock output (oscilloscope or logic analyzer) connected"
+      ],
+      "steps": [
+        "Present the valid credential at the reader for a door type listed in Table 4",
+        "Measure the duration the lock-release output stays energized",
+        "Repeat for each door type or row listed in Table 4, 5 times each",
+        "Compare each measured duration with the Table 4 value for that row"
+      ],
+      "expected_result": "For every Table 4 row, all 5 measured lock-release durations are within ±5% of the listed Table 4 value (tolerance is a measurement tolerance; the requirement specifies none).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:16Z"
+    },
+    {
+      "test_case_id": "TC-AD07-1",
+      "requirement_id": "AD07",
+      "finding_id": null,
+      "title": "Alarm list refreshes every 5 seconds",
+      "preconditions": [
+        "Dashboard running with an active operator session",
+        "Network traffic capture or browser developer tools open on the dashboard",
+        "At least one alarm present in the system"
+      ],
+      "steps": [
+        "Log in as an operator and open the alarm list",
+        "Record timestamps of 12 consecutive alarm-list refresh requests",
+        "Compute the interval between each consecutive pair",
+        "Log out the operator and observe requests for 30 seconds"
+      ],
+      "expected_result": "All 11 intervals are between 4.5 s and 5.5 s while the session is active; the mean interval is 5.0 s ±0.2 s.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:16Z"
+    },
+    {
+      "test_case_id": "TC-AD08-1",
+      "requirement_id": "AD08",
+      "finding_id": null,
+      "title": "Expired credential rejected with CRED_EXPIRED",
+      "preconditions": [
+        "Credential enrolled with an expiry date of yesterday",
+        "Controller and reader connected, with reader message log accessible",
+        "Door is locked"
+      ],
+      "steps": [
+        "Present the expired credential at the reader",
+        "Observe the door lock state",
+        "Inspect the response message received by the reader"
+      ],
+      "expected_result": "The door stays locked (no lock-release output), and the controller returns reason code CRED_EXPIRED to the reader exactly once for the attempt.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:16Z"
+    },
+    {
+      "test_case_id": "TC-AD09-1",
+      "requirement_id": "AD09",
+      "finding_id": null,
+      "title": "Alarm triggers buzzer, notification and audit entry",
+      "preconditions": [
+        "Buzzer, security desk notification client and audit log accessible",
+        "System clocks synchronized to within 100 ms",
+        "Door-forced-open alarm can be triggered"
+      ],
+      "steps": [
+        "Trigger a door-forced-open alarm and record time T0",
+        "Measure the buzzer sounding duration with a stopwatch or audio capture",
+        "Record the time the security desk receives the notification",
+        "Read the newest audit log entry for the alarm"
+      ],
+      "expected_result": "(a) Buzzer sounds for 10 s ±0.5 s; (b) the security desk notification arrives within 2 s of T0; (c) exactly 1 audit log entry for the alarm exists with a timestamp within 1 s of T0.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:16Z"
+    },
+    {
+      "test_case_id": "TC-AD10-1",
+      "requirement_id": "AD10",
+      "finding_id": null,
+      "title": "Revoked credential denied access",
+      "preconditions": [
+        "Credential enrolled and previously granting access",
+        "Credential added to the revocation list",
+        "Door is locked and the access log is accessible"
+      ],
+      "steps": [
+        "Present the revoked credential at the reader",
+        "Observe the door lock state",
+        "Inspect the access log entry for the attempt",
+        "Present a non-revoked valid credential at the same reader"
+      ],
+      "expected_result": "The revoked credential gets no lock-release output (door remains locked) and the access log records 1 denial; the non-revoked credential is granted access.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:16Z"
+    },
+    {
+      "test_case_id": "TC-AD11-1",
+      "requirement_id": "AD11",
+      "finding_id": "F-AD11-missing_measure",
+      "title": "Operator dashboard load time",
+      "preconditions": [
+        "System running on the reference server",
+        "Signed-in operator account with a standard alert dataset",
+        "Browser cache cleared before each load"
+      ],
+      "steps": [
+        "Open the operator dashboard 50 times",
+        "Record time from request to fully rendered dashboard for each load",
+        "Compute the number of loads completed within 3 s"
+      ],
+      "expected_result": "At least 48 of 50 loads complete within 3 s (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:30Z"
+    },
+    {
+      "test_case_id": "TC-AD11-2",
+      "requirement_id": "AD11",
+      "finding_id": "F-AD11-untestable",
+      "title": "Dashboard layout task-completion check",
+      "preconditions": [
+        "10 test participants who are operators and have not used the dashboard before",
+        "Task list of 5 standard tasks (e.g. acknowledge an alert, open a device view)"
+      ],
+      "steps": [
+        "Ask each participant to perform the 5 tasks on the dashboard without assistance",
+        "Record whether each task is completed and the number of help requests",
+        "Calculate the task-completion rate"
+      ],
+      "expected_result": "At least 90% of tasks are completed unaided, with at most 1 help request per participant (assumed criterion - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:30Z"
+    },
+    {
+      "test_case_id": "TC-AD12-1",
+      "requirement_id": "AD12",
+      "finding_id": "F-AD12-missing_measure",
+      "title": "Gateway retry timing after forwarding failure",
+      "preconditions": [
+        "Gateway configured to forward alerts to a test monitoring service",
+        "Monitoring service stub can be switched off and on",
+        "Gateway logs timestamps of send attempts"
+      ],
+      "steps": [
+        "Stop the monitoring service stub",
+        "Send 1 alert to the gateway",
+        "Record timestamps of each forwarding attempt in the gateway log",
+        "Restart the stub after 10 s and check delivery"
+      ],
+      "expected_result": "First retry occurs within 5 s of the failed attempt, with up to 3 retries at intervals of at most 5 s, and the alert is delivered after the stub restarts (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:30Z"
+    },
+    {
+      "test_case_id": "TC-AD13-1",
+      "requirement_id": "AD13",
+      "finding_id": "F-AD13-missing_measure",
+      "title": "Audit log retention period",
+      "preconditions": [
+        "Test system with audit log entries dated 364, 365 and 366 days before the current date",
+        "Retention purge job available to run"
+      ],
+      "steps": [
+        "Run the audit log retention purge job",
+        "Query the audit log for entries dated 364, 365 and 366 days ago"
+      ],
+      "expected_result": "Entries aged 364 and 365 days are present and the entry aged 366 days is removed (assumed threshold - confirm with requirement owner: 365 days retention).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:30Z"
+    },
+    {
+      "test_case_id": "TC-AD13-2",
+      "requirement_id": "AD13",
+      "finding_id": "F-AD13-untestable",
+      "title": "Configuration screen task-completion check",
+      "preconditions": [
+        "10 test participants who are administrators and have not used the configuration screen",
+        "3 standard configuration tasks defined (e.g. change an alert threshold)"
+      ],
+      "steps": [
+        "Ask each participant to perform the 3 tasks without documentation or help",
+        "Record completion and time per task",
+        "Calculate the task-completion rate"
+      ],
+      "expected_result": "At least 90% of tasks are completed unaided, each within 3 min (assumed criterion - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:30Z"
+    },
+    {
+      "test_case_id": "TC-AD14-1",
+      "requirement_id": "AD14",
+      "finding_id": "F-AD14-ambiguous",
+      "title": "Fault and retry log content",
+      "preconditions": [
+        "Interpretation: the controller must log at least every fault, every retry attempt, and every final failure, each with timestamp and error code",
+        "Controller with fault injection capability and readable log"
+      ],
+      "steps": [
+        "Inject a communication fault on a door request that is retried twice then succeeds",
+        "Inject a permanent fault on a second door request until retries are exhausted",
+        "Read the controller log for both requests"
+      ],
+      "expected_result": "Log contains for the first request 1 fault entry and 2 retry entries, and for the second request fault, retry and final-failure entries, each with timestamp and error code; entry counts match the injected events exactly.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:30Z"
+    },
+    {
+      "test_case_id": "TC-AD14-2",
+      "requirement_id": "AD14",
+      "finding_id": "F-AD14-missing_measure",
+      "title": "Door request response time",
+      "preconditions": [
+        "Controller connected to a test door with valid credentials",
+        "Normal load, no faults injected"
+      ],
+      "steps": [
+        "Send 100 door open requests",
+        "Measure time from request to controller response for each"
+      ],
+      "expected_result": "At least 99 of 100 responses arrive within 500 ms (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:30Z"
+    },
+    {
+      "test_case_id": "TC-AD14-3",
+      "requirement_id": "AD14",
+      "finding_id": "F-AD14-untestable",
+      "title": "Handling of defined error condition set",
+      "preconditions": [
+        "Controller with fault injection",
+        "Defined error list: communication timeout, invalid credential, power loss, sensor failure, malformed request (assumed criterion - confirm with requirement owner)"
+      ],
+      "steps": [
+        "Inject each of the 5 listed error conditions one at a time during a door request",
+        "Observe controller state and response after each injection",
+        "Check the log for an entry per injection"
+      ],
+      "expected_result": "For all 5 conditions the controller stays operational (no crash or restart), returns an error response, and writes 1 log entry; 5 of 5 conditions pass (assumed criterion - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:30Z"
+    },
+    {
+      "test_case_id": "TC-AD15-1",
+      "requirement_id": "AD15",
+      "finding_id": "F-AD15-ambiguous",
+      "title": "Report screen content for operator role",
+      "preconditions": [
+        "Interpretation: the user is an operator and the needed data is the fields in the approved report specification (date, device, alert type, status)",
+        "Operator account and a dataset with 100 known report records"
+      ],
+      "steps": [
+        "Sign in as the operator and open the report screen",
+        "Compare displayed columns and records against the report specification and known dataset"
+      ],
+      "expected_result": "All 4 specified fields are shown for all 100 records, with 0 missing or mismatched values.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:30Z"
+    },
+    {
+      "test_case_id": "TC-AD15-2",
+      "requirement_id": "AD15",
+      "finding_id": "F-AD15-missing_measure",
+      "title": "Report screen load time",
+      "preconditions": [
+        "Report screen with a dataset of 1000 records",
+        "Browser cache cleared before each load"
+      ],
+      "steps": [
+        "Open the report screen 30 times",
+        "Record time from request to fully rendered data for each load"
+      ],
+      "expected_result": "At least 29 of 30 loads complete within 3 s (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:30Z"
+    },
+    {
+      "test_case_id": "TC-AD16-1",
+      "requirement_id": "AD16",
+      "finding_id": "F-AD16-duplicate_meaning-AD17",
+      "title": "SMS to on-call technician on fire alarm",
+      "preconditions": [
+        "Technician A is registered as on call with a valid mobile number",
+        "Technician B is registered as not on call",
+        "SMS gateway test log is accessible"
+      ],
+      "steps": [
+        "Trigger a fire alarm from a test detector",
+        "Inspect the SMS gateway log for messages generated by the alarm",
+        "Check the recipient numbers of the logged messages"
+      ],
+      "expected_result": "Exactly 1 SMS is logged, addressed to Technician A's number, and none to Technician B; this shared behaviour satisfies both AD16 and AD17, so the reviewer can merge them.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:39Z"
+    },
+    {
+      "test_case_id": "TC-AD17-1",
+      "requirement_id": "AD17",
+      "finding_id": "F-AD17-missing_measure",
+      "title": "SMS delivery time after alarm activation",
+      "preconditions": [
+        "Technician A is registered as on call with a valid mobile number",
+        "SMS gateway is online with timestamp logging"
+      ],
+      "steps": [
+        "Trigger a fire alarm from a test detector 20 times, recording the activation timestamp each time",
+        "Record the SMS send timestamp from the gateway log for each activation",
+        "Compute the delay between activation and send for each run"
+      ],
+      "expected_result": "At least 19 of 20 SMS messages are sent within 30 s of alarm activation (assumed threshold - confirm with requirement owner).",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:39Z"
+    },
+    {
+      "test_case_id": "TC-AD18-1",
+      "requirement_id": "AD18",
+      "finding_id": "F-AD18-potential_conflict-AD19",
+      "title": "Account lock state after 3 and 5 failures",
+      "preconditions": [
+        "Active test account with known password, not locked",
+        "Account has 0 failed login attempts"
+      ],
+      "steps": [
+        "Submit 3 consecutive incorrect passwords for the account",
+        "Attempt login with the correct password and record the result",
+        "If login succeeded, reset the failure counter, then submit 5 consecutive incorrect passwords",
+        "Attempt login with the correct password and record the result"
+      ],
+      "expected_result": "If the account is locked after 3 failures, AD19 is satisfied and AD18 is violated; if it is not locked after 3 but locked after 5, AD18 is satisfied and AD19 is violated. Either outcome confirms the AD18/AD19 conflict.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:39Z"
+    },
+    {
+      "test_case_id": "TC-AD19-1",
+      "requirement_id": "AD19",
+      "finding_id": null,
+      "title": "Account lock after 3 failed logins",
+      "preconditions": [
+        "Active test account with known password, not locked",
+        "Account has 0 failed login attempts"
+      ],
+      "steps": [
+        "Submit 2 consecutive incorrect passwords and confirm the account status is ACTIVE",
+        "Submit a 3rd consecutive incorrect password",
+        "Attempt login with the correct password"
+      ],
+      "expected_result": "After the 3rd failed attempt account status is LOCKED and the login with the correct password is rejected.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:39Z"
+    },
+    {
+      "test_case_id": "TC-AD20-1",
+      "requirement_id": "AD20",
+      "finding_id": null,
+      "title": "Access-event log archived after 90 days",
+      "preconditions": [
+        "Access-event log entries exist created at T0, one at T0 and one at T0 minus 1 day relative to the archive boundary",
+        "System clock can be set on the test environment",
+        "Archive store is accessible"
+      ],
+      "steps": [
+        "Set the system clock to T0 + 89 days and run the archive job, then check the archive store for the log",
+        "Set the system clock to T0 + 90 days plus 1 hour and run the archive job",
+        "Check the archive store and the active log store for the entry"
+      ],
+      "expected_result": "At T0 + 89 days the entry is not archived (0 copies in archive); after T0 + 90 days the entry exists exactly once in the archive store and is removed from the active log store.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:39Z"
+    },
+    {
+      "test_case_id": "TC-AD21-1",
+      "requirement_id": "AD21",
+      "finding_id": null,
+      "title": "System-health log archived at 90 days",
+      "preconditions": [
+        "A system-health log created at a known timestamp T0",
+        "Archive store is reachable and empty of this log",
+        "System clock can be advanced"
+      ],
+      "steps": [
+        "Set the system clock to T0 + 89 days 23 hours and run the archive job scheduler",
+        "Check the active log store and archive store for the log",
+        "Advance the clock to T0 + 90 days 1 hour and allow the archive job to run",
+        "Check the active log store and archive store again"
+      ],
+      "expected_result": "At T0 + 89 d 23 h the log is present in the active store and absent from the archive (0 archived copies). After T0 + 90 d 1 h the log is present in the archive store (exactly 1 copy) and removed from the active store.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:47Z"
+    },
+    {
+      "test_case_id": "TC-AD22-1",
+      "requirement_id": "AD22",
+      "finding_id": null,
+      "title": "Door unlock latency after valid badge read",
+      "preconditions": [
+        "Door is closed and locked",
+        "Badge with valid access rights for this door",
+        "Logic analyzer or timestamped reader log connected to the badge input and lock actuator output"
+      ],
+      "steps": [
+        "Present the valid badge to the reader 30 times",
+        "Record the time from badge read completion to the unlock signal for each attempt",
+        "Compute the maximum latency"
+      ],
+      "expected_result": "All 30 attempts unlock the door, and each latency is at most 500 ms.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:47Z"
+    },
+    {
+      "test_case_id": "TC-AD23-1",
+      "requirement_id": "AD23",
+      "finding_id": null,
+      "title": "Door relock latency after door closes",
+      "preconditions": [
+        "Door unlocked after a valid badge read",
+        "Door-position sensor and lock actuator output monitored with timestamps"
+      ],
+      "steps": [
+        "Open the door",
+        "Close the door and record the door-closed sensor timestamp",
+        "Record the timestamp of the relock signal on the lock actuator",
+        "Repeat for 30 cycles and compute the maximum interval"
+      ],
+      "expected_result": "In all 30 cycles the lock engages, and each interval from door closed to relock is at most 500 ms.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:47Z"
+    },
+    {
+      "test_case_id": "TC-AD24-1",
+      "requirement_id": "AD24",
+      "finding_id": null,
+      "title": "Supervisor notified within 60 s of tamper alarm",
+      "preconditions": [
+        "Site supervisor contact configured with a monitored notification channel",
+        "Tamper sensor can be triggered",
+        "Test clocks of system and receiving device are synchronized"
+      ],
+      "steps": [
+        "Trigger the tamper sensor and record the alarm-raised timestamp from the system log",
+        "Record the time the supervisor notification is received",
+        "Repeat 10 times and compute the maximum delay"
+      ],
+      "expected_result": "A notification is received for all 10 alarms, each within 60 s of the alarm-raised timestamp.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:47Z"
+    },
+    {
+      "test_case_id": "TC-AD25-1",
+      "requirement_id": "AD25",
+      "finding_id": null,
+      "title": "Supervisor notified within 60 s of tamper alarm clearing",
+      "preconditions": [
+        "Site supervisor contact configured with a monitored notification channel",
+        "A tamper alarm is currently raised",
+        "Test clocks of system and receiving device are synchronized"
+      ],
+      "steps": [
+        "Clear the tamper alarm and record the alarm-cleared timestamp from the system log",
+        "Record the time the supervisor clear notification is received",
+        "Repeat raise-and-clear 10 times and compute the maximum delay"
+      ],
+      "expected_result": "A clear notification is received for all 10 clearings, each within 60 s of the alarm-cleared timestamp.",
+      "status": "pending",
+      "prompt_version": "testgen_v1",
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-10-29T17:23:47Z"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "AD01",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD02",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD03",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD04",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD05",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD06",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD07",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD08",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD09",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD10",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD11",
+      "status": "generated",
+      "tests_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD12",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD13",
+      "status": "generated",
+      "tests_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD14",
+      "status": "generated",
+      "tests_count": 3,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD15",
+      "status": "generated",
+      "tests_count": 2,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD16",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD17",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD18",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD19",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD20",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD21",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD22",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD23",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD24",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    },
+    {
+      "requirement_id": "AD25",
+      "status": "generated",
+      "tests_count": 1,
+      "rejected_count": 0,
+      "detail": ""
+    }
+  ],
+  "rejected": [],
+  "calls": [
+    {
+      "ts": "2026-10-29T17:23:07Z",
+      "run_id": "tg-20261029T172259Z-d9a55a",
+      "batch_id": "tg-20261029T172259Z-d9a55a-T001",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "AD01",
+        "AD02",
+        "AD03",
+        "AD04",
+        "AD05"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"AD01\">\n<text>\nThe gateway should retry a failed upload up to 3 times at 5-second intervals before raising an alert.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD02\">\n<text>\nOn detecting a tamper event, the reader shall sound its buzzer for 10 seconds and send a tamper alert to the server within 2 seconds.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD03\">\n<text>\nIf the primary server is unreachable for more than 30 seconds, the controller shall switch to local decision mode and write one log entry recording the switch.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD04\">\n<text>\nThe system shall support at least 2,000 concurrent badge readers.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD05\">\n<text>\nThe system shall encrypt badge data in transit using TLS 1.3.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "AD01",
+            "finding_id": null,
+            "title": "Upload retried 3 times at 5 s intervals",
+            "preconditions": [
+              "Gateway running with a pending upload",
+              "Upload endpoint configured to reject every request",
+              "Alert channel monitored and request log timestamped"
+            ],
+            "steps": [
+              "Trigger an upload from the gateway",
+              "Record the timestamp of the initial attempt and of each retry in the endpoint log",
+              "Record the time at which an alert is raised"
+            ],
+            "expected_result": "Exactly 3 retries occur after the initial failure, each 5 s (±0.5 s) after the previous attempt, and exactly 1 alert is raised after the 3rd retry fails and not before."
+          },
+          {
+            "requirement_id": "AD02",
+            "finding_id": null,
+            "title": "Tamper buzzer duration and alert latency",
+            "preconditions": [
+              "Reader connected to the server with synchronized clocks",
+              "Buzzer is off",
+              "Server alert log is available"
+            ],
+            "steps": [
+              "Trigger a tamper event on the reader (open the tamper switch)",
+              "Record the event time and the time the server receives the tamper alert",
+              "Measure the buzzer duration with a stopwatch or audio capture"
+            ],
+            "expected_result": "Server receives the tamper alert within 2 s of the event, and the buzzer sounds for 10 s (±0.5 s) and then stops."
+          },
+          {
+            "requirement_id": "AD03",
+            "finding_id": null,
+            "title": "Switch to local mode after 30 s outage",
+            "preconditions": [
+              "Controller in normal mode connected to the primary server",
+              "Controller log is empty of mode-switch entries"
+            ],
+            "steps": [
+              "Disconnect the primary server from the network and note the time",
+              "Wait 25 s and check the controller mode and log",
+              "Wait until 35 s after disconnection and check the controller mode and log"
+            ],
+            "expected_result": "At 25 s the controller is still in normal mode with 0 switch entries. By 35 s the controller is in local decision mode and exactly 1 log entry recording the switch exists."
+          },
+          {
+            "requirement_id": "AD04",
+            "finding_id": null,
+            "title": "2,000 concurrent badge readers supported",
+            "preconditions": [
+              "Test environment with the production-equivalent server configuration",
+              "Simulator able to emulate 2,000 readers"
+            ],
+            "steps": [
+              "Connect 2,000 simulated readers concurrently and keep the sessions open for 10 minutes",
+              "Send a badge event from each reader every 10 s",
+              "Count active connections and rejected events on the server"
+            ],
+            "expected_result": "2,000 reader connections are active simultaneously, with 0 connection refusals and 0 rejected or lost badge events during the 10 minutes."
+          },
+          {
+            "requirement_id": "AD05",
+            "finding_id": null,
+            "title": "Badge data transmitted over TLS 1.3 only",
+            "preconditions": [
+              "System deployed with a reachable server endpoint",
+              "Packet capture tool and TLS scanner available"
+            ],
+            "steps": [
+              "Capture traffic while a reader sends a badge read to the server",
+              "Inspect the handshake in the capture for the negotiated protocol version",
+              "Run a TLS scanner against the endpoint and attempt connections with TLS 1.2 and TLS 1.3 clients"
+            ],
+            "expected_result": "The negotiated version is TLS 1.3 (0x0304), no badge data is visible in plaintext in the capture, and the TLS 1.3 connection succeeds."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 8.3819,
+      "input_tokens": 3175,
+      "output_tokens": 1135,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-29T17:23:16Z",
+      "run_id": "tg-20261029T172259Z-d9a55a",
+      "batch_id": "tg-20261029T172259Z-d9a55a-T002",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "AD06",
+        "AD07",
+        "AD08",
+        "AD09",
+        "AD10"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"AD06\">\n<text>\nThe controller shall apply the lock-release timings listed in Table 4 of the commissioning guide.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD07\">\n<text>\nThe dashboard shall refresh the alarm list every 5 seconds while an operator session is active.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD08\">\n<text>\nAn expired credential shall be rejected by the controller, and reason code CRED_EXPIRED shall be returned to the reader.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD09\">\n<text>\nOn an alarm the system shall: (a) sound the local buzzer for 10 seconds; (b) send a notification to the security desk within 2 seconds; and (c) write the event with a timestamp to the audit log.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD10\">\n<text>\nThe system shall not grant access to a credential that appears in the revocation list.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "AD06",
+            "finding_id": null,
+            "title": "Lock-release timings match commissioning guide Table 4",
+            "preconditions": [
+              "Controller commissioned with the configuration from the commissioning guide",
+              "Table 4 of the commissioning guide available, with its lock-release timing values noted for each door type",
+              "Valid credential enrolled and an instrumented lock output (oscilloscope or logic analyzer) connected"
+            ],
+            "steps": [
+              "Present the valid credential at the reader for a door type listed in Table 4",
+              "Measure the duration the lock-release output stays energized",
+              "Repeat for each door type or row listed in Table 4, 5 times each",
+              "Compare each measured duration with the Table 4 value for that row"
+            ],
+            "expected_result": "For every Table 4 row, all 5 measured lock-release durations are within ±5% of the listed Table 4 value (tolerance is a measurement tolerance; the requirement specifies none)."
+          },
+          {
+            "requirement_id": "AD07",
+            "finding_id": null,
+            "title": "Alarm list refreshes every 5 seconds",
+            "preconditions": [
+              "Dashboard running with an active operator session",
+              "Network traffic capture or browser developer tools open on the dashboard",
+              "At least one alarm present in the system"
+            ],
+            "steps": [
+              "Log in as an operator and open the alarm list",
+              "Record timestamps of 12 consecutive alarm-list refresh requests",
+              "Compute the interval between each consecutive pair",
+              "Log out the operator and observe requests for 30 seconds"
+            ],
+            "expected_result": "All 11 intervals are between 4.5 s and 5.5 s while the session is active; the mean interval is 5.0 s ±0.2 s."
+          },
+          {
+            "requirement_id": "AD08",
+            "finding_id": null,
+            "title": "Expired credential rejected with CRED_EXPIRED",
+            "preconditions": [
+              "Credential enrolled with an expiry date of yesterday",
+              "Controller and reader connected, with reader message log accessible",
+              "Door is locked"
+            ],
+            "steps": [
+              "Present the expired credential at the reader",
+              "Observe the door lock state",
+              "Inspect the response message received by the reader"
+            ],
+            "expected_result": "The door stays locked (no lock-release output), and the controller returns reason code CRED_EXPIRED to the reader exactly once for the attempt."
+          },
+          {
+            "requirement_id": "AD09",
+            "finding_id": null,
+            "title": "Alarm triggers buzzer, notification and audit entry",
+            "preconditions": [
+              "Buzzer, security desk notification client and audit log accessible",
+              "System clocks synchronized to within 100 ms",
+              "Door-forced-open alarm can be triggered"
+            ],
+            "steps": [
+              "Trigger a door-forced-open alarm and record time T0",
+              "Measure the buzzer sounding duration with a stopwatch or audio capture",
+              "Record the time the security desk receives the notification",
+              "Read the newest audit log entry for the alarm"
+            ],
+            "expected_result": "(a) Buzzer sounds for 10 s ±0.5 s; (b) the security desk notification arrives within 2 s of T0; (c) exactly 1 audit log entry for the alarm exists with a timestamp within 1 s of T0."
+          },
+          {
+            "requirement_id": "AD10",
+            "finding_id": null,
+            "title": "Revoked credential denied access",
+            "preconditions": [
+              "Credential enrolled and previously granting access",
+              "Credential added to the revocation list",
+              "Door is locked and the access log is accessible"
+            ],
+            "steps": [
+              "Present the revoked credential at the reader",
+              "Observe the door lock state",
+              "Inspect the access log entry for the attempt",
+              "Present a non-revoked valid credential at the same reader"
+            ],
+            "expected_result": "The revoked credential gets no lock-release output (door remains locked) and the access log records 1 denial; the non-revoked credential is granted access."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 8.8479,
+      "input_tokens": 3196,
+      "output_tokens": 1266,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-29T17:23:30Z",
+      "run_id": "tg-20261029T172259Z-d9a55a",
+      "batch_id": "tg-20261029T172259Z-d9a55a-T003",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "AD11",
+        "AD12",
+        "AD13",
+        "AD14",
+        "AD15"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"AD11\">\n<text>\nThe system shall load the operator dashboard quickly and present a user-friendly layout.\n</text>\n<findings>\n<finding id=\"F-AD11-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"quickly\">No load-time limit is given; a single bound such as 'within 3 seconds' would make it verifiable.</finding>\n<finding id=\"F-AD11-untestable\" issue_type=\"untestable\" evidence_quote=\"user-friendly layout\">Subjective wording with no acceptance criterion; no single number fixes it.</finding>\n</findings>\n</requirement>\n<requirement id=\"AD12\">\n<text>\nThe gateway shall forward alerts to the monitoring service, and it shall retry promptly after a failure.\n</text>\n<findings>\n<finding id=\"F-AD12-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"retry promptly\">No time limit for the retry is given (and no retry count or interval).</finding>\n</findings>\n</requirement>\n<requirement id=\"AD13\">\n<text>\nThe system shall keep audit logs for an appropriate period and ensure the configuration screen is intuitive.\n</text>\n<findings>\n<finding id=\"F-AD13-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"an appropriate period\">No retention duration is specified; a number of days or months would make it verifiable.</finding>\n<finding id=\"F-AD13-untestable\" issue_type=\"untestable\" evidence_quote=\"intuitive\">Subjective wording with no acceptance criterion; no single number fixes it.</finding>\n</findings>\n</requirement>\n<requirement id=\"AD14\">\n<text>\nThe controller shall respond to door requests in a timely manner and handle all possible error conditions, logging faults, retries, etc.\n</text>\n<findings>\n<finding id=\"F-AD14-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"logging faults, retries, etc.\">Open-ended list with 'etc.' leaves unclear what must be logged.</finding>\n<finding id=\"F-AD14-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"in a timely manner\">No response-time limit is given for door requests.</finding>\n<finding id=\"F-AD14-untestable\" issue_type=\"untestable\" evidence_quote=\"handle all possible error conditions\">Absolute and unbounded; all possible errors cannot be enumerated or verified.</finding>\n</findings>\n</requirement>\n<requirement id=\"AD15\">\n<text>\nThe report screen should be fast and show the data the user needs.\n</text>\n<findings>\n<finding id=\"F-AD15-ambiguous\" issue_type=\"ambiguous\" evidence_quote=\"the data the user needs\">Which data and which user are meant cannot be identified from the text.</finding>\n<finding id=\"F-AD15-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"should be fast\">No response or load time is given for the report screen.</finding>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "AD11",
+            "finding_id": "F-AD11-missing_measure",
+            "title": "Operator dashboard load time",
+            "preconditions": [
+              "System running on the reference server",
+              "Signed-in operator account with a standard alert dataset",
+              "Browser cache cleared before each load"
+            ],
+            "steps": [
+              "Open the operator dashboard 50 times",
+              "Record time from request to fully rendered dashboard for each load",
+              "Compute the number of loads completed within 3 s"
+            ],
+            "expected_result": "At least 48 of 50 loads complete within 3 s (assumed threshold - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "AD11",
+            "finding_id": "F-AD11-untestable",
+            "title": "Dashboard layout task-completion check",
+            "preconditions": [
+              "10 test participants who are operators and have not used the dashboard before",
+              "Task list of 5 standard tasks (e.g. acknowledge an alert, open a device view)"
+            ],
+            "steps": [
+              "Ask each participant to perform the 5 tasks on the dashboard without assistance",
+              "Record whether each task is completed and the number of help requests",
+              "Calculate the task-completion rate"
+            ],
+            "expected_result": "At least 90% of tasks are completed unaided, with at most 1 help request per participant (assumed criterion - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "AD12",
+            "finding_id": "F-AD12-missing_measure",
+            "title": "Gateway retry timing after forwarding failure",
+            "preconditions": [
+              "Gateway configured to forward alerts to a test monitoring service",
+              "Monitoring service stub can be switched off and on",
+              "Gateway logs timestamps of send attempts"
+            ],
+            "steps": [
+              "Stop the monitoring service stub",
+              "Send 1 alert to the gateway",
+              "Record timestamps of each forwarding attempt in the gateway log",
+              "Restart the stub after 10 s and check delivery"
+            ],
+            "expected_result": "First retry occurs within 5 s of the failed attempt, with up to 3 retries at intervals of at most 5 s, and the alert is delivered after the stub restarts (assumed threshold - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "AD13",
+            "finding_id": "F-AD13-missing_measure",
+            "title": "Audit log retention period",
+            "preconditions": [
+              "Test system with audit log entries dated 364, 365 and 366 days before the current date",
+              "Retention purge job available to run"
+            ],
+            "steps": [
+              "Run the audit log retention purge job",
+              "Query the audit log for entries dated 364, 365 and 366 days ago"
+            ],
+            "expected_result": "Entries aged 364 and 365 days are present and the entry aged 366 days is removed (assumed threshold - confirm with requirement owner: 365 days retention)."
+          },
+          {
+            "requirement_id": "AD13",
+            "finding_id": "F-AD13-untestable",
+            "title": "Configuration screen task-completion check",
+            "preconditions": [
+              "10 test participants who are administrators and have not used the configuration screen",
+              "3 standard configuration tasks defined (e.g. change an alert threshold)"
+            ],
+            "steps": [
+              "Ask each participant to perform the 3 tasks without documentation or help",
+              "Record completion and time per task",
+              "Calculate the task-completion rate"
+            ],
+            "expected_result": "At least 90% of tasks are completed unaided, each within 3 min (assumed criterion - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "AD14",
+            "finding_id": "F-AD14-ambiguous",
+            "title": "Fault and retry log content",
+            "preconditions": [
+              "Interpretation: the controller must log at least every fault, every retry attempt, and every final failure, each with timestamp and error code",
+              "Controller with fault injection capability and readable log"
+            ],
+            "steps": [
+              "Inject a communication fault on a door request that is retried twice then succeeds",
+              "Inject a permanent fault on a second door request until retries are exhausted",
+              "Read the controller log for both requests"
+            ],
+            "expected_result": "Log contains for the first request 1 fault entry and 2 retry entries, and for the second request fault, retry and final-failure entries, each with timestamp and error code; entry counts match the injected events exactly."
+          },
+          {
+            "requirement_id": "AD14",
+            "finding_id": "F-AD14-missing_measure",
+            "title": "Door request response time",
+            "preconditions": [
+              "Controller connected to a test door with valid credentials",
+              "Normal load, no faults injected"
+            ],
+            "steps": [
+              "Send 100 door open requests",
+              "Measure time from request to controller response for each"
+            ],
+            "expected_result": "At least 99 of 100 responses arrive within 500 ms (assumed threshold - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "AD14",
+            "finding_id": "F-AD14-untestable",
+            "title": "Handling of defined error condition set",
+            "preconditions": [
+              "Controller with fault injection",
+              "Defined error list: communication timeout, invalid credential, power loss, sensor failure, malformed request (assumed criterion - confirm with requirement owner)"
+            ],
+            "steps": [
+              "Inject each of the 5 listed error conditions one at a time during a door request",
+              "Observe controller state and response after each injection",
+              "Check the log for an entry per injection"
+            ],
+            "expected_result": "For all 5 conditions the controller stays operational (no crash or restart), returns an error response, and writes 1 log entry; 5 of 5 conditions pass (assumed criterion - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "AD15",
+            "finding_id": "F-AD15-ambiguous",
+            "title": "Report screen content for operator role",
+            "preconditions": [
+              "Interpretation: the user is an operator and the needed data is the fields in the approved report specification (date, device, alert type, status)",
+              "Operator account and a dataset with 100 known report records"
+            ],
+            "steps": [
+              "Sign in as the operator and open the report screen",
+              "Compare displayed columns and records against the report specification and known dataset"
+            ],
+            "expected_result": "All 4 specified fields are shown for all 100 records, with 0 missing or mismatched values."
+          },
+          {
+            "requirement_id": "AD15",
+            "finding_id": "F-AD15-missing_measure",
+            "title": "Report screen load time",
+            "preconditions": [
+              "Report screen with a dataset of 1000 records",
+              "Browser cache cleared before each load"
+            ],
+            "steps": [
+              "Open the report screen 30 times",
+              "Record time from request to fully rendered data for each load"
+            ],
+            "expected_result": "At least 29 of 30 loads complete within 3 s (assumed threshold - confirm with requirement owner)."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 14.2416,
+      "input_tokens": 3833,
+      "output_tokens": 2102,
+      "accepted": 10,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-29T17:23:39Z",
+      "run_id": "tg-20261029T172259Z-d9a55a",
+      "batch_id": "tg-20261029T172259Z-d9a55a-T004",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "AD16",
+        "AD17",
+        "AD18",
+        "AD19",
+        "AD20"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"AD16\">\n<text>\nThe system shall send an SMS to the on-call technician when a fire alarm is triggered.\n</text>\n<findings>\n<finding id=\"F-AD16-duplicate_meaning-AD17\" issue_type=\"duplicate_meaning\" related_requirement_id=\"AD17\" evidence_quote=\"send an SMS to the on-call technician when a fire alarm is triggered\">AD17 demands the same SMS to the on-call technician on fire alarm activation, with the same actor and condition, in different words.</finding>\n</findings>\n<related_requirement id=\"AD17\">\nWhen a fire alarm activates, an SMS shall be sent to the technician who is on call.\n</related_requirement>\n</requirement>\n<requirement id=\"AD17\">\n<text>\nWhen a fire alarm activates, an SMS shall be sent to the technician who is on call.\n</text>\n<findings>\n<finding id=\"F-AD17-missing_measure\" issue_type=\"missing_measure\" evidence_quote=\"an SMS shall be sent\">No time limit is given for sending the SMS after the alarm activates.</finding>\n</findings>\n</requirement>\n<requirement id=\"AD18\">\n<text>\nThe system shall lock an account after 5 consecutive failed login attempts.\n</text>\n<findings>\n<finding id=\"F-AD18-potential_conflict-AD19\" issue_type=\"potential_conflict\" related_requirement_id=\"AD19\" evidence_quote=\"lock an account after 5 consecutive failed login attempts\">AD18 locks after 5 failed attempts while AD19 locks after 3 for the same accounts and condition; both thresholds cannot hold.</finding>\n</findings>\n<related_requirement id=\"AD19\">\nThe system shall lock an account after 3 consecutive failed login attempts.\n</related_requirement>\n</requirement>\n<requirement id=\"AD19\">\n<text>\nThe system shall lock an account after 3 consecutive failed login attempts.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD20\">\n<text>\nThe system shall archive access-event logs 90 days after they are created.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "AD16",
+            "finding_id": "F-AD16-duplicate_meaning-AD17",
+            "title": "SMS to on-call technician on fire alarm",
+            "preconditions": [
+              "Technician A is registered as on call with a valid mobile number",
+              "Technician B is registered as not on call",
+              "SMS gateway test log is accessible"
+            ],
+            "steps": [
+              "Trigger a fire alarm from a test detector",
+              "Inspect the SMS gateway log for messages generated by the alarm",
+              "Check the recipient numbers of the logged messages"
+            ],
+            "expected_result": "Exactly 1 SMS is logged, addressed to Technician A's number, and none to Technician B; this shared behaviour satisfies both AD16 and AD17, so the reviewer can merge them."
+          },
+          {
+            "requirement_id": "AD17",
+            "finding_id": "F-AD17-missing_measure",
+            "title": "SMS delivery time after alarm activation",
+            "preconditions": [
+              "Technician A is registered as on call with a valid mobile number",
+              "SMS gateway is online with timestamp logging"
+            ],
+            "steps": [
+              "Trigger a fire alarm from a test detector 20 times, recording the activation timestamp each time",
+              "Record the SMS send timestamp from the gateway log for each activation",
+              "Compute the delay between activation and send for each run"
+            ],
+            "expected_result": "At least 19 of 20 SMS messages are sent within 30 s of alarm activation (assumed threshold - confirm with requirement owner)."
+          },
+          {
+            "requirement_id": "AD18",
+            "finding_id": "F-AD18-potential_conflict-AD19",
+            "title": "Account lock state after 3 and 5 failures",
+            "preconditions": [
+              "Active test account with known password, not locked",
+              "Account has 0 failed login attempts"
+            ],
+            "steps": [
+              "Submit 3 consecutive incorrect passwords for the account",
+              "Attempt login with the correct password and record the result",
+              "If login succeeded, reset the failure counter, then submit 5 consecutive incorrect passwords",
+              "Attempt login with the correct password and record the result"
+            ],
+            "expected_result": "If the account is locked after 3 failures, AD19 is satisfied and AD18 is violated; if it is not locked after 3 but locked after 5, AD18 is satisfied and AD19 is violated. Either outcome confirms the AD18/AD19 conflict."
+          },
+          {
+            "requirement_id": "AD19",
+            "finding_id": null,
+            "title": "Account lock after 3 failed logins",
+            "preconditions": [
+              "Active test account with known password, not locked",
+              "Account has 0 failed login attempts"
+            ],
+            "steps": [
+              "Submit 2 consecutive incorrect passwords and confirm the account status is ACTIVE",
+              "Submit a 3rd consecutive incorrect password",
+              "Attempt login with the correct password"
+            ],
+            "expected_result": "After the 3rd failed attempt account status is LOCKED and the login with the correct password is rejected."
+          },
+          {
+            "requirement_id": "AD20",
+            "finding_id": null,
+            "title": "Access-event log archived after 90 days",
+            "preconditions": [
+              "Access-event log entries exist created at T0, one at T0 and one at T0 minus 1 day relative to the archive boundary",
+              "System clock can be set on the test environment",
+              "Archive store is accessible"
+            ],
+            "steps": [
+              "Set the system clock to T0 + 89 days and run the archive job, then check the archive store for the log",
+              "Set the system clock to T0 + 90 days plus 1 hour and run the archive job",
+              "Check the archive store and the active log store for the entry"
+            ],
+            "expected_result": "At T0 + 89 days the entry is not archived (0 copies in archive); after T0 + 90 days the entry exists exactly once in the archive store and is removed from the active log store."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 8.3864,
+      "input_tokens": 3543,
+      "output_tokens": 1226,
+      "accepted": 5,
+      "rejected": 0
+    },
+    {
+      "ts": "2026-10-29T17:23:47Z",
+      "run_id": "tg-20261029T172259Z-d9a55a",
+      "batch_id": "tg-20261029T172259Z-d9a55a-T005",
+      "attempt": 1,
+      "mode": "testgen",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "testgen_v1",
+      "system_sha256": "875108f0c03c",
+      "units": [
+        "AD21",
+        "AD22",
+        "AD23",
+        "AD24",
+        "AD25"
+      ],
+      "input": "<task mode=\"testgen\">\nPropose test cases for each requirement below: exactly one per listed finding (finding_id = that id), or exactly one with finding_id null when a requirement has no findings. Call propose_test_cases once with every test.\n</task>\n<requirements>\n<requirement id=\"AD21\">\n<text>\nThe system shall archive system-health logs 90 days after they are created.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD22\">\n<text>\nThe reader shall unlock the door within 500 ms of a valid badge read.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD23\">\n<text>\nThe reader shall relock the door within 500 ms of the door closing.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD24\">\n<text>\nThe system shall notify the site supervisor within 60 seconds of a tamper alarm being raised.\n</text>\n<findings>\n</findings>\n</requirement>\n<requirement id=\"AD25\">\n<text>\nThe system shall notify the site supervisor within 60 seconds of a tamper alarm being cleared.\n</text>\n<findings>\n</findings>\n</requirement>\n</requirements>",
+      "output": {
+        "test_cases": [
+          {
+            "requirement_id": "AD21",
+            "finding_id": null,
+            "title": "System-health log archived at 90 days",
+            "preconditions": [
+              "A system-health log created at a known timestamp T0",
+              "Archive store is reachable and empty of this log",
+              "System clock can be advanced"
+            ],
+            "steps": [
+              "Set the system clock to T0 + 89 days 23 hours and run the archive job scheduler",
+              "Check the active log store and archive store for the log",
+              "Advance the clock to T0 + 90 days 1 hour and allow the archive job to run",
+              "Check the active log store and archive store again"
+            ],
+            "expected_result": "At T0 + 89 d 23 h the log is present in the active store and absent from the archive (0 archived copies). After T0 + 90 d 1 h the log is present in the archive store (exactly 1 copy) and removed from the active store."
+          },
+          {
+            "requirement_id": "AD22",
+            "finding_id": null,
+            "title": "Door unlock latency after valid badge read",
+            "preconditions": [
+              "Door is closed and locked",
+              "Badge with valid access rights for this door",
+              "Logic analyzer or timestamped reader log connected to the badge input and lock actuator output"
+            ],
+            "steps": [
+              "Present the valid badge to the reader 30 times",
+              "Record the time from badge read completion to the unlock signal for each attempt",
+              "Compute the maximum latency"
+            ],
+            "expected_result": "All 30 attempts unlock the door, and each latency is at most 500 ms."
+          },
+          {
+            "requirement_id": "AD23",
+            "finding_id": null,
+            "title": "Door relock latency after door closes",
+            "preconditions": [
+              "Door unlocked after a valid badge read",
+              "Door-position sensor and lock actuator output monitored with timestamps"
+            ],
+            "steps": [
+              "Open the door",
+              "Close the door and record the door-closed sensor timestamp",
+              "Record the timestamp of the relock signal on the lock actuator",
+              "Repeat for 30 cycles and compute the maximum interval"
+            ],
+            "expected_result": "In all 30 cycles the lock engages, and each interval from door closed to relock is at most 500 ms."
+          },
+          {
+            "requirement_id": "AD24",
+            "finding_id": null,
+            "title": "Supervisor notified within 60 s of tamper alarm",
+            "preconditions": [
+              "Site supervisor contact configured with a monitored notification channel",
+              "Tamper sensor can be triggered",
+              "Test clocks of system and receiving device are synchronized"
+            ],
+            "steps": [
+              "Trigger the tamper sensor and record the alarm-raised timestamp from the system log",
+              "Record the time the supervisor notification is received",
+              "Repeat 10 times and compute the maximum delay"
+            ],
+            "expected_result": "A notification is received for all 10 alarms, each within 60 s of the alarm-raised timestamp."
+          },
+          {
+            "requirement_id": "AD25",
+            "finding_id": null,
+            "title": "Supervisor notified within 60 s of tamper alarm clearing",
+            "preconditions": [
+              "Site supervisor contact configured with a monitored notification channel",
+              "A tamper alarm is currently raised",
+              "Test clocks of system and receiving device are synchronized"
+            ],
+            "steps": [
+              "Clear the tamper alarm and record the alarm-cleared timestamp from the system log",
+              "Record the time the supervisor clear notification is received",
+              "Repeat raise-and-clear 10 times and compute the maximum delay"
+            ],
+            "expected_result": "A clear notification is received for all 10 clearings, each within 60 s of the alarm-cleared timestamp."
+          }
+        ]
+      },
+      "stop_reason": "tool_use",
+      "error": null,
+      "latency_s": 7.7372,
+      "input_tokens": 3133,
+      "output_tokens": 1135,
+      "accepted": 5,
+      "rejected": 0
+    }
+  ]
+}

@@ -58,6 +58,23 @@ export type ContractFinding = {
   created_at?: string;
 };
 
+// Derived by the backend from the test's own text: a value or reading the test chose for itself
+// because the requirement did not supply one. Each needs the reviewer to confirm or change it.
+export type ContractAssumption = {
+  kind: "threshold" | "interpretation";
+  field: "preconditions" | "expected_result";
+  index?: number;
+  text: string;
+};
+
+// A snapshot of the document taken before a revision replaced it. Decisions made against these
+// requirements are kept; the ones that no longer apply carry a trace flag.
+export type ContractArchivedVersion = {
+  version_id: number;
+  archived_at: string;
+  requirements: { requirement_id: string; text: string }[];
+};
+
 export type ContractTestCase = {
   test_case_id: string;
   requirement_id: string;
@@ -70,6 +87,7 @@ export type ContractTestCase = {
   prompt_version?: string;
   model?: string;
   created_at?: string;
+  assumptions?: ContractAssumption[];
 };
 
 export type DetectionCheckStatus =
@@ -107,6 +125,36 @@ export type ContractRun = {
   stats: Record<string, unknown>;
 };
 
+export type VersionChangeType =
+  | "unchanged"
+  | "modified"
+  | "added"
+  | "removed";
+
+// Week 7: one row per requirement for the latest revision (removed ones included).
+export type ContractVersionChange = {
+  requirement_id: string;
+  change_type: VersionChangeType;
+  from_version: string | null;
+  to_version: string | null;
+  old_text: string | null;
+  new_text: string | null;
+};
+
+// Week 7: a reviewed finding/test whose requirement changed after the decision.
+export type ContractTraceFlag = {
+  item_type: "finding" | "test_case";
+  item_id: string;
+  requirement_id: string | null;
+  reason:
+    | "requirement_removed"
+    | "related_requirement_removed"
+    | "evidence_no_longer_in_text"
+    | "not_reproduced_after_change"
+    | "requirement_modified";
+  detail: string;
+};
+
 export type ContractWorkspace = {
   schema_version: string;
   requirements: ContractRequirement[];
@@ -119,8 +167,11 @@ export type ContractWorkspace = {
     {
       detection: ContractCheck | null;
       testgen: ContractTestgenCheck | null;
+      version?: VersionChangeType | null;
     }
   >;
+  version_changes?: ContractVersionChange[];
+  trace_flags?: ContractTraceFlag[];
   runs: {
     detection: ContractRun | null;
     testgen: ContractRun | null;

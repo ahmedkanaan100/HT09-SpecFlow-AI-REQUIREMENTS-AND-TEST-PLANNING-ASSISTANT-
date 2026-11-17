@@ -20,6 +20,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from specflow_detect import constants as C
 from specflow_detect.evaluation import load_gold, requirement_records
 from specflow_detect.llm_client import make_client
 from specflow_detect.pipeline import DetectConfig, Detector, load_pairs_file, load_requirements_file
@@ -38,7 +39,7 @@ def main() -> int:
     ap.add_argument("--model", help="model id (default: $SPECFLOW_MODEL or the built-in default)")
     ap.add_argument("--batch-size", type=int, default=8, help="requirements per call (planned range 5-10)")
     ap.add_argument("--pair-batch-size", type=int, default=6)
-    ap.add_argument("--prompt", default="detect_v1.md")
+    ap.add_argument("--prompt", default=C.DEFAULT_DETECT_PROMPT)
     ap.add_argument("--out", default="results/run.json", help="run JSON (raw outputs, findings, stats)")
     ap.add_argument("--db", default="output/specflow_findings.db", help="SQLite store for Ahmed Kanaan's UI")
     ap.add_argument("--findings-json", default="output/findings.json", help="flat-file export for the UI")
@@ -46,6 +47,9 @@ def main() -> int:
     ap.add_argument("--trace", help="requirement id to trace end-to-end into a markdown file")
     ap.add_argument("--trace-out", default="results/week5_e2e_run.md")
     args = ap.parse_args()
+    if args.prompt in C.ARCHIVED_DETECT_PROMPTS:
+        print(f"note: {args.prompt} is archived (default is {C.DEFAULT_DETECT_PROMPT}); "
+              "use it only to reproduce earlier results", file=sys.stderr)
 
     if args.gold:
         gold = load_gold(args.gold)

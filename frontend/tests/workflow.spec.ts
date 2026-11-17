@@ -23,6 +23,9 @@ async function upload(page: Page, name: string) {
     /Analysed \d+ requirements/,
   );
 }
+// Next.js mounts an empty role="alert" route announcer; exclude it so alert assertions stay strict.
+const appAlert = (page: Page) =>
+  page.locator('[role="alert"]:not(#__next-route-announcer__)');
 async function connected(page: Page) {
   await page.goto("/");
   await expect(
@@ -272,24 +275,35 @@ test("revised document preserves unchanged reviews, clears obsolete links and ar
 
 test("upload error retains the last successful workspace", async ({ page }) => {
   await connected(page);
-  await page.locator('input[type="file"]').setInputFiles({
-    name: "bad.json",
-    mimeType: "application/json",
-    buffer: Buffer.from("{bad json"),
-  });
-  await expect(page.getByRole("alert")).toContainText("Analysis failed:");
+  await page
+    .locator('input[type="file"]')
+    .setInputFiles({
+      name: "bad.json",
+      mimeType: "application/json",
+      buffer: Buffer.from("{bad json"),
+    });
+  await expect(appAlert(page)).toContainText("Analysis failed:");
   await page.getByRole("button", { name: "Traceability", exact: true }).click();
   await expect(page.getByTestId("traceability-row")).toHaveCount(4);
 });
 
 test("failed review is visible and never displayed as saved", async ({
   page,
+  request,
 }) => {
+  // Self-contained: start from a freshly analysed sample so a pending finding exists,
+  // whatever earlier tests in this run did to the shared database.
+  expect((await request.post(`${api}/api/analyze/sample`)).ok()).toBeTruthy();
   await connected(page);
   await page
     .getByRole("button", { name: "Findings & Review", exact: true })
     .click();
-  const card = page.locator("[data-finding-id]").first();
+  const card = page
+    .locator("[data-finding-id]")
+    .filter({
+      has: page.getByRole("button", { name: "Reject", exact: true }),
+    })
+    .first();
   await page.route("**/api/findings/*", (route) =>
     route.fulfill({
       status: 503,
@@ -298,7 +312,7 @@ test("failed review is visible and never displayed as saved", async ({
     }),
   );
   await card.getByRole("button", { name: "Reject", exact: true }).click();
-  await expect(page.getByRole("alert")).toContainText("Decision not saved:");
+  await expect(appAlert(page)).toContainText("Decision not saved:");
   await expect(
     card.getByRole("button", { name: "✓ Rejected", exact: true }),
   ).toHaveCount(0);
@@ -320,7 +334,7 @@ test("loading state and offline demo are explicit, with export and review disabl
     page.getByText("Loading saved workspace…", { exact: true }),
   ).toBeVisible();
   release();
-  await expect(page.getByRole("alert")).toContainText(
+  await expect(appAlert(page)).toContainText(
     "Demo records are read only",
   );
   await page.getByRole("button", { name: "Traceability", exact: true }).click();

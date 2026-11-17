@@ -35,21 +35,24 @@ def mutate(base, **changes):
     return d
 
 
-@pytest.mark.parametrize("bad", [
-    mutate(GOOD_FINDING, issue_type="vague"),
-    mutate(GOOD_FINDING, confidence=1.2),
-    mutate(GOOD_FINDING, status="done"),
-    mutate(GOOD_FINDING, evidence_quote=""),
-    mutate(GOOD_FINDING, evidence_char_start=-1),
-    mutate(GOOD_FINDING, explanation="__delete__"),
-    mutate(GOOD_FINDING, related_requirement_id="__delete__"),
-    mutate(GOOD_FINDING, extra_field=1),
-    mutate(GOOD_FINDING, related_requirement_id="T09"),                   # non-pair type must have null related id
-    mutate(GOOD_FINDING, issue_type="potential_conflict"),                # pair type must have a related id
-    mutate(GOOD_FINDING, issue_type="duplicate_meaning", related_requirement_id=""),
-])
-def test_bad_findings_are_invalid(bad):
-    assert errors_for_finding(bad) != []
+BAD_FINDINGS = {
+    "invented issue type": mutate(GOOD_FINDING, issue_type="vague"),
+    "confidence above 1": mutate(GOOD_FINDING, confidence=1.2),
+    "invented status": mutate(GOOD_FINDING, status="done"),
+    "empty evidence quote": mutate(GOOD_FINDING, evidence_quote=""),
+    "negative offset": mutate(GOOD_FINDING, evidence_char_start=-1),
+    "no explanation": mutate(GOOD_FINDING, explanation="__delete__"),
+    "related id key absent": mutate(GOOD_FINDING, related_requirement_id="__delete__"),
+    "unknown extra field": mutate(GOOD_FINDING, extra_field=1),
+    "related id on a single type": mutate(GOOD_FINDING, related_requirement_id="T09"),
+    "pair type with no related id": mutate(GOOD_FINDING, issue_type="potential_conflict"),
+    "pair type with empty related id": mutate(GOOD_FINDING, issue_type="duplicate_meaning", related_requirement_id=""),
+}
+
+
+def test_bad_findings_are_invalid():
+    accepted = [label for label, bad in BAD_FINDINGS.items() if errors_for_finding(bad) == []]
+    assert accepted == [], f"the schema accepted malformed findings: {accepted}"
 
 
 def test_pair_finding_with_related_id_is_valid():
@@ -57,36 +60,38 @@ def test_pair_finding_with_related_id_is_valid():
     assert errors_for_finding(f) == []
 
 
-@pytest.mark.parametrize("bad", [
-    mutate(GOOD_CASE, steps=[]),                       # empty steps
-    mutate(GOOD_CASE, steps=[""]),
-    mutate(GOOD_CASE, expected_result=""),
-    mutate(GOOD_CASE, title="__delete__"),
-    mutate(GOOD_CASE, finding_id="__delete__"),
-    mutate(GOOD_CASE, status="maybe"),
-    mutate(GOOD_CASE, preconditions="none"),           # must be an array
-])
-def test_bad_test_cases_are_invalid(bad):
-    assert errors_for_case(bad) != []
+BAD_CASES = {
+    "no steps": mutate(GOOD_CASE, steps=[]),
+    "empty step": mutate(GOOD_CASE, steps=[""]),
+    "empty expected result": mutate(GOOD_CASE, expected_result=""),
+    "no title": mutate(GOOD_CASE, title="__delete__"),
+    "finding id key absent": mutate(GOOD_CASE, finding_id="__delete__"),
+    "invented status": mutate(GOOD_CASE, status="maybe"),
+    "preconditions not an array": mutate(GOOD_CASE, preconditions="none"),
+}
+
+
+def test_bad_test_cases_are_invalid():
+    accepted = [label for label, bad in BAD_CASES.items() if errors_for_case(bad) == []]
+    assert accepted == [], f"the schema accepted malformed test cases: {accepted}"
 
 
 def test_test_case_may_have_no_finding_and_no_preconditions():
     assert errors_for_case(mutate(GOOD_CASE, finding_id=None, preconditions=[])) == []
 
 
-@pytest.mark.parametrize("name", [
-    "finding.schema.json", "test_case.schema.json", "upstream/requirement.schema.json", "upstream/candidate_pair.schema.json",
-])
-def test_schema_files_are_valid_json_schemas(name):
-    Draft202012Validator.check_schema(load_schema(name))
+def test_schema_files_are_valid_json_schemas():
+    for name in ("finding.schema.json", "test_case.schema.json",
+                 "upstream/requirement.schema.json", "upstream/candidate_pair.schema.json"):
+        Draft202012Validator.check_schema(load_schema(name))
 
 
-@pytest.mark.parametrize("name", ["report_findings", "propose_test_cases"])
-def test_tool_definitions_have_the_shape_the_api_expects(name):
-    tool = tool_definition(name)
-    assert set(tool) == {"name", "description", "input_schema"} and tool["name"] == name
-    Draft202012Validator.check_schema(tool["input_schema"])
-    assert tool["input_schema"]["type"] == "object"
+def test_tool_definitions_have_the_shape_the_api_expects():
+    for name in ("report_findings", "propose_test_cases"):
+        tool = tool_definition(name)
+        assert set(tool) == {"name", "description", "input_schema"} and tool["name"] == name
+        Draft202012Validator.check_schema(tool["input_schema"])
+        assert tool["input_schema"]["type"] == "object"
 
 
 def test_enums_in_code_and_schemas_cannot_drift_apart():

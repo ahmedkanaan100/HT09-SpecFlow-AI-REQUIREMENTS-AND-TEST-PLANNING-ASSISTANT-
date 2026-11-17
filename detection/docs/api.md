@@ -37,10 +37,20 @@ Then, in `frontend/`, run `npm run dev` and open http://localhost:3000. The UI u
 | GET | `/api/checks` | | `{checks, testgen_checks}` |
 | PATCH | `/api/findings/{finding_id}` | `{status?, explanation?}` | updated finding. Editing the explanation without a status sets `changed`. |
 | PATCH | `/api/test-cases/{test_case_id}` | `{status?, title?, preconditions?, steps?, expected_result?}` | updated test case. Edits are schema-checked and set `changed`. |
-| POST | `/api/analyze` | multipart `file` (+ optional `pairs_file`) | `{summary, workspace, input_note}` |
-| POST | `/api/analyze/json` | `{requirements, candidate_pairs?, label?, generate_tests?}` | same; for Ali Aljasim/B modules to push output directly |
+| POST | `/api/analyze` | multipart `file` (+ optional `pairs_file`, `as_revision`) | `{mode, summary, workspace, input_note}`; `mode` is `full` or `revision` |
+| POST | `/api/analyze/json` | `{requirements, candidate_pairs?, label?, generate_tests?, as_revision?}` | same; for Ali Aljasim/B modules to push output directly |
 | POST | `/api/analyze/sample` | | runs the Week 3 set + stub pairs |
 | POST | `/api/test-cases/regenerate` | | re-runs test generation from current findings (rejected findings lose their tests; reviewed tests kept) |
+| GET | `/api/runs?limit=` | | Week 12. `{active, history, stages}`: the analysis running now (stages finished so far) and past analyses, newest first, each with per-stage timings and owners |
+| GET | `/api/runs/{history_id}` | | one run record |
+| POST | `/api/runs/{history_id}/client-timing` | `{round_trip_ms, render_ms}` | the UI reports what the reviewer waited for; fills the `frontend` stage and `end_to_end_s` |
+| GET | `/api/assistant` | | assistant status: `mode` (`model` or `offline`), `ready`, `detail`, and the guide in use |
+| POST | `/api/assistant/ask` | `{question, mode?: "auto" \| "offline"}` | `{answer, mode, sources, tools_used, read_only, note?, run?}`; read-only; answers offline when the model is off or fails |
+| GET | `/api/assistant/guide?include_text=` | | the guide the assistant answers "how do I" questions from |
+| POST | `/api/assistant/guide` | multipart `file` (.md, .markdown, .txt) | replaces the built-in guide; kept across documents |
+| DELETE | `/api/assistant/guide` | | back to the built-in guide |
+
+Every `/api/analyze*` response also carries `history_id`, the run record for that analysis (see `docs/e2e_and_assistant.md`).
 
 `status` values are the contract enum: `pending`, `accepted`, `not_accepted`, `changed`, `approved`. The UI shows `not_accepted` as "Rejected" (mapping in `frontend/src/lib/specflowAdapter.ts`).
 
@@ -59,6 +69,17 @@ Edited extractor text normally receives a new ID. No fuzzy predecessor mapping o
 
 Omitting `candidate_pairs` (or passing null) uses automatic detection; an explicit empty list disables pair detection. This applies to JSON uploads and the pipeline CLI as well. Existing finding/test contracts remain unchanged.
 
+**Incremental revision mode (Week 7, opt-in).** Send `as_revision=true` (form field on `/api/analyze`, JSON field on `/api/analyze/json`, `--revision` on the CLI) to apply a revised document differently from the default above:
+
+- The current workspace is archived in `versions` first, exactly as in the default path.
+- Requirements are compared by ID: unchanged, modified, added or removed. A `change_type` field on the records is used when present.
+- Only added and modified requirements, and candidate pairs touching them, go to the LLM. Automatic candidate detection still runs when no pairs are supplied.
+- Unchanged requirements keep their findings, tests and decisions without being re-analysed.
+- Pending items of removed requirements are deleted. Reviewed findings and tests whose requirement changed or was removed are **kept and flagged** in `trace_flags` (reason per item) instead of being removed, so the reviewer can decide. Their status is never changed automatically, and any reviewer action clears the flag.
+- Because the extractor usually gives edited text a new ID, an edited requirement normally appears as one removed plus one added requirement. The removed one's reviewed items are flagged `requirement_removed`.
+
+A later default (non-revision) run reconciles as described above and clears `requirement_changes` and `trace_flags`.
+
 ### `GET /api/workspace`
 
 ```json
@@ -70,9 +91,13 @@ Omitting `candidate_pairs` (or passing null) uses automatic detection; an explic
   "test_cases":   [ /* test-case contract objects */ ],
   "testgen_checks": [ { "requirement_id": "T08", "status": "generated", "tests_count": 1, "rejected_count": 0, "detail": "" } ],
   "requirement_status": { "T08": { "detection": { /* check */ }, "testgen": { /* testgen check */ } } },
-  "runs": { "detection": { "run_id": "...", "model": "...", "is_mock": false, "prompt_version": "detect_v1", "stats": { } }, "testgen": { } }
+  "runs": { "detection": { "run_id": "...", "model": "...", "is_mock": false, "prompt_version": "detect_v1", "stats": { } }, "testgen": { } },
+  "version_changes": [ { "requirement_id": "REQ-001", "change_type": "modified", "from_version": "v1", "to_version": "v2", "old_text": "...", "new_text": "..." } ],
+  "trace_flags": [ { "item_type": "finding", "item_id": "F-REQ-001-missing_measure", "requirement_id": "REQ-001", "reason": "evidence_no_longer_in_text", "detail": "status was 'accepted'" } ]
 }
 ```
+
+`requirement_status[<id>].version` is `unchanged`, `modified`, `added` or null (no revision yet). The `trace_flags` reasons are `requirement_removed`, `related_requirement_removed`, `evidence_no_longer_in_text`, `not_reproduced_after_change` and `requirement_modified`.
 
 ### Errors the UI should expect
 

@@ -1,0 +1,24 @@
+{
+  "frozen_on": "2026-11-15",
+  "schema_version": "1.0.0",
+  "default_detect_prompt": "detect_v2.md",
+  "archived_prompts": [
+    "detect_v1.md"
+  ],
+  "note": "Week 12: added prompts/detect_v3.md (detect_v2 main pass word for word + second look) and prompts/second_look_v1.md. detect_v2 stays the default until the v2/v3 comparison (docs/week12_detect_v3.md). Nothing previously frozen changed.",
+  "rule": "A frozen file is never edited. Changes are a new file plus a new --write agreed by the group.",
+  "files": {
+    "prompts/detect_v1.md": "c1726bf9e3b08e3c2d1c920f3362625ca3c77632be2e3c933d33ef80ec0d0753",
+    "prompts/detect_v2.md": "05a34b7180957681fe8aafa7cf0b7960d4b8042e87cd1d2eac49ea367f02173d",
+    "prompts/detect_v3.md": "3f5010c4c10a5d96a2c524d434060f0c7a9afeeacd97a1a0c14331b28271651e",
+    "prompts/second_look_v1.md": "c7d53d465f0bbe789d9d127a7b794e87cd8efa2906a50fa344d2f094604b9d4b",
+    "prompts/testgen_v1.md": "a92b53af740aced28cf91bdc0ffacfbc1004e659d80de1143e1a07aa7eb964a4",
+    "schemas/finding.schema.json": "453212851aaf5102b7e53782fa2f2b9672726b73aaea31e145f9604ebe5baf52",
+    "schemas/test_case.schema.json": "bbe5987fef08fa1c2b6925db13220b94a877d7345cea25829b32a22b55ed948a",
+    "schemas/traceability_report.schema.json": "5854ec0188763a8c161384b9049cbc2da5b4edf8402676b9dfe731fc46eb1456",
+    "schemas/tools/propose_test_cases.tool.json": "bf69414e095a1c68770a848b9c84850e5205992eb702fb0f94ed97a63502ad38",
+    "schemas/tools/report_findings.tool.json": "e2bcc61cda02528e8d626ef8b193a44773769220e2e9b95647e7942c7d3a345a",
+    "schemas/upstream/candidate_pair.schema.json": "bd62673292adf79aaa8f24d6f8bf588152e82537fbd04c048ae825eaaaa35561",
+    "schemas/upstream/requirement.schema.json": "98652f30f12935f81d3c9d0487e9dd469294b2759d2880804cbbf516ffba83d0"
+  }
+}
