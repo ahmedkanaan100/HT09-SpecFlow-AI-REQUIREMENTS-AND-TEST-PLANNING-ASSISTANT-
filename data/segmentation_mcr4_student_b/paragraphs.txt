@@ -1,0 +1,7 @@
+Document: MCR4-PARAGRAPHS
+1 Service obligations
+The service shall save receipts. The service must email receipts.
+The service shall log failures and shall alert the operator.
+The service shall respond within 1.5 seconds.
+The service shall retain alerts for 14 days.
+Rationale: audit records help troubleshoot failures.

@@ -1,0 +1,31 @@
+{
+  "status": "SYNTHETIC PROVISIONAL LABELS \u2014 requires Khalid and independent annotator review; not official or held-out",
+  "authored": "2026-11-17",
+  "annotation_policy": "docs/segmentation_eval.md; requirement boundaries and normative-vs-informative classification, not detection issue labels",
+  "documents": [
+    {
+      "source_document": "access.txt",
+      "gold_file": "access.gold.json",
+      "source_sha256": "f34d1c842b4622ddf259993dee0fab060103e309aceb429c86e09a7732b042b5",
+      "gold_sha256": "8732f4021c2956695cf137ea6432afd3998f19e14d8b377f0bf6b4f1120d9094"
+    },
+    {
+      "source_document": "paragraphs.txt",
+      "gold_file": "paragraphs.gold.json",
+      "source_sha256": "5ec6546743cfd64ca6719ec3a2bd12b39a21cdbfa610b439d27ef2aad87fea94",
+      "gold_sha256": "505fe307c7f71c639b13b62a8c4a2a0044c755e170e82f6faba01e86a83cc016"
+    },
+    {
+      "source_document": "numbered.txt",
+      "gold_file": "numbered.gold.json",
+      "source_sha256": "48bef1bd83a2008b98293053f5d48d095e62447575fe831070fd502eb98b3a00",
+      "gold_sha256": "8f4f4ee92ddfcfdfb5d6104b6da02dbd3963ba1fca87d70740f2c70671133755"
+    },
+    {
+      "source_document": "mixed.md",
+      "gold_file": "mixed.gold.json",
+      "source_sha256": "ce301f22c09a9f5e31016771f7de82a7586ae6defaec329bad94ea34cb73fae0",
+      "gold_sha256": "53379d020b3bf3ef62bc22670dd0399257aaa6eb3f897abb2d55f96c9d386a71"
+    }
+  ]
+}

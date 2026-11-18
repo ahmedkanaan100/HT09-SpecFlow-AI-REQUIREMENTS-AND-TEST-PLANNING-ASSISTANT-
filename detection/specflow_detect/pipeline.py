@@ -57,6 +57,11 @@ class DetectConfig:
     min_confidence: float = 0.0     # findings below this are dropped (counted in stats); 0 = keep all
     prompt_file: str = C.DEFAULT_DETECT_PROMPT
     second_look_min_confidence: float = 0.70  # second-look findings below this are dropped (detect_v3 only)
+    candidate_method: str = "sequence"  # opt-in token/hybrid; keep existing default
+    candidate_threshold: float = 0.65
+
+    def __post_init__(self):
+        detect_candidates([], threshold=self.candidate_threshold, method=self.candidate_method)
 
 
 @dataclass
@@ -205,7 +210,7 @@ class Detector:
         if candidate_pairs is None:
             # Khalid Kanaan's automatic candidate detection. In a revision run (Week 7) the unchanged
             # requirements are context only, so keep just the pairs that touch a re-checked requirement.
-            candidate_pairs = detect_candidates(eligible + context_ok)
+            candidate_pairs = detect_candidates(eligible + context_ok, threshold=cfg.candidate_threshold, method=cfg.candidate_method)
             if context_ok:
                 candidate_pairs = [p for p in candidate_pairs if p["id_a"] in texts or p["id_b"] in texts]
         self._candidate_s = time.perf_counter() - t_cand

@@ -1,0 +1,59 @@
+{
+  "source_document": "paragraphs.txt",
+  "doc_id": "MCR4-PARAGRAPHS",
+  "version": "1.0",
+  "status": "synthetic provisional labels, independent review pending",
+  "expected_count": 6,
+  "requirements": [
+    {
+      "text": "The service shall save receipts.",
+      "char_start": 48,
+      "char_end": 80,
+      "note": "sentence one in paragraph",
+      "gold_id": "M4-PARAGRAPHS-01"
+    },
+    {
+      "text": "The service must email receipts.",
+      "char_start": 81,
+      "char_end": 113,
+      "note": "sentence two in same paragraph",
+      "gold_id": "M4-PARAGRAPHS-02"
+    },
+    {
+      "text": "The service shall log failures",
+      "char_start": 114,
+      "char_end": 144,
+      "note": "first repeated-modal compound span",
+      "gold_id": "M4-PARAGRAPHS-03"
+    },
+    {
+      "text": "shall alert the operator.",
+      "char_start": 149,
+      "char_end": 174,
+      "note": "second repeated-modal compound span",
+      "gold_id": "M4-PARAGRAPHS-04"
+    },
+    {
+      "text": "The service shall respond within 1.5 seconds.",
+      "char_start": 175,
+      "char_end": 220,
+      "note": "decimal",
+      "gold_id": "M4-PARAGRAPHS-05"
+    },
+    {
+      "text": "The service shall retain alerts for 14 days.",
+      "char_start": 221,
+      "char_end": 265,
+      "note": "separate obligation",
+      "gold_id": "M4-PARAGRAPHS-06"
+    }
+  ],
+  "non_requirements": [
+    {
+      "text": "Rationale: audit records help troubleshoot failures.",
+      "char_start": 266,
+      "char_end": 318,
+      "note": "rationale"
+    }
+  ]
+}

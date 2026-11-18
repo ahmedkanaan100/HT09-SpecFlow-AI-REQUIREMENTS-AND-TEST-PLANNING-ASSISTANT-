@@ -1,0 +1,10 @@
+Document: MCR4-ACCESS
+1 Access control
+The controller shall log every badge read.
+The controller must keep logs for 30 days.
+The panel should display status promptly.
+Note: the panel should be inspected weekly.
+Will the controller support offline access?
+The controller shall not unlock for an expired badge.
+The controller shall accept both a badge and a PIN.
+The controller will be installed next year.

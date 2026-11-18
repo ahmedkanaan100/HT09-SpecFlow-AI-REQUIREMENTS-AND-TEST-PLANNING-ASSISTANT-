@@ -1,0 +1,84 @@
+[
+  {
+    "check": "main-detection",
+    "exit_code": 0,
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "cwd": "/Users/khalidkanaam/Documents/Codex/2026-11-05/referenced-chatgpt-conversation-this-is-an-2/work/mcr4-main/detection"
+  },
+  {
+    "check": "detection",
+    "exit_code": 0,
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "cwd": "/Users/khalidkanaam/Desktop/HT09-SpecFlow-AI-REQUIREMENTS-AND-TEST-PLANNING-ASSISTANT-/detection"
+  },
+  {
+    "check": "extraction",
+    "exit_code": 0,
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "cwd": "/Users/khalidkanaam/Desktop/HT09-SpecFlow-AI-REQUIREMENTS-AND-TEST-PLANNING-ASSISTANT-/extraction"
+  },
+  {
+    "check": "segmentation-validation",
+    "exit_code": 0,
+    "command": [
+      "python",
+      "data/segmentation_mcr4_student_b/validate.py"
+    ],
+    "cwd": "/Users/khalidkanaam/Desktop/HT09-SpecFlow-AI-REQUIREMENTS-AND-TEST-PLANNING-ASSISTANT-"
+  },
+  {
+    "check": "segmentation",
+    "exit_code": 0,
+    "command": [
+      "python",
+      "extraction/scripts/evaluate.py",
+      "--dataset",
+      "data/segmentation_mcr4_student_b",
+      "--out",
+      "reports/student_b_mcr4_evidence/segmentation.json"
+    ],
+    "cwd": "/Users/khalidkanaam/Desktop/HT09-SpecFlow-AI-REQUIREMENTS-AND-TEST-PLANNING-ASSISTANT-"
+  },
+  {
+    "check": "candidates",
+    "exit_code": 0,
+    "command": [
+      "python",
+      "detection/scripts/evaluate_candidates_mcr4.py",
+      "--output",
+      "reports/student_b_mcr4_evidence/candidates.json"
+    ],
+    "cwd": "/Users/khalidkanaam/Desktop/HT09-SpecFlow-AI-REQUIREMENTS-AND-TEST-PLANNING-ASSISTANT-"
+  },
+  {
+    "check": "contract",
+    "exit_code": 0,
+    "command": [
+      "python",
+      "extraction/scripts/check_contract.py"
+    ],
+    "cwd": "/Users/khalidkanaam/Desktop/HT09-SpecFlow-AI-REQUIREMENTS-AND-TEST-PLANNING-ASSISTANT-"
+  }
+]

@@ -1,0 +1,7 @@
+PASS  1 schema mirror     identical
+PASS  2 records valid     186 records from 34 documents
+PASS  3 no undeclared     none
+PASS  4 candidate pairs   44 pairs over 34 documents
+PASS  5 detection         all records accepted, 43 findings schema-valid
+PASS  6 API pass-through  16 records round-trip unchanged
+PASS  7 UI contract       14 fields (working tree) all declared; UI does not read yet: label, modal, normalized_text, page_end

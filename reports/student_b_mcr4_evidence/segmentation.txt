@@ -1,0 +1,7 @@
+access.txt: predicted 5, gold 5, correct 5, wrong boundary 0, false positive 0, missed 0  P 1.0 R 1.0 F1 1.0
+mixed.md: predicted 6, gold 5, correct 5, wrong boundary 0, false positive 1, missed 0  P 0.833 R 1.0 F1 0.909
+    false_positive        '> Note: the gateway should use a backup route.'
+numbered.txt: predicted 5, gold 5, correct 5, wrong boundary 0, false positive 0, missed 0  P 1.0 R 1.0 F1 1.0
+paragraphs.txt: predicted 6, gold 6, correct 6, wrong boundary 0, false positive 0, missed 0  P 1.0 R 1.0 F1 1.0
+
+4 document(s), 21 gold requirements: strict P 0.955 R 1.0 F1 0.977 | lenient F1 0.977 | macro F1 0.977
