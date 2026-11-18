@@ -1,0 +1,222 @@
+{
+  "summary": {
+    "documents": 4,
+    "predicted": 22,
+    "gold": 21,
+    "correct": 21,
+    "wrong_boundary": 0,
+    "false_positive": 1,
+    "missed": 0,
+    "lenient": 21,
+    "strict": {
+      "precision": 0.955,
+      "recall": 1.0,
+      "f1": 0.977
+    },
+    "lenient_iou_0_5": {
+      "precision": 0.955,
+      "recall": 1.0,
+      "f1": 0.977
+    },
+    "macro_f1": 0.977
+  },
+  "skipped": [],
+  "documents": [
+    {
+      "gold_file_doc": "access.txt",
+      "predicted": 5,
+      "gold": 5,
+      "correct": 5,
+      "wrong_boundary": 0,
+      "false_positive": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "details": [
+        {
+          "requirement_id": "REQ-0E0FC83C7A",
+          "outcome": "correct",
+          "gold_id": "M4-ACCESS-01",
+          "text": "The controller shall log every badge read."
+        },
+        {
+          "requirement_id": "REQ-C5EE8832FF",
+          "outcome": "correct",
+          "gold_id": "M4-ACCESS-02",
+          "text": "The controller must keep logs for 30 days."
+        },
+        {
+          "requirement_id": "REQ-BF8A867489",
+          "outcome": "correct",
+          "gold_id": "M4-ACCESS-03",
+          "text": "The panel should display status promptly."
+        },
+        {
+          "requirement_id": "REQ-AE73D64045",
+          "outcome": "correct",
+          "gold_id": "M4-ACCESS-06",
+          "text": "The controller shall not unlock for an expired badge."
+        },
+        {
+          "requirement_id": "REQ-6400FD9F4B",
+          "outcome": "correct",
+          "gold_id": "M4-ACCESS-07",
+          "text": "The controller shall accept both a badge and a PIN."
+        }
+      ],
+      "lenient": 5,
+      "document": "data/segmentation_mcr4_student_b/access.txt"
+    },
+    {
+      "gold_file_doc": "mixed.md",
+      "predicted": 6,
+      "gold": 5,
+      "correct": 5,
+      "wrong_boundary": 0,
+      "false_positive": 1,
+      "missed": 0,
+      "precision": 0.833,
+      "recall": 1.0,
+      "f1": 0.909,
+      "details": [
+        {
+          "requirement_id": "REQ-3ABBE0B56F",
+          "outcome": "correct",
+          "gold_id": "M4-MIXED-01",
+          "text": "The gateway shall encrypt all outgoing messages."
+        },
+        {
+          "requirement_id": "REQ-E71637EC68",
+          "outcome": "correct",
+          "gold_id": "M4-MIXED-02",
+          "text": "The gateway must retry failed requests twice."
+        },
+        {
+          "requirement_id": "REQ-CB7EDE5F9F",
+          "outcome": "correct",
+          "gold_id": "M4-MIXED-03",
+          "text": "The gateway shall display a warning"
+        },
+        {
+          "requirement_id": "REQ-6B7B38829C",
+          "outcome": "correct",
+          "gold_id": "M4-MIXED-04",
+          "text": "the gateway shall record a timeout."
+        },
+        {
+          "requirement_id": "REQ-1E61050718",
+          "outcome": "correct",
+          "gold_id": "M4-MIXED-05",
+          "text": "The dashboard should be easy to use."
+        },
+        {
+          "requirement_id": "REQ-60AB7FEC1D",
+          "outcome": "false_positive",
+          "text": "> Note: the gateway should use a backup route.",
+          "non_requirement": "blockquote note trap"
+        }
+      ],
+      "lenient": 5,
+      "document": "data/segmentation_mcr4_student_b/mixed.md"
+    },
+    {
+      "gold_file_doc": "numbered.txt",
+      "predicted": 5,
+      "gold": 5,
+      "correct": 5,
+      "wrong_boundary": 0,
+      "false_positive": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "details": [
+        {
+          "requirement_id": "REQ-B172A804C7",
+          "outcome": "correct",
+          "gold_id": "M4-NUMBERED-01",
+          "text": "The relay shall open when the emergency stop is pressed."
+        },
+        {
+          "requirement_id": "REQ-938F5BCF86",
+          "outcome": "correct",
+          "gold_id": "M4-NUMBERED-02",
+          "text": "The relay must remain open until reset."
+        },
+        {
+          "requirement_id": "REQ-217D22D66A",
+          "outcome": "correct",
+          "gold_id": "M4-NUMBERED-03",
+          "text": "The panel shall show a red warning."
+        },
+        {
+          "requirement_id": "REQ-5A6F70417C",
+          "outcome": "correct",
+          "gold_id": "M4-NUMBERED-04",
+          "text": "The controller should recover quickly."
+        },
+        {
+          "requirement_id": "REQ-5F6C922409",
+          "outcome": "correct",
+          "gold_id": "M4-NUMBERED-07",
+          "text": "The controller shall accept temperatures below 40 °C."
+        }
+      ],
+      "lenient": 5,
+      "document": "data/segmentation_mcr4_student_b/numbered.txt"
+    },
+    {
+      "gold_file_doc": "paragraphs.txt",
+      "predicted": 6,
+      "gold": 6,
+      "correct": 6,
+      "wrong_boundary": 0,
+      "false_positive": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "details": [
+        {
+          "requirement_id": "REQ-B510670EB1",
+          "outcome": "correct",
+          "gold_id": "M4-PARAGRAPHS-01",
+          "text": "The service shall save receipts."
+        },
+        {
+          "requirement_id": "REQ-6BC440105C",
+          "outcome": "correct",
+          "gold_id": "M4-PARAGRAPHS-02",
+          "text": "The service must email receipts."
+        },
+        {
+          "requirement_id": "REQ-E51A18A8B2",
+          "outcome": "correct",
+          "gold_id": "M4-PARAGRAPHS-03",
+          "text": "The service shall log failures"
+        },
+        {
+          "requirement_id": "REQ-294F173A43",
+          "outcome": "correct",
+          "gold_id": "M4-PARAGRAPHS-04",
+          "text": "shall alert the operator."
+        },
+        {
+          "requirement_id": "REQ-D6DBDAECFB",
+          "outcome": "correct",
+          "gold_id": "M4-PARAGRAPHS-05",
+          "text": "The service shall respond within 1.5 seconds."
+        },
+        {
+          "requirement_id": "REQ-C906C63010",
+          "outcome": "correct",
+          "gold_id": "M4-PARAGRAPHS-06",
+          "text": "The service shall retain alerts for 14 days."
+        }
+      ],
+      "lenient": 6,
+      "document": "data/segmentation_mcr4_student_b/paragraphs.txt"
+    }
+  ]
+}

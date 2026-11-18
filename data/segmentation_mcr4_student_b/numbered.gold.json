@@ -1,0 +1,58 @@
+{
+  "source_document": "numbered.txt",
+  "doc_id": "MCR4-NUMBERED",
+  "version": "1.0",
+  "status": "synthetic provisional labels, independent review pending",
+  "expected_count": 5,
+  "requirements": [
+    {
+      "text": "The relay shall open when the emergency stop is pressed.",
+      "char_start": 36,
+      "char_end": 92,
+      "note": "numbered item",
+      "gold_id": "M4-NUMBERED-01"
+    },
+    {
+      "text": "The relay must remain open until reset.",
+      "char_start": 96,
+      "char_end": 135,
+      "note": "numbered item",
+      "gold_id": "M4-NUMBERED-02"
+    },
+    {
+      "text": "The panel shall show a red warning.",
+      "char_start": 139,
+      "char_end": 174,
+      "note": "numbered item",
+      "gold_id": "M4-NUMBERED-03"
+    },
+    {
+      "text": "The controller should recover quickly.",
+      "char_start": 178,
+      "char_end": 216,
+      "note": "vague requirement",
+      "gold_id": "M4-NUMBERED-04"
+    },
+    {
+      "text": "The controller shall accept temperatures below 40 °C.",
+      "char_start": 288,
+      "char_end": 341,
+      "note": "Unicode unit",
+      "gold_id": "M4-NUMBERED-07"
+    }
+  ],
+  "non_requirements": [
+    {
+      "text": "Note: the operator must check the manual.",
+      "char_start": 217,
+      "char_end": 258,
+      "note": "informative modal trap"
+    },
+    {
+      "text": "Figure 1: Relay assembly.",
+      "char_start": 259,
+      "char_end": 284,
+      "note": "caption"
+    }
+  ]
+}

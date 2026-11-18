@@ -1,0 +1,64 @@
+{
+  "source_document": "access.txt",
+  "doc_id": "MCR4-ACCESS",
+  "version": "1.0",
+  "status": "synthetic provisional labels, independent review pending",
+  "expected_count": 5,
+  "requirements": [
+    {
+      "text": "The controller shall log every badge read.",
+      "char_start": 39,
+      "char_end": 81,
+      "note": "simple obligation",
+      "gold_id": "M4-ACCESS-01"
+    },
+    {
+      "text": "The controller must keep logs for 30 days.",
+      "char_start": 82,
+      "char_end": 124,
+      "note": "numeric requirement",
+      "gold_id": "M4-ACCESS-02"
+    },
+    {
+      "text": "The panel should display status promptly.",
+      "char_start": 125,
+      "char_end": 166,
+      "note": "ambiguous quality still a requirement",
+      "gold_id": "M4-ACCESS-03"
+    },
+    {
+      "text": "The controller shall not unlock for an expired badge.",
+      "char_start": 255,
+      "char_end": 308,
+      "note": "negative obligation",
+      "gold_id": "M4-ACCESS-06"
+    },
+    {
+      "text": "The controller shall accept both a badge and a PIN.",
+      "char_start": 309,
+      "char_end": 360,
+      "note": "single obligation, object conjunction",
+      "gold_id": "M4-ACCESS-07"
+    }
+  ],
+  "non_requirements": [
+    {
+      "text": "Note: the panel should be inspected weekly.",
+      "char_start": 167,
+      "char_end": 210,
+      "note": "informative note"
+    },
+    {
+      "text": "Will the controller support offline access?",
+      "char_start": 211,
+      "char_end": 254,
+      "note": "question"
+    },
+    {
+      "text": "The controller will be installed next year.",
+      "char_start": 361,
+      "char_end": 404,
+      "note": "intent only"
+    }
+  ]
+}

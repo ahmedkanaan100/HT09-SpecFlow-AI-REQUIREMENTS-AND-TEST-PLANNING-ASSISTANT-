@@ -1,0 +1,58 @@
+{
+  "source_document": "mixed.md",
+  "doc_id": "MCR4-MIXED",
+  "version": "1.0",
+  "status": "synthetic provisional labels, independent review pending",
+  "expected_count": 5,
+  "requirements": [
+    {
+      "text": "The gateway shall encrypt all outgoing messages.",
+      "char_start": 35,
+      "char_end": 83,
+      "note": "Markdown bullet",
+      "gold_id": "M4-MIXED-01"
+    },
+    {
+      "text": "The gateway must retry failed requests twice.",
+      "char_start": 86,
+      "char_end": 131,
+      "note": "Markdown bullet",
+      "gold_id": "M4-MIXED-02"
+    },
+    {
+      "text": "The gateway shall display a warning",
+      "char_start": 132,
+      "char_end": 167,
+      "note": "semicolon first obligation",
+      "gold_id": "M4-MIXED-03"
+    },
+    {
+      "text": "the gateway shall record a timeout.",
+      "char_start": 169,
+      "char_end": 204,
+      "note": "semicolon second obligation",
+      "gold_id": "M4-MIXED-04"
+    },
+    {
+      "text": "The dashboard should be easy to use.",
+      "char_start": 205,
+      "char_end": 241,
+      "note": "untestable wording is still a requirement",
+      "gold_id": "M4-MIXED-05"
+    }
+  ],
+  "non_requirements": [
+    {
+      "text": "> Note: the gateway should use a backup route.",
+      "char_start": 242,
+      "char_end": 288,
+      "note": "blockquote note trap"
+    },
+    {
+      "text": "The deployment will occur on Friday.",
+      "char_start": 289,
+      "char_end": 325,
+      "note": "non-normative intent"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Document: MCR4-NUMBERED
+1 Safety
+1. The relay shall open when the emergency stop is pressed.
+2. The relay must remain open until reset.
+3. The panel shall show a red warning.
+4. The controller should recover quickly.
+Note: the operator must check the manual.
+Figure 1: Relay assembly.
+7. The controller shall accept temperatures below 40 °C.

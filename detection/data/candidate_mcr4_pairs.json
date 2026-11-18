@@ -1,0 +1,395 @@
+{
+  "meta": {
+    "status": "SYNTHETIC DEVELOPMENT / REVIEW PENDING; not an independently annotated benchmark",
+    "label_rule": "duplicate or conflict is a relevant candidate; none is a decoy. Relation is not the output of candidate selection.",
+    "authored": "2026-11-17",
+    "methods_tuned_on_this_set": false,
+    "week9_mapping": "The two Week 9 negation/numeric cases are relevant conflicts for candidate-recall scoring; original duplicate-only labels remain unchanged in candidate_week9_pairs.json."
+  },
+  "pairs": [
+    {
+      "case_id": "W9-01",
+      "split": "week9_regression",
+      "category": "identical",
+      "text_a": "The system shall save files.",
+      "text_b": "The system shall save files.",
+      "relation": "duplicate"
+    },
+    {
+      "case_id": "W9-02",
+      "split": "week9_regression",
+      "category": "normalization",
+      "text_a": "The system shall SAVE files!",
+      "text_b": "the system shall save files",
+      "relation": "duplicate"
+    },
+    {
+      "case_id": "W9-03",
+      "split": "week9_regression",
+      "category": "plural",
+      "text_a": "The user shall reset passwords.",
+      "text_b": "The user shall reset password.",
+      "relation": "duplicate"
+    },
+    {
+      "case_id": "W9-04",
+      "split": "week9_regression",
+      "category": "paraphrase",
+      "text_a": "Users must authenticate before accessing their accounts.",
+      "text_b": "Account access requires signing in.",
+      "relation": "duplicate"
+    },
+    {
+      "case_id": "W9-05",
+      "split": "week9_regression",
+      "category": "synonyms",
+      "text_a": "The application shall retain audit records.",
+      "text_b": "The software must keep activity logs.",
+      "relation": "duplicate"
+    },
+    {
+      "case_id": "W9-06",
+      "split": "week9_regression",
+      "category": "near wording",
+      "text_a": "The system shall allow users to reset their passwords.",
+      "text_b": "The system shall allow users to reset their password.",
+      "relation": "duplicate"
+    },
+    {
+      "case_id": "W9-07",
+      "split": "week9_regression",
+      "category": "unrelated",
+      "text_a": "Encrypt stored passwords.",
+      "text_b": "Display monthly sales charts.",
+      "relation": "none"
+    },
+    {
+      "case_id": "W9-08",
+      "split": "week9_regression",
+      "category": "negation",
+      "text_a": "The system shall allow access.",
+      "text_b": "The system shall not allow access.",
+      "relation": "conflict"
+    },
+    {
+      "case_id": "W9-09",
+      "split": "week9_regression",
+      "category": "numeric change",
+      "text_a": "The system shall respond within 2 seconds.",
+      "text_b": "The system shall respond within 5 seconds.",
+      "relation": "conflict"
+    },
+    {
+      "case_id": "W9-10",
+      "split": "week9_regression",
+      "category": "different action",
+      "text_a": "The system shall upload files.",
+      "text_b": "The system shall delete files.",
+      "relation": "none"
+    },
+    {
+      "case_id": "W9-11",
+      "split": "week9_regression",
+      "category": "empty",
+      "text_a": "",
+      "text_b": "",
+      "relation": "none"
+    },
+    {
+      "case_id": "W9-12",
+      "split": "week9_regression",
+      "category": "different object",
+      "text_a": "The system shall encrypt passwords.",
+      "text_b": "The system shall encrypt backups.",
+      "relation": "none"
+    },
+    {
+      "case_id": "M4-01",
+      "split": "mcr4_synthetic",
+      "category": "reordered",
+      "text_a": "The system shall encrypt every stored password.",
+      "text_b": "Every stored password must be encrypted by the system.",
+      "relation": "duplicate"
+    },
+    {
+      "case_id": "M4-02",
+      "split": "mcr4_synthetic",
+      "category": "reordered",
+      "text_a": "The controller shall record every access attempt.",
+      "text_b": "Every access attempt shall be recorded by the controller.",
+      "relation": "duplicate"
+    },
+    {
+      "case_id": "M4-03",
+      "split": "mcr4_synthetic",
+      "category": "aliases",
+      "text_a": "The software must keep audit logs.",
+      "text_b": "The application shall retain audit logs.",
+      "relation": "duplicate"
+    },
+    {
+      "case_id": "M4-04",
+      "split": "mcr4_synthetic",
+      "category": "aliases",
+      "text_a": "Users must authenticate before accessing accounts.",
+      "text_b": "Users shall login before account access.",
+      "relation": "duplicate"
+    },
+    {
+      "case_id": "M4-05",
+      "split": "mcr4_synthetic",
+      "category": "units",
+      "text_a": "The service shall respond within 3 seconds.",
+      "text_b": "The service must respond within 3 s.",
+      "relation": "duplicate"
+    },
+    {
+      "case_id": "M4-06",
+      "split": "mcr4_synthetic",
+      "category": "reordered",
+      "text_a": "The gateway shall send an alert after every failed login.",
+      "text_b": "After every failed login the gateway shall send an alert.",
+      "relation": "duplicate"
+    },
+    {
+      "case_id": "M4-07",
+      "split": "mcr4_synthetic",
+      "category": "reordered",
+      "text_a": "The system shall retain records for 30 days.",
+      "text_b": "For 30 days records shall be retained by the system.",
+      "relation": "duplicate"
+    },
+    {
+      "case_id": "M4-08",
+      "split": "mcr4_synthetic",
+      "category": "normalization",
+      "text_a": "THE SERVICE SHALL SAVE FILES!",
+      "text_b": "The service shall save files.",
+      "relation": "duplicate"
+    },
+    {
+      "case_id": "M4-09",
+      "split": "mcr4_synthetic",
+      "category": "paraphrase",
+      "text_a": "The panel must display the current temperature.",
+      "text_b": "The screen is required to show the present heat reading.",
+      "relation": "duplicate"
+    },
+    {
+      "case_id": "M4-10",
+      "split": "mcr4_synthetic",
+      "category": "paraphrase",
+      "text_a": "The door shall unlock when a valid badge is scanned.",
+      "text_b": "Scanning an authorized pass must release the entrance lock.",
+      "relation": "duplicate"
+    },
+    {
+      "case_id": "M4-11",
+      "split": "mcr4_synthetic",
+      "category": "empty-noise",
+      "text_a": "The service shall retain logs.",
+      "text_b": "The service shall retain logs!",
+      "relation": "duplicate"
+    },
+    {
+      "case_id": "M4-12",
+      "split": "mcr4_synthetic",
+      "category": "units",
+      "text_a": "The system shall respond within 1 second.",
+      "text_b": "The system shall respond within 1 sec.",
+      "relation": "duplicate"
+    },
+    {
+      "case_id": "M4-13",
+      "split": "mcr4_synthetic",
+      "category": "negation",
+      "text_a": "The system shall allow guest access.",
+      "text_b": "The system shall not allow guest access.",
+      "relation": "conflict"
+    },
+    {
+      "case_id": "M4-14",
+      "split": "mcr4_synthetic",
+      "category": "negation",
+      "text_a": "The door must remain locked during charging.",
+      "text_b": "The door must not remain locked during charging.",
+      "relation": "conflict"
+    },
+    {
+      "case_id": "M4-15",
+      "split": "mcr4_synthetic",
+      "category": "numeric",
+      "text_a": "The system shall respond within 2 seconds.",
+      "text_b": "The system shall respond within 5 seconds.",
+      "relation": "conflict"
+    },
+    {
+      "case_id": "M4-16",
+      "split": "mcr4_synthetic",
+      "category": "decimal",
+      "text_a": "The relay shall close within 1.5 seconds.",
+      "text_b": "The relay shall close within 15 seconds.",
+      "relation": "conflict"
+    },
+    {
+      "case_id": "M4-17",
+      "split": "mcr4_synthetic",
+      "category": "comparator",
+      "text_a": "The system shall accept values < 10.",
+      "text_b": "The system shall accept values > 10.",
+      "relation": "conflict"
+    },
+    {
+      "case_id": "M4-18",
+      "split": "mcr4_synthetic",
+      "category": "numeric",
+      "text_a": "The archive shall retain logs for 30 days.",
+      "text_b": "The archive shall retain logs for 90 days.",
+      "relation": "conflict"
+    },
+    {
+      "case_id": "M4-19",
+      "split": "mcr4_synthetic",
+      "category": "reordered",
+      "text_a": "The system shall allow guest access after midnight.",
+      "text_b": "After midnight guest access shall not be allowed by the system.",
+      "relation": "conflict"
+    },
+    {
+      "case_id": "M4-20",
+      "split": "mcr4_synthetic",
+      "category": "paraphrase",
+      "text_a": "The connector shall unlock after payment fails.",
+      "text_b": "Failed payment must keep the cable locked.",
+      "relation": "conflict"
+    },
+    {
+      "case_id": "M4-21",
+      "split": "mcr4_synthetic",
+      "category": "decoy-action",
+      "text_a": "The system shall upload files.",
+      "text_b": "The system shall delete files.",
+      "relation": "none"
+    },
+    {
+      "case_id": "M4-22",
+      "split": "mcr4_synthetic",
+      "category": "decoy-object",
+      "text_a": "The system shall encrypt passwords.",
+      "text_b": "The system shall encrypt backups.",
+      "relation": "none"
+    },
+    {
+      "case_id": "M4-23",
+      "split": "mcr4_synthetic",
+      "category": "decoy-subject",
+      "text_a": "The operator account shall expire after 30 days.",
+      "text_b": "The RFID card shall expire after 30 days.",
+      "relation": "none"
+    },
+    {
+      "case_id": "M4-24",
+      "split": "mcr4_synthetic",
+      "category": "unrelated",
+      "text_a": "The service shall encrypt stored passwords.",
+      "text_b": "The panel shall show monthly energy usage.",
+      "relation": "none"
+    },
+    {
+      "case_id": "M4-25",
+      "split": "mcr4_synthetic",
+      "category": "unrelated",
+      "text_a": "The charger shall close the relay.",
+      "text_b": "The app shall display receipts.",
+      "relation": "none"
+    },
+    {
+      "case_id": "M4-26",
+      "split": "mcr4_synthetic",
+      "category": "empty",
+      "text_a": "",
+      "text_b": "",
+      "relation": "none"
+    },
+    {
+      "case_id": "M4-27",
+      "split": "mcr4_synthetic",
+      "category": "empty",
+      "text_a": "!!!",
+      "text_b": "The system shall save files.",
+      "relation": "none"
+    },
+    {
+      "case_id": "M4-28",
+      "split": "mcr4_synthetic",
+      "category": "empty",
+      "text_a": "   ",
+      "text_b": "   ",
+      "relation": "none"
+    },
+    {
+      "case_id": "M4-29",
+      "split": "mcr4_synthetic",
+      "category": "decoy-condition",
+      "text_a": "The system shall alert when charging starts.",
+      "text_b": "The system shall alert when charging ends.",
+      "relation": "none"
+    },
+    {
+      "case_id": "M4-30",
+      "split": "mcr4_synthetic",
+      "category": "decoy-action",
+      "text_a": "The system shall log every rejected login.",
+      "text_b": "The system shall reject every logged login.",
+      "relation": "none"
+    },
+    {
+      "case_id": "M4-31",
+      "split": "mcr4_synthetic",
+      "category": "unrelated",
+      "text_a": "The sensor shall measure wind speed.",
+      "text_b": "The archive must retain invoices.",
+      "relation": "none"
+    },
+    {
+      "case_id": "M4-32",
+      "split": "mcr4_synthetic",
+      "category": "decoy-object",
+      "text_a": "The panel shall display voltage.",
+      "text_b": "The panel shall display temperature.",
+      "relation": "none"
+    },
+    {
+      "case_id": "M4-33",
+      "split": "mcr4_synthetic",
+      "category": "unrelated",
+      "text_a": "The door shall unlock after authorization.",
+      "text_b": "The report must include a timestamp.",
+      "relation": "none"
+    },
+    {
+      "case_id": "M4-34",
+      "split": "mcr4_synthetic",
+      "category": "decoy-action",
+      "text_a": "The gateway shall send receipts.",
+      "text_b": "The gateway shall store receipts.",
+      "relation": "none"
+    },
+    {
+      "case_id": "M4-35",
+      "split": "mcr4_synthetic",
+      "category": "numeric-equivalence",
+      "text_a": "The station shall update once per minute.",
+      "text_b": "The station shall update every 60 seconds.",
+      "relation": "duplicate"
+    },
+    {
+      "case_id": "M4-36",
+      "split": "mcr4_synthetic",
+      "category": "numeric-equivalence",
+      "text_a": "The station shall bill an idle fee after 15 minutes.",
+      "text_b": "Overstaying for half an hour must trigger a station idle fee.",
+      "relation": "conflict"
+    }
+  ]
+}
