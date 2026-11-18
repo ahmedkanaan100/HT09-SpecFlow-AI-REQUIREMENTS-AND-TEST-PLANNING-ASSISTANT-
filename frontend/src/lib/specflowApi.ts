@@ -189,6 +189,33 @@ export function analyzeFile(
   );
 }
 
+// Guided demo (Week 12): the pre-loaded specification the tour analyses.
+export type DemoInfo = {
+  available: boolean;
+  filename: string;
+  bytes: number | null;
+  default_mode: "live" | "mock";
+  live_available: boolean;
+  note: string;
+};
+
+export function fetchDemoInfo(): Promise<DemoInfo> {
+  return request<DemoInfo>("/api/demo", undefined, 4000);
+}
+
+// "auto": the server's client (the live model when configured); "mock": instant offline run, labelled mock.
+export function analyzeDemo(mode: "auto" | "mock"): Promise<AnalyzeResponse> {
+  return request<AnalyzeResponse>(
+    "/api/analyze/demo",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode }),
+    },
+    ANALYZE_TIMEOUT_MS,
+  );
+}
+
 export function analyzeSample(): Promise<AnalyzeResponse> {
   return request<AnalyzeResponse>(
     "/api/analyze/sample",

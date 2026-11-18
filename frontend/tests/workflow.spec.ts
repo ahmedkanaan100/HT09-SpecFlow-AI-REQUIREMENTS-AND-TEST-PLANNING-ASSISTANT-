@@ -379,3 +379,51 @@ test("a PDF upload shows each requirement highlighted on the original page", asy
   await expect(appAlert(page)).toHaveCount(0);
   await shot(page, "08-view-on-pdf.png");
 });
+
+// Runs last: the guided demo replaces the workspace with the pre-loaded specification.
+test("the corner assistant answers on any tab and the guided demo tours every tab", async ({
+  page,
+}) => {
+  await connected(page);
+  await page.getByRole("button", { name: "Traceability", exact: true }).click();
+  await page.getByRole("button", { name: "Ask SpecFlow", exact: true }).click();
+  const dock = page.getByTestId("assistant-dock");
+  await dock
+    .getByRole("button", { name: "Which findings are still pending?", exact: true })
+    .click();
+  await expect(
+    dock
+      .getByTestId("assistant-exchange")
+      .last()
+      .getByText(/^Answered (offline|by the model)$/),
+  ).toBeVisible();
+  await dock.getByRole("tab", { name: "Guided demo", exact: true }).click();
+  await dock.getByLabel(/Quick run/).check();
+  await dock.getByRole("button", { name: "Start guided demo", exact: true }).click();
+  const step = dock.getByTestId("guided-demo-step");
+  await expect(step).toContainText("Step 1 of 7");
+  await expect(step).toContainText("extraction found 16 requirements");
+  const tabs = [
+    "Upload Document",
+    "Requirements",
+    "Findings & Review",
+    "Findings & Review",
+    "Traceability",
+    "Live Runs",
+  ];
+  for (const name of tabs) {
+    await expect(
+      page.getByRole("button", { name, exact: true }),
+    ).toHaveAttribute("aria-current", "page");
+    if (name === "Requirements")
+      await expect(page.getByTestId("pdf-highlight-box").first()).toBeVisible();
+    await step.getByRole("button", { name: "Next", exact: true }).click();
+  }
+  await expect(step).toContainText("Step 7 of 7");
+  await shot(page, "09-guided-demo.png");
+  await step.getByRole("button", { name: "Finish", exact: true }).click();
+  await expect(
+    dock.getByRole("tab", { name: "Chat", exact: true }),
+  ).toHaveAttribute("aria-selected", "true");
+  await expect(appAlert(page)).toHaveCount(0);
+});

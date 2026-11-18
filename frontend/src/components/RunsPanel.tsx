@@ -142,7 +142,10 @@ function ActiveRunCard({ run }: { run: ActiveRun }) {
 
 function RunCard({ run, open, onToggle }: { run: RunRecord; open: boolean; onToggle: () => void }) {
   return (
-    <section className="rounded-lg border bg-white p-5 shadow-sm">
+    <section
+      data-run-id={run.history_id}
+      className="rounded-lg border bg-white p-5 shadow-sm"
+    >
       <button
         onClick={onToggle}
         className="flex w-full flex-wrap items-center justify-between gap-3 text-left"

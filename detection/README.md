@@ -18,6 +18,9 @@ Issue types (closed list): `ambiguous`, `missing_measure`, `untestable` (single 
 
 ## Quick start
 
+To run the whole product (API + reviewer UI) in one step, use `python3 start_specflow.py` from the repository root;
+see the root README. It reads `detection/.env` automatically. The steps below are for working on detection alone.
+
 ```bash
 cd detection
 python -m venv .venv
@@ -53,7 +56,7 @@ python scripts/spotcheck_pairs.py make --out results/week7_spotcheck.csv     # f
 python scripts/spotcheck_pairs.py score --sheet results/week7_spotcheck.csv
 
 # 7. Serve results to Ahmed Kanaan's UI (then `npm run dev` in ../frontend)
-python scripts/serve_api.py --client mock        # or --client anthropic
+python scripts/serve_api.py                      # reads .env: model with a key, mock without; --client to force
 ```
 
 `.venv` is only a local Python environment and is excluded from Git. It is not
@@ -88,7 +91,7 @@ The API and the UI integration are described in `docs/api.md`. From the repo roo
 | **Week 10:** rubric pass (stacked-requirement fix, blind sheets for two raters, rater kappa) | `specflow_detect/rubric_pass.py`, `results/evidence_week10/rubric_pass/` | `scripts/make_rubric_sheet.py --from-run / --compare` |
 | **Week 11:** targeted prompt change, measured against v1 | `prompts/detect_v2.md` | `scripts/run_week11_comparison.py --client anthropic` |
 | **Week 11:** freeze of prompts and schemas | `FREEZE.json`, `tests/test_week10_11.py` | `scripts/freeze.py --check` |
-| **Week 12:** end-to-end run records, Live Runs and Assistant tabs, product guide, browser E2E check (FLC feedback on MCR III) | `specflow_detect/run_history.py`, `specflow_detect/guide.py`, `assistant_guide/`, `frontend/src/components/RunsPanel.tsx`, `AssistantPanel.tsx`, `docs/e2e_and_assistant.md` | `scripts/run_e2e_browser.py --client anthropic` |
+| **Week 12:** end-to-end run records, Live Runs tab, Ask SpecFlow assistant dock with guided demo, product guide, browser E2E check (FLC feedback on MCR III) | `specflow_detect/run_history.py`, `specflow_detect/guide.py`, `assistant_guide/`, `frontend/src/components/RunsPanel.tsx`, `AssistantPanel.tsx`, `docs/e2e_and_assistant.md` | `scripts/run_e2e_browser.py --client anthropic` |
 | **Week 12:** detect_v3 second look + blind stacked-issue probe set, measured against v2 | `prompts/detect_v3.md`, `prompts/second_look_v1.md`, `data/week12_stacked_probe_set.json`, `docs/week12_detect_v3.md` | `scripts/run_week12_comparison.py --client anthropic` |
 | **Week 11:** default prompt switched to detect_v2, detect_v1 archived | `specflow_detect/constants.py`, `docs/prompt_versions.md` | `results/evidence_week11/anthropic/comparison.json` |
 | How to do a real (non-mock) run, step by step | `docs/real_llm_run_guide.md` | written |

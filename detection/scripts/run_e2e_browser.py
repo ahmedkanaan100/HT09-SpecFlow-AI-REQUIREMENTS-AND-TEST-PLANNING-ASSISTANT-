@@ -9,7 +9,7 @@ What it does
   2. opens the UI in a browser (installed Chrome, else Edge, else Playwright's Chromium) and, as a reviewer would:
        upload Ali's door-controller PDF -> requirements -> accept a finding -> approve a test -> reload and check
        the decisions persisted -> export the traceability matrix -> upload the revised spec as a revision ->
-       open Live Runs -> ask the assistant two questions
+       open Live Runs -> ask the assistant (corner dock) two questions
   3. times every step as the reviewer experiences it, and collects the backend's own stage timings for each
      analysis (run_history: extraction, candidate pairs, detection, test generation, store, browser render)
   4. writes results/evidence_week12_e2e/<client>/e2e_report.json and a screenshot per step
@@ -187,11 +187,16 @@ def run_walk(page, base: str, analysis_timeout_ms: int, shots: Path) -> list[dic
 
     def ask(question: str):
         def go():
-            tab("Assistant")
-            page.get_by_role("button", name=question, exact=True).click()
-            answered = page.get_by_text("Answered").first
-            expect(answered).to_be_visible(timeout=120000)
-            return page.locator("ol li").first.inner_text()[:400]
+            # Week 12: the assistant is the "Ask SpecFlow" dock in the bottom-right corner, on every tab.
+            dock = page.get_by_test_id("assistant-dock")
+            if not dock.is_visible():
+                page.get_by_role("button", name="Ask SpecFlow", exact=True).click()
+            dock.get_by_role("tab", name="Chat", exact=True).click()
+            before = dock.get_by_test_id("assistant-exchange").count()
+            dock.get_by_role("button", name=question, exact=True).click()
+            latest = dock.get_by_test_id("assistant-exchange").nth(before)
+            expect(latest.get_by_text(re.compile(r"^Answered (offline|by the model)$"))).to_be_visible(timeout=120000)
+            return latest.inner_text()[:400]
         return go
 
     w.step("Open the reviewer UI and connect to the API", "D + C", open_app, "01_open.png")

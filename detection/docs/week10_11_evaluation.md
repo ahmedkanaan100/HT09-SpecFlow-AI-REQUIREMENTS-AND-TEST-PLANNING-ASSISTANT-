@@ -84,7 +84,8 @@ id suffix `-2`, at most two per type. Pair mode, overlapping quotes and a third 
   on average, and those at 3 or below fell from 6 to 2. One test moved down (TC-AD15-1, 5 to 4).
 - **Blind sheets:** `results/evidence_week10/rubric_pass/rater_A.csv` and `rater_B.csv`, 30 tests, seed 10,
   worked examples excluded, with preconditions and steps and no suggested scores. `sample_key.csv` holds the
-  suggestions; do not open it before scoring.
+  suggestions; do not open it before scoring. Until the real pass, both sheets hold stand-in scores, and
+  `rater_comparison.json` is marked `"simulated": true` (see that folder's README).
 - **After scoring:** `python scripts/make_rubric_sheet.py --compare rater_A.csv rater_B.csv --key sample_key.csv`.
 
 ## Freeze

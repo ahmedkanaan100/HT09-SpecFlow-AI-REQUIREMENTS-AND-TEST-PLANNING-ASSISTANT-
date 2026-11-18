@@ -282,6 +282,8 @@ export function PdfSourceDetails({ record }: { record: ContractRequirement }) {
   const [open, setOpen] = useState(false);
   return (
     <details
+      data-tour="pdf-view"
+      data-requirement-id={record.requirement_id}
       className="mt-2 rounded-lg border bg-white p-3 text-sm"
       onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}
     >

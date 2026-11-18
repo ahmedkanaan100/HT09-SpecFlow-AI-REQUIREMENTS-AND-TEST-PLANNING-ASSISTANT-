@@ -37,7 +37,7 @@ from specflow_extract import EXTRACTOR_VERSION, SUPPORTED as EXTRACT_SUPPORTED, 
 
 from . import constants as C
 from .evaluation import load_gold, requirement_records
-from .llm_client import LLMClient, make_client
+from .llm_client import LLMClient, MockClient, make_client
 from .pipeline import load_pairs_file
 from .run_history import STAGES, TRACKER, build_record, with_client_timing
 from .service import run_full_pipeline, run_revision
@@ -257,7 +257,8 @@ def patch_test_case(test_case_id: str, body: TestCasePatch) -> dict:
 # --------------------------------------------------------------------------- running the pipeline
 def _run(requirements: list[dict], pairs: list[dict] | None, label: str, generate_tests: bool = True,
          as_revision: Optional[bool] = None, extract_s: float | None = None,
-         extract_detail: Optional[dict] = None, document: Optional[dict] = None) -> dict:
+         extract_detail: Optional[dict] = None, document: Optional[dict] = None,
+         force_mock: bool = False) -> dict:
     if not requirements:
         raise HTTPException(422, "no requirements found in the input")
     for input_group, records, validate in (("requirements", requirements, errors_for_requirement),
@@ -283,7 +284,7 @@ def _run(requirements: list[dict], pairs: list[dict] | None, label: str, generat
     try:
         # The lock prevents concurrent runs from interleaving writes to the
         # shared SQLite database and producing mixed reviewer state.
-        client = _client()
+        client = MockClient() if force_mock and _client_override is None else _client()
         client_kind = "mock" if getattr(client, "is_mock", False) else s["client"]
         TRACKER.start(label, mode, client_kind, getattr(client, "model", None), extract_s, extract_detail)
         started_at = TRACKER.snapshot()["started_at"]
@@ -464,6 +465,48 @@ async def analyze(
     out = await run_in_threadpool(_run, reqs, pairs, f"upload:{file.filename}", _form_bool(generate_tests, True),
                                   _form_bool(as_revision, False), extract_s, extract_detail, document)
     out["input_note"] = note
+    return out
+
+
+# ------------------------------------------------------------------ guided demo (Week 12)
+def _demo_document() -> Path:
+    """The pre-loaded document the guided demo analyses: Ali's door-controller SRS (a 2-page PDF), so the tour
+    can show every stage, including the requirement highlighted on the PDF. SPECFLOW_DEMO_DOC overrides it."""
+    return Path(os.environ.get("SPECFLOW_DEMO_DOC") or ROOT.parent / "extraction" / "samples" / "door_controller_spec_v1.pdf")
+
+
+@app.get("/api/demo")
+def demo_info() -> dict:
+    path = _demo_document()
+    s = _settings()
+    live = _client_override is None and s["client"] == "anthropic"
+    return {"available": path.is_file(), "filename": path.name,
+            "bytes": path.stat().st_size if path.is_file() else None,
+            "default_mode": "live" if live else "mock", "live_available": live,
+            "note": "The guided demo analyses this pre-loaded specification and replaces the current workspace "
+                    "(a different previous workspace is archived first)."}
+
+
+class DemoRequest(BaseModel):
+    # "auto": the server's client (the live model when configured). "mock": instant offline run for presenting.
+    mode: Literal["auto", "mock"] = "auto"
+
+
+@app.post("/api/analyze/demo")
+async def analyze_demo(body: DemoRequest | None = None) -> dict:
+    """Guided demo: run the full pipeline on the pre-loaded specification, exactly as an upload would."""
+    path = _demo_document()
+    if not path.is_file():
+        raise HTTPException(404, f"demo document not found: {path.name}")
+    raw = path.read_bytes()
+    t_extract = time.perf_counter()
+    reqs, pairs, note, document = await run_in_threadpool(_parse_upload_with_document, path.name, raw)
+    extract_s = time.perf_counter() - t_extract
+    extract_detail = {"file": path.name, "bytes": len(raw), "format": path.suffix.lower(), "demo": True}
+    force_mock = (body or DemoRequest()).mode == "mock"
+    out = await run_in_threadpool(_run, reqs, pairs, f"demo:{path.name}", True, False, extract_s, extract_detail,
+                                  document, force_mock)
+    out["input_note"] = f"Guided demo: pre-loaded {path.name}. {note}"
     return out
 
 

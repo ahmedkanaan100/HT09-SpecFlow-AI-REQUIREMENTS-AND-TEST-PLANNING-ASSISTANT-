@@ -42,6 +42,8 @@ Then, in `frontend/`, run `npm run dev` and open http://localhost:3000. The UI u
 | POST | `/api/analyze` | multipart `file` (+ optional `pairs_file`, `as_revision`) | `{mode, summary, workspace, input_note}`; `mode` is `full` or `revision` |
 | POST | `/api/analyze/json` | `{requirements, candidate_pairs?, label?, generate_tests?, as_revision?}` | same; for Ali Aljasim/B modules to push output directly |
 | POST | `/api/analyze/sample` | | runs the Week 3 set + stub pairs |
+| GET | `/api/demo` | | Week 12 guided demo: `{available, filename, bytes, default_mode, live_available, note}` for the pre-loaded document (`extraction/samples/door_controller_spec_v1.pdf`, override with `SPECFLOW_DEMO_DOC`) |
+| POST | `/api/analyze/demo` | `{mode: "auto" \| "mock"}` (optional) | runs the pre-loaded document through the same path as an upload, so the PDF is stored for highlighting; `mock` forces the offline client even on a live server and is recorded as mock. Label `demo:<file>` in Live Runs |
 | POST | `/api/test-cases/regenerate` | | re-runs test generation from current findings (rejected findings lose their tests; reviewed tests kept) |
 | GET | `/api/runs?limit=` | | Week 12. `{active, history, stages}`: the analysis running now (stages finished so far) and past analyses, newest first, each with per-stage timings and owners |
 | GET | `/api/runs/{history_id}` | | one run record |
