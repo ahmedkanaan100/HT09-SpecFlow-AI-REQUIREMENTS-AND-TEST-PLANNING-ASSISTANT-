@@ -12,6 +12,13 @@ import {
 } from "../src/lib/specflowAdapter";
 import { evidenceParts } from "../src/lib/sourceHighlight";
 import { hasPdfBoxes, pdfViewState, scaleBox } from "../src/lib/pdfHighlight";
+import {
+  buildTour,
+  pickFocus,
+  quoteText,
+  targetSelector,
+} from "../src/lib/guidedTour";
+import { reflow } from "../src/lib/textFormat";
 import type { SourceDocument } from "../src/lib/specflowApi";
 import type { ContractRequirement } from "../src/types/contract";
 import type {
@@ -354,4 +361,142 @@ test("text sources offer no PDF view", () => {
   expect(hasPdfBoxes(undefined)).toBe(false);
   expect(hasPdfBoxes(pdfRecord())).toBe(true);
   expect(pdfViewState(rec, pdfDoc()).kind).toBe("unavailable");
+});
+
+// Guided demo: the tour is written from the run that just happened and focuses on a flagged requirement on the PDF.
+function tourWorkspace(): ContractWorkspace {
+  const ws = workspace();
+  ws.requirements = ws.requirements.map((r, i) => ({
+    ...r,
+    highlight:
+      i === 1
+        ? [
+            {
+              page: 2,
+              char_start: 0,
+              char_end: 5,
+              page_char_start: 0,
+              page_char_end: 5,
+              boxes: [[72, 100, 200, 112]],
+            },
+          ]
+        : [],
+  }));
+  return ws;
+}
+
+test("the tour focuses on a flagged requirement located on the PDF, with real numbers", () => {
+  const ws = tourWorkspace();
+  // F1 (R1, not on the PDF) is more confident, but F2 on R2 can be shown on the PDF, so the tour uses R2.
+  ws.findings = [
+    { ...ws.findings[0], confidence: 0.99 },
+    {
+      ...ws.findings[0],
+      finding_id: "F2",
+      requirement_id: "R2",
+      related_requirement_id: null,
+      issue_type: "missing_measure",
+      evidence_quote: "delete",
+      confidence: 0.6,
+    },
+  ];
+  ws.test_cases = [
+    ...ws.test_cases,
+    {
+      ...ws.test_cases[0],
+      test_case_id: "T2",
+      requirement_id: "R2",
+      finding_id: "F2",
+      title: "Logs are deleted",
+    },
+  ];
+  expect(pickFocus(ws)).toEqual({
+    requirementId: "R2",
+    finding: ws.findings[1],
+  });
+  const steps = buildTour({
+    workspace: ws,
+    filename: "spec.pdf",
+    pages: 2,
+    seconds: 37.2,
+    isMock: false,
+    historyId: 4,
+  });
+  expect(steps.map((s) => s.id)).toEqual([
+    "analysis",
+    "requirements",
+    "finding",
+    "test",
+    "traceability",
+    "runs",
+    "assistant",
+  ]);
+  expect(steps[0].body).toContain(
+    `extraction found ${ws.requirements.length} requirements`,
+  );
+  expect(steps[0].body).toContain("37.2 s");
+  expect(steps[0].body).not.toContain("mock");
+  expect(steps[1].body).toContain(
+    "R2 is open on the original PDF, boxed on page 2",
+  );
+  expect(steps[2].body).toContain("a missing measure");
+  expect(steps[2].target).toEqual({ kind: "finding", findingId: "F2" });
+  expect(steps[3].target).toEqual({ kind: "test", testId: "T2" });
+  expect(steps[5].target).toEqual({ kind: "run", historyId: 4 });
+});
+
+test("a quick (mock) demo says so, and every target has a selector", () => {
+  const steps = buildTour({
+    workspace: tourWorkspace(),
+    filename: "spec.pdf",
+    pages: 2,
+    seconds: 0.4,
+    isMock: true,
+    historyId: null,
+  });
+  expect(steps[0].body).toContain("labelled mock");
+  for (const step of steps) expect(targetSelector(step.target)).toBeTruthy();
+  expect(targetSelector({ kind: "pdf", requirementId: "R1" })).toBe(
+    'details[data-tour="pdf-view"][data-requirement-id="R1"]',
+  );
+  expect(targetSelector({ kind: "run", historyId: null })).toBe(
+    "[data-run-id]",
+  );
+});
+
+test("an empty workspace still gives a short, valid tour", () => {
+  const ws = workspace();
+  ws.requirements = [];
+  ws.findings = [];
+  ws.test_cases = [];
+  const steps = buildTour({
+    workspace: ws,
+    filename: "x.pdf",
+    pages: 0,
+    seconds: 1,
+    isMock: true,
+    historyId: null,
+  });
+  expect(steps.map((s) => s.id)).toEqual(["analysis", "runs", "assistant"]);
+});
+
+test("assistant answers reflow wrapped guide lines but keep paragraphs and lists", () => {
+  expect(reflow("flagged so you\ncan check.\n\nNext:\n- one\n- two")).toBe(
+    "flagged so you can check.\n\nNext:\n- one\n- two",
+  );
+  expect(
+    reflow(
+      "Run #2:\n- Extract: 3 ms\n- UI render: 19 ms\nTotals: 17 requirements",
+    ),
+  ).toBe(
+    "Run #2:\n- Extract: 3 ms\n- UI render: 19 ms\nTotals: 17 requirements",
+  );
+  expect(reflow("- set\n  SPECFLOW_ASSISTANT=on\n- next")).toBe(
+    "- set SPECFLOW_ASSISTANT=on\n- next",
+  );
+  expect(quoteText("The dashboard shall load quickly.")).toBe(
+    '"The dashboard shall load quickly."',
+  );
+  expect(quoteText("No full stop")).toBe('"No full stop."');
+  expect(quoteText("x".repeat(200), 10)).toBe(`"${"x".repeat(10)}…"`);
 });

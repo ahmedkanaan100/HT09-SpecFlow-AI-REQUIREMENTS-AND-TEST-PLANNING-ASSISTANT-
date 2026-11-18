@@ -24,6 +24,12 @@ detection/results/*.jsonl
 detection/results/*.md
 !detection/results/README.md
 
+# Files the Claude desktop app saves into a connected folder (patches, zips, reports)
+Claude outputs/
+
+# Mock-mode runs of scripts/run_e2e_browser.py (the live run in evidence_week12_e2e/anthropic is the evidence)
+detection/results/evidence_week12_e2e/mock/
+
 # Local editor and operating-system files
 .vscode/
 .idea/

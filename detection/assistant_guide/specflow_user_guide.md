@@ -1,17 +1,37 @@
 # SpecFlow user guide
 
 This is the guide the SpecFlow assistant reads when you ask how to do something. It is pre-loaded with the
-product. You can replace it with your own guide file from the Assistant tab, and reset it to this one at any time.
+product. You can replace it with your own guide file in the assistant (Guide file, under the Ask SpecFlow
+button), and reset it to this one at any time.
 
 ## Getting started
 
 SpecFlow reads a requirements document, flags wording problems with quoted evidence, proposes a test case for
 every requirement, and leaves every decision to you. Work through the tabs from left to right: Upload Document,
 Requirements, Findings & Review, Traceability. Live Runs shows what each analysis did and how long each stage
-took. The Assistant tab answers questions about the product and about your workspace.
+took. The Ask SpecFlow button in the bottom-right corner opens the assistant on every tab: it answers questions
+about the product and about your workspace. New to SpecFlow? Start with the guided demo.
 
-If the header says the API is offline, the interface is showing built-in sample data. Start the backend from the
-`detection` folder with `python scripts/serve_api.py` and reload the page.
+If the header says the API is offline, the interface is showing built-in sample data. Start SpecFlow with
+`python3 start_specflow.py` from the repository root (it starts the API and the interface together), then use
+Retry connection. To use the language model, put your key in `detection/.env` first (copy `.env.example`); without
+a key SpecFlow runs in offline mock mode.
+
+## Guided demo
+
+The guided demo shows the whole product on a pre-loaded specification (a two-page door-controller PDF), so you do
+not need a document of your own. Open it with Take the guided demo on the Upload Document tab, or from the Guided
+demo view of the Ask SpecFlow panel, then press Start guided demo.
+
+It runs the same analysis as an upload: extraction, candidate pairs, detection and test generation. Then it walks
+you through each tab in order, highlighting what to look at: the requirements with one shown on the original PDF, a
+finding and its evidence, its test cases, the traceability matrix, the stage timings in Live Runs, and finally the
+assistant. Use Next and Back to move between steps, and End tour to stop at any point.
+
+Choose how it runs before you start. With the live model, the run takes about 40 seconds and shows real model
+findings. The quick run is instant and uses the offline keyword detector; it is labelled mock everywhere. The demo
+replaces the current workspace. A different previous workspace is archived first; running the demo again keeps
+your decisions on it.
 
 ## Upload a document
 
@@ -107,7 +127,8 @@ works end to end, but they are not model results.
 
 ## The assistant
 
-The assistant answers two kinds of question. "How do I…" questions are answered from this guide. Questions about
+Open the assistant with the Ask SpecFlow button in the bottom-right corner; it stays available on every tab and
+keeps the conversation while you move between them. The assistant answers two kinds of question. "How do I…" questions are answered from this guide. Questions about
 your workspace ("which tests rest on an assumption?", "what changed in the last revision?", "how long did the last
 run take?") are answered from the stored findings, tests and runs, citing the IDs.
 

@@ -1,6 +1,6 @@
 {
   "simulated": true,
-  "note": "Stand-in scores: rater_A_SIMULATED.csv (for Amyn) and rater_B_SIMULATED.csv (for Ali), both written by Claude on 15 Nov 2026 because Ali was unavailable. They exercise the comparison and adjudication steps; they are not human agreement. Replace with rater_A.csv / rater_B.csv and re-run --compare into rater_comparison.json.",
+  "note": "rater_A.csv (Amyn) and rater_B.csv (Ali) currently hold stand-in scores, not human ratings. They exercise the comparison and adjudication steps. When the real scores replace them, re-run make_rubric_sheet.py --compare (see README.md); the new file has no \"simulated\" flag.",
   "items_scored_by_both": 30,
   "dimensions": {
     "verifies": {

@@ -36,6 +36,8 @@ def ask(client, q):
     ("what is a missing measure", "Issue types"),
     ("how do I export the traceability matrix", "Traceability and export"),
     ("what do the stages on the live runs tab mean", "Live Runs"),
+    ("how do I start the guided demo", "Guided demo"),
+    ("where is the assistant", "The assistant"),
 ])
 def test_the_builtin_guide_answers_how_to_questions_from_the_right_section(question, section):
     hits = load_guide().search(question)
@@ -45,7 +47,8 @@ def test_the_builtin_guide_answers_how_to_questions_from_the_right_section(quest
 def test_every_tab_and_review_action_in_the_ui_is_covered_by_the_guide():
     """The guide must not drift from the interface: the labels a user sees on screen appear in it."""
     text = DEFAULT_GUIDE.read_text(encoding="utf-8")
-    for label in ("Upload Document", "Requirements", "Findings & Review", "Traceability", "Live Runs", "Assistant",
+    for label in ("Upload Document", "Requirements", "Findings & Review", "Traceability", "Live Runs", "Ask SpecFlow",
+                  "Take the guided demo", "Start guided demo", "Guided demo", "End tour", "Guide file",
                   "Load Sample Set", "Upload as a revision of the current document", "Accept", "Reject", "Edit",
                   "Reset", "Approve test", "Edit test", "Reject test", "Reset test", "Export JSON",
                   "Regenerate Test Cases"):

@@ -3,8 +3,7 @@ export type Tab =
   | "requirements"
   | "findings"
   | "traceability"
-  | "runs"
-  | "assistant";
+  | "runs";
 
 // UI review states. "rejected" is shown to the reviewer and maps to the
 // contract value "not_accepted" (see lib/specflowAdapter.ts). "changed" is set

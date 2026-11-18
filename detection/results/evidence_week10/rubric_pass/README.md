@@ -2,12 +2,11 @@
 
 | File | What it is |
 |---|---|
-| `rater_A.csv`, `rater_B.csv` | **The real pass.** Blank. Amyn and Ali (second rater) each score their own copy, blind. |
+| `rater_A.csv` (Amyn), `rater_B.csv` (Ali) | The 30 sampled tests with each rater's scores. **They currently hold stand-in scores**, not human ratings: replace each with the real, blind scores. |
 | `sample_key.csv` | Suggested (rule-based) scores for the same 30 tests. Do not open before scoring. |
-| `rater_A_SIMULATED.csv`, `rater_B_SIMULATED.csv` | **Stand-ins**, written by Claude on 15 Nov 2026 while Ali was ill. |
-| `rater_comparison_SIMULATED.json` | `make_rubric_sheet.py --compare` on the stand-ins. Marked `"simulated": true`. |
+| `rater_comparison.json` | `make_rubric_sheet.py --compare` on the two sheets. Marked `"simulated": true` while the sheets hold stand-ins. |
 
-## How the stand-ins were made
+## About the stand-in scores
 
 - **A (for Amyn):** each test read against the anchors in `docs/rubric_scoring_guide.md`. One point off for an
   assumed threshold or a chosen interpretation (Verifies), a proxy for a subjective requirement (Verifies), setup
@@ -27,10 +26,14 @@ real pass will have the same ceiling, so report exact and within-one agreement n
 
 ## The real pass
 
+1. Each rater clears the `rater_verifies`, `rater_concrete`, `rater_measurable` and `rater_comment` columns of
+   their own sheet and scores the 30 tests blind (without opening `sample_key.csv`).
+2. From `detection/`, regenerate the comparison:
+
 ```
 python scripts/make_rubric_sheet.py --compare results/evidence_week10/rubric_pass/rater_A.csv \
     results/evidence_week10/rubric_pass/rater_B.csv --key results/evidence_week10/rubric_pass/sample_key.csv \
     --summary-json results/evidence_week10/rubric_pass/rater_comparison.json
 ```
 
-When `rater_comparison.json` exists, the MCR IV builder uses it in place of the simulated file.
+The regenerated file has no `"simulated"` flag, which is how the MCR IV builder tells real scores from stand-ins.

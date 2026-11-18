@@ -25,14 +25,10 @@ const tabs: { id: Tab; label: string }[] = [
     id: "traceability",
     label: "Traceability",
   },
-  // Week 12 (Amyn): what each analysis did, stage by stage, and the read-only assistant.
+  // Week 12 (Amyn): what each analysis did, stage by stage. The assistant is in the corner dock (AssistantDock).
   {
     id: "runs",
     label: "Live Runs",
-  },
-  {
-    id: "assistant",
-    label: "Assistant",
   },
 ];
 

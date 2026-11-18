@@ -7,7 +7,7 @@ import {
   useState,
   type ChangeEvent,
 } from "react";
-import AssistantPanel from "@/components/AssistantPanel";
+import AssistantDock, { type DockView } from "@/components/AssistantDock";
 import FindingsReview from "@/components/FindingsReview";
 import NavigationTabs from "@/components/NavigationTabs";
 import RequirementsList from "@/components/RequirementsList";
@@ -20,6 +20,7 @@ import {
   requirements as mockRequirements,
 } from "@/data/mockData";
 import {
+  analyzeDemo,
   analyzeFile,
   analyzeSample,
   ApiError,
@@ -86,6 +87,8 @@ export default function Home() {
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState<AnalysisNotice | null>(null);
   const [asRevision, setAsRevision] = useState(false);
+  // Week 12: the assistant and the guided demo live in the bottom-right dock, on every tab.
+  const [dockView, setDockView] = useState<DockView>("closed");
   const [archivedVersions, setArchivedVersions] = useState<
     ContractArchivedVersion[]
   >([]);
@@ -168,14 +171,14 @@ export default function Home() {
   async function runAnalysis(
     run: () => Promise<AnalyzeResponse>,
     label: string,
-  ) {
-    if (actionLock.current || loading) return;
+  ): Promise<AnalyzeResponse | null> {
+    if (actionLock.current || loading) return null;
     if (editOpen) {
       setNotice({
         type: "error",
         text: "Save or discard open edits before analysing another document.",
       });
-      return;
+      return null;
     }
     actionLock.current = true;
     setIsBusy(true);
@@ -213,11 +216,13 @@ export default function Home() {
           .filter(Boolean)
           .join(" · "),
       });
+      return result;
     } catch (error) {
       setNotice({
         type: "error",
         text: `Analysis failed: ${errorText(error)}`,
       });
+      return null;
     } finally {
       actionLock.current = false;
       setIsBusy(false);
@@ -502,6 +507,22 @@ export default function Home() {
             exporting.
           </p>
         )}
+        {activeTab === "upload" && workspace && (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3">
+            <p className="text-sm text-blue-900">
+              <span className="font-semibold">New to SpecFlow?</span> Watch it
+              analyse a pre-loaded specification, with a step-by-step tour of
+              every tab.
+            </p>
+            <button
+              type="button"
+              onClick={() => setDockView("demo")}
+              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+            >
+              Take the guided demo
+            </button>
+          </div>
+        )}
         {activeTab === "upload" && (
           <UploadPanel
             selectedFile={selectedFile}
@@ -571,7 +592,6 @@ export default function Home() {
           </div>
         )}
         {activeTab === "runs" && <RunsPanel isAnalyzing={isBusy} />}
-        {activeTab === "assistant" && <AssistantPanel isBusy={isBusy} />}
         {activeTab === "traceability" && (
           <TraceabilityTable
             requirements={requirements}
@@ -585,6 +605,21 @@ export default function Home() {
           />
         )}
       </div>
+      <AssistantDock
+        view={dockView}
+        onViewChange={setDockView}
+        isBusy={isBusy || loading}
+        apiOnline={workspace !== null && !offline}
+        locked={editOpen}
+        onLoadDemo={(mode) => {
+          setSelectedFile("door_controller_spec_v1.pdf (guided demo)");
+          return runAnalysis(
+            () => analyzeDemo(mode),
+            "the guided demo specification",
+          );
+        }}
+        onNavigate={setActiveTab}
+      />
     </main>
   );
 }
